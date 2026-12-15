@@ -25,15 +25,15 @@ Les suites n'ont pas été rejouées pour cette matrice ; elles passent en CI (r
 | Incrément | Tâches | Tenues | Partielles | Absentes | Avancement prouvé | Critère de sortie |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0. Fondations | 16 | 6 | 10 | 0 | ≈ 65 % | chaîne et étanchéité en place |
-| 1. Audit de signalétique | 19 | 14 | 5 | 0 | ≈ 87 % | hors dépôt, non atteint |
+| 1. Audit de signalétique | 19 | 15 | 4 | 0 | ≈ 89 % | hors dépôt, non atteint |
 | 2. Production des supports | 20 | 10 | 8 | 2 | ≈ 60 % | hors dépôt, non atteint |
-| **0 à 2** | **55** | **30** | **23** | **2** | **≈ 71 %** | |
+| **0 à 2** | **55** | **31** | **22** | **2** | **≈ 72 %** | |
 
 Pondération : chaque tâche reçoit la part de ses critères prouvés, puis la moyenne est
 pondérée par le nombre de tâches. Les chiffres retenus restent sous le barème simple
-(tenue 1, partielle 0,5 : 69 %, 87 %, 68 %) parce que plusieurs partielles sont
+(tenue 1, partielle 0,5 : 69 %, 89 %, 68 %) parce que plusieurs partielles sont
 presque vides. Révisés le 28 novembre 2026 après les lots T-1.13, T-1.14, T-1.15,
-T-2.7, T-2.10 et T-2.13, puis après T-1.3, T-0.10, T-2.1 et T-1.2c ; au premier relevé : 60 %, 75 %, 50 à 55 %, total 62 %.
+T-2.7, T-2.10 et T-2.13, puis après T-1.3, T-0.10, T-2.1, T-1.2c et T-1.10 ; au premier relevé : 60 %, 75 %, 50 à 55 %, total 62 %.
 
 ---
 
@@ -74,7 +74,7 @@ T-2.7, T-2.10 et T-2.13, puis après T-1.3, T-0.10, T-2.1 et T-1.2c ; au premier
 | T-1.7 Annuaire | tenue | `validate-directory`, `validate-graph` | — |
 | T-1.8 Bibliothèques | partielle | moteur : `library-safety-guards`, `inv3-…` ; base : `a5-contraintes-insertion.db` (modification et suppression refusées, import refusé) | jeux sectoriels préchargés absents |
 | T-1.9 Profils | partielle | `c1-sites-sante-transport-campus.test.ts` : les deux propriétés sur chaque site de référence valide qui porte le profil, de chaque entrée à chaque destination ; l'essai mord | `ref-minimal`, `ref-retail` et `ref-adversarial` ne portent pas les deux profils |
-| T-1.10 Moteur de parcours | partielle | `compute-route`, `edge-closures`, `route-cache` (gardes vides remplacées par des échecs) | invalidation sélective du cache non tenue (empreinte du site entier) |
+| T-1.10 Moteur de parcours | tenue | `compute-route` (chemin constant, coûts égaux, graphe non connexe, inatteignable), `edge-closures` (arête fermée à l'heure demandée), `route-cache` : une arête modifiée recalcule les parcours de son site et laisse ceux d'un autre en cache, lecture et recalcul distingués par l'identité de l'objet | — (le premier relevé lisait « le cache concerné » comme une région du graphe ; D7.1 fixe l'empreinte sur le site entier et le profil) |
 | T-1.11 Points de décision | partielle | `decision-points` (`toContain`) | listes attendues exactes par site ; un nœud de passage sur une chaîne y est consacré point de décision — à confronter à la règle « une seule issue » |
 | T-1.12 Audits | tenue | `audit.test.ts`, `audit-accessibility-evacuation` | — |
 | T-1.13 Reprise de carnet | partielle | `import-supports`, `carnet-import`, `carnet-file`, `t-1-13-carnet.db`, `t-1-13-reprise-carnet.spec` : rapport ligne à ligne, lignes valides écrites, azimut absent en attente, encodage non UTF-8 refusé (`docs/decoupage-reprise-carnet.md`) | la photographie, lot à part (QI4) |

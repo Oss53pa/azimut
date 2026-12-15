@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { RouteCache } from '../route-cache.js';
-import { refMinimal } from '@azimut/testkit';
+import { refMinimal, refMultilevel } from '@azimut/testkit';
 import type { TravelProfile } from '@azimut/core-model';
 
 const profile: TravelProfile = refMinimal.travel_profiles[0] as TravelProfile;
@@ -263,5 +263,49 @@ describe('RouteCache', () => {
     if (!lastEdge) throw new Error('décor de l’essai absent');
     cache.invalidateForEdge(lastEdge);
     expect(cache.size).toBe(0);
+  });
+});
+
+/**
+ * T-1.10 — « Modifier une arête invalide le cache concerné et lui seul. » Le
+ * cache concerné est celui de l'empreinte des entrées D7.1 : le site et le
+ * profil. Une arête modifiée sur un site recalcule ses parcours, et laisse
+ * intacts ceux d'un autre site. L'identité de l'objet rendu distingue une
+ * lecture du cache d'un recalcul, que le seul compte d'entrées ne distingue pas.
+ */
+describe('T-1.10 — l’invalidation touche le cache concerné, et lui seul', () => {
+  const other = refMultilevel;
+  const otherProfile = other.travel_profiles[0] as TravelProfile;
+  const otherFrom = other.graph.nodes.find(n => n.kind === 'entrance');
+  const otherTo = other.graph.nodes.find(n => n.kind === 'destination_access');
+
+  it('une arête modifiée sur un site recalcule ses parcours, pas ceux d’un autre site', () => {
+    if (!entrance || !dest || !otherFrom || !otherTo) throw new Error('décor de l’essai absent');
+    const cache = new RouteCache();
+    const a1 = cache.computeOrGet(refMinimal, profile, entrance.id, dest.id);
+    const b1 = cache.computeOrGet(other, otherProfile, otherFrom.id, otherTo.id);
+    if (!a1.ok || !b1.ok) throw new Error('parcours refusé');
+    const edgeId = a1.value.edges[0];
+    if (!edgeId) throw new Error('décor de l’essai absent');
+
+    const modified = {
+      ...refMinimal,
+      graph: { ...refMinimal.graph, edges: refMinimal.graph.edges.map(e => (e.id === edgeId ? { ...e, length_m: e.length_m + 50 } : e)) },
+    };
+    const a2 = cache.computeOrGet(modified, profile, entrance.id, dest.id);
+    const b2 = cache.computeOrGet(other, otherProfile, otherFrom.id, otherTo.id);
+    if (!a2.ok || !b2.ok) throw new Error('parcours refusé');
+    expect(a2.value).not.toBe(a1.value);
+    expect(a2.value.cost).toBeGreaterThan(a1.value.cost);
+    expect(b2.value).toBe(b1.value);
+  });
+
+  it('sans modification, une seconde lecture rend l’entrée du cache, pas un recalcul', () => {
+    if (!entrance || !dest) throw new Error('décor de l’essai absent');
+    const cache = new RouteCache();
+    const first = cache.computeOrGet(refMinimal, profile, entrance.id, dest.id);
+    const second = cache.computeOrGet(refMinimal, profile, entrance.id, dest.id);
+    if (!first.ok || !second.ok) throw new Error('parcours refusé');
+    expect(second.value).toBe(first.value);
   });
 });
