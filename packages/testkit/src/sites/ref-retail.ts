@@ -209,6 +209,18 @@ export const refRetail: SiteData = {
       require_accessible: true,
       honor_hours: false,
     },
+    // T-1.9 — les deux propriétés des profils se vérifient sur chaque site de
+    // référence : le site porte donc les deux profils.
+    {
+      id: 'tp-rt-evacuation',
+      org_id: 'org-test-001',
+      site_id: 'site-retail-001',
+      key: 'evacuation',
+      name: 'Évacuation',
+      excluded_edge_kinds: ['elevator'],
+      require_accessible: false,
+      honor_hours: false,
+    },
   ],
   // La signalétique de ce site n'est pas relevée : il éprouve la structure,
   // pas la composition. Un support vide n'est pas la même chose qu'un support

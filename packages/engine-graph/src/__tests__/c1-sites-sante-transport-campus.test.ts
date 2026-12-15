@@ -51,6 +51,15 @@ describe('C1 — les trois sites sont valides, sans aucun constat', () => {
  * de chaque entrée à chaque destination.
  */
 describe('T-1.9 — les deux propriétés des profils, sur chaque site de référence', () => {
+  it('chaque site de référence valide porte les deux profils : aucune propriété ne se saute', () => {
+    const missing = [...allReferenceSites]
+      .filter(([, site]) => validateGraph(site).ok)
+      .flatMap(([key, site]) => ['accessible', 'evacuation']
+        .filter(k => !site.travel_profiles.some(p => p.key === k))
+        .map(k => `${key} : ${k}`));
+    expect(missing).toEqual([]);
+  });
+
   for (const [key, site] of allReferenceSites) {
     if (!validateGraph(site).ok) continue;
     const entrances = site.graph.nodes.filter(n => n.kind === 'entrance').map(n => n.id);

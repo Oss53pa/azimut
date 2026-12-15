@@ -341,6 +341,28 @@ export const refMinimal: SiteData = {
       require_accessible: false,
       honor_hours: false,
     },
+    // T-1.9 — les deux propriétés des profils se vérifient sur chaque site de
+    // référence : le site porte donc les deux profils.
+    {
+      id: 'tp-accessible',
+      org_id: 'org-test-001',
+      site_id: 'site-minimal-001',
+      key: 'accessible',
+      name: 'Visiteur PMR',
+      excluded_edge_kinds: [],
+      require_accessible: true,
+      honor_hours: false,
+    },
+    {
+      id: 'tp-evacuation',
+      org_id: 'org-test-001',
+      site_id: 'site-minimal-001',
+      key: 'evacuation',
+      name: 'Évacuation',
+      excluded_edge_kinds: ['elevator'],
+      require_accessible: false,
+      honor_hours: false,
+    },
   ],
   support_types: [
     {

@@ -298,11 +298,11 @@ describe('A5.2 — un calage par fond de plan', () => {
  * pourquoi.
  */
 const FROZEN: Readonly<Record<string, string>> = {
-  'ref-minimal': 'sha256:352c0a4669b39cefaa64afe9c6a1717ac5a5e417cdfcf8471e6e3a973c0270cf',
+  'ref-minimal': 'sha256:3c651ac1cd90124ae9acd245c40baf888790eeb2a045b52ca1f392abb0641f73',
   'ref-broken': 'sha256:61da90c317cdd60ebd22a52926ee5588bc0225e09fd87092ba0b894bb860adac',
-  'ref-adversarial': 'sha256:6b991b9ba516c1380be53542d8d9c8ff486e3eee9d2e08c276af9a4e70079a4f',
+  'ref-adversarial': 'sha256:6e5c49cda1f3c6bdc17393c6670b8a7b5a5ab7e34c97fb6bfc1de6ae837b014e',
   'ref-multilevel': 'sha256:3387da1fc380664b3db450ce1288c9bb930ac970f7cc83087c5da43931a3d44b',
-  'ref-retail': 'sha256:596f43bede6a1504be4f0015b59074e6d107c1d4fbb164a8b5744501f4441cdf',
+  'ref-retail': 'sha256:4a8cc6981c1f7f323c35aa9204161988835244a62bfc0e3a1265850d8df55e3b',
   'ref-health': 'sha256:db6b662df5750ef6f44b8470c97f42f19ec3607864e84db5ecc7b2744b844014',
   'ref-transit': 'sha256:dac627dc644450e233bc9422571d3d242fe5202acb7fbe3d94c6826491bae977',
   'ref-campus': 'sha256:f88520c143c8e695c5e0c2535f9e8bc7e97d6f7f749609632634ce01fa6d3f40',
