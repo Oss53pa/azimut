@@ -8,7 +8,7 @@
  * laisser des faces sans mise en page à l'insu de l'écran.
  */
 import { templateSchema, type SiteData, type Template } from '@azimut/core-model';
-import { deriveFaceTemplates } from '@azimut/engine-graph';
+import { deriveFaceTemplates, faceTemplateOverrides } from '@azimut/engine-graph';
 import { query, type PostgrestConfig } from './postgrest-http.js';
 import { RepositoryError } from './site-repository.js';
 
@@ -27,7 +27,7 @@ export function readFaceTemplates(rows: readonly FaceTemplateRow[]): readonly Te
 
 /** Le site, ses gabarits de face dérivés des gabarits stockés. */
 export function withFaceTemplates(site: SiteData, templates: readonly Template[]): SiteData {
-  const derived = deriveFaceTemplates(templates, site.support_types);
+  const derived = deriveFaceTemplates(templates, site.support_types, faceTemplateOverrides(site));
   if (!derived.ok) {
     const keys = derived.findings.map(f => String(f.params['template_key'] ?? '')).join(', ');
     throw new RepositoryError('unreadable', `face_template · ${keys}`);

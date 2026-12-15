@@ -1,7 +1,7 @@
 import type { PostgresJsDatabase } from '@azimut/db';
 import type { FaceTemplate, SiteData } from '@azimut/core-model';
 import { loadFaceTemplatesAs } from '@azimut/db';
-import { deriveFaceTemplates } from '@azimut/engine-graph';
+import { deriveFaceTemplates, faceTemplateOverrides } from '@azimut/engine-graph';
 
 /**
  * T-2.2 — les gabarits de face d'un site pour le service : ceux de
@@ -16,7 +16,7 @@ export function dbFaceTemplates(
 ): (orgId: string, requestedBy: string, site: SiteData) => Promise<readonly FaceTemplate[]> {
   return async (orgId, requestedBy, site) => {
     const templates = await loadFaceTemplatesAs(db, requestedBy, orgId);
-    const derived = deriveFaceTemplates(templates, site.support_types);
+    const derived = deriveFaceTemplates(templates, site.support_types, faceTemplateOverrides(site));
     if (!derived.ok) {
       const codes = derived.findings.map(f => `${String(f.params['template_key'] ?? '')}:${f.code}`);
       throw new Error(`Face templates refused: ${codes.join(',')}`);

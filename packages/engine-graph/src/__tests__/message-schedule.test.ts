@@ -240,6 +240,21 @@ describe('H2.5 — génération du tableau des messages', () => {
     expect(outcome.warnings.map(w => w.code)).toContain('WAYFIND.FACE_TEMPLATE_MISSING');
   });
 
+  it('une face qui nomme un gabarit inconnu n’emprunte pas celui de la typologie (A5.6)', () => {
+    const support = SUPPORTS[0];
+    if (support === undefined) throw new Error('support de référence absent');
+    const surcharge: SiteData = {
+      ...SITE,
+      support_faces: [{ id: 'sf-x', org_id: 'org-test-001', support_id: support.id, face_index: 0, template_key: 'absent' }],
+    };
+    const outcome = generate({ site: surcharge, supports: [support] });
+    expect(outcome.ok).toBe(true);
+    if (!outcome.ok) return;
+    expect(outcome.value.lines).toHaveLength(0);
+    const missing = outcome.warnings.find(w => w.code === 'WAYFIND.FACE_TEMPLATE_MISSING');
+    expect(missing?.params['template_key']).toBe('absent');
+  });
+
   it('produit le même contenu que la résolution de face (invariant 1)', () => {
     const template = SITE.face_templates.find(
       t => t.support_type_key === 'directional' && t.side === 'front',

@@ -81,7 +81,7 @@ describe('T-2.14 — empreinte d’une face composée', () => {
     const withFace = (langs: readonly string[]): SiteData => ({
       ...refMultilevel,
       support_faces: [{ id: 'sf-1', org_id: refMultilevel.organization.id, support_id: SUPPORT,
-        face_index: 0, template_key: 'ftpl-dir-front', langs }],
+        face_index: 0, langs }],
     });
     expect(hash(withFace(['fr']))).not.toBe(hash());
     expect(hash(withFace([]))).toBe(hash());

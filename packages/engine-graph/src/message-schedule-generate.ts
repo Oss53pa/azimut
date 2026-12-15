@@ -14,7 +14,7 @@ import type {
   Outcome,
   SupportType,
 } from '@azimut/core-model';
-import { instanceBlocksOf, templateForSide, codePointCompare } from '@azimut/core-model';
+import { instanceBlocksOf, typologyFaceTemplate, faceTemplateOverride, codePointCompare } from '@azimut/core-model';
 import { deriveDecisionPoints } from './decision-points.js';
 import { resolveFaceContent } from './resolve-face.js';
 import type { ResolvedBlock } from './resolve-face.js';
@@ -187,13 +187,18 @@ export function generateMessageSchedule(
     const faces = [...supportType.faces].sort((a, b) => codePointCompare(a.side, b.side));
 
     faces.forEach((face, faceIndex) => {
-      const template = templateForSide(site.face_templates, supportType.key, face.side);
+      // A5.6 — la face peut nommer son propre gabarit (support_face.template_key).
+      const template = typologyFaceTemplate(site, supportType, support.id, faceIndex);
       if (template === null) {
+        const override = faceTemplateOverride(site, support.id, faceIndex);
         warnings.push({
           code: 'WAYFIND.FACE_TEMPLATE_MISSING',
           severity: 'blocking',
           entity: { kind: 'support', id: support.id },
-          params: { support_type_key: supportType.key, side: face.side },
+          params: {
+            support_type_key: supportType.key, side: face.side,
+            ...(override !== null ? { template_key: override } : {}),
+          },
           ruleRef: 'H2.5',
         });
         return;

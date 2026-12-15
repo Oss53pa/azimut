@@ -39,10 +39,9 @@ export function SupportFacesView(): JSX.Element {
     return true;
   });
   const selected = rows.find(r => slotKey(r) === selectedKey) ?? visible[0] ?? null;
-  const templateName = (key: string | undefined): string => {
-    if (key === undefined) return t('conception.supportfaces.template.inherited');
-    return site.face_templates.find(tpl => tpl.id === key)?.name ?? key;
-  };
+  // A5.6 — la face nomme son gabarit par sa clé, qui est aussi son nom.
+  const templateName = (key: string | undefined): string =>
+    key ?? t('conception.supportfaces.template.inherited');
   const level = (r: FaceSlot): string => {
     const id = labels.nodeLevel(r.support.node_id);
     return id === null ? '—' : labels.level(id);

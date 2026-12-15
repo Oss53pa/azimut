@@ -60,7 +60,7 @@ function site(overrides: Partial<SiteData> = {}): SiteData {
   };
 }
 
-function harness(loaded: SiteData, templates: readonly FaceTemplate[] = [frontTemplate()]) {
+function harness(loaded: SiteData, templates: readonly FaceTemplate[] = [backTemplate, frontTemplate()]) {
   const sink = memoryAssetStore();
   const recorded: { readonly user: string; readonly proof: IssuedProof }[] = [];
   const context: IssueProofContext = {
@@ -108,7 +108,7 @@ describe('T-2.14 — issue_proof émet l’épreuve d’une version en brouillon
 
   it('l’empreinte change quand le gabarit change', async () => {
     const before = harness(site());
-    const after = harness(site(), [{ ...frontTemplate(), name: 'Directionnel modifié' }]);
+    const after = harness(site(), [backTemplate, { ...frontTemplate(), name: 'Directionnel modifié' }]);
     await before.run();
     await after.run();
     expect(after.recorded[0]?.proof.content_hash).not.toBe(before.recorded[0]?.proof.content_hash);
@@ -123,7 +123,7 @@ describe('T-2.14 — issue_proof refuse, et n’écrit rien', () => {
         : s)),
     });
     const { sink, recorded, run } = harness(nonconform);
-    expect(await refusal(run)).toMatch(/^Proof refused: blocking anomalies \(M04\.G8\): front:/);
+    expect(await refusal(run)).toMatch(/^Proof refused: blocking anomalies \(M04\.G8\): back:.*,front:/);
     expect(await sink.list('')).toEqual([]);
     expect(recorded).toHaveLength(0);
   });

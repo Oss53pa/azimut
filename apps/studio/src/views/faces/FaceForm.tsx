@@ -1,5 +1,5 @@
 import { type JSX, useState } from 'react';
-import { asList, declareFaceCommand, updateFaceCommand, supportTypologyOf } from '@azimut/core-model';
+import { asList, codePointCompare, declareFaceCommand, updateFaceCommand, supportTypologyOf } from '@azimut/core-model';
 import { useSiteData } from '../../context/useSiteData.js';
 import { useI18n } from '../../i18n/useI18n.js';
 import { SelectField, MultiChoice, Button, StateBanner, SPACE, type Option } from '../../components/ui/index.js';
@@ -44,15 +44,19 @@ export function FaceForm({ slot, write }: FaceFormProps): JSX.Element {
     write.clear();
   }
 
-  // Les gabarits de la typologie du support d'abord ; tous, si aucun ne lui est propre.
+  // A5.6 — la face nomme un gabarit par sa clé (N4.2), comme la typologie :
+  // ceux de la typologie du support d'abord, puis les autres gabarits du site.
   const typology = supportTypologyOf(site.support_types, slot.support);
-  const own = site.face_templates.filter(tpl => tpl.support_type_key === typology?.key);
-  const offered = own.length > 0 ? own : site.face_templates;
+  const keysOf = (own: boolean): readonly string[] => [...new Set(site.face_templates
+    .filter(tpl => (tpl.support_type_key === typology?.key) === own)
+    .map(tpl => tpl.name))].sort(codePointCompare);
+  const ownKeys = keysOf(true);
+  const offered = [...ownKeys, ...keysOf(false).filter(k => !ownKeys.includes(k))];
   const current = slot.face?.template_key;
   const templateOptions: readonly Option[] = [
     { value: INHERITED, label: t('conception.supportfaces.template.inherited') },
-    ...offered.map(tpl => ({ value: tpl.id, label: tpl.name })),
-    ...(current !== undefined && !offered.some(tpl => tpl.id === current) ? [{ value: current, label: current }] : []),
+    ...offered.map(key => ({ value: key, label: key })),
+    ...(current !== undefined && !offered.includes(current) ? [{ value: current, label: current }] : []),
   ];
   const langOptions: readonly Option[] = site.site.active_langs.map(l => ({ value: l, label: l }));
   const inactive = write.readonly || write.busy;

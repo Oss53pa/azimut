@@ -98,10 +98,10 @@ export function supportTypologyOf(
 }
 
 /**
- * A5.6 `support_face` — one face of a support instance. Binds to a face
- * template for its layout (`template_key`) and declares the active languages.
- * Loaded for A5.6 completeness; composition still runs off the type-level
- * FaceTemplate + message schedule, so nothing consumes this yet.
+ * A5.6 `support_face` — one face of a support instance. `template_key` names
+ * a stored template by its key and overrides the typology's default (N4.2);
+ * absent, the face follows its typology. `langs` declares the face's active
+ * languages. See `faceTemplate` and `deriveFaceTemplates`.
  */
 export type SupportFace = {
   readonly id: string;

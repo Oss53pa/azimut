@@ -45,13 +45,38 @@ export function templateSlots(template: FaceTemplate): readonly ContentBlockDef[
   return [...template.blocks].sort((a, b) => a.ordinal - b.ordinal || codePointCompare(a.kind, b.kind));
 }
 
-/** Le gabarit de la face `faceIndex` du support, ou `null` s'il n'est pas connu au poste. */
+/**
+ * Le gabarit de la face `faceIndex` du support, ou `null` s'il n'est pas
+ * connu au poste.
+ *
+ * A5.6 — `support_face.template_key` surcharge le gabarit par défaut de la
+ * typologie (N4.2). Une face qui en nomme un reçoit ce gabarit-là, compilé
+ * pour son côté ; s'il n'a pas été dérivé, la face n'a pas de gabarit, et
+ * rien ne retombe sur celui de la typologie à l'insu de l'auteur.
+ */
 export function faceTemplate(site: SiteData, support: Support, faceIndex: number): FaceTemplate | null {
   const typology = supportTypologyOf(site.support_types, support);
   if (typology === null) return null;
+  return typologyFaceTemplate(site, typology, support.id, faceIndex);
+}
+
+/** Même résolution, la typologie du support étant donnée par l'appelant. */
+export function typologyFaceTemplate(
+  site: SiteData, typology: SupportType, supportId: string, faceIndex: number,
+): FaceTemplate | null {
   const side = sortedSides(typology)[faceIndex];
   if (side === undefined) return null;
-  return templateForSide(site.face_templates, typology.key, side);
+  const override = faceTemplateOverride(site, supportId, faceIndex);
+  if (override === null) return templateForSide(site.face_templates, typology.key, side);
+  return site.face_templates.find(
+    t => t.support_type_key === typology.key && t.side === side && t.name === override,
+  ) ?? null;
+}
+
+/** La clé de gabarit que la face déclarée nomme, ou `null` si elle suit sa typologie. */
+export function faceTemplateOverride(site: SiteData, supportId: string, faceIndex: number): string | null {
+  const face = site.support_faces.find(f => f.support_id === supportId && f.face_index === faceIndex);
+  return face?.template_key ?? null;
 }
 
 /** Vrai si le bloc d'instance a son emplacement, de même nature, dans le gabarit. */

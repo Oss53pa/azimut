@@ -1,6 +1,7 @@
 import type { BoundRulesPacks, FaceTemplate, Outcome, SiteData } from '@azimut/core-model';
 import { faceTemplateVersion } from '@azimut/core-model';
 import { resolvedFaceContentHash } from './compute-staleness.js';
+import { faceIndexForSide } from './compose-face.js';
 import type { ResolvedFace } from './resolve-face.js';
 
 /**
@@ -34,8 +35,12 @@ export function resolvedFaceHash(
   const version = faceTemplateVersion(template);
   if (!version.ok) return version;
 
-  const face = sources.site.support_faces.find(
-    f => f.support_id === sources.supportId && f.template_key === template.id,
+  // A5.6 — la face déclarée du support à ce côté, quel que soit le gabarit
+  // qu'elle nomme : ses langues valent pour la face, non pour le gabarit.
+  const type = sources.site.support_types.find(t => t.key === template.support_type_key);
+  const faceIndex = type === undefined ? null : faceIndexForSide(type, template.side);
+  const face = faceIndex === null ? undefined : sources.site.support_faces.find(
+    f => f.support_id === sources.supportId && f.face_index === faceIndex,
   );
   const langs = face?.langs !== undefined && face.langs.length > 0
     ? face.langs

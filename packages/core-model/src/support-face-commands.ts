@@ -60,9 +60,11 @@ export function validateFaceDraft(
 ): readonly FormNotice[] {
   const notices: FormNotice[] = [];
   const key = draft.template_key;
-  // Une valeur déjà portée par la face reste permise : les gabarits ne sont pas
-  // stockés en base, et leur absence au poste ne rend pas la face fausse.
-  if (key !== null && key !== current?.template_key && !site.face_templates.some(t => t.id === key)) {
+  // `template_key` nomme un gabarit par sa clé (N4.2), comme la typologie ;
+  // les gabarits connus au poste sont ceux que le site a dérivés. Une valeur
+  // déjà portée par la face reste permise : son absence au poste ne rend pas
+  // la face fausse, et la génération du tableau des messages la signale.
+  if (key !== null && key !== current?.template_key && !site.face_templates.some(t => t.name === key)) {
     notices.push(notice('shell.form.face.template.unknown', 'blocking', { template_key: key }));
   }
   for (const lang of draft.langs) {

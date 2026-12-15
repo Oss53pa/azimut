@@ -187,7 +187,7 @@ export {
 } from './content-block-commands.js';
 export type { EnterableBlockKind, FreeTexts, BlockEnvironment } from './content-block-commands.js';
 export {
-  INSTANCE_SLOT_KIND, templateForSide, sortedSides, templateSlots, faceTemplate, fitsSlot,
+  INSTANCE_SLOT_KIND, templateForSide, sortedSides, templateSlots, faceTemplate, faceTemplateOverride, typologyFaceTemplate, fitsSlot,
   instanceBlocksOf, freeTextsOf, chooseSlot,
 } from './face-template-slots.js';
 export type { SlotChoice } from './face-template-slots.js';

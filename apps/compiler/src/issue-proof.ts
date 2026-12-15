@@ -1,5 +1,5 @@
 import type { FaceTemplate, SiteData, SupportVersion } from '@azimut/core-model';
-import { codePointCompare, computeSupportContentHash } from '@azimut/core-model';
+import { computeSupportContentHash, sortedSides, typologyFaceTemplate } from '@azimut/core-model';
 import { boundRulesPackIdentities, resolvedFaceHash } from '@azimut/engine-graph';
 import type { FaceTheme, RulesPackIndex, TextMeasure } from '@azimut/engine-graph';
 import type { PdfTarget } from '@azimut/engine-artwork';
@@ -108,10 +108,15 @@ export function createIssueProofHandler(
     if (support === undefined) throw new Error(`issue_proof: support not found (${version.support_id})`);
     const typology = site.support_types.find(t => t.id === support.typology_id);
     if (typology === undefined) throw new Error(`issue_proof: support ${support.id} has no typology`);
-    const templates = site.face_templates
-      .filter(t => t.support_type_key === typology.key)
-      .sort((a, b) => codePointCompare(a.side, b.side));
-    if (templates.length === 0) throw new Error(`issue_proof: no face template for typology ${typology.key}`);
+    // A5.6 — chaque face prend son gabarit, celui de la typologie ou celui
+    // que la face nomme ; une face sans gabarit refuse l'émission entière.
+    const sides = sortedSides(typology);
+    if (sides.length === 0) throw new Error(`issue_proof: typology ${typology.key} has no face`);
+    const templates = sides.map((side, index) => {
+      const template = typologyFaceTemplate(site, typology, support.id, index);
+      if (template === null) throw new Error(`issue_proof: no face template for ${typology.key} side ${side}`);
+      return template;
+    });
     for (const template of templates) {
       if (!PATH_SEGMENT.test(template.side)) throw new Error(`issue_proof: face side not usable as a file name (${template.side})`);
     }
