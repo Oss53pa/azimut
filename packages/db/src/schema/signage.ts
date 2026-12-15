@@ -123,6 +123,21 @@ export const supportVersion = azimut.table('support_version', {
   index('idx_support_version_support').on(t.support_id),
 ]);
 
+/**
+ * T-2.2 et 0093 — un gabarit de face (D8.2), unique par clé dans son
+ * organisation. La base refuse une définition non conforme à D8.
+ */
+export const faceTemplate = azimut.table('face_template', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  org_id: uuid('org_id').notNull().references(() => organization.id, { onDelete: 'restrict' }),
+  key: text('key').notNull(),
+  definition: jsonb('definition').notNull(),
+  created_at: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updated_at: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  index('idx_face_template_org').on(t.org_id),
+]);
+
 export const proof = azimut.table('proof', {
   id: uuid('id').primaryKey().defaultRandom(),
   org_id: uuid('org_id').notNull().references(() => organization.id, { onDelete: 'restrict' }),

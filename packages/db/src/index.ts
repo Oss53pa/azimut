@@ -1,6 +1,7 @@
 export { createConnection, createDb } from './connection.js';
 export * from './schema/index.js';
 export { loadSiteData, loadSiteDataAs } from './load-site-data.js';
+export { loadFaceTemplates, loadFaceTemplatesAs } from './load-face-templates.js';
 export { loadSiteSnapshotAs, recordServicePassage } from './service-validation.js';
 export type { ValidatedSnapshot, ServicePassage } from './service-validation.js';
 export { recordProofIssue } from './proof-issue.js';

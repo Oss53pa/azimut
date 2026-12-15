@@ -74,9 +74,10 @@ function toPlanContentKind(raw: string): PlanContentKind {
 /**
  * Assemble le modèle du site depuis ses lignes.
  *
- * `face_templates` reste vide : les gabarits ne sont pas stockés en base, ils
- * sont compilés depuis les paquets de gabarits. C'est l'appelant qui les
- * fournit s'il en dispose.
+ * `face_templates` reste vide : un gabarit de face se compile aux dimensions
+ * de chaque face de typologie, ce qui relève du moteur. L'appelant les lit
+ * (`loadFaceTemplates`, table `face_template`) et les dérive
+ * (`deriveFaceTemplates`, engine-graph).
  */
 export function assembleSiteData(rows: SiteRowSet): SiteData {
   const organization: Organization = {

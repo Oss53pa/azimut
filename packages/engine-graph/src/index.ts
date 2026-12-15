@@ -118,6 +118,7 @@ export { resolveSiteRulesPack, boundRulesPackIdentities } from '@azimut/rules';
 export { guardAdRulesPack } from '@azimut/rules';
 export type { AdRulesPack } from '@azimut/rules';
 export { compileTemplate } from './compile-template.js';
+export { deriveFaceTemplates } from './derive-face-templates.js';
 export { computeFaceFormat } from './face-format.js';
 export type { FaceFormat, FaceFormatInput } from './face-format.js';
 export type { FaceDimensions } from './compile-template.js';
