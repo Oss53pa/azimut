@@ -147,12 +147,12 @@ export function VolumePanel({ session, levelId }: {
             onChange={choose}
           />
           <NumericField
-            label={t('volume.base')} unit="m" step={0.01} value={draft.base}
+            label={t('volume.base')} unit={t('unit.metre')} step={0.01} value={draft.base}
             disabled={footprintId === ''}
             onChange={value => { setDraft(d => ({ ...d, base: value })); }}
           />
           <NumericField
-            label={t('volume.height')} unit="m" step={0.01} min={0} value={draft.height}
+            label={t('volume.height')} unit={t('unit.metre')} step={0.01} min={0} value={draft.height}
             disabled={footprintId === ''}
             hint={fresh ? t(defaults?.height_m === null ? 'volume.height.hint.top' : 'volume.height.hint.next') : undefined}
             onChange={value => { setDraft(d => ({ ...d, height: value })); }}

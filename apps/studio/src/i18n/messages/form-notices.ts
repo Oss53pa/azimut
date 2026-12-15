@@ -25,6 +25,9 @@ export const FORM_NOTICES_FR: Readonly<Record<FormNoticeKey, string>> = {
   'form.free_text.lang.missing': 'Une langue de la face reste sans texte.',
   'form.volume.base.required': 'Indiquer l’altitude de base du volume, en mètres.',
   'form.volume.material.required': 'Choisir la matière du volume, ou « Non précisée ».',
+  'form.cell.same': 'Choisir deux empreintes différentes.',
+  'form.cell.unknown': 'Cette empreinte n’est pas sur ce niveau.',
+  'form.cell.absorbed_referenced': 'L’empreinte {code} est citée par {count} autre(s) élément(s) (destination…) : déplacez-les ou retirez-les avant de la fusionner, ou conservez plutôt ses attributs.',
 };
 
 export const FORM_NOTICES_EN: Readonly<Record<FormNoticeKey, string>> = {
@@ -46,4 +49,7 @@ export const FORM_NOTICES_EN: Readonly<Record<FormNoticeKey, string>> = {
   'form.free_text.lang.missing': 'One of the face’s languages has no text.',
   'form.volume.base.required': 'Enter the volume’s base elevation, in metres.',
   'form.volume.material.required': 'Choose the volume’s material, or “Unspecified”.',
+  'form.cell.same': 'Choose two different footprints.',
+  'form.cell.unknown': 'This footprint is not on this level.',
+  'form.cell.absorbed_referenced': 'Footprint {code} is referenced by {count} other item(s) (destination…): move or remove them before merging it, or keep its attributes instead.',
 };

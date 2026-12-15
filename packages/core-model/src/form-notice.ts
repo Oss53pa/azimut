@@ -36,6 +36,10 @@ export const FORM_NOTICE_KEYS = [
   // T-1.3 — volume d'une empreinte.
   'form.volume.base.required',
   'form.volume.material.required',
+  // T-1.2c — division et fusion de cellules.
+  'form.cell.same',
+  'form.cell.unknown',
+  'form.cell.absorbed_referenced',
 ] as const;
 export type FormNoticeKey = (typeof FORM_NOTICE_KEYS)[number];
 

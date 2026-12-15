@@ -63,6 +63,12 @@ export type FootprintsScreenProps = {
   readonly seriesReference: string | null;
   readonly onDuplicate: () => void;
   readonly children?: JSX.Element;
+  /**
+   * T-1.3 et T-1.2c — ce qui se fait sur les empreintes déjà tracées (volume,
+   * division, fusion), sous les propriétés, dans la colonne qui défile : la
+   * zone de travail garde sa hauteur (F5.1).
+   */
+  readonly aside?: JSX.Element;
 };
 
 /** Les trois nombres d'une série : le pas, et le nombre de copies. */
@@ -168,6 +174,11 @@ export function FootprintsScreen(props: FootprintsScreenProps): JSX.Element {
                 />
               </div>
             </Panel>
+            {/* La colonne garde la largeur des propriétés : ce qui s'y ajoute
+                s'y plie, sans rétrécir la zone de travail. */}
+            {props.aside !== undefined && (
+              <div style={{ contain: 'inline-size', display: 'grid', gap: SPACE.md, marginTop: SPACE.md }}>{props.aside}</div>
+            )}
           </div>
         </div>
 
