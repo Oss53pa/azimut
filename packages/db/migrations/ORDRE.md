@@ -139,6 +139,7 @@ non plus — elle n'en retire que les clés étrangères.
 0093_t2_2_face_template
 0094_t2_14_version_numbering
 0095_t2_14_approval_signature
+0096_a12_3_role_change_audit
 ```
 
 ## Règle pour la suite
