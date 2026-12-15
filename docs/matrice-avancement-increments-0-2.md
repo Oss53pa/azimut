@@ -41,7 +41,7 @@ T-2.7, T-2.10 et T-2.13, puis après T-1.3, T-0.10, T-2.1, T-1.2c, T-1.10, T-1.9
 
 | Tâche | État | Preuve | Reste |
 | --- | --- | --- | --- |
-| T-0.1 Squelette | tenue | CI `typecheck`, `lint`, `scripts/check-deps.js` | le contrôle ne lit que les `package.json`, pas les imports ; aucun cas négatif |
+| T-0.1 Squelette | tenue | CI `typecheck`, `lint`, `scripts/check-deps.js` ; imports du code source lus et tenus déclarés, cas négatifs éprouvés (`check-deps.test`) | — |
 | T-0.2 Chaîne | partielle | `ci.yml`, neuf étapes dans l'ordre ; `tests/db-suites-guarded.test.ts` : toute variable qu'une suite sur base lit est vérifiée par une garde armée en CI | aucune preuve d'échec si une étape manque |
 | T-0.3 Base et migrations | partielle | migrations appliquées sur base vide en CI ; `scripts/migrations-aller-retour.sh`, étape de la CI : tout à l'aller, tout au retour, de nouveau à l'aller, schéma identique (3 408 éléments) — il a trouvé et fait corriger deux retours cassés (0006, 0025) | `db:reset` n'est éprouvé que dans ses refus |
 | T-0.4 Schéma A5.1, A5.2 | partielle | `a5-jsonb-validation.db`, `a5-positions-point.db`, `a6-2-role-marketing.db`, `a5-contraintes-insertion.db` (volume, code d'unité, nature d'empreinte, langues, origine, calage, sens et boucle d'arête, liaison verticale) | `edge.width_m > 0` et une borne sur `ordinal` n'existent pas en base, et A5 ne les pose pas |
