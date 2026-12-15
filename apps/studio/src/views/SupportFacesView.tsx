@@ -9,6 +9,7 @@ import { useCommandWrite } from '../state/use-command-write.js';
 import { siteLabels } from './register/labels.js';
 import { faceSlots, slotKey, type FaceSlot } from './faces/face-slots.js';
 import { FaceForm } from './faces/FaceForm.js';
+import { DimensionsForm } from './faces/DimensionsForm.js';
 import { FaceBlocks } from './faces/FaceBlocks.js';
 import { FacePreview } from './faces/FacePreview.js';
 import { FindingList } from './message-schedule/FindingList.js';
@@ -81,6 +82,7 @@ export function SupportFacesView(): JSX.Element {
       >
         <FacePreview support={selected.support} faceIndex={selected.faceIndex} />
         <FaceForm key={`${slotKey(selected)}:${selected.face?.id ?? 'new'}`} slot={selected} write={write} />
+        <DimensionsForm key={`dims:${selected.support.id}`} support={selected.support} write={write} />
         {selected.face === undefined
           ? <p style={{ margin: 0, padding: '0 16px 12px', fontSize: TEXT.small, color: 'var(--text-muted)' }}>{t('faceblocks.undeclared')}</p>
           : <FaceBlocks key={selected.face.id} face={selected.face} write={write} />}

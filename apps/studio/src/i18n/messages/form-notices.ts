@@ -31,6 +31,8 @@ export const FORM_NOTICES_FR: Readonly<Record<FormNoticeKey, string>> = {
   'form.report.same_level': 'Choisir un niveau d’arrivée différent du niveau en cours.',
   'form.report.target_unknown': 'Ce niveau n’existe pas sur ce site.',
   'form.report.nothing': 'Ce niveau ne porte ni circulation ni noyau vertical à reporter.',
+  'form.dimensions.required': 'Une dérogation de format demande une largeur et une hauteur, en millimètres entiers, au-dessus de zéro.',
+  'form.dimensions.unchanged': 'Ces dimensions sont déjà celles du support : rien à enregistrer.',
   'form.cell.absorbed_referenced': 'L’empreinte {code} est citée par {count} autre(s) élément(s) (destination…) : déplacez-les ou retirez-les avant de la fusionner, ou conservez plutôt ses attributs.',
 };
 
@@ -59,5 +61,7 @@ export const FORM_NOTICES_EN: Readonly<Record<FormNoticeKey, string>> = {
   'form.report.same_level': 'Choose a target level other than the current one.',
   'form.report.target_unknown': 'This level does not exist on this site.',
   'form.report.nothing': 'This level has no circulation or vertical core to copy.',
+  'form.dimensions.required': 'A format override needs a width and a height, in whole millimetres, above zero.',
+  'form.dimensions.unchanged': 'These are already the support’s dimensions: nothing to save.',
   'form.cell.absorbed_referenced': 'Footprint {code} is referenced by {count} other item(s) (destination…): move or remove them before merging it, or keep its attributes instead.',
 };

@@ -134,6 +134,7 @@ non plus — elle n'en retire que les clés étrangères.
 0088_t1_3_volume_material
 0089_t0_10_support_typology_face
 0090_t1_2c_footprint_partition
+0091_t2_4_support_dimensions_checks
 ```
 
 ## Règle pour la suite

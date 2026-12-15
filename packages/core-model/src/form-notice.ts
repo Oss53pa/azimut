@@ -44,6 +44,9 @@ export const FORM_NOTICE_KEYS = [
   'form.report.same_level',
   'form.report.target_unknown',
   'form.report.nothing',
+  // T-2.4 — dérogation de format d'un support.
+  'form.dimensions.required',
+  'form.dimensions.unchanged',
 ] as const;
 export type FormNoticeKey = (typeof FORM_NOTICE_KEYS)[number];
 

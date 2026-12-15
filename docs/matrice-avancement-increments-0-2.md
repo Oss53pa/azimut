@@ -26,14 +26,14 @@ Les suites n'ont pas été rejouées pour cette matrice ; elles passent en CI (r
 | --- | --- | --- | --- | --- | --- | --- |
 | 0. Fondations | 16 | 6 | 10 | 0 | ≈ 65 % | chaîne et étanchéité en place |
 | 1. Audit de signalétique | 19 | 17 | 2 | 0 | ≈ 95 % | hors dépôt, non atteint |
-| 2. Production des supports | 20 | 10 | 8 | 2 | ≈ 60 % | hors dépôt, non atteint |
-| **0 à 2** | **55** | **33** | **20** | **2** | **≈ 74 %** | |
+| 2. Production des supports | 20 | 11 | 7 | 2 | ≈ 63 % | hors dépôt, non atteint |
+| **0 à 2** | **55** | **34** | **19** | **2** | **≈ 75 %** | |
 
 Pondération : chaque tâche reçoit la part de ses critères prouvés, puis la moyenne est
 pondérée par le nombre de tâches. Les chiffres retenus restent sous le barème simple
-(tenue 1, partielle 0,5 : 69 %, 95 %, 68 %) parce que plusieurs partielles sont
+(tenue 1, partielle 0,5 : 69 %, 95 %, 72 %) parce que plusieurs partielles sont
 presque vides. Révisés le 28 novembre 2026 après les lots T-1.13, T-1.14, T-1.15,
-T-2.7, T-2.10 et T-2.13, puis après T-1.3, T-0.10, T-2.1, T-1.2c, T-1.10, T-1.9 et T-1.11 ; au premier relevé : 60 %, 75 %, 50 à 55 %, total 62 %.
+T-2.7, T-2.10 et T-2.13, puis après T-1.3, T-0.10, T-2.1, T-1.2c, T-1.10, T-1.9, T-1.11 et T-2.4 ; au premier relevé : 60 %, 75 %, 50 à 55 %, total 62 %.
 
 ---
 
@@ -92,7 +92,7 @@ n'est pas complète dans le studio (import du carnet, rapprochement exportable).
 | T-2.1 Typologies | tenue | `validate-supports` ; `t-2-1-typologie-ajoutee.db` : une typologie posée en donnée seule, relue en base avec ses faces (0089), acceptée par le contrôle, deux faces au tableau des messages, rendue à la taille qu'elle déclare | aucun écran de saisie des typologies, et N4.5 n'en prévoit pas |
 | T-2.2 Gabarits | tenue | `compile-template` | — |
 | T-2.3 Résolution | tenue | `compute-staleness`, `content-hash-peremption`, `resolve-face` | — |
-| T-2.4 Dimensions | partielle | `required-face-format`, `face-format` | saisie manuelle dans le studio ; preuve que le constat bloque |
+| T-2.4 Dimensions | tenue | `required-face-format`, `face-format` ; dérogation de format dans l'écran des faces (`dimensions-override`, `DimensionsForm`), écrite par le module 04 et relue par le journal (`t-2-4-format.db`) ; contraintes de base (0091) ; relue par le chargeur du compilateur, elle lève LAYOUT.DIMENSIONS_OVERRIDDEN_NONCONFORM quand le format n'est pas conforme, et seulement alors (`t-2-4-derogation.db`) | l'archive de livraison se construit malgré les anomalies bloquantes, qu'elle compte sans s'arrêter (M04.G8) ; l'émission d'épreuve n'existe pas encore (T-2.14) |
 | T-2.5 Contrôles | partielle | lisibilité, contraste, lexique, destinations | adjacence chromatique (attend une règle de paquet, A2.2) ; garde générique sur `ruleRef` |
 | T-2.6 Registre de sécurité | partielle | `inv3-registre-securite-cloisonne` | un code distinct par nature de tentative : le catalogue n'en a pas (A2.2, catalogue) |
 | T-2.7 Isométrie | tenue | `painter-sort`, `hit-zones` ; `render-iso.test.ts` : un changement d'occupant laisse les zones cliquables identiques, et aucune table ne stocke de zone | — |
