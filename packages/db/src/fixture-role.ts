@@ -86,3 +86,18 @@ export async function inRolledBackFixture<T>(
   if (out === null) throw new Error('décor annulé sans résultat');
   return (out as { readonly value: T }).value;
 }
+
+/**
+ * Un décor écrit sous le rôle de décor et gardé : il sert aux essais dont une
+ * partie se joue depuis une autre connexion, qui ne verrait pas un décor
+ * annulé. L'essai le retire lui-même (`deleteOrgFixture`).
+ */
+export async function inCommittedFixture<T>(
+  db: PostgresJsDatabase,
+  work: (tx: Parameters<Parameters<PostgresJsDatabase['transaction']>[0]>[0]) => Promise<T>,
+): Promise<T> {
+  return db.transaction(async tx => {
+    await tx.execute(sql.raw(SWITCH));
+    return work(tx);
+  });
+}

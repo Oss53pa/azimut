@@ -7,6 +7,7 @@ export const JOB_KINDS = [
   'build_kiosk_package',
   'export_quantities',
   'audit_site',
+  'issue_proof',
 ] as const;
 
 export type JobKind = (typeof JOB_KINDS)[number];

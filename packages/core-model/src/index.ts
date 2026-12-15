@@ -275,7 +275,6 @@ export type {
   ContentBlockInstance,
   SupportVersionState,
   SupportVersion,
-  ProofStatus,
   Proof,
   ApprovalDecision,
   Approval,

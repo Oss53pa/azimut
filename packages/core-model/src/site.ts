@@ -34,7 +34,6 @@ export type {
   ContentBlockKind,
   ContentBlockDef,
   FaceTemplate,
-  ProofStatus,
   Proof,
   ApprovalDecision,
   Approval,

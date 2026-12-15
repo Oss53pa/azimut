@@ -186,22 +186,17 @@ export type FaceTemplate = {
   readonly blocks: readonly ContentBlockDef[];
 };
 
-export type ProofStatus =
-  | 'pending'
-  | 'approved'
-  | 'rejected'
-  | 'superseded';
-
+/**
+ * A5.6 `proof` — the issued proof of one support version. It carries no state
+ * of its own: D9.1 puts the state on the version, and an approval written on
+ * the proof moves it. Only the compilation service issues one (M04.G8).
+ */
 export type Proof = {
   readonly id: string;
   readonly org_id: string;
-  readonly face_id: string;
-  readonly version: number;
+  readonly support_version_id: string;
   readonly storage_path: string;
-  readonly status: ProofStatus;
-  readonly submitted_at: string;
-  readonly reviewed_at: string | null;
-  readonly reviewer_id: string | null;
+  readonly issued_at: string;
 };
 
 export type ApprovalDecision = 'approved' | 'rejected';

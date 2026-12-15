@@ -1,271 +1,171 @@
 import { describe, it, expect } from 'vitest';
 import { validateProofs } from '../validate-proofs.js';
-import type { Proof, Approval } from '@azimut/core-model';
+import type { Approval, Proof, SupportVersion } from '@azimut/core-model';
 
-function makeProof(overrides?: Partial<Proof>): Proof {
+/**
+ * T-2.14 — cohérence du circuit de bon à tirer, au modèle de A5.6 : l'état
+ * est porté par la version, l'épreuve n'en a pas, la décision écrite sur
+ * l'épreuve fait la transition (D9.1).
+ */
+function version(overrides?: Partial<SupportVersion>): SupportVersion {
   return {
-    id: 'proof-001',
-    org_id: 'org-001',
-    face_id: 'face-001',
-    version: 1,
-    storage_path: '/proofs/proof-001.pdf',
-    status: 'pending',
-    submitted_at: '2024-06-01T00:00:00Z',
-    reviewed_at: null,
-    reviewer_id: null,
-    ...overrides,
+    id: 'sv-1', org_id: 'org-1', support_id: 'sup-A', version: 1,
+    state: 'draft', created_at: '2026-12-01T00:00:00Z', ...overrides,
   };
 }
 
-function makeApproval(overrides?: Partial<Approval>): Approval {
+function proof(overrides?: Partial<Proof>): Proof {
   return {
-    id: 'approval-001',
-    org_id: 'org-001',
-    proof_id: 'proof-001',
-    decision: 'approved',
-    reviewer_id: 'user-001',
-    comment: '',
-    decided_at: '2024-06-02T00:00:00Z',
-    ...overrides,
+    id: 'pr-1', org_id: 'org-1', support_version_id: 'sv-1',
+    storage_path: 'proofs/pr-1.pdf', issued_at: '2026-12-02T00:00:00Z', ...overrides,
+  };
+}
+
+function approval(overrides?: Partial<Approval>): Approval {
+  return {
+    id: 'ap-1', org_id: 'org-1', proof_id: 'pr-1', decision: 'approved',
+    reviewer_id: 'user-1', comment: '', decided_at: '2026-12-03T00:00:00Z', ...overrides,
   };
 }
 
 describe('T-2.14 validateProofs', () => {
-  it('returns clean report for consistent data', () => {
-    const proofs = [
-      makeProof({ status: 'approved', reviewed_at: '2024-06-02T00:00:00Z' }),
-    ];
-    const approvals = [makeApproval()];
-
-    const result = validateProofs(proofs, approvals);
+  it('une version approuvée par écrit est cohérente', () => {
+    const result = validateProofs([version({ state: 'approved' })], [proof()], [approval()]);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
-    expect(result.value.total_proofs).toBe(1);
-    expect(result.value.total_approvals).toBe(1);
-    expect(result.value.approved).toBe(1);
-  });
-
-  it('detects approved proof without approval record', () => {
-    const proofs = [
-      makeProof({ status: 'approved' }),
-    ];
-
-    const result = validateProofs(proofs, []);
-    expect(result.ok).toBe(false);
-    if (result.ok) return;
-    expect(result.findings[0]?.code).toBe('DATA.PROOF_STATUS_WITHOUT_APPROVAL');
-  });
-
-  it('detects rejected proof without approval record', () => {
-    const proofs = [
-      makeProof({ status: 'rejected' }),
-    ];
-
-    const result = validateProofs(proofs, []);
-    expect(result.ok).toBe(false);
-    if (result.ok) return;
-    expect(result.findings[0]?.code).toBe('DATA.PROOF_STATUS_WITHOUT_APPROVAL');
-  });
-
-  it('warns on pending proof that has approval records', () => {
-    const proofs = [makeProof({ status: 'pending' })];
-    const approvals = [makeApproval()];
-
-    const result = validateProofs(proofs, approvals);
-    expect(result.ok).toBe(true);
-    if (!result.ok) return;
-    expect(result.warnings.length).toBe(1);
-    expect(result.warnings[0]?.code).toBe('DATA.PROOF_PENDING_WITH_APPROVAL');
-  });
-
-  it('detects duplicate version numbers on same face', () => {
-    const proofs = [
-      makeProof({ id: 'proof-001', face_id: 'face-A', version: 1 }),
-      makeProof({ id: 'proof-002', face_id: 'face-A', version: 1 }),
-    ];
-
-    const result = validateProofs(proofs, []);
-    expect(result.ok).toBe(false);
-    if (result.ok) return;
-    expect(result.findings.some(
-      (f) => f.code === 'DATA.PROOF_DUPLICATE_VERSION',
-    )).toBe(true);
-  });
-
-  it('allows same version on different faces', () => {
-    const proofs = [
-      makeProof({ id: 'proof-001', face_id: 'face-A', version: 1 }),
-      makeProof({ id: 'proof-002', face_id: 'face-B', version: 1 }),
-    ];
-
-    const result = validateProofs(proofs, []);
-    expect(result.ok).toBe(true);
-  });
-
-  it('counts status breakdown correctly', () => {
-    const proofs = [
-      makeProof({ id: 'p1', status: 'pending' }),
-      makeProof({
-        id: 'p2',
-        status: 'approved',
-        face_id: 'face-002',
-        version: 1,
-      }),
-      makeProof({
-        id: 'p3',
-        status: 'rejected',
-        face_id: 'face-003',
-        version: 1,
-      }),
-      makeProof({
-        id: 'p4',
-        status: 'superseded',
-        face_id: 'face-004',
-        version: 1,
-      }),
-    ];
-    const approvals = [
-      makeApproval({ id: 'a1', proof_id: 'p2', decision: 'approved' }),
-      makeApproval({ id: 'a2', proof_id: 'p3', decision: 'rejected' }),
-    ];
-
-    const result = validateProofs(proofs, approvals);
-    expect(result.ok).toBe(true);
-    if (!result.ok) return;
-    expect(result.value.pending).toBe(1);
-    expect(result.value.approved).toBe(1);
-    expect(result.value.rejected).toBe(1);
-    expect(result.value.superseded).toBe(1);
-  });
-
-  it('handles empty inputs', () => {
-    const result = validateProofs([], []);
-    expect(result.ok).toBe(true);
-    if (!result.ok) return;
-    expect(result.value.total_proofs).toBe(0);
-    expect(result.value.total_approvals).toBe(0);
-  });
-
-  describe('determinism (INV-4)', () => {
-    it('same result on two calls', () => {
-      const proofs = [makeProof()];
-      const approvals = [makeApproval()];
-      const r1 = validateProofs(proofs, approvals);
-      const r2 = validateProofs(proofs, approvals);
-      expect(r1).toStrictEqual(r2);
+    expect(result.value).toEqual({
+      total_versions: 1, total_proofs: 1, total_approvals: 1,
+      draft: 0, in_review: 0, approved: 1, superseded: 0,
     });
-  });
-
-  it('orphaned approvals referencing nonexistent proofs are silently ignored', () => {
-    const proofs = [makeProof({ id: 'proof-001', status: 'pending' })];
-    const approvals = [
-      makeApproval({ id: 'a-orphan', proof_id: 'proof-missing' }),
-    ];
-    const result = validateProofs(proofs, approvals);
-    expect(result.ok).toBe(true);
-    if (!result.ok) return;
-    // Orphaned approval still counted in total_approvals
-    expect(result.value.total_approvals).toBe(1);
     expect(result.warnings).toHaveLength(0);
   });
 
-  it('multiple approvals on pending proof reports correct count', () => {
-    const proofs = [makeProof({ id: 'proof-001', status: 'pending' })];
-    const approvals = [
-      makeApproval({ id: 'a1', proof_id: 'proof-001' }),
-      makeApproval({ id: 'a2', proof_id: 'proof-001' }),
-      makeApproval({ id: 'a3', proof_id: 'proof-001' }),
+  it('une version approuvée sans approbation est bloquante', () => {
+    const result = validateProofs([version({ state: 'approved' })], [proof()], []);
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.findings[0]?.code).toBe('DATA.PROOF_STATUS_WITHOUT_APPROVAL');
+    expect(result.findings[0]?.entity).toEqual({ kind: 'support_version', id: 'sv-1' });
+  });
+
+  it('un rejet ne vaut pas approbation', () => {
+    const result = validateProofs([version({ state: 'approved' })], [proof()],
+      [approval({ decision: 'rejected', comment: 'Flèche inversée' })]);
+    expect(result.ok).toBe(false);
+  });
+
+  it('une version remplacée a été approuvée un jour : sans approbation, bloquant (D9.1)', () => {
+    const result = validateProofs([version({ state: 'superseded' })], [proof()], []);
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.findings[0]?.params).toEqual({ state: 'superseded' });
+  });
+
+  it('l\'approbation sur une épreuve antérieure de la version compte', () => {
+    const proofs = [
+      proof({ id: 'pr-1', issued_at: '2026-12-02T00:00:00Z' }),
+      proof({ id: 'pr-2', issued_at: '2026-12-04T00:00:00Z' }),
     ];
-    const result = validateProofs(proofs, approvals);
+    const result = validateProofs([version({ state: 'approved' })], proofs, [approval({ proof_id: 'pr-1' })]);
+    expect(result.ok).toBe(true);
+  });
+
+  it('une version en revue dont toutes les épreuves sont décidées : avertissement', () => {
+    const approvals = [approval({ id: 'a1' }), approval({ id: 'a2' })];
+    const result = validateProofs([version({ state: 'in_review' })], [proof()], approvals);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
     expect(result.warnings).toHaveLength(1);
-    expect(result.warnings[0]?.params?.['approval_count']).toBe(3);
+    expect(result.warnings[0]?.code).toBe('DATA.PROOF_PENDING_WITH_APPROVAL');
+    expect(result.warnings[0]?.params?.['approval_count']).toBe(2);
   });
 
-  it('blocking and warning findings coexist in findings array', () => {
+  it('une version réémise après rejet n\'est pas en défaut : sa nouvelle épreuve attend sa décision', () => {
     const proofs = [
-      makeProof({ id: 'p-block', status: 'approved', face_id: 'f1', version: 1 }),
-      makeProof({ id: 'p-warn', status: 'pending', face_id: 'f2', version: 1 }),
+      proof({ id: 'pr-1', issued_at: '2026-12-02T00:00:00Z' }),
+      proof({ id: 'pr-2', issued_at: '2026-12-05T00:00:00Z' }),
     ];
-    const approvals = [
-      makeApproval({ id: 'a-warn', proof_id: 'p-warn' }),
-    ];
-    const result = validateProofs(proofs, approvals);
-    expect(result.ok).toBe(false);
-    if (result.ok) return;
-    const codes = result.findings.map((f) => f.code);
-    expect(codes).toContain('DATA.PROOF_STATUS_WITHOUT_APPROVAL');
-    expect(codes).toContain('DATA.PROOF_PENDING_WITH_APPROVAL');
-  });
-
-  it('multiple faces each with duplicate versions report independently', () => {
-    const proofs = [
-      makeProof({ id: 'p1', face_id: 'face-A', version: 1 }),
-      makeProof({ id: 'p2', face_id: 'face-A', version: 1 }),
-      makeProof({ id: 'p3', face_id: 'face-B', version: 2 }),
-      makeProof({ id: 'p4', face_id: 'face-B', version: 2 }),
-    ];
-    const result = validateProofs(proofs, []);
-    expect(result.ok).toBe(false);
-    if (result.ok) return;
-    const dupFindings = result.findings.filter(
-      (f) => f.code === 'DATA.PROOF_DUPLICATE_VERSION',
-    );
-    expect(dupFindings.length).toBe(2);
-    const ids = dupFindings.map((f) => f.entity?.id);
-    expect(ids).toContain('face-A');
-    expect(ids).toContain('face-B');
-    // Sorted by face id
-    expect(ids[0]).toBe('face-A');
-  });
-
-  it('superseded proof with approvals produces no finding', () => {
-    const proofs = [
-      makeProof({ id: 'proof-001', status: 'superseded', face_id: 'f1', version: 1 }),
-    ];
-    const approvals = [
-      makeApproval({ id: 'a1', proof_id: 'proof-001' }),
-    ];
-    const result = validateProofs(proofs, approvals);
-    expect(result.ok).toBe(true);
-    if (!result.ok) return;
-    expect(result.value.superseded).toBe(1);
-    expect(result.warnings).toHaveLength(0);
-  });
-
-  it('multiple proofs same face different versions produce no duplicate finding', () => {
-    const proofs = [
-      makeProof({ id: 'p1', face_id: 'face-A', version: 1 }),
-      makeProof({ id: 'p2', face_id: 'face-A', version: 2 }),
-      makeProof({ id: 'p3', face_id: 'face-A', version: 3 }),
-    ];
-    const result = validateProofs(proofs, []);
+    const approvals = [approval({ proof_id: 'pr-1', decision: 'rejected', comment: 'Contraste' })];
+    const result = validateProofs([version({ state: 'in_review' })], proofs, approvals);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
     expect(result.warnings).toHaveLength(0);
   });
 
-  it('unsorted proof ids produce deterministic finding order', () => {
-    const proofs = [
-      makeProof({ id: 'p-z', face_id: 'face-A', version: 1, status: 'approved' }),
-      makeProof({ id: 'p-a', face_id: 'face-B', version: 1, status: 'rejected' }),
+  it('deux versions d\'un même support sous un même numéro : bloquant, par support trié', () => {
+    const versions = [
+      version({ id: 'sv-4', support_id: 'sup-B', version: 2 }),
+      version({ id: 'sv-3', support_id: 'sup-B', version: 2 }),
+      version({ id: 'sv-2', support_id: 'sup-A', version: 1 }),
+      version({ id: 'sv-1', support_id: 'sup-A', version: 1 }),
     ];
-    const result = validateProofs(proofs, []);
+    const result = validateProofs(versions, [], []);
     expect(result.ok).toBe(false);
     if (result.ok) return;
-    expect(result.findings[0]?.entity?.id).toBe('p-a');
-    expect(result.findings[1]?.entity?.id).toBe('p-z');
+    const ids = result.findings.filter(f => f.code === 'DATA.PROOF_DUPLICATE_VERSION').map(f => f.entity?.id);
+    expect(ids).toEqual(['sup-A', 'sup-B']);
   });
 
-  it('superseded proof without approvals produces no finding', () => {
-    const proofs = [
-      makeProof({ id: 'proof-001', status: 'superseded', face_id: 'f1', version: 1 }),
+  it('un même numéro sur deux supports, ou des numéros successifs, est permis', () => {
+    const versions = [
+      version({ id: 'sv-1', support_id: 'sup-A', version: 1 }),
+      version({ id: 'sv-2', support_id: 'sup-B', version: 1 }),
+      version({ id: 'sv-3', support_id: 'sup-A', version: 2 }),
     ];
-    const result = validateProofs(proofs, []);
+    expect(validateProofs(versions, [], []).ok).toBe(true);
+  });
+
+  it('bloquants d\'abord, avertissements ensuite, ordre des versions par identifiant', () => {
+    const versions = [
+      version({ id: 'sv-z', support_id: 'sup-Z', state: 'approved' }),
+      version({ id: 'sv-w', support_id: 'sup-W', state: 'in_review' }),
+      version({ id: 'sv-a', support_id: 'sup-A', state: 'approved' }),
+    ];
+    const proofs = [proof({ id: 'pr-w', support_version_id: 'sv-w' })];
+    const result = validateProofs(versions, proofs, [approval({ proof_id: 'pr-w' })]);
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.findings.map(f => f.entity?.id)).toEqual(['sv-a', 'sv-z', 'sv-w']);
+  });
+
+  it('les approbations orphelines sont comptées sans être interprétées', () => {
+    const result = validateProofs([version()], [proof()], [approval({ proof_id: 'pr-absente' })]);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
-    expect(result.value.superseded).toBe(1);
+    expect(result.value.total_approvals).toBe(1);
     expect(result.warnings).toHaveLength(0);
+  });
+
+  it('compte les états des versions', () => {
+    const versions = [
+      version({ id: 'sv-1', version: 1, state: 'superseded' }),
+      version({ id: 'sv-2', version: 2, state: 'approved' }),
+      version({ id: 'sv-3', version: 3, state: 'in_review' }),
+      version({ id: 'sv-4', version: 4, state: 'draft' }),
+    ];
+    const proofs = [
+      proof({ id: 'pr-1', support_version_id: 'sv-1' }),
+      proof({ id: 'pr-2', support_version_id: 'sv-2' }),
+      proof({ id: 'pr-3', support_version_id: 'sv-3' }),
+    ];
+    const approvals = [approval({ id: 'a1', proof_id: 'pr-1' }), approval({ id: 'a2', proof_id: 'pr-2' })];
+    const result = validateProofs(versions, proofs, approvals);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.value).toMatchObject({ draft: 1, in_review: 1, approved: 1, superseded: 1 });
+  });
+
+  it('entrées vides', () => {
+    const result = validateProofs([], [], []);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.value.total_versions).toBe(0);
+  });
+
+  it('déterministe (INV-4) : même résultat quel que soit l\'ordre d\'entrée', () => {
+    const versions = [version({ id: 'sv-b', state: 'approved' }), version({ id: 'sv-a', support_id: 'sup-B', state: 'approved' })];
+    const forward = validateProofs(versions, [], []);
+    const backward = validateProofs([...versions].reverse(), [], []);
+    expect(forward).toStrictEqual(backward);
   });
 });

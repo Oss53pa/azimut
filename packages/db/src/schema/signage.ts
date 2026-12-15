@@ -126,15 +126,12 @@ export const supportVersion = azimut.table('support_version', {
 export const proof = azimut.table('proof', {
   id: uuid('id').primaryKey().defaultRandom(),
   org_id: uuid('org_id').notNull().references(() => organization.id, { onDelete: 'restrict' }),
-  face_id: uuid('face_id').notNull().references(() => supportFace.id, { onDelete: 'cascade' }),
-  version: integer('version').notNull(),
+  support_version_id: uuid('support_version_id').notNull().references(() => supportVersion.id, { onDelete: 'restrict' }),
   storage_path: text('storage_path').notNull(),
-  status: text('status').notNull().default('pending'),
-  submitted_at: timestamp('submitted_at', { withTimezone: true }).notNull().defaultNow(),
-  reviewed_at: timestamp('reviewed_at', { withTimezone: true }),
-  reviewer_id: uuid('reviewer_id'),
+  issued_at: timestamp('issued_at', { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [
   index('idx_proof_org').on(t.org_id),
+  index('idx_proof_support_version').on(t.support_version_id),
 ]);
 
 export const approval = azimut.table('approval', {
