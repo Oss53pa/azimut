@@ -206,12 +206,27 @@ describe('D11 — createBuildDeliveryArchiveHandler', () => {
       };
     }
 
-    it('aggregates legibility findings over the batch when a pack is bound', async () => {
+    it('M04.G8 : une anomalie bloquante refuse la livraison, la nomme, et n’écrit rien', async () => {
       const sink = memoryAssetStore();
-      const result = await createBuildDeliveryArchiveHandler(boundContext(sink))(makeJob(payload));
-      // Standard 400 mm face → ~28.8 mm text, under the interior floor (33).
-      expect((result['legibility_finding_count'] as number)).toBeGreaterThan(0);
-      expect(result['contrast_finding_count']).toBe(0);
+      // Face standard de 400 mm → texte d'environ 28,8 mm, sous le minimum intérieur (33).
+      await expect(createBuildDeliveryArchiveHandler(boundContext(sink))(makeJob(payload)))
+        .rejects.toThrow(/Delivery refused: blocking anomalies.*sup-001·front:LAYOUT\.CHAR_HEIGHT_BELOW_MIN/);
+      expect(await sink.list('')).toEqual([]);
+    });
+
+    it('une livraison conforme au paquet se construit, sans anomalie', async () => {
+      const sink = memoryAssetStore();
+      const tall = boundContext(sink);
+      const conform: BuildDeliveryArchiveContext = {
+        ...tall,
+        site: {
+          ...tall.site,
+          support_types: tall.site.support_types.map(st => ({ ...st, faces: st.faces.map(f => ({ ...f, default_height_mm: 560 })) })),
+        },
+      };
+      const result = await createBuildDeliveryArchiveHandler(conform)(makeJob(payload));
+      expect(result['legibility_finding_count']).toBe(0);
+      expect(result['file_count'] as number).toBeGreaterThan(0);
     });
 
     it('reports zero findings when no pack is bound', async () => {

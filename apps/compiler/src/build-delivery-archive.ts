@@ -147,6 +147,10 @@ export function createBuildDeliveryArchiveHandler(
     let legibilityFindingCount = 0;
     let dimensionsFindingCount = 0;
     let contentOverflowFindingCount = 0;
+    // M04.G8 et E11, décision d'Oss53pa du 15 décembre 2026 : une anomalie
+    // bloquante sur une seule face refuse la livraison entière. Rien n'est
+    // écrit ; le refus nomme chaque face et chaque anomalie à corriger.
+    const blocking: string[] = [];
     for (const spec of specs) {
       const render = await renderArtwork({
         site,
@@ -167,6 +171,12 @@ export function createBuildDeliveryArchiveHandler(
       legibilityFindingCount += render.legibilityFindings.length;
       dimensionsFindingCount += render.dimensionsFindings.length;
       contentOverflowFindingCount += render.contentOverflowFindings.length;
+      for (const finding of [
+        ...render.contrastFindings, ...render.legibilityFindings,
+        ...render.dimensionsFindings, ...render.contentOverflowFindings,
+      ]) {
+        if (finding.severity === 'blocking') blocking.push(`${spec.reference}·${render.side}:${finding.code}`);
+      }
       items.push({
         parts: {
           site_code: siteCode,
@@ -188,6 +198,11 @@ export function createBuildDeliveryArchiveHandler(
           support_type_key: render.supportTypeKey,
         });
       }
+    }
+
+    if (blocking.length > 0) {
+      const listed = [...new Set(blocking)].sort(codePointCompare);
+      throw new Error(`Delivery refused: blocking anomalies (M04.G8): ${listed.join(', ')}`);
     }
 
     // INV-1: the delivery quantitative descends from the single quantity engine,
