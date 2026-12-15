@@ -1,7 +1,7 @@
 /**
  * T-2.14, D9.1 — ouvrir une nouvelle version d'un support, en brouillon.
  *
- * Décision d'Oss53pa : la base numérote (0094). La commande ne porte donc pas
+ * Décision d'Oss53pa : la base numérote (0100). La commande ne porte donc pas
  * de numéro ; elle refuse ce que la base refuserait, pour le dire au
  * formulaire avant l'écriture : un support inconnu, ou qui a déjà une version
  * ouverte (brouillon ou en revue). La base le vérifie de nouveau.

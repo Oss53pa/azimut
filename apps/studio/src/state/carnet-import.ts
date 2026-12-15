@@ -96,6 +96,16 @@ export type CarnetWrite = {
   readonly newId: () => string;
 };
 
+
+/**
+ * D4.1 admet une date seule dans le carnet ; `installed_at` est un instant.
+ * La base lisait une date seule comme minuit UTC (fuseau de session du
+ * service) : la conversion est rendue explicite, la validation des commandes
+ * (lot 4) n'acceptant qu'un instant.
+ */
+function installedInstant(value: string): string {
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00Z` : value;
+}
 /** Les commandes des lignes prêtes ; les autres n'écrivent rien. */
 export function carnetCommands(
   lines: readonly CarnetLine[], site: SiteData, write: CarnetWrite,
@@ -129,7 +139,7 @@ export function carnetCommands(
           ...common, operation: 'create', module: '08-exploitation', table: 'installed_support', id: installedId,
           after: {
             id: installedId, org_id: write.orgId, support_id: id,
-            installed_at: s.installed_at, condition: s.condition,
+            installed_at: installedInstant(s.installed_at), condition: s.condition,
           },
         });
       })()]),

@@ -5,9 +5,9 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  brace-expansion@>=1 <2: 1.1.21
-  brace-expansion@>=5 <6: 5.0.12
-  source-map-js@>=1 <2: 1.2.2
+  brace-expansion@>=1.0.0 <1.1.21: 1.1.21
+  brace-expansion@>=5.0.0 <5.0.12: 5.0.12
+  source-map-js@>=1.0.0 <1.2.2: 1.2.2
 
 importers:
 
@@ -77,6 +77,9 @@ importers:
       '@azimut/testkit':
         specifier: workspace:*
         version: link:../../packages/testkit
+      '@types/node':
+        specifier: ^26.4.1
+        version: 26.4.1
       vite:
         specifier: ^7.3.7
         version: 7.3.8(@types/node@26.4.1)(tsx@4.23.13)
@@ -89,10 +92,19 @@ importers:
       '@azimut/engine-graph':
         specifier: workspace:*
         version: link:../../packages/engine-graph
+      '@azimut/engine-package':
+        specifier: workspace:*
+        version: link:../../packages/engine-package
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
     devDependencies:
       '@azimut/testkit':
         specifier: workspace:*
         version: link:../../packages/testkit
+      '@types/node':
+        specifier: ^26.4.1
+        version: 26.4.1
 
   apps/studio:
     dependencies:
@@ -123,7 +135,13 @@ importers:
       react-dom:
         specifier: ^18.3.1
         version: 18.3.1(react@18.3.1)
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
     devDependencies:
+      '@types/node':
+        specifier: ^26.4.1
+        version: 26.4.1
       '@types/react':
         specifier: ^18.3.5
         version: 18.3.31
@@ -199,6 +217,9 @@ importers:
       '@azimut/testkit':
         specifier: workspace:*
         version: link:../testkit
+      '@types/node':
+        specifier: ^26.4.1
+        version: 26.4.1
 
   packages/engine-iso:
     dependencies:
@@ -282,6 +303,10 @@ importers:
       '@azimut/testkit':
         specifier: workspace:*
         version: link:../packages/testkit
+    devDependencies:
+      '@types/node':
+        specifier: ^26.4.1
+        version: 26.4.1
 
 packages:
 

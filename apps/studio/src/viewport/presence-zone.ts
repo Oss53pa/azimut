@@ -21,7 +21,7 @@ export function zoneOfView(view: ViewState, viewport: Viewport): WorkZone | null
     w: round(w),
     h: round(h),
   };
-  // La base refuse une zone hors bornes (0081) : mieux vaut n'en rien dire.
+  // La base refuse une zone hors bornes (0087) : mieux vaut n'en rien dire.
   const inside = Math.abs(zone.x) <= 1_000_000 && Math.abs(zone.y) <= 1_000_000
     && zone.w > 0 && zone.w <= 1_000_000 && zone.h > 0 && zone.h <= 1_000_000;
   return inside ? zone : null;

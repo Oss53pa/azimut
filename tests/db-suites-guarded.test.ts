@@ -25,6 +25,13 @@ const GUARDED = new Set([
   'AZIMUT_REQUIRE_POSTGREST', 'AZIMUT_REQUIRE_AUTH',
 ]);
 
+/**
+ * Ce qui n'est pas un interrupteur de saut : la suite tourne et juge avec ou
+ * sans la variable. `AZIMUT_WRITE_INPUT_CATALOGUE` réécrit la déclaration du
+ * catalogue des colonnes avant que l'essai ne la compare (lot 4 de l'audit).
+ */
+const NOT_A_SKIP = new Set(['AZIMUT_WRITE_INPUT_CATALOGUE']);
+
 function dbSuites(dir: string): string[] {
   return readdirSync(dir).flatMap(name => {
     const path = join(dir, name);
@@ -45,7 +52,7 @@ describe('T-0.2 — aucune suite sur base ne peut se sauter en silence en CI', (
     const unguarded: string[] = [];
     for (const file of suites) {
       for (const [, name] of readFileSync(file, 'utf-8').matchAll(/process\.env\[['"]([A-Z0-9_]+)['"]\]/g)) {
-        if (name !== undefined && !GUARDED.has(name)) unguarded.push(`${relative(ROOT, file)} : ${name}`);
+        if (name !== undefined && !GUARDED.has(name) && !NOT_A_SKIP.has(name)) unguarded.push(`${relative(ROOT, file)} : ${name}`);
       }
     }
     expect(unguarded, 'Variable lue par une suite sur base sans garde en CI :\n' + unguarded.join('\n')).toEqual([]);

@@ -6,6 +6,10 @@ import { startPostgrest, signToken, installPlatformStubs } from '@azimut/db/harn
 import type { Harness } from '@azimut/db/harness';
 import type { EntityCommand, SiteData } from '@azimut/core-model';
 import { importSupports } from '@azimut/engine-graph';
+import { REFERENCE_SECURITY_SETTINGS } from '../../data/reference-security-settings.js';
+import { csvLimitsOf } from '../../data/security-settings.js';
+
+const LIMITS = { limits: csvLimitsOf(REFERENCE_SECURITY_SETTINGS) };
 import { createPostgrestRepository } from '../../data/postgrest-repository.js';
 import { setAccessTokenSource } from '../../auth/access-token.js';
 import { createJournaledSink } from '../journaled-sink.js';
@@ -14,7 +18,7 @@ import { carnetCommands, resolveCarnet } from '../carnet-import.js';
 
 /**
  * T-1.13, décision Q11 — la reprise du carnet, sur base réelle, par le chemin
- * de l'atelier : PostgREST et le journal (0078). Les lignes prêtes s'écrivent
+ * de l'atelier : PostgREST et le journal (0086). Les lignes prêtes s'écrivent
  * (support par le module 02, cotes par le 04, pose par le 08, QI5 ; version de pose vide, QI3), se
  * relisent dans le site, et le rapport dit le reste ligne à ligne.
  *
@@ -92,7 +96,7 @@ describe.runIf(runnable)('T-1.13 — le carnet repris, écrit et relu par le jou
       `D-003;${TYPOLOGY_KEY};Galerie;RDC;;3;4;90;;;;`,
       `D-004;totem;Galerie;RDC;${NODE};;;90;;;;`,
     ].join('\n');
-    const report = importSupports(site, csv);
+    const report = importSupports(site, csv, LIMITS);
     if (!report.ok) throw new Error(report.findings.map(f => f.code).join(','));
     const lines = resolveCarnet(report.value, site);
     expect(lines.map(l => l.status)).toEqual(['ready', 'ready', 'pending', 'rejected']);

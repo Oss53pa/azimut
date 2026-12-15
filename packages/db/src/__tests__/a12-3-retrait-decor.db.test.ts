@@ -4,7 +4,7 @@ import { enrolFixtureMembers } from '../fixture-membership.js';
 import { deleteOrgFixture } from '../fixture-cleanup.js';
 
 /**
- * A12.3 — le retrait d'un décor dont les gestes sont journalisés (0096, 0097).
+ * A12.3 — le retrait d'un décor dont les gestes sont journalisés (0083).
  *
  * Le journal est en insertion seule : aucun retrait n'y touche. Par défaut, un
  * décor qui y a laissé des entrées refuse de se retirer et le dit. Avec

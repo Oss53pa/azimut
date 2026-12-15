@@ -3,7 +3,7 @@
  *
  * L'éditeur émet `Command<DocumentPatch>` : l'état des formes touchées, et
  * l'ordre de superposition entier, avant et après le geste. La base, le
- * journal (0078), la propagation et l'annulation par inverse (S6.8) ne
+ * journal (0086), la propagation et l'annulation par inverse (S6.8) ne
  * connaissent que des commandes de ligne. Ce module traduit l'un en l'autre :
  * une couche ou une forme apparue est une création, disparue une
  * suppression, changée une modification qui ne porte que ses colonnes
@@ -13,7 +13,7 @@
  * de la forme dans l'ordre du site. Une forme que le geste ne touche pas mais
  * dont le rang change reçoit une modification de son seul `z_order`.
  *
- * Les valeurs suivent ce que la base attend (0086) : géométrie et style en
+ * Les valeurs suivent ce que la base attend (0092) : géométrie et style en
  * texte JSON, noms de colonnes et de clés en `snake_case`, rôles de charte
  * seulement, jamais une couleur. L'organisation est celle de la session
  * (A6.1), jamais celle qu'une forme porterait.
@@ -35,7 +35,7 @@ export type DecorationWrite = {
 
 const MODULE = '01-socle' as const;
 
-/** La géométrie telle que 0086 la range. */
+/** La géométrie telle que 0092 la range. */
 export function storedGeometry(geometry: DecorationGeometry): string {
   switch (geometry.type) {
     case 'polygon':
@@ -59,7 +59,7 @@ export function storedGeometry(geometry: DecorationGeometry): string {
   }
 }
 
-/** Le style tel que 0086 le range : des rôles, une épaisseur, une opacité. */
+/** Le style tel que 0092 le range : des rôles, une épaisseur, une opacité. */
 export function storedStyle(style: DecorationStyle): string {
   return JSON.stringify({
     fill_role: style.fillRole,

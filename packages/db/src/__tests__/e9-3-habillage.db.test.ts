@@ -3,7 +3,7 @@ import postgres from 'postgres';
 import { enrolFixtureMembers } from '../fixture-membership.js';
 
 /**
- * Migration 0086 — l'habillage en base (E9.3, décisions Q6 et Q7).
+ * Migration 0092 — l'habillage en base (E9.3, décisions Q6 et Q7).
  *
  * Ce qui s'éprouve : une couche et une forme bien formées s'écrivent ; une
  * géométrie ou un style hors de leur forme, une couleur à la place d'un rôle,
@@ -45,7 +45,7 @@ async function inRolledBack(check: (tx: Tx) => Promise<void>): Promise<void> {
   const done = new Error('annulation voulue');
   await sql.begin(async tx => {
     await tx`select set_config('azimut.current_user_id', ${DESIGNER}, true)`;
-    await tx`insert into azimut.organization(id,name,slug) values (${ORG},'0086','habillage-0086'), (${OTHER_ORG},'0086 bis','habillage-0086-bis')`;
+    await tx`insert into azimut.organization(id,name,slug) values (${ORG},'0092','habillage-0086'), (${OTHER_ORG},'0092 bis','habillage-0086-bis')`;
     await enrolFixtureMembers(text => tx.unsafe(text), [
       { orgId: ORG, userId: DESIGNER, role: 'designer' },
       { orgId: ORG, userId: AUDITOR, role: 'auditor' },
@@ -75,7 +75,7 @@ const shape = (tx: Tx, kind: string, geometry: string, style = STYLE, org = ORG,
   tx`insert into azimut.decoration_shape(org_id, layer_id, kind, geometry, style)
      values (${org}, ${layer}, ${kind}, ${geometry}::text::jsonb, ${style}::text::jsonb)`;
 
-describe('0086 — les formes de la géométrie et du style', () => {
+describe('0092 — les formes de la géométrie et du style', () => {
   it('une forme bien formée s’écrit, pour chaque géométrie', async () => {
     await inRolledBack(async tx => {
       expect(await codeOf(tx, sp => shape(sp, 'area', RECT))).toBe('accepté');
@@ -128,7 +128,7 @@ describe('0086 — les formes de la géométrie et du style', () => {
   });
 });
 
-describe('0086 — les rattachements et le cloisonnement', () => {
+describe('0092 — les rattachements et le cloisonnement', () => {
   it('une couche ne se rattache pas au niveau d’un autre site', async () => {
     await inRolledBack(async tx => {
       expect(await codeOf(tx, sp => sp`insert into azimut.decoration_layer(org_id,site_id,level_id,name)

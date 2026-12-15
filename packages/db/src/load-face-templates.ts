@@ -10,7 +10,7 @@ type TemplateReader<TSchema extends Record<string, unknown>> = Pick<PostgresJsDa
 /**
  * T-2.2 — les gabarits de face (D8.2) d'une organisation, triés par clé.
  *
- * La base refuse déjà une définition non conforme (0093) ; la lecture la
+ * La base refuse déjà une définition non conforme (0099) ; la lecture la
  * repasse au schéma D8 pour ne livrer au moteur qu'un `Template` typé. Une
  * ligne qui n'y satisfait pas lève : un gabarit illisible ne s'ignore pas.
  *

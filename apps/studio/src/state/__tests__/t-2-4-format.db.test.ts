@@ -13,9 +13,9 @@ import { dimensionsCommand } from '../dimensions-override.js';
 
 /**
  * T-2.4 — la dérogation de format, sur base réelle, par le chemin de
- * l'atelier : PostgREST et le journal (0078). Le module 04 écrit les cotes et
+ * l'atelier : PostgREST et le journal (0086). Le module 04 écrit les cotes et
  * `dimensions_source` (L0) ; le support relu les porte ; revenir au calcul les
- * efface ; une commande forgée sans cote est refusée par la base (0091).
+ * efface ; une commande forgée sans cote est refusée par la base (0097).
  *
  * **Décor qui ne se retire pas** (journal en insertion seule) : un site neuf
  * par exécution, dans une organisation d'essai que `db:reset` seul retire.
@@ -103,7 +103,7 @@ describe.runIf(runnable)('T-2.4 — la dérogation de format écrite et relue pa
     expect([back.width_mm, back.height_mm, back.dimensions_source]).toEqual([undefined, undefined, 'computed']);
   });
 
-  it('une commande forgée, dérogation sans cote, est refusée par la base (0091)', async () => {
+  it('une commande forgée, dérogation sans cote, est refusée par la base (0097)', async () => {
     const support = await supportOf();
     const forged: EntityCommand = {
       operation: 'update', module: '04-signaletique', table: 'support', id: SUPPORT, org_id: ORG, timestamp: T, groupKey: null,

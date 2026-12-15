@@ -188,9 +188,11 @@ export const REPOSITORY_FAILURES = [
   'forbidden',
   'not_found',
   'offline',
-  // Une ligne enregistrée que le lecteur ne sait pas relire (0082, 0084).
+  // Une ligne enregistrée que le lecteur ne sait pas relire (0088, 0090).
   // Le dépôt a répondu : ni la connexion ni le droit ne sont en cause.
   'unreadable',
+  // Lot 8 de l'audit : le dépôt a refusé pour dépassement de débit (429).
+  'rate_limited',
 ] as const;
 export type RepositoryFailure = (typeof REPOSITORY_FAILURES)[number];
 
@@ -219,6 +221,7 @@ export const FAILURE_SCREEN_STATE: Readonly<Record<RepositoryFailure, ScreenStat
   'not_found': 'error',
   offline: 'offline',
   unreadable: 'error',
+  'rate_limited': 'error',
 };
 
 /** Une défaillance d'accès à la donnée. */
@@ -245,6 +248,7 @@ export function failureForStatus(status: number): RepositoryFailure {
   if (status === 401) return 'unauthorized';
   if (status === 403) return 'forbidden';
   if (status === 404) return 'not_found';
+  if (status === 429) return 'rate_limited';
   return 'request_failed';
 }
 

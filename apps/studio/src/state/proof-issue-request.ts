@@ -5,7 +5,7 @@
  * Le poste ne compose pas l'épreuve qui fait foi : il demande, et c'est le
  * service qui compose toutes les faces, refuse sur une anomalie bloquante
  * (M04.G8), dépose un PDF par face et fait passer la version en revue (D9.1).
- * La base n'admet ce passage que du service (0092). Chaque réponse est relue
+ * La base n'admet ce passage que du service (0098). Chaque réponse est relue
  * avant de servir.
  */
 import type { SinkConfig } from './postgrest-sink.js';

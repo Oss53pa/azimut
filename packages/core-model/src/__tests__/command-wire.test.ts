@@ -7,15 +7,17 @@ import type { CommandDraft, EntityCommand } from '../site-commands.js';
 
 const T = '2026-11-17T10:00:00.000Z';
 const ORG = 'aaaaaaaa-0000-0000-0000-000000000001';
+const SITE = 'aaaaaaaa-0000-0000-0000-0000000000b1';
+const PICTO = 'aaaaaaaa-0000-0000-0000-0000000000c1';
 
 function built(over: Partial<CommandDraft> = {}): EntityCommand {
   const out = buildCommand({
     operation: 'create',
     module: '01-socle',
     table: 'site',
-    id: 'site-1',
+    id: SITE,
     org_id: ORG,
-    after: { id: 'site-1', org_id: ORG, name: 'Site « Nord »', country_code: 'FR' },
+    after: { id: SITE, org_id: ORG, name: 'Site « Nord »', country_code: 'FR' },
     timestamp: T,
     ...over,
   });
@@ -50,8 +52,8 @@ describe('S-19 — une commande voyage sans perte', () => {
     const created = built();
     const updated = built({
       operation: 'update',
-      before: { name: 'Site', floor_count: 2, active: true },
-      after: { name: 'Site 2', floor_count: 2.125, active: false },
+      before: { name: 'Site', reference_elevation_m: 2, timezone: 'Europe/Paris' },
+      after: { name: 'Site 2', reference_elevation_m: 2.125, timezone: 'Africa/Abidjan' },
       groupKey: 'geste-1',
     });
     const deleted = inverseCommand(created, T);
@@ -70,28 +72,29 @@ describe('S-19 — une commande voyage sans perte', () => {
   });
 
   it('écrit la même chaîne quel que soit l’ordre des colonnes (A9)', () => {
-    const a = built({ after: { id: 'site-1', org_id: ORG, name: 'S', country_code: 'FR' } });
-    const b = built({ after: { country_code: 'FR', name: 'S', org_id: ORG, id: 'site-1' } });
+    const a = built({ after: { id: SITE, org_id: ORG, name: 'Sud', country_code: 'FR' } });
+    const b = built({ after: { country_code: 'FR', name: 'Sud', org_id: ORG, id: SITE } });
     expect(written(a)).toBe(written(b));
   });
 
   it('conserve un nombre non entier sans arrondi', () => {
     const command = built({
       operation: 'update',
-      before: { name: 'a' },
-      after: { name: 'a', area_m2: 0.1 + 0.2 },
+      before: { name: 'Site a' },
+      after: { name: 'Site a', origin_x_m: 0.1 + 0.2 },
     });
     const out = parseCommand(written(command));
-    expect(out.ok && out.value.after?.['area_m2']).toBe(0.1 + 0.2);
+    expect(out.ok && out.value.after?.['origin_x_m']).toBe(0.1 + 0.2);
   });
 
   it('refuse d’écrire un nombre non fini', () => {
-    const out = serializeCommand(built({
-      operation: 'update', before: { name: 'a' }, after: { name: 'a', area_m2: Number.NaN },
-    }));
+    // La construction refuse déjà un nombre non fini (lot 4) : la commande est
+    // altérée après coup, comme une valeur corrompue en mémoire.
+    const valid = built({ operation: 'update', before: { name: 'Site a' }, after: { name: 'Site a' } });
+    const out = serializeCommand({ ...valid, after: { ...valid.after, origin_x_m: Number.NaN } });
     expect(out.ok).toBe(false);
     expect(!out.ok && out.findings[0]?.params).toEqual({
-      fault: 'non_finite_number', state: 'after', column: 'area_m2',
+      fault: 'non_finite_number', state: 'after', column: 'origin_x_m',
     });
   });
 });
@@ -127,7 +130,7 @@ describe('S-19 — une commande reçue est une entrée non fiable', () => {
   });
 
   it('refuse une valeur de colonne structurée', () => {
-    expect(faultOf(wire({ after: { id: 'site-1', name: { fr: 'x' } } }))).toBe('schema');
+    expect(faultOf(wire({ after: { id: SITE, name: { fr: 'x' } } }))).toBe('schema');
   });
 
   it('refuse une colonne nommée __proto__ sans toucher au prototype', () => {
@@ -156,7 +159,7 @@ describe('S-19 — une commande reçue est une entrée non fiable', () => {
       operation: 'update',
       module: '04-signaletique',
       table: 'pictogram',
-      id: 'picto-1',
+      id: PICTO,
       org_id: ORG,
       before: { registry: 'safety', geometry: 'a' },
       after: { registry: 'safety', geometry: 'b' },
@@ -168,6 +171,6 @@ describe('S-19 — une commande reçue est une entrée non fiable', () => {
   });
 
   it('rejoue la cohérence entre opération et états (E5.1)', () => {
-    expect(faultOf(wire({ before: { id: 'site-1' } }))).toBe('before_must_be_null');
+    expect(faultOf(wire({ before: { id: SITE } }))).toBe('before_must_be_null');
   });
 });

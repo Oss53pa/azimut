@@ -20,8 +20,24 @@ export function AuthGate({ client, children }: {
   readonly client: GoTrueClient | null;
   readonly children: ReactNode;
 }): JSX.Element {
-  if (client === null) return <>{children}</>;
+  if (client === null) return <Unauthenticated>{children}</Unauthenticated>;
   return <SignedInOnly client={client}>{children}</SignedInOnly>;
+}
+
+/**
+ * Sans service d'authentification. Sans API non plus, c'est le mode local.
+ * L'API déclarée sans le service est une configuration incomplète : elle est
+ * dite, et rien n'est lu, plutôt que d'interroger l'API sans identité (A6.3).
+ */
+function Unauthenticated({ children }: { readonly children: ReactNode }): JSX.Element {
+  const { t } = useI18n();
+  const apiDeclared = useMemo(() => appPostgrestConfig() !== null, []);
+  if (!apiDeclared) return <>{children}</>;
+  return (
+    <div style={{ padding: SPACE.lg }}>
+      <StateBanner severity="blocking" message={t('shell.auth.incomplete')} />
+    </div>
+  );
 }
 
 function SignedInOnly({ client, children }: {

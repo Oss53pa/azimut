@@ -23,7 +23,7 @@ import type { SinkConfig } from '../postgrest-sink.js';
 
 /**
  * S6.8, décision Q3 d'Oss53pa — annuler pendant que d'autres postes
- * écrivent, par le chemin réel : PostgREST, le journal de 0078, et les
+ * écrivent, par le chemin réel : PostgREST, le journal de 0086, et les
  * fonctions que `useTrancheSession`, `useSessionUndo` et `useJournalFollow`
  * assemblent.
  *

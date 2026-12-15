@@ -18,7 +18,7 @@ export const supportTypology = azimut.table('support_typology', {
 ]);
 
 /**
- * T-0.10 — les faces d'une typologie (0089, décision d'Oss53pa du 28 novembre
+ * T-0.10 — les faces d'une typologie (0095, décision d'Oss53pa du 28 novembre
  * 2026) : un côté et une taille par défaut, en millimètres.
  */
 export const supportTypologyFace = azimut.table('support_typology_face', {
@@ -45,7 +45,7 @@ export const support = azimut.table('support', {
   node_id: uuid('node_id').notNull().references(() => node.id, { onDelete: 'cascade' }),
   // A5.6 : typologie de l'instance. Additif, nullable — cf. migration 0015.
   typology_id: uuid('typology_id').references(() => supportTypology.id, { onDelete: 'set null' }),
-  // Colonne de 0006 que A5.6 ne nomme pas ; facultative depuis 0087 (QI6),
+  // Colonne de 0006 que A5.6 ne nomme pas ; facultative depuis 0093 (QI6),
   // rien ne l'écrit plus.
   kind: text('kind'),
   azimuth_deg: numeric('azimuth_deg').notNull().default('0'),
@@ -112,7 +112,7 @@ export const supportVersion = azimut.table('support_version', {
   id: uuid('id').primaryKey().defaultRandom(),
   org_id: uuid('org_id').notNull().references(() => organization.id, { onDelete: 'restrict' }),
   support_id: uuid('support_id').notNull().references(() => support.id, { onDelete: 'cascade' }),
-  // 0094 — numéroté par la base ; la valeur par défaut n'est qu'une place.
+  // 0100 — numéroté par la base ; la valeur par défaut n'est qu'une place.
   version: integer('version').notNull().default(0),
   state: text('state').notNull().default('draft'),
   artwork_path: text('artwork_path'),
@@ -126,7 +126,7 @@ export const supportVersion = azimut.table('support_version', {
 ]);
 
 /**
- * T-2.2 et 0093 — un gabarit de face (D8.2), unique par clé dans son
+ * T-2.2 et 0099 — un gabarit de face (D8.2), unique par clé dans son
  * organisation. La base refuse une définition non conforme à D8.
  */
 export const faceTemplate = azimut.table('face_template', {
@@ -157,11 +157,11 @@ export const approval = azimut.table('approval', {
   org_id: uuid('org_id').notNull().references(() => organization.id, { onDelete: 'restrict' }),
   proof_id: uuid('proof_id').notNull().references(() => proof.id, { onDelete: 'restrict' }),
   decision: text('decision').notNull(),
-  // 0095 — par défaut l'utilisateur de la session ; la politique l'exige.
+  // 0101 — posé par la base : l'utilisateur de la session (`stamp_user_id`, 0076).
   user_id: uuid('user_id').notNull(),
   comment: text('comment').notNull().default(''),
   decided_at: timestamp('decided_at', { withTimezone: true }).notNull().defaultNow(),
-  // 0095 — recopiée par la base depuis la version en revue.
+  // 0101 — recopiée par la base depuis la version en revue.
   signature_hash: text('signature_hash').notNull(),
 }, (t) => [
   index('idx_approval_org').on(t.org_id),

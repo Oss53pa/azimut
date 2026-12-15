@@ -1,5 +1,5 @@
 /**
- * S6.4 — poser et lever un verrou ferme (migration 0083), côté poste.
+ * S6.4 — poser et lever un verrou ferme (migration 0089), côté poste.
  *
  * La base tient le refus : ce module ne fait que demander. Un verrou tenu par
  * un autre revient en 423 ; tout autre échec se dit `failed`, sans que le
@@ -10,7 +10,7 @@ import { bearerToken } from '../auth/access-token.js';
 
 /**
  * Renouvellement du verrou pendant le geste. Constante technique, sous les
- * 60 secondes d'expiration de 0083 (décision Q2 : expiration courte,
+ * 60 secondes d'expiration de 0089 (décision Q2 : expiration courte,
  * renouvelée pendant le geste).
  */
 export const LOCK_RENEW_MS = 20_000;

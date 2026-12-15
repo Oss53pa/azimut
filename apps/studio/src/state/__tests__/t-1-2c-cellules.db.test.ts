@@ -14,7 +14,7 @@ import { divideFootprint, fuseFootprints, partitionFromAxis } from '../cell-oper
 
 /**
  * T-1.2c — division et fusion, sur base réelle, par le chemin de l'atelier :
- * PostgREST et le journal (0078). La division écrit la géométrie, la pièce
+ * PostgREST et le journal (0086). La division écrit la géométrie, la pièce
  * nouvelle et la copie du volume ; la fusion retire le volume puis l'empreinte
  * absorbée, dans cet ordre, sans que la base refuse. Le site relu le montre.
  *
@@ -112,7 +112,7 @@ describe.runIf(runnable)('T-1.2c — division et fusion écrites et relues par l
     expect([Math.min(...xs), Math.max(...xs)]).toEqual([0, 10]);
   });
 
-  it('deux cloisons s’écrivent sur un même niveau, nature partition, sans code (0090)', async () => {
+  it('deux cloisons s’écrivent sur un même niveau, nature partition, sans code (0096)', async () => {
     for (const x of [2, 8]) {
       const out = partitionFromAxis(sessionFromSite(await siteOf()),
         { start: { x_m: x, y_m: 0 }, end: { x_m: x, y_m: 4 }, thickness_m: 0.1 }, write());

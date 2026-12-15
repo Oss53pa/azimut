@@ -1,5 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { importSupports } from '@azimut/engine-graph';
+import { REFERENCE_SECURITY_SETTINGS } from '../../data/reference-security-settings.js';
+import { csvLimitsOf } from '../../data/security-settings.js';
+
+const LIMITS = { limits: csvLimitsOf(REFERENCE_SECURITY_SETTINGS) };
 import { refMultilevel } from '@azimut/testkit';
 import { carnetCommands, resolveCarnet } from '../carnet-import.js';
 
@@ -12,7 +16,7 @@ const HEADER = 'reference;typology;building;level;node_ref;x_m;y_m;azimuth_deg;w
 const B = 'Bâtiment ML';
 
 function carnet(rows: readonly string[]) {
-  const out = importSupports(refMultilevel, [HEADER, ...rows].join('\n'));
+  const out = importSupports(refMultilevel, [HEADER, ...rows].join('\n'), LIMITS);
   if (!out.ok) throw new Error(out.findings.map(f => f.code).join(','));
   return resolveCarnet(out.value, refMultilevel);
 }
@@ -67,7 +71,7 @@ describe('T-1.13 — chaque ligne confrontée au site', () => {
     const first = refMultilevel.supports[0];
     if (first === undefined) throw new Error('ref-multilevel sans support');
     const site = { ...refMultilevel, supports: [{ ...first, code: 'D-900' }] };
-    const out = importSupports(site, [HEADER, `D-900;directional;${B};RDC;n-ml-hall;;;90;;;;;`].join('\n'));
+    const out = importSupports(site, [HEADER, `D-900;directional;${B};RDC;n-ml-hall;;;90;;;;;`].join('\n'), LIMITS);
     if (!out.ok) throw new Error('import');
     const line = resolveCarnet(out.value, site)[0];
     if (line === undefined) throw new Error('ligne absente');
@@ -80,7 +84,7 @@ describe('T-1.13 — une typologie ambiguë', () => {
     const first = refMultilevel.support_types[0];
     if (first === undefined) throw new Error('ref-multilevel sans typologie');
     const site = { ...refMultilevel, support_types: [first, { ...first, id: 'stype-bis' }] };
-    const out = importSupports(site, [HEADER, `D-100;directional;${B};RDC;n-ml-hall;;;90;;;;;`].join('\n'));
+    const out = importSupports(site, [HEADER, `D-100;directional;${B};RDC;n-ml-hall;;;90;;;;;`].join('\n'), LIMITS);
     if (!out.ok) throw new Error('import');
     const line = resolveCarnet(out.value, site)[0];
     if (line === undefined) throw new Error('ligne absente');
@@ -119,7 +123,7 @@ describe('T-1.13 — les commandes des lignes prêtes', () => {
     });
     expect(commands[1]?.after).toEqual({
       id: 'id-2', org_id: 'org-test-001', support_id: 'id-1',
-      installed_at: '2024-05-02', condition: 'good',
+      installed_at: '2024-05-02T00:00:00Z', condition: 'good',
     });
     // D-108 porte un état mais pas de date de pose : aucune ligne de pose.
     expect(commands.filter(c => c.table === 'installed_support')).toHaveLength(1);

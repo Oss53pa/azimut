@@ -87,7 +87,7 @@ export const footprint = azimut.table('footprint', {
 ]);
 
 /**
- * T-1.3 — la liste fermée des matières (0088). Globale, en lecture seule pour
+ * T-1.3 — la liste fermée des matières (0094). Globale, en lecture seule pour
  * l'application ; posée par migration.
  */
 export const volumeMaterial = azimut.table('volume_material', {

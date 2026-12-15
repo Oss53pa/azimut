@@ -9,6 +9,8 @@
   "scripts": {
     "typecheck": "pnpm -r --parallel run typecheck && tsc -p tsconfig.config.json",
     "lint": "eslint . && node scripts/check-deps.js",
+    "check:secrets": "node scripts/secret-scan.mjs",
+    "check:dist": "node scripts/secret-scan.mjs --dist apps/studio/dist apps/kiosk-runtime/dist",
     "test": "vitest run",
     "test:visual": "vitest run tests/visual.test.ts",
     "test:db": "vitest run --config vitest.db.config.ts",
@@ -21,7 +23,8 @@
     "db:migrate": "pnpm --filter @azimut/db db:migrate",
     "db:rollback": "pnpm --filter @azimut/db db:rollback",
     "db:reset": "pnpm --filter @azimut/db db:reset",
-    "seed:reference": "pnpm --filter @azimut/db db:seed:reference"
+    "seed:reference": "pnpm --filter @azimut/db db:seed:reference",
+    "audit:all": "pnpm audit --audit-level=high"
   },
   "devDependencies": {
     "@eslint/js": "^9.9.1",
@@ -38,9 +41,9 @@
   },
   "pnpm": {
     "overrides": {
-      "brace-expansion@>=1 <2": "1.1.21",
-      "brace-expansion@>=5 <6": "5.0.12",
-      "source-map-js@>=1 <2": "1.2.2"
+      "brace-expansion@>=1.0.0 <1.1.21": "1.1.21",
+      "brace-expansion@>=5.0.0 <5.0.12": "5.0.12",
+      "source-map-js@>=1.0.0 <1.2.2": "1.2.2"
     }
   }
 }

@@ -5,7 +5,7 @@ import { organization } from './org.js';
 import { site, level } from './site.js';
 
 /**
- * S6.2 — le journal des commandes validées (migration 0078).
+ * S6.2 — le journal des commandes validées (migration 0086).
  *
  * Insertion seule, et par `apply_journaled_commands` seulement : la table se
  * lit ici, elle ne s'écrit jamais par Drizzle.
@@ -26,7 +26,7 @@ export const commandJournal = azimut.table('command_journal', {
 ]);
 
 /**
- * S6.7b — la présence sur un niveau (migration 0081).
+ * S6.7b — la présence sur un niveau (migration 0087).
  *
  * S'écrit par `touch_presence` et `leave_presence`, se lit par
  * `level_presence_list` : jamais par Drizzle. L'heure de présence est posée
@@ -45,7 +45,7 @@ export const levelPresence = azimut.table('level_presence', {
 ]);
 
 /**
- * S6.4 — le verrou ferme (migration 0083).
+ * S6.4 — le verrou ferme (migration 0089).
  *
  * Se pose par `acquire_object_lock`, se lève par `release_object_lock`, se
  * lit par `live_object_locks` : jamais par Drizzle. Le refus d'écrire un
@@ -64,7 +64,7 @@ export const objectLock = azimut.table('object_lock', {
 ]);
 
 /**
- * M02.W11 tenue par la base (migration 0085) : la révision du graphe d'un
+ * M02.W11 tenue par la base (migration 0091) : la révision du graphe d'un
  * site, et la dernière révision validée par le service. Écrite par la base
  * seule (déclencheurs, `record_service_validation`) : jamais par Drizzle.
  */

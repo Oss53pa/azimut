@@ -4,7 +4,7 @@ import { organization } from './org.js';
 import { site, level } from './site.js';
 
 /**
- * E9.3, décisions Q6 et Q7 — l'habillage (migration 0086). La forme des
+ * E9.3, décisions Q6 et Q7 — l'habillage (migration 0092). La forme des
  * colonnes jsonb, le rattachement au site et le cloisonnement sont tenus par
  * la base ; ce fichier n'en décrit que les colonnes.
  */

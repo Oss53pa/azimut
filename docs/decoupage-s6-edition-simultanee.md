@@ -102,7 +102,7 @@ commandes de ligne. Les obstacles sont dans le modèle de données, pas dans le
 code.
 
 **S6.1b, fait le 25 novembre 2026** (décisions Q6, Q7, Q11). Migration
-`0086_e9_3_decoration` : `decoration_layer` et `decoration_shape` selon E9.3,
+`0092_e9_3_decoration` : `decoration_layer` et `decoration_shape` selon E9.3,
 plus `z_order` et `style` sur la forme (Q6). La base tient la forme de la
 géométrie (polygone, polyligne, rectangle, ellipse, référence de symbole, en
 mètres) et du style (deux rôles de charte, une épaisseur, une opacité) : une
@@ -173,7 +173,7 @@ Table en insertion seule, cloisonnée par ligne. Elle sert la propagation, la
 revalidation qui nomme les commandes en cause (S-21) et l'arbitrage hors
 ligne. **Aucune table de ce type n'existe en A5 ni en S9.**
 
-**Fait le 21 novembre 2026**, migration `0078_s6_2_command_journal`. La suite
+**Fait le 21 novembre 2026**, migration `0086_s6_2_command_journal`. La suite
 est numérotée par site et non par niveau (Q1 bis) : une commande de site,
 d'annuaire ou une liaison verticale n'a pas de niveau.
 
@@ -222,7 +222,7 @@ d'édition simultanée. Le refus doit avoir lieu en base, sinon un second client
 qui contourne l'interface passe outre. C'est la règle permanente d'autorisation
 en base.
 
-**S6.4, fait le 24 novembre 2026** (décisions Q1, Q2, Q5). Migration 0083 :
+**S6.4, fait le 24 novembre 2026** (décisions Q1, Q2, Q5). Migration 0089 :
 la table `object_lock`, `acquire_object_lock` (pose, renouvelle, ou reprend
 un verrou expiré ; refuse en 423 celui d'un autre), `release_object_lock`,
 `live_object_locks`. Expiration de 60 secondes, renouvelée toutes les 20
@@ -314,7 +314,7 @@ sites. Ils sont petits : la mesure se reprend au premier site réel modélisé,
 comme D13 le prévoit pour toute cible.
 
 **Traité le 25 novembre 2026** (`docs/decoupage-barriere-validation.md`,
-migration 0085) — le constat d'origine suit. Le blocage de l'émission n'était tenu qu'au
+migration 0091) — le constat d'origine suit. Le blocage de l'émission n'était tenu qu'au
 poste. Aucune garde en base ne contrôle le passage d'un tableau des messages
 en revue ou en émission ; un client qui écrit directement `message_schedule`
 passe outre. Et la trace `graph_validation` est écrite par le poste lui-même :
@@ -543,7 +543,7 @@ Non traité : l'indicateur n'est pas posé dans les écrans de la coquille, qui
 n'ont pas de barre d'état.
 
 **S6.7b, présence sur un niveau, faite le 22 novembre 2026** (décisions Q1,
-Q12, Q13). Migration 0081 : `membership.display_name`, la table
+Q12, Q13). Migration 0087 : `membership.display_name`, la table
 `level_presence` (sélection et zone validées par schéma en base, heure de
 présence posée par la base), `touch_presence`, `leave_presence` et
 `level_presence_list` ; une présence non renouvelée depuis 30 secondes sort
@@ -609,7 +609,7 @@ de tout geste : la commande inverse entre au journal, et les autres postes la
 reçoivent comme les autres.
 
 Si l'objet a changé ailleurs, c'est la base qui en juge : elle compare chaque
-colonne de `before` dans le type de la colonne et refuse en 409 (0078). Rien
+colonne de `before` dans le type de la colonne et refuse en 409 (0086). Rien
 n'est écrit. Le poste relit alors le site et situe le conflit en rejouant les
 commandes refusées par le moteur S6.3 (`state/undo-conflict.ts`) ; l'atelier
 le présente avec les deux versions, colonne par colonne

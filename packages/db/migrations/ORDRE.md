@@ -118,30 +118,45 @@ non plus — elle n'en retire que les clés étrangères.
 0072_j3_4_sketch_layer
 0073_j4_review_annotation
 0074_r12_message_schedule_approval
-0075_a6_1_membership_closed
-0076_a6_2_roles_in_policies
-0077_a6_2_delegated_decisions
-0078_s6_2_command_journal
-0079_a6_2_marketing_role
-0080_a6_3_mfa_required
-0081_s6_7_level_presence
-0082_a5_point_positions
-0083_s6_4_object_lock
-0084_a5_jsonb_validation
-0085_m02_w11_validation_barrier
-0086_e9_3_decoration
-0087_l0_support_creation
-0088_t1_3_volume_material
-0089_t0_10_support_typology_face
-0090_t1_2c_footprint_partition
-0091_t2_4_support_dimensions_checks
-0092_t2_14_proof_issue
-0093_t2_2_face_template
-0094_t2_14_version_numbering
-0095_t2_14_approval_signature
-0096_a12_3_role_change_audit
-0097_a12_3_audit_events
+0075_a6_2_membres_et_roles
+0076_a6_1_cloisonnement_complet
+0077_a6_2_fabricants_et_vendor
+0078_e5_1_liste_blanche_commandes
+0079_a2_4_identite_sous_le_proprietaire
+0080_a6_3_double_authentification
+0081_d5_d6_seuils_et_stockage
+0082_a6_3_validation_des_entrees
+0083_a12_3_journal_des_evenements
+0084_d5_debit_et_quotas
+0085_a6_2_report_bat_et_travaux
+0086_s6_2_command_journal
+0087_s6_7_level_presence
+0088_a5_point_positions
+0089_s6_4_object_lock
+0090_a5_jsonb_validation
+0091_m02_w11_validation_barrier
+0092_e9_3_decoration
+0093_l0_support_creation
+0094_t1_3_volume_material
+0095_t0_10_support_typology_face
+0096_t1_2c_footprint_partition
+0097_t2_4_support_dimensions_checks
+0098_t2_14_proof_issue
+0099_t2_2_face_template
+0100_t2_14_version_numbering
+0101_t2_14_approval_signature
 ```
+
+**Fusion avec la chaîne de sécurité (décembre 2026).** 0075 à 0085 sont celles
+de la production. Les migrations de l'atelier écrites en parallèle, jamais
+jouées en production, ont été renumérotées de 0086 à 0101 dans leur ordre
+d'origine. Quatre ont été retirées parce que la chaîne de sécurité les couvre :
+le rôle `marketing` (0075), la double authentification (0080), et les deux
+migrations de journal d'A12.3 (0083). Les tables créées par les migrations
+renumérotées reçoivent dans leur propre migration ce que la chaîne de sécurité
+pose sur toute table : politiques par rôle (0075), clés composites (0076),
+entrée dans `command_table` (0078) quand un module les écrit, garde des
+entrées (0082) et débit d'écriture (0084).
 
 ## Règle pour la suite
 
@@ -182,6 +197,134 @@ en production, est membre de `azimut_compiler` et de `authenticated`, et de
 rien d'autre : elle prend un travail sous le premier, puis le traite sous
 l'identité de son demandeur.
 
+**Le rôle propriétaire des membres (0075).** `azimut_membership_admin` possède
+les fonctions qui créent une organisation et inscrivent, changent ou retirent
+un membre, ainsi que la lecture des organisations où l'utilisateur courant tient
+un rôle. Il ne sert à aucune connexion et personne ne l'endosse. Même règle que
+pour la file : la migration le crée s'il manque, sinon il est créé avant, et le
+propriétaire doit en être membre pour lui confier les fonctions. Sur une
+plateforme qui fournit `auth`, il doit aussi pouvoir lire `auth.uid()` : la
+migration accorde `USAGE` sur le schéma `auth`, et si le rôle qui migre ne le
+peut pas, elle l'annonce par un avertissement. Le pas se fait alors sous un
+rôle d'administration : `GRANT USAGE ON SCHEMA auth TO azimut_membership_admin;`.
+Tant qu'il manque, les fonctions de membres refusent tout : rien ne s'ouvre.
+
+**Les politiques par rôle (0075).** Toute table nouvelle portant `org_id`
+reçoit, dans sa migration, les politiques restrictives `role_read`,
+`role_insert`, `role_update` et `role_delete` (seulement les deux premières
+pour une table en insertion seule). `a6-2-roles.db.test.ts` lit la base et
+échoue si l'une manque.
+
+**Le rôle propriétaire de la validation (0076).** `azimut_proof_review`
+possède le déclencheur qui reporte une validation sur son épreuve. Même règle
+que les rôles précédents : créé avant les migrations si le propriétaire ne
+peut pas créer de rôle, et le propriétaire en est membre. Sur une plateforme
+qui fournit `auth`, il doit pouvoir lire `auth.uid()` :
+`GRANT USAGE ON SCHEMA auth TO azimut_proof_review;` si la migration l'annonce
+par un avertissement. Tant qu'il manque, une validation n'atteint pas son
+épreuve.
+
+**Les clés étrangères entre tables d'organisation (0076).** Une clé
+étrangère d'une table portant `org_id` vers une autre table portant `org_id`
+s'écrit `(org_id, x_id) REFERENCES t (org_id, id)`, et la table visée porte
+`UNIQUE (org_id, id)`. Une clé simple laisserait une ligne désigner une ligne
+d'une autre organisation. `a6-1-catalogue.db.test.ts` lit la base et échoue
+sur toute clé simple de ce genre, comme sur une table sans politique, une
+politique ouverte à tous ou une fonction SECURITY DEFINER sans chemin de
+recherche figé.
+
+**Le rattachement du `vendor` (0077).** Un compte au rôle `vendor` ne voit
+que les lots du fabricant auquel il est rattaché (`vendor_member`), et ce qui
+en dépend. Une table nouvelle que ce rôle doit lire reçoit, dans sa
+politique `role_read`, la branche qui la relie à `lot_support` ; sinon le
+`vendor` ne la voit pas, ce qui est le défaut voulu.
+
+**L'identité sous le propriétaire (0079).** `current_user_id()` s'exécute
+sous le propriétaire des tables. Sur une plateforme dont le schéma `auth`
+appartient à un autre administrateur, les rôles propriétaires des fonctions
+n'ont pas besoin de l'usage de `auth` : les pas manuels décrits pour 0075 et
+0076 deviennent sans objet une fois 0079 appliquée.
+
+**Les seuils et le stockage (0081).** Les seuils de taille, de nombre et de
+durée vivent dans `azimut.security_setting`, avec leur source ; une
+organisation ne peut que les resserrer (`org_security_setting`). Les quatre
+espaces de stockage `azimut-*` et leurs politiques sont posés par
+`azimut.install_storage()`, que la migration appelle si le schéma `storage`
+existe. Si la plateforme le fournit plus tard, ou si la migration l'annonce
+par un avertissement de droits : `SELECT azimut.install_storage();` sous un
+rôle d'administration.
+
+**Le bon à tirer et le cycle de vie des travaux (0085).** Report des deux
+règles de la PR 26 que la chaîne appliquée n'avait pas. Le bon à tirer est
+décidé par l'`owner_rep` seul. `job` et `kiosk_package` ne s'écrivent que
+d'une session ouverte par le service, dont le rôle de connexion est membre
+d'`azimut_compiler` ; depuis l'API, un membre crée un travail en file et
+peut l'annuler tant qu'il est en file, rien d'autre. Le rôle de connexion du
+service doit donc être membre d'`azimut_compiler` :
+`GRANT azimut_compiler TO <rôle de connexion du service>;`
+
+**Le débit et les quotas (0084).** Les écritures, les changements de
+membres, les créations d'organisation et les dépôts de travaux sont comptés
+par fenêtre dans `azimut.rate_counter`, sous le rôle sans connexion
+`azimut_rate`, avec les seuils de `security_setting` (`rate.*`, `job.*`). Un
+dépassement rend une erreur `rate_limited` que PostgREST traduit en 429 avec
+`Retry-After`, et laisse une ligne `rate_limited` au journal technique de la
+base. Une table créée plus tard reçoit, avec sa garde des entrées, son
+déclencheur de débit :
+
+```sql
+CREATE TRIGGER rate_write AFTER INSERT OR UPDATE OR DELETE ON azimut.<table>
+  FOR EACH STATEMENT EXECUTE FUNCTION azimut.rate_write();
+```
+
+Sur une plateforme où le rôle qui migre n'est pas super-utilisateur :
+`CREATE ROLE azimut_rate NOLOGIN; GRANT azimut_rate TO <rôle qui migre> WITH INHERIT TRUE;`
+
+**Le journal des événements (0083).** `audit_log` n'est écrit que par la
+base : des déclencheurs, sous le rôle sans connexion `azimut_audit`,
+journalisent les cinq événements d'A12.3 avec l'identité de la requête.
+L'application n'y insère plus. Sur une plateforme où le rôle qui migre n'est
+pas super-utilisateur, il doit être membre d'`azimut_audit` avec héritage
+pour lui confier les fonctions, comme pour les autres rôles propriétaires :
+
+```sql
+CREATE ROLE azimut_audit NOLOGIN;
+GRANT azimut_audit TO <rôle qui migre> WITH INHERIT TRUE;
+```
+
+**Le propriétaire des tables (D-10).** Le rôle qui possède le schéma et ses
+tables est distinct des rôles de l'application, et aucun d'eux ne peut
+l'endosser : ni `authenticator`, ni `anon`, ni `authenticated`, ni les rôles du
+compilateur. C'est ce qui rend l'insertion seule d'A12.3 effective, puisque le
+propriétaire peut retirer les barrières d'une table. Le compilateur se
+connecte sous un rôle de connexion propre, membre de `azimut_compiler` et de
+`azimut_job_dispatch`, jamais sous le propriétaire.
+`d10-proprietaire.db.test.ts` échoue si un rôle de l'application devient
+membre du propriétaire.
+
+**La garde des entrées (0082).** Chaque table du schéma, `audit_log`
+exceptée, porte le déclencheur `guard_input`, qui refuse un texte à caractère
+de contrôle, à forçage de direction ou hors forme NFC, et une valeur au-delà
+des plafonds `input.text.max_chars` et `input.json.max_bytes`. Une table créée
+plus tard le reçoit dans sa propre migration :
+
+```sql
+CREATE TRIGGER guard_input BEFORE INSERT OR UPDATE ON azimut.<table>
+  FOR EACH ROW EXECUTE FUNCTION azimut.guard_input();
+```
+
+`input-catalogue.db.test.ts` échoue tant qu'une table en est dépourvue, et
+tant que le catalogue des colonnes du modèle (`core-model/src/input`) ne
+reproduit pas celui de la base. Après une migration qui touche des colonnes,
+`AZIMUT_WRITE_INPUT_CATALOGUE=1 pnpm test:rls input-catalogue` le réécrit ;
+la déclaration réécrite se relit avant d'être commise.
+
+**La liste blanche des commandes (0078).** `azimut.command_table` dit quelles
+tables `apply_commands` peut viser. Une table attribuée à un module dans
+`OWNED_TABLES` (`packages/core-model/src/module-ownership.ts`) y entre par
+la migration qui la crée, avec ses opérations ; `a6-1-liste-blanche.db.test.ts`
+échoue tant que la liste et le registre divergent.
+
 ```sh
 initdb -D "$PGDATA" -U postgres --auth=trust
 pg_ctl -D "$PGDATA" -o '-p 54332' -l "$PGDATA/server.log" start -w
@@ -193,6 +336,14 @@ GRANT authenticated TO azimut;
 CREATE ROLE azimut_compiler NOLOGIN;
 CREATE ROLE azimut_job_dispatch NOLOGIN;
 GRANT azimut_compiler, azimut_job_dispatch TO azimut;
+CREATE ROLE azimut_membership_admin NOLOGIN;
+GRANT azimut_membership_admin TO azimut;
+CREATE ROLE azimut_proof_review NOLOGIN;
+GRANT azimut_proof_review TO azimut;
+CREATE ROLE azimut_audit NOLOGIN;
+GRANT azimut_audit TO azimut;
+CREATE ROLE azimut_rate NOLOGIN;
+GRANT azimut_rate TO azimut;
 CREATE DATABASE azimut OWNER azimut;
 SQL
 

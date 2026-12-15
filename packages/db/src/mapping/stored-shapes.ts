@@ -1,7 +1,7 @@
 /**
  * Relire une colonne `jsonb` au lieu de la transtyper.
  *
- * 0082 et 0084 contraignent les écritures nouvelles ; une ligne antérieure,
+ * 0088 et 0090 contraignent les écritures nouvelles ; une ligne antérieure,
  * posée avant ces contraintes (NOT VALID), peut encore être mal formée. La
  * transtyper la ferait entrer dans le modèle sans coordonnées.
  *

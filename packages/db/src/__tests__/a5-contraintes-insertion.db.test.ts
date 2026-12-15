@@ -84,7 +84,7 @@ describe('A5.2 — le socle', () => {
     });
   });
 
-  it('T-1.3 : une matière hors de la liste fermée est refusée (0088)', async () => {
+  it('T-1.3 : une matière hors de la liste fermée est refusée (0094)', async () => {
     await inRolledBack(async tx => {
       const volume = (material: string) => (sp: Tx) =>
         sp`insert into azimut.volume(org_id,footprint_id,base_elevation_m,height_m,material_key) values (${ORG},${FOOTPRINT},0,3,${material})`;

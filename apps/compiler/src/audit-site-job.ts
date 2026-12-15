@@ -3,7 +3,7 @@
  * aucune nature nouvelle ; A5.10 la porte déjà).
  *
  * En plus du rapport d'audit, le travail inscrit le passage de validation du
- * graphe et l'enregistre comme validé par le service (0085, M02.W11) : c'est
+ * graphe et l'enregistre comme validé par le service (0091, M02.W11) : c'est
  * ce passage, et lui seul, qui ouvre la soumission du tableau des messages.
  *
  * Le site est lu sous l'identité du demandeur, avec la révision de son graphe,

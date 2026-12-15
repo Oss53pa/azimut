@@ -3,7 +3,7 @@ import postgres from 'postgres';
 import { enrolFixtureMembers } from '../fixture-membership.js';
 
 /**
- * Migration 0085 — M02.W11 tenue par la base (décisions QB0 à QB4,
+ * Migration 0091 — M02.W11 tenue par la base (décisions QB0 à QB4,
  * `docs/decoupage-barriere-validation.md`).
  *
  * Ce qui s'éprouve : la révision du graphe augmente à toute écriture d'un
@@ -45,7 +45,7 @@ async function inRolledBack(check: (tx: postgres.TransactionSql) => Promise<void
   const done = new Error('annulation voulue');
   await sql.begin(async tx => {
     await tx`select set_config('azimut.current_user_id', ${DESIGNER}, true)`;
-    await tx`insert into azimut.organization(id,name,slug) values (${ORG},'0085','barriere-m02-w11')`;
+    await tx`insert into azimut.organization(id,name,slug) values (${ORG},'0091','barriere-m02-w11')`;
     await enrolFixtureMembers(text => tx.unsafe(text), [{ orgId: ORG, userId: DESIGNER, role: 'designer' }]);
     await tx`insert into azimut.site(id,org_id,name,country_code,timezone) values (${SITE},${ORG},'Site','FR','Europe/Paris')`;
     await tx`insert into azimut.building(id,org_id,site_id,name) values (${BUILDING},${ORG},${SITE},'B')`;
@@ -91,7 +91,7 @@ const graph = async (tx: postgres.TransactionSql): Promise<void> => {
            values (${EDGE},${ORG},${NODE_A},${NODE_B},10,1.4,0,true,'both')`;
 };
 
-describe('0085 — la révision du graphe', () => {
+describe('0091 — la révision du graphe', () => {
   it('augmente à toute écriture d’un nœud, d’une arête ou d’une liaison verticale', async () => {
     await inRolledBack(async tx => {
       expect(await revision(tx)).toBe(0);
@@ -107,7 +107,7 @@ describe('0085 — la révision du graphe', () => {
   });
 });
 
-describe('0085 — M02.W11 : la soumission exige un passage du service pour la révision actuelle', () => {
+describe('0091 — M02.W11 : la soumission exige un passage du service pour la révision actuelle', () => {
   it('sans passage du service, refusée', async () => {
     await inRolledBack(async tx => {
       await graph(tx);
@@ -150,7 +150,7 @@ describe('0085 — M02.W11 : la soumission exige un passage du service pour la r
   });
 });
 
-describe.runIf(POSTGREST_URI !== '')('0085 — un poste n’écrit ni la révision ni un passage', () => {
+describe.runIf(POSTGREST_URI !== '')('0091 — un poste n’écrit ni la révision ni un passage', () => {
   it('par la connexion de PostgREST, sous le rôle des postes', async () => {
     const rest = postgres(POSTGREST_URI, { onnotice: () => undefined });
     try {

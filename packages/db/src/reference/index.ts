@@ -42,7 +42,7 @@ export function timezonesOf(code: string): readonly string[] {
 
 /**
  * T-1.3 — la liste fermée des matières d'un volume (décision d'Oss53pa du
- * 28 novembre 2026). La migration 0088 la pose en base ; ce fichier la sert au
+ * 28 novembre 2026). La migration 0094 la pose en base ; ce fichier la sert au
  * studio sur un poste sans base. `t-1-3-matiere.db.test.ts` vérifie que les
  * deux concordent.
  */

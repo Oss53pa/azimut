@@ -20,7 +20,7 @@ module crée une ligne `support`.
 | QI3 | L'état et la date de pose vont dans `installed_support`. Corrigée le 28 novembre : la version de pose reste vide, « posé avant Azimut, version inconnue », la base refusant 0 (`installed_version >= 1`, 0047) ; aucune migration |
 | QI4 | La photographie est un lot à part, qui commence par le choix du stockage (A3.4) |
 | QI5 | Le module 02 (wayfinding) crée la ligne `support`, identité comprise ; les cotes viennent par une commande du module 04, dans le même geste |
-| QI6 | `support.kind`, colonne de 0006 que A5.6 ne nomme pas, devient facultative (migration 0087) ; rien ne l'écrit plus |
+| QI6 | `support.kind`, colonne de 0006 que A5.6 ne nomme pas, devient facultative (migration 0093) ; rien ne l'écrit plus |
 | QI7 | `support.registry` est écrit par le module 02 |
 
 Dans l'esprit de QI1, et sans question nouvelle : un azimut absent laisse la

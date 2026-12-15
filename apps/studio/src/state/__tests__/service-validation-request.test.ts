@@ -58,7 +58,7 @@ describe('B5 — demander le passage au service', () => {
   });
 });
 
-describe('0085 — un refus 412 se dit GRAPH.NOT_VALIDATED', () => {
+describe('0091 — un refus 412 se dit GRAPH.NOT_VALIDATED', () => {
   it('par le code de R12, la cause gardée', () => {
     const built = buildCommand({
       operation: 'update', module: '01-socle', table: 'site', id: SITE, org_id: ORG,

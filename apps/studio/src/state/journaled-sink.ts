@@ -1,7 +1,7 @@
 /**
  * S6.2 et S6.6 — l'émetteur du poste en édition simultanée.
  *
- * Il appelle `azimut.apply_journaled_commands` (migration 0078) au lieu de
+ * Il appelle `azimut.apply_journaled_commands` (migration 0086) au lieu de
  * `apply_commands`. La base y applique chaque commande sous la condition de son
  * état `before`, et inscrit au journal du site ce qu'elle a appliqué : c'est ce
  * journal que les autres postes relisent.
@@ -74,7 +74,8 @@ export function createJournaledSink(
     }
 
     if (!response.ok) {
-      return { ok: false, findings: [refusal(commands, String(response.status))] };
+      const retry = response.status === 429 ? response.headers.get('Retry-After') : null;
+      return { ok: false, findings: [refusal(commands, String(response.status), retry)] };
     }
 
     let lastSeq: unknown;

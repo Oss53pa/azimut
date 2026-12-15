@@ -6,7 +6,7 @@ import {
 import { refMultilevel } from '@azimut/testkit';
 
 /**
- * T-2.14, lot 1 — le circuit du bon à tirer, en base (migration 0092).
+ * T-2.14, lot 1 — le circuit du bon à tirer, en base (migration 0098).
  *
  * A5.6 : `proof (id, org_id, support_version_id, storage_path, issued_at)`.
  * D9.1 : l'état appartient à la version, les transitions non listées lèvent
@@ -29,7 +29,7 @@ const ORG = uuid(refMultilevel.organization.id);
 const SUPPORT = uuid('sup-001');
 const COMMITTED_VERSION = uuid('sv-committed');
 const DESIGNER = 'a2140000-0000-0000-0000-0000000000d1';
-/** L'empreinte figée que pose l'émission, et que la décision recopie (0095). */
+/** L'empreinte figée que pose l'émission, et que la décision recopie (0101). */
 const SIGNED = `sha256:${'5'.repeat(64)}`;
 const OWNER_REP = 'a2140000-0000-0000-0000-0000000000e1';
 
@@ -67,7 +67,7 @@ async function scene(
 
 /**
  * Le brouillon du support : celui du décor s'il est encore ouvert, sinon une
- * version neuve. Un support n'a qu'une version ouverte à la fois (0094), et
+ * version neuve. Un support n'a qu'une version ouverte à la fois (0100), et
  * c'est la base qui la numérote.
  */
 async function draft(s: Scene): Promise<string> {
@@ -195,22 +195,22 @@ describe('T-2.14 — la décision écrite fait la transition (D9.1)', () => {
     })).toBe('accepté');
   });
 
-  it('A12.3 : chaque décision est journalisée au nom de qui la prend (0097)', async () => {
+  it('A12.3 : chaque décision est journalisée au nom de qui la prend (0083, 0101)', async () => {
     expect(await scene(client, async s => {
       const version = await draft(s);
       const rejected = await issue(s, version);
       await decide(s, rejected, 'rejected', 'Flèche inversée');
       const approved = await issue(s, version);
       await decide(s, approved, 'approved');
-      const entries = await s.run(`select actor_id, entity, after from azimut.audit_log
-        where org_id = $1 and action = 'approval.decided'`, [ORG]);
+      const entries = await s.run(`select actor_id, action, entity, entity_id, after from azimut.audit_log
+        where org_id = $1 and action like 'proof.%'`, [ORG]);
       const seen = entries.map(e => {
         const after = e['after'] as Record<string, unknown>;
-        return [e['actor_id'], e['entity'], after['proof_id'], after['decision'], after['signature_hash']].join('|');
+        return [e['actor_id'], e['action'], e['entity'], e['entity_id'], after['user_id'], after['signature_hash']].join('|');
       }).sort();
       expect(seen).toEqual([
-        [OWNER_REP, 'approval', approved, 'approved', SIGNED].join('|'),
-        [OWNER_REP, 'approval', rejected, 'rejected', SIGNED].join('|'),
+        [OWNER_REP, 'proof.approved', 'proof', approved, OWNER_REP, SIGNED].join('|'),
+        [OWNER_REP, 'proof.rejected', 'proof', rejected, OWNER_REP, SIGNED].join('|'),
       ].sort());
     })).toBe('accepté');
   });
@@ -284,7 +284,7 @@ describe('T-2.14 — les transitions non listées lèvent une erreur', () => {
   });
 });
 
-describe('T-2.14 — la décision signe le contenu en revue (0095)', () => {
+describe('T-2.14 — la décision signe le contenu en revue (0101)', () => {
   it('la signature est l\'empreinte figée de la version, quelle que soit celle proposée', async () => {
     expect(await scene(client, async s => {
       const proof = await issue(s, await draft(s));
@@ -305,7 +305,7 @@ describe('T-2.14 — la décision signe le contenu en revue (0095)', () => {
   });
 });
 
-describe('T-2.14 — la base numérote les versions (0094)', () => {
+describe('T-2.14 — la base numérote les versions (0100)', () => {
   it('une version ouverte en interdit une seconde', async () => {
     expect(await scene(client, async s => {
       await draft(s);

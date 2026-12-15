@@ -41,7 +41,7 @@ import type { SinkConfig } from '../postgrest-sink.js';
  *     premier, revenu, est refusé puis relit ;
  *  4. incohérence topologique provoquée : une arête retirée laisse un nœud
  *     orphelin ; le poste qui reçoit la commande le voit, et la base refuse
- *     l'émission du tableau des messages (0085).
+ *     l'émission du tableau des messages (0091).
  *
  * **Décor qui ne se retire pas** (journal et passages en insertion seule) :
  * un site neuf par exécution, dans une organisation d'essai que `db:reset`

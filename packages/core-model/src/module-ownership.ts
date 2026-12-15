@@ -97,7 +97,7 @@ export const OWNED_TABLES: Readonly<Record<ModuleKey, readonly string[]>> = {
     // statut, section A5.11 ». La table était rangée parmi celles sans
     // propriétaire, faute d'y avoir été inscrite ; elle l'est.
     'site_fact',
-    // E9.3, L3 et Q6 (S6.1b, migration 0086) : l'habillage appartient au
+    // E9.3, L3 et Q6 (S6.1b, migration 0092) : l'habillage appartient au
     // module 01, qui en tient les couches et les formes.
     'decoration_layer', 'decoration_shape',
     // Q2, version 18 : « parking_space | 01 Socle | Extension d'une empreinte
@@ -245,7 +245,7 @@ export const SUPPORT_CREATOR: ModuleKey = '02-wayfinding';
  * pas.
  *
  * Une colonne sans propriétaire déclaré n'appartient à personne : elle n'est
- * écrite par aucune commande. C'est le cas de `kind`, facultative depuis 0087
+ * écrite par aucune commande. C'est le cas de `kind`, facultative depuis 0093
  * (QI6). Les colonnes d'identité n'ont pas non plus de propriétaire : seul
  * `SUPPORT_CREATOR` les écrit, et seulement à la création. Le silence se lit
  * donc comme un refus, jamais comme une permission.
@@ -350,7 +350,7 @@ export const DEGRADATION_WHEN_ABSENT: Readonly<Record<ModuleKey, string>> = {
  */
 export const TABLES_WITHOUT_DECLARED_OWNER: Readonly<Record<string, string>> = {
   country: 'Q9 et Q2 : référentiel global des pays, sans org_id, rangé à la plateforme numérotée 00. Aucune saisie ne l’écrit : il reste sans propriétaire déclaré tant qu’il n’est chargé que par migration.',
-  volume_material: 'T-1.3, décision d’Oss53pa du 28 novembre 2026 : liste fermée des matières d’un volume, globale, sans org_id. Posée par migration (0088), aucune saisie ne l’écrit.',
+  volume_material: 'T-1.3, décision d’Oss53pa du 28 novembre 2026 : liste fermée des matières d’un volume, globale, sans org_id. Posée par migration (0094), aucune saisie ne l’écrit.',
   organization: 'A5.1, accès et cloisonnement. N’appartient à aucun module : c’est la frontière dans laquelle les modules vivent.',
   membership: 'A5.1, même motif que `organization`.',
   rules_pack: 'A5.9 et D3. Paquet de règles, donnée versionnée globale, sans org_id ; aucune fiche de L3 ne le range.',
@@ -374,4 +374,10 @@ export const TABLES_WITHOUT_DECLARED_OWNER: Readonly<Record<string, string>> = {
   site_fact_forbidden_word: 'Les mots qu’un fait interdit. A5.11 porte `site_fact`, que Q2 range au module 01 ; elle ne décrit pas cette table fille, et aucune fiche de L3 ne la range.',
   source_claim: 'Affirmations de source. A5.11 pose la règle — « un écart entre deux sources reste ouvert et visible tant qu’il n’est pas tranché » — sans déclarer la table. Hors du cahier des charges.',
   discrepancy_decision: 'Décision tranchant un écart, même motif que `source_claim`.',
+  vendor: 'D-3, décision de l’utilisateur du 22/10/2026 : le fabricant que désigne `vendor_id` (partie H). Aucune fiche de L3 ne le range ; il s’écrit par `azimut.create_vendor`, réservée à l’admin, comme les membres.',
+  vendor_member: 'D-3 et A6.2 : rattachement d’un compte `vendor` à son fabricant. Ouvre un droit : même motif que `membership`.',
+  command_table: 'D-4, décision de l’utilisateur du 22/10/2026 : liste blanche de `apply_commands`, donnée de configuration sans org_id, écrite par les seules migrations.',
+  security_setting: 'D-5, décision de l’utilisateur du 23/10/2026 : seuils communs de taille, de nombre et de durée, écrits par les seules migrations.',
+  org_security_setting: 'D-5 : surcharge des seuils par une organisation, qui ne peut que les resserrer ; écrite par l’admin, jamais par commande.',
+  rate_counter: 'D-5, lot 8 : compteurs de débit par fenêtre, écrits par les seuls déclencheurs de comptage, jamais par commande.',
 };

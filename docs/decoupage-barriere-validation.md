@@ -59,7 +59,7 @@ lue avec le site qu'il a validé ; la garde compare.
 
 ## B1 à B5, faits le 25 novembre 2026
 
-**Base (0085).** `graph_revision` compte toute écriture d'un nœud, d'une arête
+**Base (0091).** `graph_revision` compte toute écriture d'un nœud, d'une arête
 ou d'une liaison verticale, par déclencheurs, et porte la dernière révision
 validée par le service avec le passage qui l'atteste. Seul le service peut
 l'enregistrer : `record_service_validation` exige une session du service
@@ -94,7 +94,7 @@ service en 2,5 secondes environ.
 **Le service de compilation n'est déployé nulle part.** La chaîne ne publie que
 le studio (Cloudflare) ; le service Node que A3 prévoit (`apps/compiler`) n'a
 ni hôte ni étape de déploiement dans ce dépôt. Sans lui, aucun travail n'est
-traité, et la garde de 0085 ferme la soumission de tout tableau des messages.
+traité, et la garde de 0091 ferme la soumission de tout tableau des messages.
 Cette branche ne doit pas rejoindre `master` avant que le service tourne
 contre la base de production. Les travaux existants (paquets de borne,
 livrables) sont dans le même cas.

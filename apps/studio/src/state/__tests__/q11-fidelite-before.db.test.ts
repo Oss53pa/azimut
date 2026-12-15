@@ -33,7 +33,7 @@ import type { SessionState } from '../session-store.js';
  * sur le chemin journalisé (S6.6b), chaque famille de commande s'éprouve sur
  * une base réelle.
  *
- * `apply_journaled_commands` (0078) compare chaque colonne de `before` à la
+ * `apply_journaled_commands` (0086) compare chaque colonne de `before` à la
  * ligne en base, dans le type de la colonne. L'atelier, lui, tire `before` de
  * ses lignes de session, qui viennent du modèle (`sessionFromSite`) et non de
  * la base. Une valeur que le modèle transforme ferait échouer chaque
@@ -120,7 +120,7 @@ async function journaled(cmds: readonly EntityCommand[], withServicePassage = fa
   let verdict = 'accepté';
   await client.begin(async tx => {
     await tx`select set_config('azimut.current_user_id', ${USER}, true)`;
-    // M02.W11 tenue par la base (0085) : la soumission d'un tableau exige un
+    // M02.W11 tenue par la base (0091) : la soumission d'un tableau exige un
     // passage du service valant pour la révision actuelle du graphe. Le banc
     // se connecte sous un rôle membre de celui du service ; il pose le
     // passage comme le ferait le travail `audit_site`, dans cette transaction

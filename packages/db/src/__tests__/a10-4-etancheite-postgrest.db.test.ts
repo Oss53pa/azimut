@@ -7,7 +7,8 @@ import {
 } from '../postgrest-harness.js';
 import type { Harness } from '../postgrest-harness.js';
 import { deleteOrgFixture } from '../fixture-cleanup.js';
-import { asFixture, withFixtureRole } from '../fixture-role.js';
+import { provisionStatements } from '../provision-organization.js';
+import { withFixtureRole } from '../fixture-role.js';
 
 /** La première valeur d'un décompte, ou l'échec plutôt qu'un zéro supposé. */
 function only<T>(rows: readonly T[]): T {
@@ -80,11 +81,6 @@ let client: Sql;
 let harness: Harness;
 
 /** La requête telle que l'application la forme : jeton en en-tête. */
-/**
- * Les deux utilisateurs de la suite sont `admin` : ils présentent le second
- * facteur, sans quoi 0080 leur refuse tout. Le refus lui-même s'éprouve plus
- * bas, avec `aal1`.
- */
 async function asUser(
   user: string | null, path: string, init: RequestInit = {}, aal: 'aal1' | 'aal2' = 'aal2',
 ) {
@@ -124,16 +120,24 @@ describe.runIf(runnable)('A10.4 — étanchéité par le chemin de l’applicati
       text => client.unsafe(text), text => client.unsafe(text), [ORG_A, ORG_B],
     );
 
-    await client.unsafe(asFixture(`
-      insert into azimut.organization(id,name,slug)
-        values ('${ORG_A}','A','a-${Date.now().toString(36)}'),
-               ('${ORG_B}','B','b-${Date.now().toString(36)}');
-      insert into azimut.membership(org_id,user_id,role)
-        values ('${ORG_A}','${ALICE}','admin'),('${ORG_B}','${BOB}','admin');
-      insert into azimut.site(id,org_id,name,country_code,timezone,active_langs)
-        values ('${SITE_A}','${ORG_A}','Site A','CI','Africa/Abidjan','{fr}'),
-               ('${SITE_B}','${ORG_B}','Site B','CI','Africa/Abidjan','{fr}')
-    `));
+    // Le décor entre par le provisionnement et sous l'identité de chaque
+    // administrateur, sans lever le cloisonnement (A2.4).
+    await client.begin(async tx => {
+      for (const p of [
+        { id: ORG_A, name: 'A', slug: `a-${Date.now().toString(36)}`, adminId: ALICE },
+        { id: ORG_B, name: 'B', slug: `b-${Date.now().toString(36)}`, adminId: BOB },
+      ]) {
+        for (const text of provisionStatements(p)) await tx.unsafe(text);
+      }
+      await tx.unsafe('set local role authenticated');
+      for (const [user, org, site, name] of [
+        [ALICE, ORG_A, SITE_A, 'Site A'], [BOB, ORG_B, SITE_B, 'Site B'],
+      ] as const) {
+        await tx.unsafe(`select set_config('azimut.current_user_id', '${user}', true)`);
+        await tx.unsafe(`insert into azimut.site(id,org_id,name,country_code,timezone,active_langs)
+          values ('${site}','${org}','${name}','CI','Africa/Abidjan','{fr}')`);
+      }
+    });
 
     harness = await startPostgrest({
       binary,
@@ -231,6 +235,25 @@ describe.runIf(runnable)('A10.4 — étanchéité par le chemin de l’applicati
   });
 
   /**
+   * A6.3 et O3 : un `admin` dont le jeton n'atteste pas un second facteur
+   * (`aal1`) ne lit ni ne compte rien de son organisation, et n'y écrit rien.
+   */
+  it('refuse tout à un admin sans second facteur', async () => {
+    const read = await asUser(ALICE, `/site?id=eq.${SITE_A}&select=id`, {}, 'aal1');
+    expect(await read.json()).toEqual([]);
+    const counted = await asUser(ALICE, '/site?select=id', { headers: { Prefer: 'count=exact' } }, 'aal1');
+    expect(counted.headers.get('content-range') ?? '').toMatch(/\/0$/);
+    const patch = await asUser(ALICE, `/site?id=eq.${SITE_A}`, {
+      method: 'PATCH', body: JSON.stringify({ name: 'Renommé sans second facteur' }),
+    }, 'aal1');
+    expect(patch.status).toBeLessThan(500);
+    const { name } = only(await observed<{ name: string }>(
+      `select name from azimut.site where id = '${SITE_A}'`,
+    ));
+    expect(name).toBe('Site A');
+  });
+
+  /**
    * Sans jeton, PostgREST bascule sur le rôle anonyme. Il ne doit rien voir :
    * `azimut.current_user_id()` rend alors `NULL`, et aucune organisation ne
    * lui répond.
@@ -245,7 +268,7 @@ describe.runIf(runnable)('A10.4 — étanchéité par le chemin de l’applicati
   });
 
   /**
-   * S6.2, migration 0078 — le chemin d'écriture journalisé, par le chemin de
+   * S6.2, migration 0086 — le chemin d'écriture journalisé, par le chemin de
    * l'application. Aucun des deux essais n'écrit au journal : une ligne de
    * journal ne se supprime pas, et le décor de cette suite se retire.
    */

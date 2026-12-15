@@ -1,5 +1,5 @@
 /**
- * B5 — la validation demandée au service (0085, M02.W11).
+ * B5 — la validation demandée au service (0091, M02.W11).
  *
  * Fragment du catalogue. La table française porte le jeu de clés ;
  * la table anglaise est typée contre elle, une traduction manquante

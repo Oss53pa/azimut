@@ -186,7 +186,7 @@ export function ProofsView({ onNavigate }: ProofsViewProps): JSX.Element {
       id: 'action',
       header: t('conception.proofs.col.action'),
       // D9.1 — seule une version brouillon part en épreuve ; la base le
-      // vérifie de nouveau (0092), l'écran ne fait que ne pas le proposer.
+      // vérifie de nouveau (0098), l'écran ne fait que ne pas le proposer.
       cell: v => v.state !== 'draft' ? '—' : (
         <Button
           rank="secondary"

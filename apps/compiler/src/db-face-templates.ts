@@ -5,7 +5,7 @@ import { deriveFaceTemplates, faceTemplateOverrides } from '@azimut/engine-graph
 
 /**
  * T-2.2 — les gabarits de face d'un site pour le service : ceux de
- * l'organisation (`face_template`, 0093), lus sous l'identité du demandeur
+ * l'organisation (`face_template`, 0099), lus sous l'identité du demandeur
  * (A6.1), puis compilés par face de typologie.
  *
  * Un gabarit que le compilateur de gabarit refuse fait échouer le travail,

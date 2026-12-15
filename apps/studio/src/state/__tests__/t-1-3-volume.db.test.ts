@@ -15,7 +15,7 @@ import { acceptVolume, volumeCommand, volumeDefaults } from '../volume-input.js'
 
 /**
  * T-1.3 — le volume d'une empreinte, sur base réelle, par le chemin de
- * l'atelier : PostgREST et le journal (0078). Le volume se crée avec les
+ * l'atelier : PostgREST et le journal (0086). Le volume se crée avec les
  * valeurs du niveau, se modifie sans se dédoubler, se relit dans le site ; la
  * base refuse une matière hors de la liste même portée par une commande bien
  * formée.

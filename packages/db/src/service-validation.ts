@@ -1,5 +1,5 @@
 /**
- * M02.W11 tenue par la base (0085, décisions QB0 à QB4) — ce que le service
+ * M02.W11 tenue par la base (0091, décisions QB0 à QB4) — ce que le service
  * lit et écrit pour un passage de validation.
  *
  * Le service charge le site et la révision de son graphe dans un même

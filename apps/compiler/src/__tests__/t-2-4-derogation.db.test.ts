@@ -91,7 +91,7 @@ describe('T-2.4 — une dérogation relue en base déclenche le contrôle bloqua
     expect(result['dimensions_finding_count']).toBe(0);
   });
 
-  it('la base refuse une dérogation sans cote, ou une cote nulle (0091)', async () => {
+  it('la base refuse une dérogation sans cote, ou une cote nulle (0097)', async () => {
     for (const bad of [{ width_mm: undefined, height_mm: 400 }, { width_mm: 0, height_mm: 400 }]) {
       const written: SiteData = {
         ...refMultilevel,

@@ -16,7 +16,7 @@ import { makeJob } from './compile-artwork-fixtures.js';
  *
  * Le site est écrit, relu sous l'identité du demandeur, ses faces composées
  * et contrôlées ; l'épreuve est inscrite et la version passe en revue, son
- * empreinte figée, par le chemin que 0092 réserve au service. Tout se joue
+ * empreinte figée, par le chemin que 0098 réserve au service. Tout se joue
  * dans une transaction annulée : la connexion du banc est celle du service.
  */
 const URL = process.env['AZIMUT_TEST_DATABASE_URL'];
@@ -56,7 +56,7 @@ const theme: FaceTheme = {
   accent: hx('000000'), border: hx('000000'),
 };
 
-/** Le gabarit D8.2 rangé en base (0093), que le travail lit et compile. */
+/** Le gabarit D8.2 rangé en base (0099), que le travail lit et compile. */
 const DEFINITION = JSON.stringify({
   key: 'directionnel',
   faceCount: 2,

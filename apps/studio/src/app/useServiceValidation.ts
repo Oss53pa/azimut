@@ -1,6 +1,6 @@
 /**
  * B5 — l'écran de validation demande le passage au service, et en suit
- * l'issue (décisions QB0, QB2 ; 0085).
+ * l'issue (décisions QB0, QB2 ; 0091).
  *
  * Le travail réussi, le passage du service est relu et rendu à l'écran, puis
  * la session est relue pour qu'il y entre : c'est lui que la soumission du

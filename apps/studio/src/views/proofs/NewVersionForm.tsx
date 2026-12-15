@@ -10,7 +10,7 @@ import { NoticeList } from '../message-schedule/NoticeList.js';
 /**
  * T-2.14, D9.1 — ouvrir une version brouillon d'un support, pour la mettre
  * ensuite en épreuve. Seuls les supports sans version ouverte sont proposés ;
- * la base numérote et refuse de nouveau (0094).
+ * la base numérote et refuse de nouveau (0100).
  */
 export function NewVersionForm(): JSX.Element {
   const site = useSiteData();

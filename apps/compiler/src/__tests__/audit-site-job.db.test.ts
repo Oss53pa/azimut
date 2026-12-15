@@ -8,7 +8,7 @@ import type { Job } from '../job.js';
 
 /**
  * B3, décisions QB0 et QB2 — le travail `audit_site` du service inscrit le
- * passage de validation du graphe et l'enregistre (0085), ce qui ouvre la
+ * passage de validation du graphe et l'enregistre (0091), ce qui ouvre la
  * soumission du tableau des messages ; une modification du graphe la referme.
  *
  * Le banc se connecte sous un rôle membre de celui du service, comme le

@@ -6,12 +6,12 @@ cahier des charges consolidé (`docs/cahier-des-charges.md`) seul fait foi.
 ## Le constat
 
 Le poste écrit toutes les tables du schéma par `apply_commands` (0026) et
-`apply_journaled_commands` (0078), qu'il appelle directement par PostgREST.
+`apply_journaled_commands` (0086), qu'il appelle directement par PostgREST.
 Aucun contrôle serveur ne s'intercale : la base est le seul endroit où une
 entrée peut être validée par schéma avant écriture (règle de sécurité
 permanente d'Oss53pa ; la validation du poste ne compte pas).
 
-Relevé du catalogue, base d'essai à jour de 0081 : 40 colonnes `jsonb` dans
+Relevé du catalogue, base d'essai à jour de 0087 : 40 colonnes `jsonb` dans
 le schéma `azimut`, dont 26 sans aucune contrainte.
 
 Le lecteur ne valide pas non plus : `packages/db/src/mapping/assemble-site-data.ts`
@@ -22,7 +22,7 @@ entrait donc dans le modèle sans coordonnées.
 
 | Question | Décision |
 | --- | --- |
-| Q15 | `node.position` et `opening.position` : objet `{x_m, y_m}` à deux nombres, toute autre clé refusée. Contrainte posée NOT VALID : les lignes existantes ne sont ni lues ni transformées, une requête de relevé les liste. Les décors d'essai fautifs sont corrigés. Fait par 0082 |
+| Q15 | `node.position` et `opening.position` : objet `{x_m, y_m}` à deux nombres, toute autre clé refusée. Contrainte posée NOT VALID : les lignes existantes ne sont ni lues ni transformées, une requête de relevé les liste. Les décors d'essai fautifs sont corrigés. Fait par 0088 |
 | Q16 | Les autres colonnes sont traitées dans un lot dédié, après S6.4 : forme tirée du cahier ou du code, question à Oss53pa là où A5 ne dit rien, contraintes NOT VALID |
 | Q17 | `message_line.content` : le cahier (N2.2, R5) attend une valeur par langue, le code écrit `{block_kind, entries[…]}` avec le texte par langue imbriqué. L'écart est signalé à l'éditeur ; la base contraint la forme que le code écrit, pour fermer l'entrée libre sans casser le tableau des messages |
 | Q18 | `footprint.geometry` : A5.2 s'applique, contrairement au choix de 0057. Contrainte en base : `{vertices: [{x_m, y_m}…]}`, au moins 3 sommets, fermeture implicite (premier sommet non répété, comme le code), aucun côté qui en croise un autre. NOT VALID, avec relevé |
@@ -58,7 +58,7 @@ de contenu. La borne de taille est celle du transport des commandes
 - ouverte par conception : `audit_log.before`, `audit_log.after` ;
 - héritée : `support_content_block.config` (Q20).
 
-## 0082, fait le 24 novembre 2026
+## 0088, fait le 24 novembre 2026
 
 `azimut.point_m_valid(jsonb)`, contraintes `node_position_point` et
 `opening_position_point`, NOT VALID. Éprouvé par
@@ -70,7 +70,7 @@ d'authentification (écrits à la main). Une contrainte validée aurait fait
 
 ## Inventaire des 26 colonnes sans contrainte, pour le lot dédié
 
-Relevé du catalogue, avant 0082. La forme attendue et le chemin d'écriture
+Relevé du catalogue, avant 0088. La forme attendue et le chemin d'écriture
 restent à établir colonne par colonne.
 
 ```
@@ -81,7 +81,7 @@ footprint.geometry                  graph_validation.findings
 job.payload                         job.result
 kiosk.hardware_profile              kiosk_telemetry.payload
 legal_entity.address                message_line.content
-node.position (0082)                opening.position (0082)
+node.position (0088)                opening.position (0088)
 orientation_zone.footprint_ids      route_cache.path
 rules_pack_rule.params              support_content_block.binding
 support_content_block.config        support_content_block.free_text
@@ -89,11 +89,11 @@ support_face.langs                  travel_profile.excluded_edge_kinds
 travel_profile.weights              work_order.scope
 ```
 
-Restent 24 après 0082. Le lot dédié doit aussi relire le lecteur
+Restent 24 après 0088. Le lot dédié doit aussi relire le lecteur
 (`assemble-site-data.ts`) : une ligne antérieure à une contrainte NOT VALID
 peut encore être mal formée.
 
-## 0084, fait le 24 novembre 2026
+## 0090, fait le 24 novembre 2026
 
 Les 24 colonnes portent une contrainte, posée NOT VALID :
 
@@ -113,8 +113,8 @@ Les 24 colonnes portent une contrainte, posée NOT VALID :
 - contenant et taille pour les autres.
 
 Le relevé, sur la base d'essai, ne trouve aucune ligne existante qui
-échouerait à l'une des contraintes de 0084 ; seule `node_position_point`
-(0082) reste à reprendre, sur d'anciens décors d'essai.
+échouerait à l'une des contraintes de 0090 ; seule `node_position_point`
+(0088) reste à reprendre, sur d'anciens décors d'essai.
 
 Éprouvé par `packages/db/src/__tests__/a5-jsonb-validation.db.test.ts`, dont
 une garde de catalogue : aucune colonne `jsonb` du schéma sans contrainte.
@@ -138,7 +138,7 @@ connexion » : faux, et de nature à faire chercher une panne réseau. Vu dans u
 navigateur, corrigé.
 
 Effet à connaître : un site qui porte une seule ligne illisible ne s'ouvre
-plus. Le relevé de 0084 n'en trouve aucune hors d'anciens décors d'essai.
+plus. Le relevé de 0090 n'en trouve aucune hors d'anciens décors d'essai.
 
 Reste : le contrôle porte sur la forme des deux colonnes que le lecteur
 transtypait ; la simplicité du polygone relève du moteur géométrique. Le `zod`

@@ -8,7 +8,7 @@ import { loadFaceTemplates } from '../load-face-templates.js';
 import { setSessionIdentity } from '../write-path.js';
 
 /**
- * T-2.2, migration 0093 — un gabarit de face (D8.2) se range par
+ * T-2.2, migration 0099 — un gabarit de face (D8.2) se range par
  * organisation, et la base refuse toute définition hors du schéma D8.
  *
  * Tout se fait dans une transaction annulée.

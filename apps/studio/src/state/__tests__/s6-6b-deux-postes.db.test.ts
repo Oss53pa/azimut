@@ -21,7 +21,7 @@ import type { SinkConfig } from '../postgrest-sink.js';
 
 /**
  * S6.6b — deux postes sur le même site, par le chemin réel : PostgREST, le
- * journal de 0078, et les fonctions que `useTrancheSession` et
+ * journal de 0086, et les fonctions que `useTrancheSession` et
  * `useJournalFollow` assemblent.
  *
  * Ce qui s'éprouve : ce qu'un poste écrit, l'autre le reçoit et l'applique ;

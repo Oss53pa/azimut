@@ -45,6 +45,8 @@ export const DATA_SOURCE_FR = {
   'conception.repo.failure.offline.hint': 'Les sites déjà ouverts restent consultables. La création attend le retour du réseau.',
   'conception.repo.failure.unreadable': 'Le site contient une donnée enregistrée illisible.',
   'conception.repo.failure.unreadable.hint': 'Le site ne s’ouvre pas à moitié. Un administrateur doit reprendre la ligne indiquée.',
+  'conception.repo.failure.rate_limited': 'Trop de demandes en peu de temps.',
+  'conception.repo.failure.rate_limited.hint': 'Attendez une minute, puis rechargez.',
   // M1 (partie M) — formulaire de création d'un site. F10 : le libellé dit ce
   // que fait l'action, et le message d'erreur ce qu'il faut corriger.
   'conception.sites.create.open': 'Nouveau site',
@@ -144,4 +146,6 @@ export const DATA_SOURCE_EN: Readonly<Record<keyof typeof DATA_SOURCE_FR, string
   'conception.sites.building.default': 'Building 1',
   'conception.sites.level.default': 'Level 0',
   'conception.sites.denied.create': 'Your role does not allow creating a site.',
+  'conception.repo.failure.rate_limited': 'Too many requests in a short time.',
+  'conception.repo.failure.rate_limited.hint': 'Wait a minute, then reload.',
 };

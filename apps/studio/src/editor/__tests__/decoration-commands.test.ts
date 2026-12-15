@@ -12,7 +12,7 @@ import { decorationFromRows, geometryFromStored, shapeFromRow, styleFromStored }
 
 /**
  * S6.1b, décisions Q6 et Q7 — un geste d'habillage devient des commandes de
- * ligne sur `decoration_layer` et `decoration_shape` (0086), et se relit.
+ * ligne sur `decoration_layer` et `decoration_shape` (0092), et se relit.
  */
 const ORG = '0b100000-0000-4000-8000-0000000000a1';
 const SITE = '0b100000-0000-4000-8000-0000000000b1';

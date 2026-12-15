@@ -1,6 +1,6 @@
 /**
  * T-2.2 — les gabarits de face d'un site, lus par l'API REST (table
- * `face_template`, 0093) et dérivés par face de typologie.
+ * `face_template`, 0099) et dérivés par face de typologie.
  *
  * La base n'admet qu'une définition conforme à D8.2 ; la lecture la repasse
  * au schéma, comme toute ligne relue. Un gabarit qui ne se relit pas, ou que

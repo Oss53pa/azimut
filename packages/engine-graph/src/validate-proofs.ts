@@ -65,7 +65,7 @@ export function validateProofs(
       }
     }
     // Une version en revue porte une épreuve sans décision, la dernière émise
-    // (0092). Si toutes ses épreuves sont décidées, la transition manque.
+    // (0098). Si toutes ses épreuves sont décidées, la transition manque.
     if (version.state === 'in_review' && own.length > 0) {
       const undecided = own.filter(p => (approvalsByProof.get(p.id) ?? []).length === 0).length;
       const decided = own.reduce((n, p) => n + (approvalsByProof.get(p.id) ?? []).length, 0);

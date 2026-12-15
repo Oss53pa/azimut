@@ -56,7 +56,10 @@ export function createPostgrestSink(
       // Le message de la base ne remonte pas. A6.1 : aucune ligne d'une autre
       // organisation ne doit être détectable, « y compris par message
       // d'erreur ». Seul le statut, qui ne dit rien du contenu, est conservé.
-      return { ok: false, findings: [refusal(commands, String(response.status))] };
+      // Lot 8 de l'audit : un dépassement de débit garde le délai que la base
+      // indique, pour que l'écran dise quand réessayer.
+      const retry = response.status === 429 ? response.headers.get('Retry-After') : null;
+      return { ok: false, findings: [refusal(commands, String(response.status), retry)] };
     }
 
     return { ok: true, value: null, warnings: [] };
@@ -87,11 +90,17 @@ export function commandPayload(command: EntityCommand) {
  * message de la base ne remonte jamais (A6.1). Exporté pour l'émetteur
  * journalisé de S6.2, qui refuse de la même façon.
  */
-export function refusal(commands: readonly EntityCommand[], cause: string): Finding {
+export function refusal(
+  commands: readonly EntityCommand[],
+  cause: string,
+  retryAfter: string | null = null,
+): Finding {
   const first = commands[0];
+  // Lot 8 de l'audit : le délai d'un dépassement de débit, en secondes.
+  const retry = retryAfter !== null && /^\d+$/.test(retryAfter) ? { retry_after_s: Number(retryAfter) } : {};
   // S6.4, décision Q5 : un objet tenu par un autre (423) se dit par le code
   // existant de T-1.16, et non par un refus d'écriture générique.
-  // M02.W11 tenue par la base (0085) : une soumission refusée faute de passage
+  // M02.W11 tenue par la base (0091) : une soumission refusée faute de passage
   // du service valant pour le graphe actuel (412) se dit par le code de R12.
   if (cause === '412') {
     return {
@@ -115,7 +124,7 @@ export function refusal(commands: readonly EntityCommand[], cause: string): Find
     code: 'EDIT.WRITE_REFUSED',
     severity: 'blocking',
     entity: first !== undefined ? { kind: 'command', id: first.id } : null,
-    params: { commands: commands.length, cause },
+    params: { commands: commands.length, cause, ...retry },
     ruleRef: 'A6.1',
   };
 }

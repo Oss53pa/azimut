@@ -1,6 +1,6 @@
 /**
  * S6.1b — relire en objets de l'éditeur les lignes d'habillage que la base
- * porte (0086), pour qu'une commande écrite se relise à l'identique.
+ * porte (0092), pour qu'une commande écrite se relise à l'identique.
  *
  * Une ligne se lit telle que PostgREST la rend : jsonb en objet, `numeric` en
  * nombre ou en texte. Une ligne qui ne se lit pas rend `null` : la base la

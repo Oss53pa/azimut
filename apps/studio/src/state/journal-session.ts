@@ -3,7 +3,7 @@
  * postes ont fait inscrire au journal.
  *
  * Elles ont été appliquées par la base dans l'ordre du journal, chacune sous
- * la condition de son `before` (0078) : la suite est cohérente par
+ * la condition de son `before` (0086) : la suite est cohérente par
  * construction. Le poste les rejoue dans le même ordre sur ses lignes, comme
  * il rejoue les siennes (`applyToSession`), et rejoint ainsi l'état de la base.
  *

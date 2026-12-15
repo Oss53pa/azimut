@@ -18,7 +18,7 @@ function version(state: SupportVersion['state'], n: number): SupportVersion {
 
 const withVersions = (versions: readonly SupportVersion[]): SiteData => ({ ...refMultilevel, support_versions: versions });
 
-describe('T-2.14 — ouvrir une version brouillon (D9.1, 0094)', () => {
+describe('T-2.14 — ouvrir une version brouillon (D9.1, 0100)', () => {
   it('sans version ouverte : une création de brouillon, sans numéro, que la base attribue', () => {
     const out = openSupportVersionCommand(withVersions([version('approved', 1)]), support.id, ENV);
     if (!out.ok) throw new Error('attendu accepté');

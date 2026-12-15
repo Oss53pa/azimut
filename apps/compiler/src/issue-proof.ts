@@ -27,7 +27,7 @@ import type { Job } from './job.js';
  *      désigne.
  *   4. L'empreinte du support compose celles de ses faces ; l'épreuve est
  *      inscrite et la version passe en revue, empreinte figée, d'un seul
- *      tenant (`recordProof`). La base refuse tout autre chemin (0092).
+ *      tenant (`recordProof`). La base refuse tout autre chemin (0098).
  */
 export type IssuedProof = {
   readonly org_id: string;

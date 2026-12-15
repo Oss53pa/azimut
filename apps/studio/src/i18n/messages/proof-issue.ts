@@ -1,5 +1,5 @@
 /**
- * T-2.14, lot 3 — l'émission d'épreuve demandée au service (0092, D9.1).
+ * T-2.14, lot 3 — l'émission d'épreuve demandée au service (0098, D9.1).
  *
  * Fragment du catalogue. La table française porte le jeu de clés ;
  * la table anglaise est typée contre elle, une traduction manquante

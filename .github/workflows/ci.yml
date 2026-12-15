@@ -37,7 +37,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Le cahier des charges consolidé est le seul document de référence, il
       # ne s'édite jamais depuis le code, et il est accompagné de son
@@ -53,16 +53,27 @@ jobs:
         # La version vient du champ packageManager de package.json.
         # La redonner ici ferait échouer l'action sur une double
         # spécification.
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
           cache: pnpm
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      # Lot 1 de l'audit (A6.3) : aucun secret dans un fichier suivi, quelle que
+      # soit sa forme. Le module n'a aucune dépendance (A2.2-4).
+      - name: Détection de secrets
+        run: pnpm check:secrets
+
+      # Lot 10 de l'audit : aucune faille connue, haute ou critique, dans
+      # aucune dépendance, outillage d'essai et de construction compris. Ces
+      # outils ne sont pas livrés, mais ils s'exécutent ici et sur chaque poste.
+      - name: Audit des dépendances
+        run: pnpm audit:all
 
       - name: Typecheck
         run: pnpm typecheck
@@ -105,6 +116,20 @@ jobs:
           CREATE ROLE azimut_compiler NOLOGIN;
           CREATE ROLE azimut_job_dispatch NOLOGIN;
           GRANT azimut_compiler, azimut_job_dispatch TO azimut;
+          -- Le rôle propriétaire des fonctions de membres (migration 0075),
+          -- même règle que les deux rôles de la file.
+          CREATE ROLE azimut_membership_admin NOLOGIN;
+          GRANT azimut_membership_admin TO azimut;
+          -- Le rôle propriétaire du déclencheur de validation (migration
+          -- 0076), même règle.
+          CREATE ROLE azimut_proof_review NOLOGIN;
+          GRANT azimut_proof_review TO azimut;
+          -- Le rôle d'écriture du journal d'audit (migration 0083), même règle.
+          CREATE ROLE azimut_audit NOLOGIN;
+          GRANT azimut_audit TO azimut;
+          -- Le rôle des compteurs de débit (migration 0084), même règle.
+          CREATE ROLE azimut_rate NOLOGIN;
+          GRANT azimut_rate TO azimut;
           -- Les deux rôles de PostgREST. `authenticator` n'a aucun droit
           -- propre : il se connecte, puis bascule vers `anon` ou
           -- `authenticated` selon le jeton. `NOINHERIT` est ce qui l'empêche
@@ -240,6 +265,21 @@ jobs:
       # Condition posée à l'autorisation d'axe-core : jamais dans un livrable.
       # La source est vérifiée par `pnpm test` ; ceci vérifie l'artefact, ce
       # qu'aucune lecture de source ne remplace.
+      # Lot 1 de l'audit : le livrable ne porte aucun secret. La seule clé
+      # admise est la clé publiable déclarée à la construction, et elle doit
+      # être de rôle `anon` ; ici, aucune n'est déclarée.
+      - name: Aucun secret dans les livrables
+        run: pnpm check:dist
+
+      # Lot 7 de l'audit (D-8) : le livrable porte ses en-têtes de sécurité,
+      # en fichier `_headers` et en balise meta de secours.
+      - name: Les en-têtes de sécurité sont livrés
+        run: |
+          set -euo pipefail
+          grep -q "^  Content-Security-Policy: default-src 'self'" apps/studio/dist/_headers
+          grep -q 'http-equiv="Content-Security-Policy"' apps/studio/dist/index.html
+          echo "En-têtes de sécurité présents dans le livrable du studio."
+
       - name: axe-core n'est livré nulle part
         run: |
           set -euo pipefail
@@ -286,13 +326,13 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
           cache: pnpm
@@ -349,6 +389,21 @@ jobs:
       # Condition posée à l'autorisation d'axe-core : jamais dans un livrable.
       # La source est vérifiée par `pnpm test` ; ceci vérifie l'artefact, ce
       # qu'aucune lecture de source ne remplace.
+      # Lot 1 de l'audit : le livrable ne porte aucun secret. La seule clé
+      # admise est la clé publiable déclarée à la construction, et elle doit
+      # être de rôle `anon` ; ici, aucune n'est déclarée.
+      - name: Aucun secret dans les livrables
+        run: pnpm check:dist
+
+      # Lot 7 de l'audit (D-8) : le livrable porte ses en-têtes de sécurité,
+      # en fichier `_headers` et en balise meta de secours.
+      - name: Les en-têtes de sécurité sont livrés
+        run: |
+          set -euo pipefail
+          grep -q "^  Content-Security-Policy: default-src 'self'" apps/studio/dist/_headers
+          grep -q 'http-equiv="Content-Security-Policy"' apps/studio/dist/index.html
+          echo "En-têtes de sécurité présents dans le livrable du studio."
+
       - name: axe-core n'est livré nulle part
         run: |
           set -euo pipefail
@@ -369,12 +424,12 @@ jobs:
 
       # `wrangler` n'est pas une dépendance du dépôt : rien d'autre ne
       # l'emploie, et l'ajouter ferait entrer une bibliothèque tierce pour un
-      # seul appel (A2.2-4). La contrepartie est assumée : la version n'est pas
-      # figée. La figer est un mot à changer ici, le jour où l'on veut la
-      # tenir.
+      # seul appel (A2.2-4). Sa version est figée depuis le lot 10 de l'audit :
+      # un outil de déploiement qui change sans que le dépôt le dise est une
+      # pièce de la chaîne de fabrication que rien ne vérifie.
       - name: Deploy
         working-directory: apps/studio
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes wrangler deploy
+        run: npx --yes wrangler@4.152.0 deploy

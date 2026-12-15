@@ -14,7 +14,7 @@ import type { ScheduleActor } from '../state/message-schedule-permissions.js';
 export const MFA_REQUIRED_ROLES: readonly ScheduleActor[] = ['admin', 'owner_rep'];
 
 export type MfaStep =
-  /** Rien à faire : rôle non tenu, ou facteur déjà vérifié dans cette session. */
+  /** Rien à faire : rôle non tenu sans facteur enrôlé, ou facteur déjà vérifié dans cette session. */
   | 'none'
   /** Un facteur existe : saisir son code. */
   | 'verify'
@@ -26,9 +26,12 @@ export function mfaStep(input: {
   readonly currentLevel: string | null;
   readonly verifiedFactors: number;
 }): MfaStep {
-  if (!MFA_REQUIRED_ROLES.includes(input.actor)) return 'none';
   if (input.currentLevel === 'aal2') return 'none';
-  return input.verifiedFactors > 0 ? 'verify' : 'enroll';
+  // Un facteur enrôlé se vérifie à chaque session, quel que soit le rôle : un
+  // second facteur qu'on pourrait sauter ne protégerait rien (report de la
+  // chaîne de sécurité, A6.3).
+  if (input.verifiedFactors > 0) return 'verify';
+  return MFA_REQUIRED_ROLES.includes(input.actor) ? 'enroll' : 'none';
 }
 
 /** Un code TOTP : six chiffres, espaces de saisie retirés. */

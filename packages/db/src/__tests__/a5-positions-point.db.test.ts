@@ -3,7 +3,7 @@ import postgres from 'postgres';
 import { enrolFixtureMembers } from '../fixture-membership.js';
 
 /**
- * Migration 0082, décision Q15 — la base exige qu'une position de nœud ou
+ * Migration 0088, décision Q15 — la base exige qu'une position de nœud ou
  * d'ouverture soit un objet `{x_m, y_m}` à deux nombres, et rien d'autre.
  *
  * Les contraintes sont posées NOT VALID : une ligne déjà en base, même mal

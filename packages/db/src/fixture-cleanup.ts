@@ -34,7 +34,7 @@ export type SqlReader = (text: string) => Promise<ReadonlyArray<Record<string, u
  */
 const INSERT_ONLY = [
   'audit_log', 'approval', 'graph_validation', 'message_schedule_approval',
-  // S6.2, migration 0078 : en insertion seule par décision d'Oss53pa, hors
+  // S6.2, migration 0086 : en insertion seule par décision d'Oss53pa, hors
   // de la liste d'A12.3.
   'command_journal',
 ] as const;
@@ -52,7 +52,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
  */
 export type DeleteOrgFixtureOptions = {
   /**
-   * A12.3 — le décor fait des gestes que la base journalise (0096, 0097) :
+   * A12.3 — le décor fait des gestes que la base journalise (0083) :
    * ses entrées d'`audit_log` restent, comme toute ligne en insertion seule,
    * et l'organisation qu'elles référencent avec elles. Tout le reste se
    * retire. Les autres tables en insertion seule gardent leur contrôle :

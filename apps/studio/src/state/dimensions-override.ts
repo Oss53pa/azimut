@@ -11,7 +11,7 @@
  * connaît pas (INV-5).
  *
  * Les colonnes appartiennent au module 04 (L0, `SUPPORT_COLUMN_OWNER`). La base
- * revalide : cotes positives, et une dérogation sans cote refusée (0091).
+ * revalide : cotes positives, et une dérogation sans cote refusée (0097).
  */
 import type { EntityCommand, FormOutcome, Support } from '@azimut/core-model';
 import { asFormOutcome, buildCommand, notice } from '@azimut/core-model';

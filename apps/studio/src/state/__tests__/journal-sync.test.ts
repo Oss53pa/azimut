@@ -44,18 +44,18 @@ describe('S6.2 — émetteur journalisé', () => {
   it('envoie les commandes entières, avec le site et le niveau', async () => {
     const { fetchImpl, calls } = responder(200, 7);
     const sink = createJournaledSink(CONFIG, { siteId: SITE, levelId: null }, fetchImpl);
-    const out = await sink([cmd('A'), cmd('B')]);
+    const out = await sink([cmd('Site A'), cmd('Site B')]);
 
     expect(out.ok && out.value).toEqual({ lastSeq: 7, count: 2 });
     expect(calls[0]?.url).toBe(`${CONFIG.url}/rpc/apply_journaled_commands`);
     expect(JSON.parse(String(calls[0]?.init?.body))).toEqual({
-      p_site_id: SITE, p_level_id: null, p_commands: [wire(cmd('A')), wire(cmd('B'))],
+      p_site_id: SITE, p_level_id: null, p_commands: [wire(cmd('Site A')), wire(cmd('Site B'))],
     });
   });
 
   it('rend une commande périmée comme un refus de cause 409, sans message de la base', async () => {
     const { fetchImpl } = responder(409, { message: 'commande périmée', details: 'secret' });
-    const out = await createJournaledSink(CONFIG, { siteId: SITE, levelId: null }, fetchImpl)([cmd('A')]);
+    const out = await createJournaledSink(CONFIG, { siteId: SITE, levelId: null }, fetchImpl)([cmd('Site A')]);
     expect(!out.ok && out.findings[0]?.params['cause']).toBe('409');
     expect(JSON.stringify(out)).not.toContain('secret');
   });
@@ -63,14 +63,14 @@ describe('S6.2 — émetteur journalisé', () => {
   it('refuse une réponse qui n’est pas un numéro plausible', async () => {
     for (const body of ['7', 0, 1.5, null]) {
       const { fetchImpl } = responder(200, body);
-      const out = await createJournaledSink(CONFIG, { siteId: SITE, levelId: null }, fetchImpl)([cmd('A'), cmd('B')]);
+      const out = await createJournaledSink(CONFIG, { siteId: SITE, levelId: null }, fetchImpl)([cmd('Site A'), cmd('Site B')]);
       expect(!out.ok && out.findings[0]?.params['cause']).toBe('response');
     }
   });
 
   it('refuse le transport coupé', async () => {
     const fetchImpl = (async () => { throw new Error('réseau'); }) as unknown as typeof fetch;
-    const out = await createJournaledSink(CONFIG, { siteId: SITE, levelId: null }, fetchImpl)([cmd('A')]);
+    const out = await createJournaledSink(CONFIG, { siteId: SITE, levelId: null }, fetchImpl)([cmd('Site A')]);
     expect(!out.ok && out.findings[0]?.params['cause']).toBe('transport');
   });
 });
@@ -87,13 +87,13 @@ describe('S6.6 — lecture du journal', () => {
   });
 
   it('relit chaque commande sous validation', async () => {
-    const { fetchImpl } = responder(200, [{ seq: 1, author_id: AUTHOR, command: wire(cmd('A')) }]);
+    const { fetchImpl } = responder(200, [{ seq: 1, author_id: AUTHOR, command: wire(cmd('Site A')) }]);
     const out = await readJournalSince(CONFIG, SITE, 0, fetchImpl);
-    expect(out.ok && out.entries).toEqual([{ seq: 1, authorId: AUTHOR, command: cmd('A') }]);
+    expect(out.ok && out.entries).toEqual([{ seq: 1, authorId: AUTHOR, command: cmd('Site A') }]);
   });
 
   it('s’arrête sur une commande qui ne se relit pas, et le dit', async () => {
-    const forged = { ...(wire(cmd('A')) as object), module: '02-wayfinding' };
+    const forged = { ...(wire(cmd('Site A')) as object), module: '02-wayfinding' };
     const { fetchImpl } = responder(200, [{ seq: 1, author_id: AUTHOR, command: forged }]);
     const out = await readJournalSince(CONFIG, SITE, 0, fetchImpl);
     expect(!out.ok && out.cause).toBe('command');
@@ -223,7 +223,7 @@ describe('S6.6c — l’émetteur suivi', () => {
       return { ok: true, value: { lastSeq: 6, count: 2 }, warnings: [] };
     }, cursor, inFlight);
 
-    const out = await send([cmd('a'), cmd('b')]);
+    const out = await send([cmd('Site a'), cmd('Site b')]);
     expect(out.ok).toBe(true);
     expect(seenInFlight).toBe(1);
     expect(inFlight.current).toBe(0);
@@ -238,7 +238,7 @@ describe('S6.6c — l’émetteur suivi', () => {
     const cursor: { current: JournalCursor | null } = { current: startCursor(SITE, 4) };
     const inFlight = { current: 0 };
     const send = trackOwnWrites(async () => ({ ok: false, findings: [] }), cursor, inFlight);
-    expect((await send([cmd('a')])).ok).toBe(false);
+    expect((await send([cmd('Site a')])).ok).toBe(false);
     expect(inFlight.current).toBe(0);
     expect(cursor.current?.own.size).toBe(0);
   });
@@ -247,7 +247,7 @@ describe('S6.6c — l’émetteur suivi', () => {
     const cursor: { current: JournalCursor | null } = { current: null };
     const inFlight = { current: 0 };
     const send = trackOwnWrites(async () => ({ ok: true, value: { lastSeq: 1, count: 1 }, warnings: [] }), cursor, inFlight);
-    expect((await send([cmd('a')])).ok).toBe(true);
+    expect((await send([cmd('Site a')])).ok).toBe(true);
     expect(cursor.current).toBeNull();
   });
 });

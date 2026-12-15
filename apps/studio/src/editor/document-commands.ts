@@ -38,7 +38,7 @@ export const CMD_SHAPE_PASTE = 'document.shape.paste';
 /**
  * Identifier of the default habillage layer of a level (E9.3).
  *
- * A uuid, as `decoration_layer.id` requires (migration 0086), derived from
+ * A uuid, as `decoration_layer.id` requires (migration 0092), derived from
  * the level rather than drawn: every workstation names the same default
  * layer the same way, so two of them opening a level's habillage at once
  * write one layer, not two (S6.1b). Name-based, in the RFC 9562 version 8

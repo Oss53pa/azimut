@@ -216,7 +216,7 @@ export type PartitionInput = {
 
 /**
  * E7.2 — décalage parallèle : une cloison d'épaisseur donnée, de part et
- * d'autre d'un axe droit. Elle est une empreinte de nature `partition` (0090),
+ * d'autre d'un axe droit. Elle est une empreinte de nature `partition` (0096),
  * sans code d'unité (M01.S3), et passe les contrôles de saisie comme toute
  * autre. Le recouvrement des cellules qu'elle sépare est un avertissement,
  * comme pour tout tracé (M3 de la partie M).

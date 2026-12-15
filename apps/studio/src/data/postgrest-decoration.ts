@@ -1,5 +1,5 @@
 /**
- * S6.1c — les lignes d'habillage d'un site (0086), telles que PostgREST les
+ * S6.1c — les lignes d'habillage d'un site (0092), telles que PostgREST les
  * rend, sous l'identité de la session : le cloisonnement est en base.
  *
  * Le site est un uuid, vérifié avant d'entrer dans l'adresse : rien d'autre

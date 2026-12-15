@@ -11,10 +11,13 @@
   },
   "dependencies": {
     "@azimut/core-model": "workspace:*",
-    "@azimut/engine-graph": "workspace:*"
+    "@azimut/engine-graph": "workspace:*",
+    "@azimut/engine-package": "workspace:*",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@azimut/testkit": "workspace:*"
+    "@azimut/testkit": "workspace:*",
+    "@types/node": "^26.4.1"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

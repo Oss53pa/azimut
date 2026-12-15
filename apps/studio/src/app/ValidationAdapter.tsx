@@ -35,7 +35,7 @@ export function ValidationScreenAdapter({ session, siteId }: {
 }): JSX.Element {
   const identity = useSessionIdentity();
   const [validation, setValidation] = useState<ValidationState>(NEVER_RUN);
-  // B5 (0085, QB0) — sous une session ouverte, la validation qui compte est
+  // B5 (0091, QB0) — sous une session ouverte, la validation qui compte est
   // celle du service : l'écran la demande. Sans base, le calcul reste au poste
   // (M8, partie M, critère 3), et rien n'est écrit en base.
   const service = useServiceValidation({

@@ -17,7 +17,7 @@ import { theme } from './compile-artwork-fixtures.js';
  * des lignes sur ses deux faces ; la face rendue prend la taille que la
  * typologie déclare.
  *
- * Avant 0089, la même typologie relue en base n'avait aucune face : refusée
+ * Avant 0095, la même typologie relue en base n'avait aucune face : refusée
  * par le contrôle, aucune ligne, taille de repli.
  *
  * Tout se fait dans une transaction annulée, sous le rôle de décor du banc.

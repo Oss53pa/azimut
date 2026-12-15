@@ -4,7 +4,7 @@ import { buildCommand, serializeCommand } from '@azimut/core-model';
 import { enrolFixtureMembers } from '../fixture-membership.js';
 
 /**
- * S6.4, migration 0083 — le verrou ferme (S-20 ; décisions Q1, Q2, Q5).
+ * S6.4, migration 0089 — le verrou ferme (S-20 ; décisions Q1, Q2, Q5).
  *
  * Ce qui s'éprouve : un objet verrouillé par un membre ne se modifie ni ne se
  * supprime par un autre, quel que soit le chemin — la table directement,
@@ -182,7 +182,7 @@ describe('S6.4 — le verrou ferme', () => {
   });
 });
 
-describe('0083 — toute table que le poste peut modifier porte le déclencheur du verrou', () => {
+describe('0089 — toute table que le poste peut modifier porte le déclencheur du verrou', () => {
   it('lu dans le catalogue', async () => {
     const missing = await sql<{ relname: string }[]>`
       select c.relname

@@ -5,7 +5,7 @@ import { enrolFixtureMembers } from '../fixture-membership.js';
 import { inFixtureRole } from '../fixture-role.js';
 
 /**
- * S6.7b, migration 0081 — la présence sur un niveau.
+ * S6.7b, migration 0087 — la présence sur un niveau.
  *
  * Ce qui s'éprouve : un membre s'annonce et ses collègues le voient, sous son
  * nom affiché ou, à défaut, son rôle ; la sélection et la zone sont validées

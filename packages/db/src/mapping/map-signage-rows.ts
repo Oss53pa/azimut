@@ -18,7 +18,7 @@ import type {
 import { num, isoString, asRecord, asStringArray, versionState } from './row-scalars.js';
 
 /**
- * A5.6 et T-0.10 (0089) — la typologie et ses faces, chacune avec sa taille
+ * A5.6 et T-0.10 (0095) — la typologie et ses faces, chacune avec sa taille
  * par défaut. Les dimensions de l'instance priment quand elles sont saisies.
  * Une typologie sans ligne de face rend une liste vide, que le contrôle des
  * supports signale (DATA.SUPPORT_FACE_COUNT_MISMATCH).

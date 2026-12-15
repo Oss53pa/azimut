@@ -134,7 +134,7 @@ export async function loadSiteData<TSchema extends Record<string, unknown> = Rec
       : Promise.resolve([]),
   ]);
 
-  // T-0.10 (0089) — les faces des typologies, sans quoi chaque typologie lue
+  // T-0.10 (0095) — les faces des typologies, sans quoi chaque typologie lue
   // en base serait refusée et ne produirait aucune ligne de message.
   const typologyIds = typologyRows.map((t) => t.id);
   const typologyFaceRows = typologyIds.length > 0

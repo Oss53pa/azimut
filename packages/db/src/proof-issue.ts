@@ -9,7 +9,7 @@ import { setSessionIdentity } from './write-path.js';
  * ne peut pas rester.
  *
  * Sous l'identité du demandeur, par les politiques ordinaires (A6.1). La base
- * ne laisse ce chemin qu'au service de compilation et à un brouillon (0092) ;
+ * ne laisse ce chemin qu'au service de compilation et à un brouillon (0098) ;
  * rien n'est vérifié ici qu'elle ne vérifie déjà.
  */
 export type ProofIssue = {

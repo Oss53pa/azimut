@@ -24,7 +24,7 @@ import { decorationFromRows } from '../../editor/decoration-rows.js';
 
 /**
  * S6.1b, décision Q11 — la famille de commandes d'habillage, sur base réelle,
- * par le chemin que l'atelier emprunte : PostgREST et le journal (0078).
+ * par le chemin que l'atelier emprunte : PostgREST et le journal (0086).
  *
  * Acceptation de S6.1a reprise : une commande écrite se relit à l'identique,
  * son inverse aussi. Chaque geste de l'éditeur — créer, déplacer, réordonner,

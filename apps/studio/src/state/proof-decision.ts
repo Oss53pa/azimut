@@ -4,15 +4,15 @@
  *
  * Le poste écrit une ligne `approval` sur l'épreuve en attente de la version,
  * et rien d'autre : la base exige le rôle `owner_rep` et l'identité de
- * l'écrivain (0052), recopie l'empreinte du contenu signé (0095) et fait la
- * transition de la version (0092). Insertion seule : rien ne s'annule.
+ * l'écrivain (0052), recopie l'empreinte du contenu signé (0101) et fait la
+ * transition de la version (0098). Insertion seule : rien ne s'annule.
  */
 import type { SinkConfig } from './postgrest-sink.js';
 import { call, firstRow, jobHeaders } from './service-job-http.js';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-/** La borne du motif, la même qu'en base (0095). Constante technique. */
+/** La borne du motif, la même qu'en base (0101). Constante technique. */
 export const DECISION_COMMENT_MAX = 2000;
 
 export type ProofDecision = {
@@ -33,7 +33,7 @@ export function decisionIsValid(d: ProofDecision): boolean {
 
 /**
  * L'épreuve en attente de la version : la dernière émise. Une version en
- * revue n'en a qu'une sans décision (0092), et c'est la plus récente.
+ * revue n'en a qu'une sans décision (0098), et c'est la plus récente.
  */
 async function pendingProof(config: SinkConfig, versionId: string, fetchImpl: typeof fetch): Promise<string | null> {
   const search = new URLSearchParams({

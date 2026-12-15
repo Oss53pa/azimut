@@ -8,13 +8,15 @@ import { parseCommand, serializeCommand } from '../command-wire.js';
 const T = '2026-11-21T10:00:00.000Z';
 const ORG = 'aaaaaaaa-0000-0000-0000-000000000001';
 const OTHER = 'bbbbbbbb-0000-0000-0000-000000000002';
+const SITE = 'aaaaaaaa-0000-0000-0000-0000000000b1';
+const LEVEL = 'aaaaaaaa-0000-0000-0000-0000000000e1';
 
 function cmd(over: Partial<CommandDraft>): EntityCommand {
   const out = buildCommand({
     operation: 'create',
     module: '01-socle',
     table: 'site',
-    id: 'site-1',
+    id: SITE,
     org_id: ORG,
     timestamp: T,
     ...over,
@@ -23,7 +25,7 @@ function cmd(over: Partial<CommandDraft>): EntityCommand {
   return out.value;
 }
 
-const create = cmd({ after: { id: 'site-1', name: 'Nord', floors: 2 } });
+const create = cmd({ after: { id: SITE, name: 'Nord', reference_elevation_m: 2 } });
 const rename = cmd({
   operation: 'update', before: { name: 'Nord' }, after: { name: 'Nord-Est' },
 });
@@ -50,13 +52,13 @@ function snapshot(store: RowStore): unknown {
 describe('S6.3 — application d’une commande reçue', () => {
   it('crée, modifie puis supprime une ligne', () => {
     const created = applyAll(emptyRowStore(ORG), [create]);
-    expect(rowOf(created, 'site', 'site-1')).toEqual({ id: 'site-1', name: 'Nord', floors: 2 });
+    expect(rowOf(created, 'site', SITE)).toEqual({ id: SITE, name: 'Nord', reference_elevation_m: 2 });
 
     const renamed = applyAll(created, [rename]);
-    expect(rowOf(renamed, 'site', 'site-1')).toEqual({ id: 'site-1', name: 'Nord-Est', floors: 2 });
+    expect(rowOf(renamed, 'site', SITE)).toEqual({ id: SITE, name: 'Nord-Est', reference_elevation_m: 2 });
 
     const removed = applyAll(renamed, [cmd({ operation: 'delete', before: { name: 'Nord-Est' } })]);
-    expect(rowOf(removed, 'site', 'site-1')).toBeNull();
+    expect(rowOf(removed, 'site', SITE)).toBeNull();
   });
 
   it('ne modifie jamais l’état reçu', () => {
@@ -82,9 +84,9 @@ describe('S6.3 — application d’une commande reçue', () => {
   });
 
   it('traite un identifiant __proto__ comme une clé ordinaire', () => {
-    const odd = cmd({ id: '__proto__', after: { name: 'x' } });
+    const odd = cmd({ id: '__proto__', after: { name: 'Nord' } });
     const store = applyAll(emptyRowStore(ORG), [odd]);
-    expect(rowOf(store, 'site', '__proto__')).toEqual({ name: 'x' });
+    expect(rowOf(store, 'site', '__proto__')).toEqual({ name: 'Nord' });
     expect(({} as Record<string, unknown>)['name']).toBeUndefined();
   });
 });
@@ -117,22 +119,22 @@ describe('S6.3 — conflit constaté, jamais fusionné', () => {
     if (r.kind !== 'conflict') throw new Error('appliqué');
     expect(r.reason).toBe('row_changed');
     expect(r.columns).toEqual(['name']);
-    expect(r.current).toEqual({ id: 'site-1', name: 'Nord-Est', floors: 2 });
+    expect(r.current).toEqual({ id: SITE, name: 'Nord-Est', reference_elevation_m: 2 });
     expect(r.command).toBe(otherRename);
     expect(snapshot(r.store)).toEqual(snapshot(afterFirst));
   });
 
   it('applique deux modifications de colonnes disjointes', () => {
     const start = applyAll(emptyRowStore(ORG), [create]);
-    const floors = cmd({ operation: 'update', before: { floors: 2 }, after: { floors: 3 } });
-    const end = applyAll(start, [rename, floors]);
-    expect(rowOf(end, 'site', 'site-1')).toEqual({ id: 'site-1', name: 'Nord-Est', floors: 3 });
+    const reference_elevation_m = cmd({ operation: 'update', before: { reference_elevation_m: 2 }, after: { reference_elevation_m: 3 } });
+    const end = applyAll(start, [rename, reference_elevation_m]);
+    expect(rowOf(end, 'site', SITE)).toEqual({ id: SITE, name: 'Nord-Est', reference_elevation_m: 3 });
   });
 
   it('constate une colonne attendue et absente de la ligne', () => {
     const start = applyAll(emptyRowStore(ORG), [create]);
-    const r = apply(start, cmd({ operation: 'update', before: { area: null }, after: { area: 4 } }));
-    expect(r.kind === 'conflict' && r.columns).toEqual(['area']);
+    const r = apply(start, cmd({ operation: 'update', before: { origin_x_m: null }, after: { origin_x_m: 4 } }));
+    expect(r.kind === 'conflict' && r.columns).toEqual(['origin_x_m']);
   });
 
   it('constate la suppression d’une ligne modifiée ailleurs', () => {
@@ -152,9 +154,9 @@ describe('S6.3 — cloisonnement et déterminisme', () => {
   it('deux postes qui reçoivent la même suite obtiennent le même état (A9)', () => {
     const suite = [
       create,
-      cmd({ table: 'level', id: 'lvl-1', after: { id: 'lvl-1', ordinal: 0 } }),
+      cmd({ table: 'level', id: LEVEL, after: { id: LEVEL, ordinal: 0 } }),
       rename,
-      cmd({ operation: 'update', table: 'level', id: 'lvl-1', before: { ordinal: 0 }, after: { ordinal: 1 } }),
+      cmd({ operation: 'update', table: 'level', id: LEVEL, before: { ordinal: 0 }, after: { ordinal: 1 } }),
     ];
     const a = applyAll(emptyRowStore(ORG), suite);
     const b = applyAll(emptyRowStore(ORG), suite);

@@ -14,6 +14,11 @@ describe('AUTH.6 — l’étape du second facteur', () => {
     expect(mfaStep({ actor: 'admin', currentLevel: null, verifiedFactors: 0 })).toBe('enroll');
   });
 
+  it('fait vérifier un facteur enrôlé, quel que soit le rôle', () => {
+    expect(mfaStep({ actor: 'designer', currentLevel: 'aal1', verifiedFactors: 1 })).toBe('verify');
+    expect(mfaStep({ actor: 'designer', currentLevel: 'aal2', verifiedFactors: 1 })).toBe('none');
+  });
+
   it('ne demande plus rien une fois le facteur vérifié dans la session', () => {
     expect(mfaStep({ actor: 'admin', currentLevel: 'aal2', verifiedFactors: 1 })).toBe('none');
   });

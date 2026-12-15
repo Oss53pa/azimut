@@ -3,7 +3,7 @@ import postgres from 'postgres';
 import { VOLUME_MATERIALS } from '../reference/index.js';
 
 /**
- * T-1.3 — la liste fermée des matières a deux lecteurs : la base (0088), et le
+ * T-1.3 — la liste fermée des matières a deux lecteurs : la base (0094), et le
  * studio sur un poste sans base, qui lit `volume-material.json`. INV-1 ne
  * tolère pas deux listes qui divergent : une matière ajoutée à l'une sans
  * l'autre ferait proposer à l'écran ce que la base refuse, ou l'inverse.

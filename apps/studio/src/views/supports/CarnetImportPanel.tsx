@@ -10,6 +10,8 @@ import { carnetCommands, resolveCarnet } from '../../state/carnet-import.js';
 import type { CarnetLine } from '../../state/carnet-import.js';
 import { readCarnetText } from '../../state/carnet-file.js';
 import { FindingList } from '../message-schedule/FindingList.js';
+import { useSecuritySettings } from '../../data/use-security-settings.js';
+import { csvLimitsOf } from '../../data/security-settings.js';
 
 type Decimal = 'point' | 'comma';
 
@@ -32,12 +34,15 @@ export function CarnetImportPanel(): JSX.Element {
   const [decimal, setDecimal] = useState<Decimal>('point');
   const [text, setText] = useState<string | null>(null);
   const [fileFindings, setFileFindings] = useState<readonly Finding[]>([]);
+  // Les bornes de l'import sont des seuils de configuration (lot 4) : tant
+  // qu'ils ne sont pas lus, rien n'est lu du fichier.
+  const settings = useSecuritySettings();
 
   const outcome = useMemo(() => {
-    if (text === null) return null;
-    const report = importSupports(site, text, { decimalSeparator: decimal });
+    if (text === null || settings === null) return null;
+    const report = importSupports(site, text, { decimalSeparator: decimal, limits: csvLimitsOf(settings) });
     return report.ok ? { lines: resolveCarnet(report.value, site), findings: [] } : { lines: [], findings: report.findings };
-  }, [site, text, decimal]);
+  }, [site, text, decimal, settings]);
   const lines = outcome?.lines ?? [];
   const count = (status: CarnetLine['status']) => lines.filter(l => l.status === status).length;
   const ready = count('ready');

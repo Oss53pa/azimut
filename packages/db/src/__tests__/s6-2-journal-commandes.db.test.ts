@@ -5,7 +5,7 @@ import type { CommandDraft } from '@azimut/core-model';
 import { enrolFixtureMembers } from '../fixture-membership.js';
 
 /**
- * S6.2 — le journal des commandes validées, sur une base réelle (0078).
+ * S6.2 — le journal des commandes validées, sur une base réelle (0086).
  *
  * Ce qui s'éprouve : une commande appliquée est journalisée avec le numéro
  * suivant du site ; une commande périmée est refusée en `PT409` et ne laisse
@@ -154,7 +154,7 @@ describe('S6.2 — une commande périmée est refusée sans trace', () => {
   it('refuse tout l’appel si une seule commande est périmée', async () => {
     await inRolledBack(async tx => {
       const ok = wire({});
-      const stale = wire({ before: { name: 'Autre' }, after: { name: 'X' } });
+      const stale = wire({ before: { name: 'Autre' }, after: { name: 'Site X' } });
       expect(await refusal(tx, () => apply(tx, [ok, stale]))).toMatch(/^PT409/);
       const [site] = await tx<{ name: string }[]>`select name from azimut.site where id = ${SITE}`;
       expect(site?.name).toBe('Site');
@@ -205,7 +205,7 @@ describe('S6.2 — le journal est gardé', () => {
       expect(await refusal(tx, () => apply(tx, [wire({ org_id: OTHER_ORG })])))
         .toMatch(/^42501 commande d'une autre organisation/);
       const journalItself = { ...(wire({}) as object), table: 'command_journal' };
-      expect(await refusal(tx, () => apply(tx, [journalItself]))).toMatch(/table inconnue/);
+      expect(await refusal(tx, () => apply(tx, [journalItself]))).toMatch(/^42501 EDIT.TABLE_NOT_OWNED/);
     });
   });
 

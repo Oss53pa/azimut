@@ -3,7 +3,7 @@ import postgres from 'postgres';
 import { FIXTURE_ROLE } from '../fixture-role.js';
 
 /**
- * Migration 0084, lot Q16 — la base valide la forme des colonnes `jsonb`
+ * Migration 0090, lot Q16 — la base valide la forme des colonnes `jsonb`
  * (décisions Q17 à Q21, `docs/decoupage-validation-jsonb.md`).
  *
  * Les fonctions de forme sont pures : elles s'éprouvent par une simple
@@ -123,7 +123,7 @@ describe('Q19 — contenant et taille', () => {
   });
 });
 
-describe('0084 — les contraintes sont posées sur leurs tables', () => {
+describe('0090 — les contraintes sont posées sur leurs tables', () => {
   it('une empreinte auto-intersectante est refusée par la table', async () => {
     const done = new Error('annulation voulue');
     let code = 'accepté';

@@ -4,7 +4,7 @@
  * changé ailleurs, c'est un conflit présenté par S6.3. »
  *
  * La base juge : elle compare chaque colonne de `before` dans le type de la
- * colonne (0078) et refuse en 409. Ce module ne décide rien ; il dit, après
+ * colonne (0086) et refuse en 409. Ce module ne décide rien ; il dit, après
  * le refus et sur le site relu, quel objet a changé et en quoi, en rejouant
  * les commandes refusées par le moteur S6.3 (`applyRemoteCommand`).
  *

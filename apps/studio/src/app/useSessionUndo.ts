@@ -4,7 +4,7 @@
  * Décision Q3 d'Oss53pa : la pile est conservée quand d'autres postes
  * écrivent ; l'annulation émet la commande inverse par le même émetteur
  * journalisé que tout geste, et les autres postes la reçoivent comme les
- * autres. Si l'objet a changé ailleurs, la base refuse en 409 (0078), le site
+ * autres. Si l'objet a changé ailleurs, la base refuse en 409 (0086), le site
  * est relu, et le conflit est présenté avec ses deux versions
  * (`locateConflict`, moteur S6.3).
  *

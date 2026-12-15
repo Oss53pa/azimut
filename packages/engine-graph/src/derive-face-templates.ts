@@ -4,7 +4,7 @@ import { compileTemplate } from './compile-template.js';
 
 /**
  * T-2.2 — les gabarits de face du site, dérivés des gabarits D8.2 stockés
- * (table `face_template`, 0093) et des typologies.
+ * (table `face_template`, 0099) et des typologies.
  *
  * Une typologie nomme son gabarit (`support_typology.template_key`) ; chaque
  * face de la typologie reçoit ce gabarit compilé à ses dimensions par

@@ -46,12 +46,12 @@ réinitialisation et le départ. [Probable] Avec O3, l'ensemble est XL et doit
 
 | Lot | Objet | Taille | Dépend de | État |
 | --- | --- | --- | --- | --- |
-| AUTH.0 | Aligner la contrainte des rôles sur A5.1 (`marketing`) | S | — | Fait, migration 0079 |
-| AUTH.1 | Journal des changements de rôle en base | M | — | Bloqué, QA5 |
+| AUTH.0 | Aligner la contrainte des rôles sur A5.1 (`marketing`) | S | — | Fait ; depuis la fusion, migration 0075 |
+| AUTH.1 | Journal des changements de rôle en base | M | — | Fait par la chaîne de sécurité, migration 0083 |
 | AUTH.2 | Service d'authentification en CI, sur installation autonome | M | — | Fait |
 | AUTH.3 | Connexion et déconnexion au poste ; jeton porté par toutes les requêtes | M | AUTH.2 | Fait |
 | AUTH.4 | Identité, organisation et rôle lus de la session, à la place de `session-identity.ts` | M | AUTH.3 | Fait |
-| AUTH.5 | Double authentification exigée **en base** pour `admin` et `owner_rep` | M | AUTH.2 | Fait, migration 0080 |
+| AUTH.5 | Double authentification exigée **en base** pour `admin` et `owner_rep` | M | AUTH.2 | Fait ; depuis la fusion, migration 0080 de la chaîne de sécurité |
 | AUTH.6 | Enrôlement et vérification de la double authentification au poste | M | AUTH.3, AUTH.5 | Fait |
 | AUTH.7 | Invitation, activation, réinitialisation, désactivation (O3) | L | AUTH.4 | Après AUTH.4, QA3 tranchée |
 
@@ -243,3 +243,15 @@ journaliserait.
 Elle ne donne aucune durée (G1.1). Elle ne tranche aucune question de la
 section 4. AUTH.0 était le seul lot qui ne demandait aucune décision ; il est
 fait.
+
+## Fusion avec la chaîne de sécurité (décembre 2026)
+
+La chaîne de sécurité 0075 à 0085, déjà en production, est devenue la base de
+cette branche. Les migrations `0079_a6_2_marketing_role`,
+`0080_a6_3_mfa_required`, `0096_a12_3_role_change_audit` et
+`0097_a12_3_audit_events` décrites plus haut ont été retirées : le rôle
+`marketing` entre par 0075, la double authentification est exigée par 0080
+(`membership_is_effective`, dans `user_org_ids()`), et le journal des
+événements d'A12.3, changements de rôle compris, est tenu par 0083. Les
+sections ci-dessus restent comme historique des décisions ; les numéros
+qu'elles citent sont ceux d'avant la fusion. Voir `packages/db/migrations/ORDRE.md`.

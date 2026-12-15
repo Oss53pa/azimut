@@ -1,10 +1,10 @@
 /**
- * S6.7b — la présence sur un niveau, côté poste (migration 0081).
+ * S6.7b — la présence sur un niveau, côté poste (migration 0087).
  *
  * G4.2 : « Les utilisateurs ayant le niveau ouvert sont affichés en permanence
  * dans la barre d'état, avec leur nom et l'heure de leur dernière
  * modification. » Le poste s'annonce sur le niveau qu'il a ouvert, renouvelle
- * son annonce plus souvent que la base ne l'oublie (30 secondes, 0081), la
+ * son annonce plus souvent que la base ne l'oublie (30 secondes, 0087), la
  * retire en partant, et lit qui d'autre est là.
  *
  * Chaque ligne reçue est relue avant de servir, comme les entrées du journal :
@@ -13,7 +13,7 @@
 import type { SinkConfig } from './postgrest-sink.js';
 import { bearerToken } from '../auth/access-token.js';
 
-/** Renouvellement de l'annonce. Constante technique, sous les 30 s de 0081. */
+/** Renouvellement de l'annonce. Constante technique, sous les 30 s de 0087. */
 export const PRESENCE_HEARTBEAT_MS = 10_000;
 
 /** Lecture des présents. Constante technique, sans origine normative. */
@@ -21,7 +21,7 @@ export const PRESENCE_POLL_MS = 3_000;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-/** Les rôles d'un rattachement (A5.1, 0079) : le libellé s'en tire au catalogue. */
+/** Les rôles d'un rattachement (A5.1, 0075) : le libellé s'en tire au catalogue. */
 export const PRESENCE_ROLES = [
   'admin', 'designer', 'owner_rep', 'vendor', 'operator', 'auditor', 'marketing',
 ] as const;
