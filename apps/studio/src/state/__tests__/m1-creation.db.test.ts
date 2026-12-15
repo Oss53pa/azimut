@@ -71,8 +71,10 @@ const CONTEXT: CreationContext = {
 
 async function cleanup(): Promise<void> {
   const fresh = createConnection(dsn);
+  // A12.3 — la création rattache un paquet : la base le journalise, et le
+  // journal reste, avec l'organisation qu'il référence.
   await deleteOrgFixture(
-    text => fresh.unsafe(text), text => fresh.unsafe(text), [ORG]);
+    text => fresh.unsafe(text), text => fresh.unsafe(text), [ORG], { keepAuditLog: true });
   await fresh.end();
 }
 
@@ -97,7 +99,7 @@ beforeAll(async () => {
   // d'identité à poser.
   await withFixtureRole(client, async tx => {
     await tx`insert into azimut.organization(id,name,slug)
-      values (${ORG},'Création','creation-m1')`;
+      values (${ORG},'Création','creation-m1') on conflict do nothing`;
     await tx`insert into azimut.membership(org_id,user_id,role)
       values (${ORG},${ALICE},'admin')`;
   });

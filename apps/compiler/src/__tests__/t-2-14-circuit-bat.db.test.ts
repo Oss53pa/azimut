@@ -195,6 +195,26 @@ describe('T-2.14 — la décision écrite fait la transition (D9.1)', () => {
     })).toBe('accepté');
   });
 
+  it('A12.3 : chaque décision est journalisée au nom de qui la prend (0097)', async () => {
+    expect(await scene(client, async s => {
+      const version = await draft(s);
+      const rejected = await issue(s, version);
+      await decide(s, rejected, 'rejected', 'Flèche inversée');
+      const approved = await issue(s, version);
+      await decide(s, approved, 'approved');
+      const entries = await s.run(`select actor_id, entity, after from azimut.audit_log
+        where org_id = $1 and action = 'approval.decided'`, [ORG]);
+      const seen = entries.map(e => {
+        const after = e['after'] as Record<string, unknown>;
+        return [e['actor_id'], e['entity'], after['proof_id'], after['decision'], after['signature_hash']].join('|');
+      }).sort();
+      expect(seen).toEqual([
+        [OWNER_REP, 'approval', approved, 'approved', SIGNED].join('|'),
+        [OWNER_REP, 'approval', rejected, 'rejected', SIGNED].join('|'),
+      ].sort());
+    })).toBe('accepté');
+  });
+
   it('le rejet sans motif est refusé', async () => {
     expect(await scene(client, async s => {
       await decide(s, await issue(s, await draft(s)), 'rejected', '  ');

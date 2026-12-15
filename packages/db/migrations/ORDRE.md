@@ -140,6 +140,7 @@ non plus — elle n'en retire que les clés étrangères.
 0094_t2_14_version_numbering
 0095_t2_14_approval_signature
 0096_a12_3_role_change_audit
+0097_a12_3_audit_events
 ```
 
 ## Règle pour la suite

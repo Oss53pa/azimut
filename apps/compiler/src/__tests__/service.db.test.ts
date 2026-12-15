@@ -60,9 +60,9 @@ beforeAll(async () => {
   }
   client = createConnection(URL);
   db = createDb(URL);
-  await deleteOrgFixture(text => client.unsafe(text), text => client.unsafe(text), [ORG]);
+  await deleteOrgFixture(text => client.unsafe(text), text => client.unsafe(text), [ORG], { keepAuditLog: true });
 
-  await asUser('insert into azimut.organization(id,name,slug) values ($1, $2, $2)', [ORG, 't011-service']);
+  await asUser('insert into azimut.organization(id,name,slug) values ($1, $2, $2) on conflict do nothing', [ORG, 't011-service']);
   await enrolFixtureMembers(text => client.unsafe(text), [{ orgId: ORG, userId: USER, role: 'admin' }]);
   const creations = [
     { table: 'site', id: SITE, after: {
@@ -100,7 +100,7 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await service?.close();
-  await deleteOrgFixture(text => client.unsafe(text), text => client.unsafe(text), [ORG]);
+  await deleteOrgFixture(text => client.unsafe(text), text => client.unsafe(text), [ORG], { keepAuditLog: true });
   await client.end();
   await db.$client.end();
   await rm(dir, { recursive: true, force: true });

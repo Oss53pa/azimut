@@ -57,9 +57,9 @@ beforeAll(async () => {
   }
   client = createConnection(URL);
   db = createDb(URL);
-  await deleteOrgFixture(text => client.unsafe(text), text => client.unsafe(text), [ORG, ORG_B]);
+  await deleteOrgFixture(text => client.unsafe(text), text => client.unsafe(text), [ORG, ORG_B], { keepAuditLog: true });
   for (const [user, org, slug] of [[ALICE, ORG, 'j3-a'], [BOB, ORG_B, 'j3-b']] as const) {
-    await asUser(user, 'insert into azimut.organization(id,name,slug) values ($1, $2, $2)', [org, slug]);
+    await asUser(user, 'insert into azimut.organization(id,name,slug) values ($1, $2, $2) on conflict do nothing', [org, slug]);
     await enrolFixtureMembers(text => client.unsafe(text), [{ orgId: org, userId: user, role: 'admin' }]);
   }
   await apply(ALICE, [
@@ -70,7 +70,7 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
-  await deleteOrgFixture(text => client.unsafe(text), text => client.unsafe(text), [ORG, ORG_B]);
+  await deleteOrgFixture(text => client.unsafe(text), text => client.unsafe(text), [ORG, ORG_B], { keepAuditLog: true });
   await client.end();
   await db.$client.end();
 });

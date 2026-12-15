@@ -40,6 +40,7 @@ const INSERT_ONLY = [
 ] as const;
 
 const ROOT = 'organization';
+const AUDIT_LOG = 'audit_log';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -49,10 +50,22 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
  * Rend la suite des tables visitées, dans l'ordre suivi : un essai peut ainsi
  * vérifier l'ordre lui-même plutôt que le supposer.
  */
+export type DeleteOrgFixtureOptions = {
+  /**
+   * A12.3 — le décor fait des gestes que la base journalise (0096, 0097) :
+   * ses entrées d'`audit_log` restent, comme toute ligne en insertion seule,
+   * et l'organisation qu'elles référencent avec elles. Tout le reste se
+   * retire. Les autres tables en insertion seule gardent leur contrôle :
+   * leurs lignes retiendraient des lignes mères, et rien ne se retirerait.
+   */
+  readonly keepAuditLog?: boolean;
+};
+
 export async function deleteOrgFixture(
   read: SqlReader,
   run: SqlRunner,
   orgIds: readonly string[],
+  options: DeleteOrgFixtureOptions = {},
 ): Promise<readonly string[]> {
   const ids = orgIds.map(id => {
     if (!UUID.test(id)) throw new Error(`identifiant d'organisation invalide : ${id}`);
@@ -71,10 +84,16 @@ export async function deleteOrgFixture(
   // schéma change de posture, et d'un bloc — un contrôle qui échoue n'a rien
   // retiré.
   const visited = [...toClear, ROOT];
+  const keepAuditLog = options.keepAuditLog === true;
+  const guarded = keepAuditLog ? order.filter(table => table !== AUDIT_LOG) : order;
+  const rootDelete = keepAuditLog
+    ? `delete from azimut.${ROOT} where id in (${ids})
+       and not exists (select 1 from azimut.${AUDIT_LOG} a where a.org_id = ${ROOT}.id)`
+    : `delete from azimut.${ROOT} where id in (${ids})`;
   await run(asFixture([
-    insertOnlyGuard(order, ids),
+    insertOnlyGuard(guarded, ids),
     ...toClear.map(table => `delete from azimut.${identifier(table)} where org_id in (${ids})`),
-    `delete from azimut.${ROOT} where id in (${ids})`,
+    rootDelete,
   ].join(';\n')));
   return visited;
 }
