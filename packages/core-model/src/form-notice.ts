@@ -39,6 +39,7 @@ export const FORM_NOTICE_KEYS = [
   // T-1.3 — volume d'une empreinte.
   'shell.form.volume.base.required',
   'shell.form.volume.material.required',
+  'shell.form.volume.render_order.integer',
   // T-1.2c — division et fusion de cellules.
   'shell.form.cell.same',
   'shell.form.cell.unknown',

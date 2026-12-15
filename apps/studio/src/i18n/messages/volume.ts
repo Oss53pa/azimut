@@ -24,6 +24,9 @@ export const VOLUME_FR = {
   'conception.volume.col.base': 'Base (m)',
   'conception.volume.col.height': 'Hauteur (m)',
   'conception.volume.col.material': 'Matière',
+  'conception.volume.col.render_order': 'Ordre de tracé',
+  'conception.volume.render_order': 'Ordre de tracé',
+  'conception.volume.render_order.hint': 'Vide : le tri par profondeur décide. Renseigné, il prime : les volumes ordonnés se tracent après les autres, du plus petit au plus grand.',
   'conception.volume.unnamed': '{kind} sans code, nº {rank}',
 } as const;
 
@@ -46,5 +49,8 @@ export const VOLUME_EN: Readonly<Record<keyof typeof VOLUME_FR, string>> = {
   'conception.volume.col.base': 'Base (m)',
   'conception.volume.col.height': 'Height (m)',
   'conception.volume.col.material': 'Material',
+  'conception.volume.col.render_order': 'Drawing order',
+  'conception.volume.render_order': 'Drawing order',
+  'conception.volume.render_order.hint': 'Empty: the depth sort decides. When set, it prevails: ordered volumes are drawn after the others, smallest first.',
   'conception.volume.unnamed': '{kind} without code, no. {rank}',
 };

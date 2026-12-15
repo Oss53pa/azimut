@@ -119,9 +119,21 @@ describe.runIf(runnable)('T-1.3 — le volume écrit et relu par le journal', ()
     expect(again.volumes.map(v => [v.id, v.height_m, v.material_key])).toEqual([[row.id, 3.5, 'glass']]);
   });
 
+  it('K2.1 : l’ordre de tracé saisi est enregistré et relu', async () => {
+    const created = volumeCommand(
+      { footprintId: FOOTPRINT, base_elevation_m: 0, height_m: 3, material_key: 'glass', render_order: 4 },
+      null, { orgId: ORG, timestamp: T, newId: randomUUID() },
+    );
+    if (!created.ok) throw new Error('commande refusée avant la base');
+    const sent = await send([created.value]);
+    if (!sent.ok) throw new Error(sent.findings.map(f => f.code).join(','));
+    const volumes = (await siteOf()).volumes.filter(v => v.footprint_id === FOOTPRINT);
+    expect(volumes.map(v => v.render_order)).toContain(4);
+  });
+
   it('la base refuse une matière hors de la liste, même portée par une commande bien formée', async () => {
     const forged = volumeCommand(
-      { footprintId: FOOTPRINT, base_elevation_m: 0, height_m: 3, material_key: 'marbre' },
+      { footprintId: FOOTPRINT, base_elevation_m: 0, height_m: 3, material_key: 'marbre', render_order: null },
       null, { orgId: ORG, timestamp: T, newId: randomUUID() },
     );
     if (!forged.ok) throw new Error('commande refusée avant la base');

@@ -4,7 +4,7 @@ import type { UiMessageKey } from '../i18n/messages.js';
 import { VOLUME_MATERIALS } from '@azimut/db/reference';
 import { useI18n } from '../i18n/useI18n.js';
 import { useSessionIdentity } from '../auth/identity.js';
-import { Button, DataTable, NumericField, Panel, SelectField, StateBanner, type Column } from '../components/ui/index.js';
+import { Button, DataTable, DIMENSIONLESS, NumericField, Panel, SelectField, StateBanner, type Column } from '../components/ui/index.js';
 import { SPACE } from '../components/ui/tokens.js';
 import { FindingList } from '../views/message-schedule/FindingList.js';
 import { NoticeList } from '../views/message-schedule/NoticeList.js';
@@ -28,6 +28,8 @@ type Draft = {
   readonly base: number | null;
   readonly height: number | null;
   readonly material: string;
+  /** K2.1 — vide : le tri par profondeur décide. */
+  readonly order: number | null;
 };
 
 const KEYS = VOLUME_MATERIALS.map(m => m.key);
@@ -49,7 +51,7 @@ export function VolumePanel({ session, levelId }: {
   const { t, lang } = useI18n();
   const identity = useSessionIdentity();
   const [footprintId, setFootprintId] = useState('');
-  const [draft, setDraft] = useState<Draft>({ base: null, height: null, material: '' });
+  const [draft, setDraft] = useState<Draft>({ base: null, height: null, material: '', order: null });
   const [findings, setFindings] = useState<readonly Finding[]>([]);
   const [notices, setNotices] = useState<readonly FormNotice[]>([]);
   const [saved, setSaved] = useState(false);
@@ -93,17 +95,21 @@ export function VolumePanel({ session, levelId }: {
         base: numeric(existing.values, 'base_elevation_m'),
         height: numeric(existing.values, 'height_m'),
         material: text(existing.values, 'material_key') ?? '',
+        order: numeric(existing.values, 'render_order'),
       });
       return;
     }
-    setDraft({ base: defaults?.base_elevation_m ?? null, height: defaults?.height_m ?? null, material: '' });
+    setDraft({ base: defaults?.base_elevation_m ?? null, height: defaults?.height_m ?? null, material: '', order: null });
   }
 
   function save(): void {
     void (async () => {
       setSaved(false);
       const accepted = acceptVolume(
-        { footprintId, base_elevation_m: draft.base, height_m: draft.height, material_key: draft.material }, KEYS,
+        {
+          footprintId, base_elevation_m: draft.base, height_m: draft.height,
+          material_key: draft.material, render_order: draft.order,
+        }, KEYS,
       );
       setNotices(accepted.notices);
       if (!accepted.ok) { setFindings(accepted.findings); return; }
@@ -124,6 +130,7 @@ export function VolumePanel({ session, levelId }: {
     { id: 'base', header: t('conception.volume.col.base'), numeric: true, cell: row => String(numeric(row.values, 'base_elevation_m') ?? '') },
     { id: 'height', header: t('conception.volume.col.height'), numeric: true, cell: row => String(numeric(row.values, 'height_m') ?? '') },
     { id: 'material', header: t('conception.volume.col.material'), cell: row => materialLabel(text(row.values, 'material_key') ?? '') },
+    { id: 'order', header: t('conception.volume.col.render_order'), numeric: true, cell: row => String(numeric(row.values, 'render_order') ?? '—') },
   ];
 
   if (footprints.length === 0) {
@@ -165,6 +172,12 @@ export function VolumePanel({ session, levelId }: {
             disabled={footprintId === ''}
             options={VOLUME_MATERIALS.map(m => ({ value: m.key, label: lang === 'en' ? m.name_en : m.name_fr }))}
             onChange={value => { setDraft(d => ({ ...d, material: value })); }}
+          />
+          <NumericField
+            label={t('conception.volume.render_order')} unit={DIMENSIONLESS} step={1} value={draft.order}
+            disabled={footprintId === ''}
+            hint={t('conception.volume.render_order.hint')}
+            onChange={value => { setDraft(d => ({ ...d, order: value })); }}
           />
           <Button rank="primary" onClick={save} disabled={footprintId === ''}>{t('conception.volume.save')}</Button>
         </div>

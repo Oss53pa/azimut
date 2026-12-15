@@ -77,15 +77,48 @@ describe('T-1.3 — acceptation d’un volume', () => {
   });
 });
 
+describe('K2.1 — l’ordre de tracé manuel', () => {
+  const draft = { footprintId: 'fp-1', base_elevation_m: 0, height_m: 3, material_key: 'concrete' };
+
+  it('vide par défaut : le tri calculé décide', () => {
+    const out = acceptVolume(draft, KEYS);
+    expect(out.ok && out.value.render_order).toBeNull();
+  });
+
+  it('un entier est retenu, négatif compris', () => {
+    for (const order of [0, 3, -2]) {
+      const out = acceptVolume({ ...draft, render_order: order }, KEYS);
+      expect(out.ok && out.value.render_order).toBe(order);
+    }
+  });
+
+  it('refuse un nombre non entier ou hors de la colonne integer', () => {
+    for (const order of [1.5, Number.NaN, Number.POSITIVE_INFINITY, 2147483648, -2147483649]) {
+      const out = acceptVolume({ ...draft, render_order: order }, KEYS);
+      expect(out.ok).toBe(false);
+      expect(out.notices.map(n => n.key)).toEqual(['shell.form.volume.render_order.integer']);
+    }
+  });
+
+  it('la commande porte l’ordre, et l’ancien dans son état antérieur', () => {
+    const out = volumeCommand(
+      { footprintId: 'fp-1', base_elevation_m: 0, height_m: 3, material_key: 'glass', render_order: 2 },
+      { id: 'vol-0', values: { base_elevation_m: 0, height_m: 3, material_key: 'glass', render_order: 5 } },
+      { orgId: 'org', timestamp: '2026-11-28T10:00:00.000Z', newId: 'vol-1' },
+    );
+    expect(out.ok && [out.value.before?.['render_order'], out.value.after?.['render_order']]).toEqual([5, 2]);
+  });
+});
+
 describe('T-1.3 — la commande du volume', () => {
-  const accepted = { footprintId: 'fp-1', base_elevation_m: 0, height_m: 3, material_key: 'glass' };
+  const accepted = { footprintId: 'fp-1', base_elevation_m: 0, height_m: 3, material_key: 'glass', render_order: null };
   const write = { orgId: 'org', timestamp: '2026-11-28T10:00:00.000Z', newId: 'vol-1' };
 
   it('crée le volume quand l’empreinte n’en porte pas', () => {
     const out = volumeCommand(accepted, null, write);
     expect(out.ok && { op: out.value.operation, module: out.value.module, after: out.value.after }).toEqual({
       op: 'create', module: '01-socle',
-      after: { id: 'vol-1', org_id: 'org', footprint_id: 'fp-1', base_elevation_m: 0, height_m: 3, material_key: 'glass' },
+      after: { id: 'vol-1', org_id: 'org', footprint_id: 'fp-1', base_elevation_m: 0, height_m: 3, material_key: 'glass', render_order: null },
     });
   });
 
@@ -94,7 +127,7 @@ describe('T-1.3 — la commande du volume', () => {
       id: 'vol-0', values: { base_elevation_m: 0, height_m: 4, material_key: 'concrete', footprint_id: 'fp-1' },
     }, write);
     expect(out.ok && { op: out.value.operation, id: out.value.id, before: out.value.before }).toEqual({
-      op: 'update', id: 'vol-0', before: { base_elevation_m: 0, height_m: 4, material_key: 'concrete' },
+      op: 'update', id: 'vol-0', before: { base_elevation_m: 0, height_m: 4, material_key: 'concrete', render_order: null },
     });
   });
 });

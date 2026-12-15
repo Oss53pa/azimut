@@ -10,6 +10,10 @@
  *  · la matière vient d'une liste fermée en donnée, et se choisit toujours :
  *    aucune n'est présélectionnée, « non précisée » en fait partie.
  *
+ * K2.1 — l'ordre de tracé manuel (`render_order`) est saisissable, nul par
+ * défaut ; renseigné, il prime sur le tri par profondeur de la vue
+ * isométrique. C'est un entier de la colonne `integer` de la base.
+ *
  * Rien ici ne lit l'écran ni la base : l'écran appelle, la base revalide.
  */
 import type { ColumnValue, EntityCommand, Finding, Level, Outcome } from '@azimut/core-model';
@@ -44,6 +48,8 @@ export type VolumeDraft = {
   readonly height_m: number | null;
   /** Vide tant qu'aucune matière n'est choisie. */
   readonly material_key: string;
+  /** K2.1 — nul (ou absent) : le tri calculé décide. */
+  readonly render_order?: number | null;
 };
 
 export type AcceptedVolume = {
@@ -51,7 +57,16 @@ export type AcceptedVolume = {
   readonly base_elevation_m: number;
   readonly height_m: number;
   readonly material_key: string;
+  readonly render_order: number | null;
 };
+
+/** Les bornes du type `integer` de la colonne : une valeur au-delà, la base la refuse. */
+const INT4_MIN = -2147483648;
+const INT4_MAX = 2147483647;
+
+function isColumnInteger(value: number): boolean {
+  return Number.isInteger(value) && value >= INT4_MIN && value <= INT4_MAX;
+}
 
 /**
  * Accepte ou refuse un volume. Les refus sont réunis : l'opérateur corrige
@@ -70,6 +85,10 @@ export function acceptVolume(draft: VolumeDraft, materials: readonly string[]): 
     notices.push(notice('shell.form.volume.base.required'));
   }
   if (!materials.includes(draft.material_key)) notices.push(notice('shell.form.volume.material.required'));
+  const renderOrder = draft.render_order ?? null;
+  if (renderOrder !== null && !isColumnInteger(renderOrder)) {
+    notices.push(notice('shell.form.volume.render_order.integer'));
+  }
   if (findings.length > 0 || notices.length > 0 || draft.height_m === null || draft.base_elevation_m === null) {
     return { ok: false, findings, notices };
   }
@@ -80,6 +99,7 @@ export function acceptVolume(draft: VolumeDraft, materials: readonly string[]): 
       base_elevation_m: quantizePosition(draft.base_elevation_m),
       height_m: quantizePosition(draft.height_m),
       material_key: draft.material_key,
+      render_order: renderOrder,
     },
     warnings: [],
     notices: [],
@@ -108,7 +128,7 @@ function column(values: Readonly<Record<string, unknown>>, key: string): ColumnV
 
 /**
  * La commande d'un volume : une création si l'empreinte n'en porte pas, une
- * modification de ses trois colonnes sinon. Un seul geste, une seule
+ * modification de ses quatre colonnes sinon. Un seul geste, une seule
  * annulation.
  */
 export function volumeCommand(
@@ -120,6 +140,7 @@ export function volumeCommand(
     base_elevation_m: volume.base_elevation_m,
     height_m: volume.height_m,
     material_key: volume.material_key,
+    render_order: volume.render_order,
   };
   if (existing === null) {
     return buildCommand({
@@ -132,6 +153,7 @@ export function volumeCommand(
     base_elevation_m: column(existing.values, 'base_elevation_m'),
     height_m: column(existing.values, 'height_m'),
     material_key: column(existing.values, 'material_key'),
+    render_order: column(existing.values, 'render_order'),
   };
   return buildCommand({
     operation: 'update', module: '01-socle', table: 'volume', id: existing.id, org_id: write.orgId,
