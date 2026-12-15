@@ -30,8 +30,13 @@
  * est celle d'un écran ; elles n'ont pas à coïncider, et le modèle ne se
  * restreint pas à ce qu'un écran donné sait produire.
  *
+ * `partition` est la septième (0090, décision d'Oss53pa du 15 décembre 2026) :
+ * la cloison que produit le décalage parallèle d'E7.2. Elle peut porter un
+ * volume et, comme toute nature autre que `cell`, ne porte pas de code
+ * d'unité (M01.S3).
+ *
  * Conséquence assumée pour les imports : une nature étrangère doit être
- * traduite vers l'une de ces six, ou refusée avec un code. Elle ne peut plus
+ * traduite vers l'une de ces sept, ou refusée avec un code. Elle ne peut plus
  * être portée telle quelle jusqu'au modèle, où elle échappait à tout contrôle.
  */
 export const FOOTPRINT_KINDS = [
@@ -41,6 +46,7 @@ export const FOOTPRINT_KINDS = [
   'vertical_core',
   'outdoor',
   'parking_space',
+  'partition',
 ] as const;
 
 export type FootprintKind = (typeof FOOTPRINT_KINDS)[number];

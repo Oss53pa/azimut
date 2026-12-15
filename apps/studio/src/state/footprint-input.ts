@@ -11,7 +11,7 @@
  * accepterait un contour que la validation refuse, ou pire, l'opérateur
  * corrigerait un tracé que rien ne reproche.
  */
-import type { Finding, Outcome, Point } from '@azimut/core-model';
+import type { Finding, FootprintKind as ModelFootprintKind, Outcome, Point } from '@azimut/core-model';
 import {
   POLYGON_MIN_AREA_M2, isSelfIntersecting, quantizePoint, signedArea,
 } from '@azimut/core-model';
@@ -38,7 +38,12 @@ export const UNIT_CODE_MAX = 20;
 export type FootprintDraft = {
   readonly vertices: readonly Point[];
   readonly unitCode: string;
-  readonly kind: FootprintKind;
+  /**
+   * Toute nature du modèle : l'écran de tracé n'en offre que quatre
+   * (`FOOTPRINT_KINDS`), mais la division, la fusion et le décalage parallèle
+   * en produisent d'autres (T-1.2c).
+   */
+  readonly kind: ModelFootprintKind;
   readonly categoryId: string | null;
 };
 
@@ -46,7 +51,7 @@ export type AcceptedFootprint = {
   /** Sommets quantifiés au millimètre (E4). */
   readonly vertices: readonly Point[];
   readonly unitCode: string;
-  readonly kind: FootprintKind;
+  readonly kind: ModelFootprintKind;
   readonly categoryId: string | null;
   /** M3 (partie M) : « Surface | calculé | lecture seule, m2, 1 décimale ». */
   readonly areaM2: number;
@@ -76,7 +81,8 @@ export function acceptFootprint(
   const vertices = draft.vertices.map(quantizePoint);
   const findings: Finding[] = [
     ...checkVertices(vertices),
-    ...checkUnitCode(draft.unitCode, context.codesOnLevel),
+    // M01.S3 : une cloison (0090) ne porte pas de code d'unité.
+    ...(draft.kind === 'partition' ? [] : checkUnitCode(draft.unitCode, context.codesOnLevel)),
   ];
   if (findings.length > 0) return { ok: false, findings };
 

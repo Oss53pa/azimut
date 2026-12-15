@@ -10,7 +10,7 @@ import { setAccessTokenSource } from '../../auth/access-token.js';
 import { createJournaledSink } from '../journaled-sink.js';
 import type { SinkConfig } from '../postgrest-sink.js';
 import { sessionFromSite } from '../session-from-site.js';
-import { divideFootprint, fuseFootprints } from '../cell-operations.js';
+import { divideFootprint, fuseFootprints, partitionFromAxis } from '../cell-operations.js';
 
 /**
  * T-1.2c — division et fusion, sur base réelle, par le chemin de l'atelier :
@@ -111,4 +111,17 @@ describe.runIf(runnable)('T-1.2c — division et fusion écrites et relues par l
     const xs = (back.footprints[0]?.geometry.vertices ?? []).map(v => v.x_m);
     expect([Math.min(...xs), Math.max(...xs)]).toEqual([0, 10]);
   });
+
+  it('deux cloisons s’écrivent sur un même niveau, nature partition, sans code (0090)', async () => {
+    for (const x of [2, 8]) {
+      const out = partitionFromAxis(sessionFromSite(await siteOf()),
+        { start: { x_m: x, y_m: 0 }, end: { x_m: x, y_m: 4 }, thickness_m: 0.1 }, write());
+      if (!out.ok) throw new Error(JSON.stringify(out));
+      const sent = await send(out.value);
+      if (!sent.ok) throw new Error(sent.findings.map(f => `${f.code}:${String(f.params['cause'])}`).join(','));
+    }
+    const partitions = (await siteOf()).footprints.filter(f => f.kind === 'partition');
+    expect(partitions.map(f => f.unit_code ?? null)).toEqual([null, null]);
+  });
 });
+

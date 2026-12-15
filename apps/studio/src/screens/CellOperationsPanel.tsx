@@ -8,7 +8,7 @@ import { SPACE } from '../components/ui/tokens.js';
 import { FindingList } from '../views/message-schedule/FindingList.js';
 import { NoticeList } from '../views/message-schedule/NoticeList.js';
 import { footprintsOfLevel } from '../state/session-scope.js';
-import { divideFootprint, fuseFootprints } from '../state/cell-operations.js';
+import { divideFootprint, fuseFootprints, partitionFromAxis } from '../state/cell-operations.js';
 import type { TrancheSession } from '../app/useTrancheSession.js';
 
 /**
@@ -19,6 +19,7 @@ import type { TrancheSession } from '../app/useTrancheSession.js';
  */
 type Cut = { readonly ax: number | null; readonly ay: number | null; readonly bx: number | null; readonly by: number | null };
 const NO_CUT: Cut = { ax: null, ay: null, bx: null, by: null };
+const ROW = { border: 0, margin: 0, padding: 0, display: 'flex', gap: SPACE.md, alignItems: 'end', flexWrap: 'wrap' } as const;
 
 export function CellOperationsPanel({ session, levelId }: {
   readonly session: TrancheSession;
@@ -31,6 +32,8 @@ export function CellOperationsPanel({ session, levelId }: {
   const [newCode, setNewCode] = useState('');
   const [keep, setKeep] = useState('');
   const [absorb, setAbsorb] = useState('');
+  const [axis, setAxis] = useState<Cut>(NO_CUT);
+  const [thickness, setThickness] = useState<number | null>(null);
   const [findings, setFindings] = useState<readonly Finding[]>([]);
   const [notices, setNotices] = useState<readonly FormNotice[]>([]);
   const [done, setDone] = useState<UiMessageKey | null>(null);
@@ -66,12 +69,12 @@ export function CellOperationsPanel({ session, levelId }: {
     });
   }
 
-  if (coded.length === 0) {
-    return (
-      <Panel title={t('cellop.panel')} note={t('cellop.note')}>
-        <StateBanner severity="info" message={t('cellop.none')} />
-      </Panel>
-    );
+  function partition(): void {
+    const { ax, ay, bx, by } = axis;
+    if (ax === null || ay === null || bx === null || by === null) return;
+    run(partitionFromAxis(session.state, {
+      start: { x_m: ax, y_m: ay }, end: { x_m: bx, y_m: by }, thickness_m: thickness,
+    }, write()), 'cellop.partition.done', () => { setAxis(NO_CUT); });
   }
 
   const point = (field: keyof Cut, label: UiMessageKey): JSX.Element => (
@@ -80,27 +83,48 @@ export function CellOperationsPanel({ session, levelId }: {
       onChange={value => { setCut(c => ({ ...c, [field]: value })); }}
     />
   );
+  const axisPoint = (field: keyof Cut, label: UiMessageKey): JSX.Element => (
+    <NumericField
+      label={t(label)} unit={t('unit.metre')} step={0.01} value={axis[field]}
+      onChange={value => { setAxis(c => ({ ...c, [field]: value })); }}
+    />
+  );
   const cutReady = target !== '' && Object.values(cut).every(v => v !== null);
+  const axisReady = Object.values(axis).every(v => v !== null);
 
   return (
     <Panel title={t('cellop.panel')} note={t('cellop.note')}>
       <div style={{ display: 'grid', gap: SPACE.lg }}>
-        <fieldset style={{ border: 0, margin: 0, padding: 0, display: 'flex', gap: SPACE.md, alignItems: 'end', flexWrap: 'wrap' }}>
-          <legend>{t('cellop.divide.title')}</legend>
-          <SelectField label={t('cellop.divide.footprint')} value={target} placeholder={t('cellop.choose')} options={options}
-            onChange={setTarget} />
-          {point('ax', 'cellop.divide.ax')}
-          {point('ay', 'cellop.divide.ay')}
-          {point('bx', 'cellop.divide.bx')}
-          {point('by', 'cellop.divide.by')}
-          <TextField label={t('cellop.divide.code')} value={newCode} maxLength={20} disabled={target === ''} onChange={setNewCode} />
-          <Button rank="primary" onClick={divide} disabled={!cutReady}>{t('cellop.divide.run')}</Button>
-        </fieldset>
-        <fieldset style={{ border: 0, margin: 0, padding: 0, display: 'flex', gap: SPACE.md, alignItems: 'end', flexWrap: 'wrap' }}>
-          <legend>{t('cellop.fuse.title')}</legend>
-          <SelectField label={t('cellop.fuse.keep')} value={keep} placeholder={t('cellop.choose')} options={options} onChange={setKeep} />
-          <SelectField label={t('cellop.fuse.absorb')} value={absorb} placeholder={t('cellop.choose')} options={options} onChange={setAbsorb} />
-          <Button rank="primary" onClick={fuse} disabled={keep === '' || absorb === ''}>{t('cellop.fuse.run')}</Button>
+        {coded.length === 0 ? <StateBanner severity="info" message={t('cellop.none')} /> : (
+          <>
+            <fieldset style={ROW}>
+              <legend>{t('cellop.divide.title')}</legend>
+              <SelectField label={t('cellop.divide.footprint')} value={target} placeholder={t('cellop.choose')} options={options}
+                onChange={setTarget} />
+              {point('ax', 'cellop.divide.ax')}
+              {point('ay', 'cellop.divide.ay')}
+              {point('bx', 'cellop.divide.bx')}
+              {point('by', 'cellop.divide.by')}
+              <TextField label={t('cellop.divide.code')} value={newCode} maxLength={20} disabled={target === ''} onChange={setNewCode} />
+              <Button rank="primary" onClick={divide} disabled={!cutReady}>{t('cellop.divide.run')}</Button>
+            </fieldset>
+            <fieldset style={ROW}>
+              <legend>{t('cellop.fuse.title')}</legend>
+              <SelectField label={t('cellop.fuse.keep')} value={keep} placeholder={t('cellop.choose')} options={options} onChange={setKeep} />
+              <SelectField label={t('cellop.fuse.absorb')} value={absorb} placeholder={t('cellop.choose')} options={options} onChange={setAbsorb} />
+              <Button rank="primary" onClick={fuse} disabled={keep === '' || absorb === ''}>{t('cellop.fuse.run')}</Button>
+            </fieldset>
+          </>
+        )}
+        <fieldset style={ROW}>
+          <legend>{t('cellop.partition.title')}</legend>
+          {axisPoint('ax', 'cellop.partition.ax')}
+          {axisPoint('ay', 'cellop.partition.ay')}
+          {axisPoint('bx', 'cellop.partition.bx')}
+          {axisPoint('by', 'cellop.partition.by')}
+          <NumericField label={t('cellop.partition.thickness')} unit={t('unit.metre')} step={0.01} min={0} value={thickness}
+            onChange={setThickness} />
+          <Button rank="primary" onClick={partition} disabled={!axisReady}>{t('cellop.partition.run')}</Button>
         </fieldset>
         <FindingList findings={findings} empty="" />
         <NoticeList notices={notices} />

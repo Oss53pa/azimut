@@ -11,7 +11,7 @@ import type { Page } from '@playwright/test';
  */
 const FOOTPRINTS = '/sites/site-division/levels/niveau-division/footprints';
 
-const panel = (page: Page) => page.locator('section', { has: page.getByRole('heading', { name: /^(Diviser ou fusionner|Divide or merge)$/ }) });
+const panel = (page: Page) => page.locator('section', { has: page.getByRole('heading', { name: /^(Diviser, fusionner, cloisonner|Divide, merge, partition)$/ }) });
 const count = (page: Page, n: number) => expect(page.getByText(new RegExp(`Empreintes\\s*${String(n)}|Footprints\\s*${String(n)}`))).toBeVisible();
 
 async function drawB01(page: Page): Promise<void> {
@@ -63,5 +63,23 @@ test.describe('T-1.2c — division et fusion dans l’atelier', () => {
 
     await page.locator('body').press('Control+z');
     await count(page, 2);
+  });
+
+  test('une cloison se trace par son axe et son épaisseur, et peut recevoir un volume', async ({ page }) => {
+    const p = panel(page);
+    await p.getByLabel(/Axe, début · X|Axis, start · X/).fill('2');
+    await p.getByLabel(/Axe, début · Y|Axis, start · Y/).fill('0');
+    await p.getByLabel(/Axe, fin · X|Axis, end · X/).fill('2');
+    await p.getByLabel(/Axe, fin · Y|Axis, end · Y/).fill('4');
+    await p.getByRole('button', { name: /^(Tracer la cloison|Draw partition)$/ }).click();
+    await expect(p.getByText(/Indiquer l’épaisseur de la cloison/)).toBeVisible();
+    await count(page, 1);
+
+    await p.getByLabel(/^(Épaisseur|Thickness)/).fill('0.1');
+    await p.getByRole('button', { name: /^(Tracer la cloison|Draw partition)$/ }).click();
+    await expect(p.getByText(/Cloison tracée/)).toBeVisible();
+    await count(page, 2);
+    const volumes = page.locator('section', { has: page.getByRole('heading', { name: /^Volumes$/ }) });
+    await expect(volumes.getByLabel(/^(Empreinte|Footprint)$/).locator('option', { hasText: 'Cloison sans code, nº 1' })).toHaveCount(1);
   });
 });

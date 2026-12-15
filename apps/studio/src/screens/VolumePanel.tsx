@@ -39,6 +39,7 @@ const KIND_LABEL: Readonly<Record<Footprint['kind'], UiMessageKey>> = {
   vertical_core: 'fp.kind.vertical_core',
   outdoor: 'fp.kind.outdoor',
   parking_space: 'fp.kind.parking_space',
+  partition: 'fp.kind.partition',
 };
 
 export function VolumePanel({ session, levelId }: {

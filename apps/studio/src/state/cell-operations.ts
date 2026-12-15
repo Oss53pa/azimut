@@ -21,8 +21,9 @@
 import type { ColumnValue, EntityCommand, Finding, FormNotice, FormOutcome, Footprint, Point } from '@azimut/core-model';
 import { buildCommand, notice, signedArea } from '@azimut/core-model';
 import { mergePolygons, splitPolygon } from '../editor/cell-split-merge.js';
+import { parallelOffset } from '../editor/domain-tools.js';
 import { acceptFootprint } from './footprint-input.js';
-import type { AcceptedFootprint, FootprintKind } from './footprint-input.js';
+import type { AcceptedFootprint } from './footprint-input.js';
 import { footprintsOfLevel } from './session-scope.js';
 import { rowsOf } from './session-store.js';
 import type { SessionState, StoredRow } from './session-store.js';
@@ -114,7 +115,7 @@ export function divideFootprint(state: SessionState, input: DivisionInput, write
     ? [pieces[0], pieces[1]] : [pieces[1], pieces[0]];
 
   const context = others(footprints, [footprint.id]);
-  const kind = footprint.kind as FootprintKind;
+  const kind = footprint.kind;
   const kept = acceptFootprint(
     { vertices: larger, unitCode: footprint.unit_code ?? '', kind, categoryId: null },
     { codesOnLevel: context.codes, existing: context.outlines },
@@ -189,7 +190,7 @@ export function fuseFootprints(state: SessionState, input: FusionInput, write: C
   if (merged === null) return refused([invalid('fusion')]);
   const context = others(footprints, [keep.id, absorb.id]);
   const accepted = acceptFootprint(
-    { vertices: merged, unitCode: keep.unit_code ?? '', kind: keep.kind as FootprintKind, categoryId: null },
+    { vertices: merged, unitCode: keep.unit_code ?? '', kind: keep.kind, categoryId: null },
     { codesOnLevel: context.codes, existing: context.outlines },
   );
   if (!accepted.ok) return refused(accepted.findings);
@@ -203,4 +204,43 @@ export function fuseFootprints(state: SessionState, input: FusionInput, write: C
     deleteRow(absorbedRow, FOOTPRINT_COLUMNS, 'footprint', write, group),
   ]);
   return out.ok ? { ...out, warnings: accepted.warnings } : out;
+}
+
+export type PartitionInput = {
+  /** L'axe de la cloison, d'un point à l'autre. */
+  readonly start: Point;
+  readonly end: Point;
+  /** Épaisseur totale, en mètres ; aucune valeur n'est supposée. */
+  readonly thickness_m: number | null;
+};
+
+/**
+ * E7.2 — décalage parallèle : une cloison d'épaisseur donnée, de part et
+ * d'autre d'un axe droit. Elle est une empreinte de nature `partition` (0090),
+ * sans code d'unité (M01.S3), et passe les contrôles de saisie comme toute
+ * autre. Le recouvrement des cellules qu'elle sépare est un avertissement,
+ * comme pour tout tracé (M3 de la partie M).
+ */
+export function partitionFromAxis(state: SessionState, input: PartitionInput, write: CellWrite): FormOutcome<readonly EntityCommand[]> {
+  if (input.thickness_m === null || !Number.isFinite(input.thickness_m) || input.thickness_m <= 0) {
+    return refused([], [notice('form.partition.thickness.required')]);
+  }
+  const context = others(footprintsOfLevel(state, write.levelId), []);
+  const accepted = acceptFootprint(
+    { vertices: parallelOffset([input.start, input.end], input.thickness_m), unitCode: '', kind: 'partition', categoryId: null },
+    { codesOnLevel: context.codes, existing: context.outlines },
+  );
+  if (!accepted.ok) return refused(accepted.findings);
+  const id = write.newId();
+  const built = buildCommand({
+    operation: 'create', module: '01-socle', table: 'footprint', id, org_id: write.orgId,
+    after: {
+      id, org_id: write.orgId, level_id: write.levelId, kind: 'partition', unit_code: null,
+      geometry: JSON.stringify({ vertices: accepted.value.vertices }),
+    },
+    timestamp: write.timestamp, groupKey: `partition:${id}`,
+  });
+  return built.ok
+    ? { ok: true, value: [built.value], warnings: accepted.warnings, notices: [] }
+    : refused(built.findings);
 }

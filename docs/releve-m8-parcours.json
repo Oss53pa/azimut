@@ -1,7 +1,7 @@
 {
   "mesure": "M8 (partie M) critère 4 — temps du parcours complet de la tranche",
   "protocole": "D13",
-  "releve_le": "2026-12-15T04:04:48.466Z",
+  "releve_le": "2026-12-15T04:35:35.833Z",
   "machine": {
     "plateforme": "linux 6.18.44-fc-v1782",
     "processeur": "Intel(R) Xeon(R) Processor @ 2.10GHz",
@@ -20,34 +20,34 @@
     {
       "rang": 1,
       "ecartee": true,
-      "total_ms": 1090,
+      "total_ms": 1053,
       "etapes": [
         {
           "step": "import et calage",
-          "ms": 317
+          "ms": 303
         },
         {
           "step": "tracé de trois cellules",
-          "ms": 313
+          "ms": 300
         },
         {
           "step": "saisie du graphe",
-          "ms": 341
+          "ms": 340
         },
         {
           "step": "validation",
-          "ms": 119
+          "ms": 110
         }
       ]
     },
     {
       "rang": 2,
       "ecartee": false,
-      "total_ms": 873,
+      "total_ms": 902,
       "etapes": [
         {
           "step": "import et calage",
-          "ms": 173
+          "ms": 180
         },
         {
           "step": "tracé de trois cellules",
@@ -55,41 +55,18 @@
         },
         {
           "step": "saisie du graphe",
-          "ms": 299
+          "ms": 298
         },
         {
           "step": "validation",
-          "ms": 136
+          "ms": 159
         }
       ]
     },
     {
       "rang": 3,
       "ecartee": false,
-      "total_ms": 979,
-      "etapes": [
-        {
-          "step": "import et calage",
-          "ms": 226
-        },
-        {
-          "step": "tracé de trois cellules",
-          "ms": 305
-        },
-        {
-          "step": "saisie du graphe",
-          "ms": 337
-        },
-        {
-          "step": "validation",
-          "ms": 111
-        }
-      ]
-    },
-    {
-      "rang": 4,
-      "ecartee": false,
-      "total_ms": 942,
+      "total_ms": 875,
       "etapes": [
         {
           "step": "import et calage",
@@ -97,7 +74,7 @@
         },
         {
           "step": "tracé de trois cellules",
-          "ms": 317
+          "ms": 248
         },
         {
           "step": "saisie du graphe",
@@ -105,47 +82,70 @@
         },
         {
           "step": "validation",
-          "ms": 115
+          "ms": 117
+        }
+      ]
+    },
+    {
+      "rang": 4,
+      "ecartee": false,
+      "total_ms": 927,
+      "etapes": [
+        {
+          "step": "import et calage",
+          "ms": 158
+        },
+        {
+          "step": "tracé de trois cellules",
+          "ms": 282
+        },
+        {
+          "step": "saisie du graphe",
+          "ms": 353
+        },
+        {
+          "step": "validation",
+          "ms": 134
         }
       ]
     },
     {
       "rang": 5,
       "ecartee": false,
-      "total_ms": 932,
+      "total_ms": 949,
       "etapes": [
         {
           "step": "import et calage",
-          "ms": 162
+          "ms": 200
         },
         {
           "step": "tracé de trois cellules",
-          "ms": 271
+          "ms": 286
         },
         {
           "step": "saisie du graphe",
-          "ms": 347
+          "ms": 366
         },
         {
           "step": "validation",
-          "ms": 152
+          "ms": 97
         }
       ]
     }
   ],
-  "mediane_ms": 937,
+  "mediane_ms": 915,
   "mediane_par_etape_ms": [
     {
       "step": "import et calage",
-      "ms": 176
+      "ms": 179
     },
     {
       "step": "tracé de trois cellules",
-      "ms": 288
+      "ms": 274
     },
     {
       "step": "saisie du graphe",
-      "ms": 335
+      "ms": 343
     },
     {
       "step": "validation",

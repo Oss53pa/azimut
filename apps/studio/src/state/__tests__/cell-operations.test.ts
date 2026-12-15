@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { signedArea } from '@azimut/core-model';
 import type { Point } from '@azimut/core-model';
-import { divideFootprint, fuseFootprints } from '../cell-operations.js';
+import { divideFootprint, fuseFootprints, partitionFromAxis } from '../cell-operations.js';
 import { applyToSession, EMPTY_SESSION } from '../session-store.js';
 import type { SessionState, StoredRow } from '../session-store.js';
 import { footprintsOfLevel } from '../session-scope.js';
@@ -104,5 +104,44 @@ describe('T-1.2c — fusion de cellules, attributs arbitrés', () => {
   it('une empreinte avec elle-même, ou absente du niveau, est refusée', () => {
     expect(fuseFootprints(start, { keepId: 'a', absorbId: 'a' }, write()).ok).toBe(false);
     expect(fuseFootprints(start, { keepId: 'a', absorbId: 'ailleurs' }, write()).ok).toBe(false);
+  });
+});
+
+describe('T-1.2c — décalage parallèle : une cloison d’épaisseur donnée', () => {
+  const start = session([footprint('a', 'B01', rect(0, 0, 4, 3)), footprint('b', 'B02', rect(4, 0, 6, 3))]);
+  const axis = { start: pt(4, 0), end: pt(4, 3) };
+
+  it('l’axe et l’épaisseur donnent une cloison sans code, à la surface attendue', () => {
+    const out = partitionFromAxis(start, { ...axis, thickness_m: 0.2 }, write());
+    if (!out.ok) throw new Error(JSON.stringify(out));
+    expect(out.value).toHaveLength(1);
+    expect(out.value[0]?.after).toMatchObject({ kind: 'partition', unit_code: null, level_id: LEVEL });
+    const after = out.value.reduce(applyToSession, start);
+    const partition = footprintsOfLevel(after, LEVEL).find(f => f.kind === 'partition');
+    expect(Math.abs(signedArea(partition?.geometry.vertices ?? []))).toBeCloseTo(0.6, 9);
+  });
+
+  it('la cloison qui chevauche les cellules qu’elle sépare est acceptée avec un avertissement', () => {
+    const out = partitionFromAxis(start, { ...axis, thickness_m: 0.2 }, write());
+    expect(out.ok && out.warnings.map(w => w.code)).toEqual(['GEOM.FOOTPRINTS_OVERLAP']);
+  });
+
+  it('deux cloisons sur un même niveau ne se gênent pas : aucune ne porte de code', () => {
+    const first = partitionFromAxis(start, { ...axis, thickness_m: 0.2 }, write());
+    if (!first.ok) throw new Error('refusée');
+    const after = first.value.reduce(applyToSession, start);
+    expect(partitionFromAxis(after, { start: pt(0, 1.5), end: pt(4, 1.5), thickness_m: 0.1 }, write()).ok).toBe(true);
+  });
+
+  it('une épaisseur absente, nulle ou négative est demandée, jamais supposée', () => {
+    for (const thickness of [null, 0, -0.1]) {
+      const out = partitionFromAxis(start, { ...axis, thickness_m: thickness }, write());
+      expect(!out.ok && out.notices.map(n => n.key)).toEqual(['form.partition.thickness.required']);
+    }
+  });
+
+  it('un axe sans longueur ne produit aucune cloison', () => {
+    const out = partitionFromAxis(start, { start: pt(1, 1), end: pt(1, 1), thickness_m: 0.2 }, write());
+    expect(out.ok).toBe(false);
   });
 });

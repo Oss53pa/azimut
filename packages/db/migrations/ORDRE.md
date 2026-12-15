@@ -133,6 +133,7 @@ non plus — elle n'en retire que les clés étrangères.
 0087_l0_support_creation
 0088_t1_3_volume_material
 0089_t0_10_support_typology_face
+0090_t1_2c_footprint_partition
 ```
 
 ## Règle pour la suite
