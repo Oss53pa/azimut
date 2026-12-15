@@ -109,6 +109,8 @@ export type ArtworkRender = {
    * largeur reste `null` tant qu'aucune mesure de texte n'est fournie.
    */
   readonly computedFormat: FaceFormat | null;
+  /** The composed face — what its content_hash is computed from (T-2.14). */
+  readonly resolved: ResolvedFace;
 };
 
 export async function renderArtwork(
@@ -250,6 +252,7 @@ export async function renderArtwork(
     svg,
     pdf,
     computedFormat,
+    resolved: resolved.value,
     side: template.side,
     supportTypeKey: template.support_type_key,
     widthMm,

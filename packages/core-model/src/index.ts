@@ -202,6 +202,8 @@ export { canonicalSerialize, sha256Hex, sha256Binary } from './hash.js';
 export { canonicalContentJson, codePointCompare, empreinte, empreinteOutcome } from './empreinte.js';
 export { computeFaceContentHash } from './face-content-hash.js';
 export type { FaceContentHashInput } from './face-content-hash.js';
+export { computeSupportContentHash, faceTemplateVersion } from './support-content-hash.js';
+export type { SupportFaceHash } from './support-content-hash.js';
 export {
   transliterate,
   sanitizeSegment,

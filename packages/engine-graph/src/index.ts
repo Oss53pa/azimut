@@ -126,6 +126,8 @@ export { validateProofs } from './validate-proofs.js';
 export type { ProofValidationResult } from './validate-proofs.js';
 export { computeGraphHash, computeInputsHash } from './compute-hashes.js';
 export { computeStaleFaces, resolvedFaceContentHash } from './compute-staleness.js';
+export { resolvedFaceHash } from './resolved-face-hash.js';
+export type { ResolvedFaceHashSources } from './resolved-face-hash.js';
 export type {
   FaceHashDescriptor,
   FaceStaleness,

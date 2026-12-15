@@ -3,6 +3,8 @@ export * from './schema/index.js';
 export { loadSiteData, loadSiteDataAs } from './load-site-data.js';
 export { loadSiteSnapshotAs, recordServicePassage } from './service-validation.js';
 export type { ValidatedSnapshot, ServicePassage } from './service-validation.js';
+export { recordProofIssue } from './proof-issue.js';
+export type { ProofIssue } from './proof-issue.js';
 export * from './mapping/index.js';
 export { insertKioskPackage, insertKioskPackageAs } from './kiosk-package-repo.js';
 export type { KioskPackageInsert } from './kiosk-package-repo.js';

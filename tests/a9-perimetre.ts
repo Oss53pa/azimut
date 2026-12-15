@@ -39,6 +39,9 @@ export const EMPREINTE_ENTRY_POINTS = new Set([
   'computeRulesPackChecksum', 'rulesPackEmpreinte',
   'siteChecksum', 'stableChecksum',
   'createBuildDeliveryArchiveHandler',
+  // T-2.14 : la version d'un gabarit, l'empreinte d'une face composée et celle
+  // d'un support, figées à l'émission d'une épreuve.
+  'faceTemplateVersion', 'computeSupportContentHash', 'resolvedFaceHash', 'createIssueProofHandler',
 ]);
 
 export function countLocalized(source: string): number {
