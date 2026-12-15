@@ -41,8 +41,12 @@ export type ProofRecorder = (requestedBy: string, proof: IssuedProof) => Promise
 
 export type IssueProofContext = {
   readonly loadSite: (orgId: string, siteId: string, requestedBy: string) => Promise<SiteData>;
-  /** Les gabarits ne sont pas en base : l'appelant les fournit (voir `assembleSiteData`). */
-  readonly faceTemplates: readonly FaceTemplate[];
+  /**
+   * Les gabarits de face du site, sous l'identité du demandeur : lus dans
+   * `face_template` et dérivés par face de typologie ({@link dbFaceTemplates}
+   * en service). `assembleSiteData` les laisse vides.
+   */
+  readonly loadFaceTemplates: (orgId: string, requestedBy: string, site: SiteData) => Promise<readonly FaceTemplate[]>;
   readonly theme: FaceTheme;
   readonly fontFamily: string;
   readonly pdfTarget: PdfTarget;
@@ -96,7 +100,8 @@ export function createIssueProofHandler(
       throw new Error('issue_proof job has no requester (requested_by)');
     }
     const loaded = await context.loadSite(job.org_id, siteId, job.requested_by);
-    const site: SiteData = { ...loaded, face_templates: context.faceTemplates };
+    const faceTemplates = await context.loadFaceTemplates(job.org_id, job.requested_by, loaded);
+    const site: SiteData = { ...loaded, face_templates: faceTemplates };
 
     const version = draftVersion(site, versionId);
     const support = site.supports.find(s => s.id === version.support_id);

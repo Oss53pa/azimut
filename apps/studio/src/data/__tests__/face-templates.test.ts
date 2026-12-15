@@ -22,7 +22,7 @@ describe('T-2.2 — le studio relit et dérive les gabarits de face', () => {
   it('une ligne conforme donne un gabarit par face de typologie', () => {
     const templates = readFaceTemplates([{ id: 'r1', key: 'panneau', definition: definition('panneau') }]);
     const out = withFaceTemplates(site, templates);
-    expect(out.face_templates.map(t => [t.id, t.support_type_key, t.side])).toEqual([['panneau', 'totem', 'front']]);
+    expect(out.face_templates.map(t => [t.id, t.support_type_key, t.side])).toEqual([['panneau/totem/front', 'totem', 'front']]);
   });
 
   it('une définition qui ne se relit pas, ou de clé discordante, rend le site illisible', () => {

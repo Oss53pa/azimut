@@ -106,4 +106,5 @@ export {
 } from './service.js';
 export type { ServiceConfig, ServiceEnv, ConfigOutcome, Service } from './service.js';
 export { createIssueProofHandler, proofStoragePath } from './issue-proof.js';
+export { dbFaceTemplates } from './db-face-templates.js';
 export type { IssueProofContext, IssuedProof, ProofRecorder } from './issue-proof.js';

@@ -65,7 +65,7 @@ function harness(loaded: SiteData, templates: readonly FaceTemplate[] = [frontTe
   const recorded: { readonly user: string; readonly proof: IssuedProof }[] = [];
   const context: IssueProofContext = {
     loadSite: async () => loaded,
-    faceTemplates: templates,
+    loadFaceTemplates: async () => templates,
     theme, fontFamily: 'Helvetica', pdfTarget: 'pdf-x4',
     creationDate: new Date('2024-06-15T12:00:00Z'),
     rulesPackIndex: index,
@@ -148,7 +148,7 @@ describe('T-2.14 — issue_proof refuse, et n’écrit rien', () => {
     const { run } = harness(site());
     const sink = memoryAssetStore();
     const context: IssueProofContext = {
-      loadSite: async () => site(), faceTemplates: [frontTemplate()], theme, fontFamily: 'Helvetica',
+      loadSite: async () => site(), loadFaceTemplates: async () => [frontTemplate()], theme, fontFamily: 'Helvetica',
       pdfTarget: 'pdf-x4', creationDate: new Date(0), rulesPackIndex: index, proofSink: sink,
       recordProof: async () => 'x',
     };

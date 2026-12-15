@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import type { FaceTemplate, SiteData } from '@azimut/core-model';
+import type { SiteData } from '@azimut/core-model';
 import {
   createDb, inRolledBackFixture, loadSiteDataAs, recordProofIssue, referenceUuid, writeReferenceSite,
 } from '@azimut/db';
@@ -8,6 +8,7 @@ import { buildRulesPackIndex } from '@azimut/rules/loader';
 import { refMultilevel } from '@azimut/testkit';
 import { memoryAssetStore } from '../asset-store.js';
 import { createIssueProofHandler, proofStoragePath } from '../issue-proof.js';
+import { dbFaceTemplates } from '../db-face-templates.js';
 import { makeJob } from './compile-artwork-fixtures.js';
 
 /**
@@ -55,16 +56,20 @@ const theme: FaceTheme = {
   accent: hx('000000'), border: hx('000000'),
 };
 
-const front = refMultilevel.face_templates.find(t => t.id === 'ftpl-dir-front');
-if (front === undefined) throw new Error('gabarit absent');
-const templates: readonly FaceTemplate[] = [front, { ...front, id: 'ftpl-dir-back', side: 'back' }];
+/** Le gabarit D8.2 rangé en base (0093), que le travail lit et compile. */
+const DEFINITION = JSON.stringify({
+  key: 'directionnel',
+  faceCount: 2,
+  grid: { columns: 1, margin_mm: 20, gutter_mm: 0 },
+  blocks: [{ index: 0, kind: 'resolved', binding: { source: 'route', field: 'nextDestinations' }, area: { col: 1, colSpan: 1, row: 1 } }],
+});
 
 /** Le site écrit : recto-verso au format conforme, support rattaché à sa typologie. */
 const written: SiteData = {
   ...refMultilevel,
   organization: { ...refMultilevel.organization, slug: KEY },
   support_types: refMultilevel.support_types.map(st => ({
-    ...st, face_count: 2,
+    ...st, face_count: 2, template_key: 'directionnel',
     faces: ['back', 'front'].map(side => ({ side, default_width_mm: 600, default_height_mm: 560 })),
   })),
   supports: refMultilevel.supports.map(s => (s.id === 'sup-001' ? { ...s, typology_id: 'stype-directional' } : s)),
@@ -81,10 +86,12 @@ describe('T-2.14 — issue_proof, de la base à la base', () => {
       await tx.execute(`insert into azimut.membership(org_id, user_id, role) values ('${ORG}', '${DESIGNER}', 'designer')`);
       await tx.execute(`insert into azimut.support_version(id, org_id, support_id, version, state)
         values ('${VERSION}', '${ORG}', '${SUPPORT}', 1, 'draft')`);
+      await tx.execute(`insert into azimut.face_template(org_id, key, definition)
+        values ('${ORG}', 'directionnel', '${DEFINITION}'::jsonb)`);
 
       const handler = createIssueProofHandler({
         loadSite: (orgId, siteId, user) => loadSiteDataAs(tx, user, orgId, siteId),
-        faceTemplates: templates, theme, fontFamily: 'Helvetica', pdfTarget: 'pdf-x4',
+        loadFaceTemplates: dbFaceTemplates(tx), theme, fontFamily: 'Helvetica', pdfTarget: 'pdf-x4',
         creationDate: new Date('2024-06-15T12:00:00Z'), rulesPackIndex: index, proofSink: sink,
         recordProof: (user, proof) => recordProofIssue(tx, user, proof),
       });

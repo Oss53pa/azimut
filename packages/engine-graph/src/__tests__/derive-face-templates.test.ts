@@ -28,9 +28,9 @@ describe('T-2.2 — deriveFaceTemplates', () => {
   it('compiles the named template once per typology face, sorted by side', () => {
     const out = deriveFaceTemplates([panel], [typology()]);
     if (!out.ok) throw new Error('expected ok');
-    expect(out.value.map((t) => [t.support_type_key, t.side, t.id, t.org_id])).toEqual([
-      ['totem', 'back', 'panel', 'org-1'],
-      ['totem', 'front', 'panel', 'org-1'],
+    expect(out.value.map((t) => [t.support_type_key, t.side, t.id, t.name, t.org_id])).toEqual([
+      ['totem', 'back', 'panel/totem/back', 'panel', 'org-1'],
+      ['totem', 'front', 'panel/totem/front', 'panel', 'org-1'],
     ]);
     expect(out.value[0]?.blocks).toHaveLength(2);
   });

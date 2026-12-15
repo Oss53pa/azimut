@@ -12,6 +12,8 @@ import { compileTemplate } from './compile-template.js';
  * nommé, ou dont le gabarit n'existe pas, n'en reçoit aucun : la validation
  * des supports le signale déjà, rien n'est inventé ici.
  *
+ * Chaque face dérivée a son identifiant, `clé/typologie/côté`.
+ *
  * Un gabarit qui ne compile pas fait échouer l'ensemble : on ne livre pas un
  * site dont une partie des faces aurait silencieusement perdu sa mise en page.
  */
@@ -39,6 +41,10 @@ export function deriveFaceTemplates(
       }
       out.push({
         ...compiled.value,
+        // Un identifiant par face dérivée : le rendu et les écrans cherchent
+        // un gabarit par identifiant, et deux faces d'un même gabarit ne
+        // doivent pas se confondre. Le nom garde la clé du gabarit.
+        id: `${template.key}/${type.key}/${face.side}`,
         org_id: type.org_id,
         support_type_key: type.key,
         side: face.side,
