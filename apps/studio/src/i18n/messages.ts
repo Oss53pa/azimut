@@ -60,6 +60,7 @@ import { DECORATION_STORE_FR, DECORATION_STORE_EN } from './messages/decoration-
 import { CARNET_IMPORT_FR, CARNET_IMPORT_EN } from './messages/carnet-import.js';
 import { VOLUME_FR, VOLUME_EN } from './messages/volume.js';
 import { CELL_OPERATIONS_FR, CELL_OPERATIONS_EN } from './messages/cell-operations.js';
+import { LEVEL_REPORT_FR, LEVEL_REPORT_EN } from './messages/level-report.js';
 
 export const MESSAGES_FR = {
   ...CHROME_FR,
@@ -110,6 +111,7 @@ export const MESSAGES_FR = {
   ...CARNET_IMPORT_FR,
   ...VOLUME_FR,
   ...CELL_OPERATIONS_FR,
+  ...LEVEL_REPORT_FR,
   ...SERVICE_VALIDATION_FR,
 } as const;
 
@@ -164,6 +166,7 @@ export const MESSAGES_EN: Readonly<Record<UiMessageKey, string>> = {
   ...CARNET_IMPORT_EN,
   ...VOLUME_EN,
   ...CELL_OPERATIONS_EN,
+  ...LEVEL_REPORT_EN,
   ...SERVICE_VALIDATION_EN,
 };
 

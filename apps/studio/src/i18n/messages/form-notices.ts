@@ -28,6 +28,9 @@ export const FORM_NOTICES_FR: Readonly<Record<FormNoticeKey, string>> = {
   'form.cell.same': 'Choisir deux empreintes différentes.',
   'form.cell.unknown': 'Cette empreinte n’est pas sur ce niveau.',
   'form.partition.thickness.required': 'Indiquer l’épaisseur de la cloison, en mètres, au-dessus de zéro.',
+  'form.report.same_level': 'Choisir un niveau d’arrivée différent du niveau en cours.',
+  'form.report.target_unknown': 'Ce niveau n’existe pas sur ce site.',
+  'form.report.nothing': 'Ce niveau ne porte ni circulation ni noyau vertical à reporter.',
   'form.cell.absorbed_referenced': 'L’empreinte {code} est citée par {count} autre(s) élément(s) (destination…) : déplacez-les ou retirez-les avant de la fusionner, ou conservez plutôt ses attributs.',
 };
 
@@ -53,5 +56,8 @@ export const FORM_NOTICES_EN: Readonly<Record<FormNoticeKey, string>> = {
   'form.cell.same': 'Choose two different footprints.',
   'form.cell.unknown': 'This footprint is not on this level.',
   'form.partition.thickness.required': 'Enter the partition’s thickness, in metres, above zero.',
+  'form.report.same_level': 'Choose a target level other than the current one.',
+  'form.report.target_unknown': 'This level does not exist on this site.',
+  'form.report.nothing': 'This level has no circulation or vertical core to copy.',
   'form.cell.absorbed_referenced': 'Footprint {code} is referenced by {count} other item(s) (destination…): move or remove them before merging it, or keep its attributes instead.',
 };

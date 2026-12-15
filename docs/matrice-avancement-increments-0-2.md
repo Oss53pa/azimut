@@ -25,15 +25,15 @@ Les suites n'ont pas été rejouées pour cette matrice ; elles passent en CI (r
 | Incrément | Tâches | Tenues | Partielles | Absentes | Avancement prouvé | Critère de sortie |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0. Fondations | 16 | 6 | 10 | 0 | ≈ 65 % | chaîne et étanchéité en place |
-| 1. Audit de signalétique | 19 | 13 | 6 | 0 | ≈ 84 % | hors dépôt, non atteint |
+| 1. Audit de signalétique | 19 | 14 | 5 | 0 | ≈ 87 % | hors dépôt, non atteint |
 | 2. Production des supports | 20 | 10 | 8 | 2 | ≈ 60 % | hors dépôt, non atteint |
-| **0 à 2** | **55** | **29** | **24** | **2** | **≈ 70 %** | |
+| **0 à 2** | **55** | **30** | **23** | **2** | **≈ 71 %** | |
 
 Pondération : chaque tâche reçoit la part de ses critères prouvés, puis la moyenne est
 pondérée par le nombre de tâches. Les chiffres retenus restent sous le barème simple
-(tenue 1, partielle 0,5 : 69 %, 84 %, 68 %) parce que plusieurs partielles sont
+(tenue 1, partielle 0,5 : 69 %, 87 %, 68 %) parce que plusieurs partielles sont
 presque vides. Révisés le 28 novembre 2026 après les lots T-1.13, T-1.14, T-1.15,
-T-2.7, T-2.10 et T-2.13, puis après T-1.3 et T-0.10 ; au premier relevé : 60 %, 75 %, 50 à 55 %, total 62 %.
+T-2.7, T-2.10 et T-2.13, puis après T-1.3, T-0.10, T-2.1 et T-1.2c ; au premier relevé : 60 %, 75 %, 50 à 55 %, total 62 %.
 
 ---
 
@@ -65,7 +65,7 @@ T-2.7, T-2.10 et T-2.13, puis après T-1.3 et T-0.10 ; au premier relevé : 60 %
 | T-1.1 Import et calage | tenue | `plan-calibration`, `plan-import`, `affine-calibration` | cas limites « sans échelle » et « échelle non uniforme » en deux points |
 | T-1.2 Empreintes | tenue | `footprint-input`, `validate-geometry`, `n1-3-no-pixels-in-schema` | édition des sommets d'un polygone existant |
 | T-1.2b Commandes et annulation | tenue | `e4-4-rejeu-commandes` (état complet après annulation et après rétablissement), `command-store`, S6.8 | — |
-| T-1.2c Outils métier | partielle | axe : `graph-axis`, `m4-axe.spec` ; division et fusion de polygones quelconques (`cell-split-merge`), attributs conservés ou arbitrés et contrôles de saisie (`cell-operations`), dans l'atelier (`t-1-2c-division-fusion.spec`), par le journal (`t-1-2c-cellules.db`) ; décalage parallèle : cloison de nature `partition` (0090, décision d'Oss53pa), sans code, axe droit | report de niveau hors atelier ; décalage sur un axe brisé (jonctions d'angle absentes) |
+| T-1.2c Outils métier | tenue | axe : `graph-axis`, `m4-axe.spec` ; division et fusion de polygones quelconques (`cell-split-merge`), attributs conservés ou arbitrés et contrôles de saisie (`cell-operations`) ; décalage parallèle : cloison `partition` (0090, décision d'Oss53pa) ; report de niveau des circulations et noyaux, code et volume compris (`level-report`) ; dans l'atelier (`t-1-2c-division-fusion.spec`, `t-1-2c-report-niveau.spec`), par le journal (`t-1-2c-cellules.db`) | décalage sur un axe brisé (jonctions d'angle absentes) ; l'union générique d'E7.4 (`boolean-ops`), inemployée, est fausse |
 | T-1.2d Magnétisme | tenue (moteur) | `snap.test.ts`, `snap-integration` | branché dans l'éditeur d'habillage seul, pas dans M3 et M4 |
 | T-1.3 Volumes | tenue | moteur : `validate-geometry` ; saisie : `volume-input` (base du niveau, hauteur par écart au niveau suivant, aucune sur le dernier), `t-1-3-volumes.spec` ; base : `a5-contraintes-insertion.db` (hauteur, matière hors liste), `t-1-3-matiere.db` (liste et fichier concordent), `t-1-3-volume.db` (création, modification, refus par le journal) | ordre de tracé manuel (`render_order`, K2.1) sans saisie |
 | T-1.4 Graphe | tenue | `graph-input`, `m4-proprietes.spec` | — |

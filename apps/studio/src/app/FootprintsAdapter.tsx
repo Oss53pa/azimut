@@ -15,6 +15,7 @@ import { useFootprintInk } from './useFootprintInk.js';
 import type { SeriesDraft } from '../screens/FootprintsScreen.js';
 import { VolumePanel } from '../screens/VolumePanel.js';
 import { CellOperationsPanel } from '../screens/CellOperationsPanel.js';
+import { LevelReportPanel } from '../screens/LevelReportPanel.js';
 
 /**
  * M3 (partie M) — l'adaptateur du tracé des empreintes.
@@ -215,7 +216,11 @@ export function FootprintsScreenAdapter({ session, levelId }: {
       }}
       seriesReference={reference?.unitCode ?? null}
       onDuplicate={duplicate}
-      aside={<><CellOperationsPanel session={session} levelId={levelId} /><VolumePanel session={session} levelId={levelId} /></>}
+      aside={<>
+        <CellOperationsPanel session={session} levelId={levelId} />
+        <LevelReportPanel session={session} levelId={levelId} />
+        <VolumePanel session={session} levelId={levelId} />
+      </>}
     >
       {ink.zone}
     </FootprintsScreen>

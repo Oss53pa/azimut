@@ -41,6 +41,9 @@ export const FORM_NOTICE_KEYS = [
   'form.cell.unknown',
   'form.cell.absorbed_referenced',
   'form.partition.thickness.required',
+  'form.report.same_level',
+  'form.report.target_unknown',
+  'form.report.nothing',
 ] as const;
 export type FormNoticeKey = (typeof FORM_NOTICE_KEYS)[number];
 
