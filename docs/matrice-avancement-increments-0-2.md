@@ -62,7 +62,7 @@ T-2.7, T-2.10 et T-2.13, puis après T-1.3, T-0.10, T-2.1, T-1.2c, T-1.10, T-1.9
 
 | Tâche | État | Preuve | Reste |
 | --- | --- | --- | --- |
-| T-1.1 Import et calage | tenue | `plan-calibration`, `plan-import`, `affine-calibration` | cas limites « sans échelle » et « échelle non uniforme » en deux points |
+| T-1.1 Import et calage | tenue | `plan-calibration`, `plan-import`, `affine-calibration` ; cas limites « sans échelle » et « échelle non uniforme » démontrés : deux points supposent une échelle uniforme, l'affine la corrige (décision d'Oss53pa : rien de plus ; `t-1-1-cas-limites`) | — |
 | T-1.2 Empreintes | tenue | `footprint-input`, `validate-geometry`, `n1-3-no-pixels-in-schema` | édition des sommets d'un polygone existant |
 | T-1.2b Commandes et annulation | tenue | `e4-4-rejeu-commandes` (état complet après annulation et après rétablissement), `command-store`, S6.8 | — |
 | T-1.2c Outils métier | tenue | axe : `graph-axis`, `m4-axe.spec` ; division et fusion de polygones quelconques (`cell-split-merge`), attributs conservés ou arbitrés et contrôles de saisie (`cell-operations`) ; décalage parallèle : cloison `partition` (0090, décision d'Oss53pa) ; report de niveau des circulations et noyaux, code et volume compris (`level-report`) ; dans l'atelier (`t-1-2c-division-fusion.spec`, `t-1-2c-report-niveau.spec`), par le journal (`t-1-2c-cellules.db`) | décalage sur un axe brisé (jonctions d'angle absentes) ; l'union générique d'E7.4 (`boolean-ops`), inemployée, est fausse |
