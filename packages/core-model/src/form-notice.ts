@@ -33,6 +33,9 @@ export const FORM_NOTICE_KEYS = [
   'form.free_text.empty',
   'form.free_text.lang.outside_face',
   'form.free_text.lang.missing',
+  // T-2.14 — version de support.
+  'form.version.support.unknown',
+  'form.version.already_open',
   // T-1.3 — volume d'une empreinte.
   'form.volume.base.required',
   'form.volume.material.required',

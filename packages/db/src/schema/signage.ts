@@ -1,4 +1,4 @@
-import { uuid, text, timestamp, integer, numeric, bigint, jsonb, index } from 'drizzle-orm/pg-core';
+import { uuid, text, timestamp, integer, numeric, bigint, jsonb, index, unique } from 'drizzle-orm/pg-core';
 import { azimut } from './azimut.js';
 import { organization } from './org.js';
 import { site } from './site.js';
@@ -112,7 +112,8 @@ export const supportVersion = azimut.table('support_version', {
   id: uuid('id').primaryKey().defaultRandom(),
   org_id: uuid('org_id').notNull().references(() => organization.id, { onDelete: 'restrict' }),
   support_id: uuid('support_id').notNull().references(() => support.id, { onDelete: 'cascade' }),
-  version: integer('version').notNull(),
+  // 0094 — numéroté par la base ; la valeur par défaut n'est qu'une place.
+  version: integer('version').notNull().default(0),
   state: text('state').notNull().default('draft'),
   artwork_path: text('artwork_path'),
   content_hash: text('content_hash'),
@@ -121,6 +122,7 @@ export const supportVersion = azimut.table('support_version', {
 }, (t) => [
   index('idx_support_version_org').on(t.org_id),
   index('idx_support_version_support').on(t.support_id),
+  unique('support_version_number_unique').on(t.support_id, t.version),
 ]);
 
 /**
@@ -136,6 +138,7 @@ export const faceTemplate = azimut.table('face_template', {
   updated_at: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [
   index('idx_face_template_org').on(t.org_id),
+  unique().on(t.org_id, t.key),
 ]);
 
 export const proof = azimut.table('proof', {

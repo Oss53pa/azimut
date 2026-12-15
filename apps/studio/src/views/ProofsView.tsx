@@ -13,6 +13,7 @@ import {
 } from '../components/ui/index.js';
 import { FindingList } from './message-schedule/FindingList.js';
 import { useProofIssue, type ProofIssueNotice } from '../app/useProofIssue.js';
+import { NewVersionForm } from './proofs/NewVersionForm.js';
 
 type ProofsViewProps = {
   readonly onNavigate: (view: ViewId) => void;
@@ -237,6 +238,12 @@ export function ProofsView({ onNavigate }: ProofsViewProps): JSX.Element {
             rowKey={v => v.id}
             empty={t('proofs.versions.empty')}
           />
+        </Panel>
+      </div>
+
+      <div style={{ marginTop: SPACE.md }}>
+        <Panel title={t('proofs.panel.newversion')} note={t('proofs.panel.newversion.note')} padded={false}>
+          <NewVersionForm />
         </Panel>
       </div>
 

@@ -63,10 +63,17 @@ async function scene(
   return 'accepté';
 }
 
-/** Une version neuve du support, en brouillon. */
-async function draft(s: Scene, version: number): Promise<string> {
+/**
+ * Le brouillon du support : celui du décor s'il est encore ouvert, sinon une
+ * version neuve. Un support n'a qu'une version ouverte à la fois (0094), et
+ * c'est la base qui la numérote.
+ */
+async function draft(s: Scene): Promise<string> {
+  const open = await s.run(`select id from azimut.support_version
+    where support_id = $1 and state = 'draft'`, [SUPPORT]);
+  if (open[0] !== undefined) return String(open[0]['id']);
   const rows = await s.run(`insert into azimut.support_version(org_id, support_id, version, state)
-    values ($1, $2, $3, 'draft') returning id`, [ORG, SUPPORT, version]);
+    values ($1, $2, 0, 'draft') returning id`, [ORG, SUPPORT]);
   return String(rows[0]?.['id']);
 }
 
@@ -141,7 +148,7 @@ describe('T-2.14 — une version naît en brouillon et ne passe en revue que par
 
   it('le service émet l\'épreuve et la version passe en revue, empreinte figée', async () => {
     expect(await scene(client, async s => {
-      const version = await draft(s, 2);
+      const version = await draft(s);
       await issue(s, version);
       expect(await stateOf(s, version)).toBe('in_review');
     })).toBe('accepté');
@@ -149,14 +156,14 @@ describe('T-2.14 — une version naît en brouillon et ne passe en revue que par
 
   it('sans épreuve, la version ne passe pas en revue', async () => {
     expect(await scene(client, async s => {
-      const version = await draft(s, 2);
+      const version = await draft(s);
       await s.run(`update azimut.support_version set state = 'in_review' where id = $1`, [version]);
     })).toMatch(/ne s'émet que par le service/);
   });
 
   it('une seconde épreuve sur une version déjà en revue est refusée', async () => {
     expect(await scene(client, async s => {
-      const version = await draft(s, 2);
+      const version = await draft(s);
       await issue(s, version);
       await s.run(`insert into azimut.proof(org_id, support_version_id, storage_path)
         values ($1, $2, 'proofs/double.pdf')`, [ORG, version]);
@@ -165,7 +172,7 @@ describe('T-2.14 — une version naît en brouillon et ne passe en revue que par
 
   it('une épreuve émise ne se modifie pas', async () => {
     expect(await scene(client, async s => {
-      const proof = await issue(s, await draft(s, 2));
+      const proof = await issue(s, await draft(s));
       await s.run(`update azimut.proof set storage_path = 'proofs/autre.pdf' where id = $1`, [proof]);
     })).toMatch(/ne se modifie pas/);
   });
@@ -180,7 +187,7 @@ describe('T-2.14 — une version naît en brouillon et ne passe en revue que par
 describe('T-2.14 — la décision écrite fait la transition (D9.1)', () => {
   it('l\'approbation approuve la version', async () => {
     expect(await scene(client, async s => {
-      const version = await draft(s, 2);
+      const version = await draft(s);
       await decide(s, await issue(s, version), 'approved');
       expect(await stateOf(s, version)).toBe('approved');
     })).toBe('accepté');
@@ -188,13 +195,13 @@ describe('T-2.14 — la décision écrite fait la transition (D9.1)', () => {
 
   it('le rejet sans motif est refusé', async () => {
     expect(await scene(client, async s => {
-      await decide(s, await issue(s, await draft(s, 2)), 'rejected', '  ');
+      await decide(s, await issue(s, await draft(s)), 'rejected', '  ');
     })).toMatch(/approval_rejection_has_reason/);
   });
 
   it('le rejet motivé rend la version au brouillon, qu\'une nouvelle épreuve remet en revue', async () => {
     expect(await scene(client, async s => {
-      const version = await draft(s, 2);
+      const version = await draft(s);
       await decide(s, await issue(s, version), 'rejected', 'Flèche inversée');
       expect(await stateOf(s, version)).toBe('draft');
       await decide(s, await issue(s, version), 'approved');
@@ -204,9 +211,9 @@ describe('T-2.14 — la décision écrite fait la transition (D9.1)', () => {
 
   it('une version approuvée remplace la précédente', async () => {
     expect(await scene(client, async s => {
-      const first = await draft(s, 2);
+      const first = await draft(s);
       await decide(s, await issue(s, first), 'approved');
-      const second = await draft(s, 3);
+      const second = await draft(s);
       await decide(s, await issue(s, second), 'approved');
       expect(await stateOf(s, first)).toBe('superseded');
       expect(await stateOf(s, second)).toBe('approved');
@@ -215,7 +222,7 @@ describe('T-2.14 — la décision écrite fait la transition (D9.1)', () => {
 
   it('une décision sur une version qui n\'est pas en revue est refusée', async () => {
     expect(await scene(client, async s => {
-      const version = await draft(s, 2);
+      const version = await draft(s);
       const proof = await issue(s, version);
       await decide(s, proof, 'approved');
       await decide(s, proof, 'approved');
@@ -226,7 +233,7 @@ describe('T-2.14 — la décision écrite fait la transition (D9.1)', () => {
 describe('T-2.14 — les transitions non listées lèvent une erreur', () => {
   it('approuver sans décision écrite', async () => {
     expect(await scene(client, async s => {
-      const version = await draft(s, 2);
+      const version = await draft(s);
       await issue(s, version);
       await s.run(`update azimut.support_version set state = 'approved' where id = $1`, [version]);
     })).toMatch(/décision écrite/);
@@ -234,13 +241,13 @@ describe('T-2.14 — les transitions non listées lèvent une erreur', () => {
 
   it('passer du brouillon à l\'approuvé', async () => {
     expect(await scene(client, async s => {
-      await s.run(`update azimut.support_version set state = 'approved' where id = $1`, [await draft(s, 2)]);
+      await s.run(`update azimut.support_version set state = 'approved' where id = $1`, [await draft(s)]);
     })).toMatch(/transition interdite : draft vers approved/);
   });
 
   it('rendre au brouillon une version approuvée', async () => {
     expect(await scene(client, async s => {
-      const version = await draft(s, 2);
+      const version = await draft(s);
       await decide(s, await issue(s, version), 'approved');
       await s.run(`update azimut.support_version set state = 'draft' where id = $1`, [version]);
     })).toMatch(/transition interdite : approved vers draft/);
@@ -248,10 +255,41 @@ describe('T-2.14 — les transitions non listées lèvent une erreur', () => {
 
   it('remplacer une version approuvée sans version plus récente approuvée', async () => {
     expect(await scene(client, async s => {
-      const version = await draft(s, 2);
+      const version = await draft(s);
       await decide(s, await issue(s, version), 'approved');
       await s.run(`update azimut.support_version set state = 'superseded' where id = $1`, [version]);
     })).toMatch(/plus récente approuvée/);
+  });
+});
+
+describe('T-2.14 — la base numérote les versions (0094)', () => {
+  it('une version ouverte en interdit une seconde', async () => {
+    expect(await scene(client, async s => {
+      await draft(s);
+      await s.run(`insert into azimut.support_version(org_id, support_id, version, state)
+        values ($1, $2, 0, 'draft')`, [ORG, SUPPORT]);
+    })).toMatch(/déjà une version ouverte/);
+  });
+
+  it('la version suivante prend le numéro suivant, quel que soit celui proposé', async () => {
+    expect(await scene(client, async s => {
+      const first = await draft(s);
+      await decide(s, await issue(s, first), 'approved');
+      const rows = await s.run(`insert into azimut.support_version(org_id, support_id, version, state)
+        values ($1, $2, 99, 'draft') returning id, version`, [ORG, SUPPORT]);
+      expect(rows[0]?.['version']).toBe(2);
+      await decide(s, await issue(s, String(rows[0]?.['id'] ?? await draft(s))), 'approved');
+      // Le chemin du studio : la commande ne porte pas de numéro.
+      const third = await s.run(`insert into azimut.support_version(org_id, support_id, state)
+        values ($1, $2, 'draft') returning version`, [ORG, SUPPORT]);
+      expect(third[0]?.['version']).toBe(3);
+    })).toBe('accepté');
+  });
+
+  it('le numéro d\'une version ne se modifie pas', async () => {
+    expect(await scene(client, async s => {
+      await s.run('update azimut.support_version set version = 5 where id = $1', [await draft(s)]);
+    })).toMatch(/fixés à sa création/);
   });
 });
 

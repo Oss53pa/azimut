@@ -137,6 +137,7 @@ non plus — elle n'en retire que les clés étrangères.
 0091_t2_4_support_dimensions_checks
 0092_t2_14_proof_issue
 0093_t2_2_face_template
+0094_t2_14_version_numbering
 ```
 
 ## Règle pour la suite

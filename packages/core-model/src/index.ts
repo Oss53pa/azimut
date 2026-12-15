@@ -180,6 +180,7 @@ export {
   supportFaceCount, validateFaceDraft, declareFaceCommand, updateFaceCommand,
 } from './support-face-commands.js';
 export type { FaceDraft, FaceEnvironment } from './support-face-commands.js';
+export { hasOpenVersion, openSupportVersionCommand } from './support-version-commands.js';
 export {
   ENTERABLE_BLOCK_KINDS, isEnterableBlockKind, faceLangs, readFreeTexts,
   declareBlockCommand, updateFreeTextCommand, withdrawBlockCommand,

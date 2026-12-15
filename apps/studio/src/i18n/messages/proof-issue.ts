@@ -15,6 +15,13 @@ export const PROOF_ISSUE_FR = {
   'proofs.issue.unavailable': 'La demande n’a pas pu être transmise au service. Vérifiez la connexion, puis relancez.',
   'proofs.issue.issued': 'Épreuve émise : la version est en revue, son empreinte est figée.',
   'proofs.issue.offline': 'L’émission d’épreuve demande une session ouverte sur la base.',
+  'proofs.panel.newversion': 'Nouvelle version',
+  'proofs.panel.newversion.note': 'Un brouillon par support ; la base attribue le numéro.',
+  'proofs.version.support': 'Support',
+  'proofs.version.support.placeholder': 'Choisir un support',
+  'proofs.version.support.hint': 'Seuls les supports sans brouillon ni version en revue sont proposés.',
+  'proofs.version.open': 'Ouvrir un brouillon',
+  'proofs.version.opened': 'Brouillon ouvert : il peut partir en épreuve.',
 } as const;
 
 export const PROOF_ISSUE_EN: Readonly<Record<keyof typeof PROOF_ISSUE_FR, string>> = {
@@ -27,4 +34,11 @@ export const PROOF_ISSUE_EN: Readonly<Record<keyof typeof PROOF_ISSUE_FR, string
   'proofs.issue.unavailable': 'The request could not reach the service. Check the connection, then try again.',
   'proofs.issue.issued': 'Proof issued: the version is in review and its fingerprint is frozen.',
   'proofs.issue.offline': 'Issuing a proof needs an open database session.',
+  'proofs.panel.newversion': 'New version',
+  'proofs.panel.newversion.note': 'One draft per support; the database assigns the number.',
+  'proofs.version.support': 'Support',
+  'proofs.version.support.placeholder': 'Choose a support',
+  'proofs.version.support.hint': 'Only supports without a draft or a version in review are offered.',
+  'proofs.version.open': 'Open a draft',
+  'proofs.version.opened': 'Draft opened: it can go to proof.',
 };
