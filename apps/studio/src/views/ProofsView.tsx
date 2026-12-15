@@ -8,10 +8,11 @@ import type { FaceTemplate, SupportVersionState, SupportVersion } from '@azimut/
 import type { ViewId } from '../views.js';
 import { findPreviewNode } from './signage/face-preview.js';
 import {
-  ScreenHeader, MetricRow, Panel, PanelGrid, DataTable, Tag, Note, StateBanner,
+  ScreenHeader, MetricRow, Panel, PanelGrid, DataTable, Tag, Note, StateBanner, Button,
   SPACE, TEXT, type Metric, type Column,
 } from '../components/ui/index.js';
 import { FindingList } from './message-schedule/FindingList.js';
+import { useProofIssue, type ProofIssueNotice } from '../app/useProofIssue.js';
 
 type ProofsViewProps = {
   readonly onNavigate: (view: ViewId) => void;
@@ -105,6 +106,9 @@ export function ProofsView({ onNavigate }: ProofsViewProps): JSX.Element {
     });
   }, [site, profile, statuses]);
 
+  const issue = useProofIssue(site.site.id, profile?.key ?? null);
+  const issuing = issue.notice === 'queued' || issue.notice === 'running';
+
   const composable = statuses.filter(s => s.composable).length;
   const versions = site.support_versions;
 
@@ -174,6 +178,21 @@ export function ProofsView({ onNavigate }: ProofsViewProps): JSX.Element {
     },
     { id: 'hash', header: t('proofs.col.hash'), cell: v => v.content_hash?.slice(0, 12) ?? '—' },
     { id: 'created', header: t('proofs.col.created'), cell: v => v.created_at },
+    {
+      id: 'action',
+      header: t('proofs.col.action'),
+      // D9.1 — seule une version brouillon part en épreuve ; la base le
+      // vérifie de nouveau (0092), l'écran ne fait que ne pas le proposer.
+      cell: v => v.state !== 'draft' ? '—' : (
+        <Button
+          rank="secondary"
+          disabled={!issue.available || issuing}
+          onClick={() => { issue.request(v.id); }}
+        >
+          {t('proofs.issue.action')}
+        </Button>
+      ),
+    },
   ];
 
   return (
@@ -220,6 +239,16 @@ export function ProofsView({ onNavigate }: ProofsViewProps): JSX.Element {
           />
         </Panel>
       </div>
+
+      {(issue.notice !== null || (!issue.available && versions.some(v => v.state === 'draft'))) && (
+        <div style={{ marginTop: SPACE.md }}>
+          <StateBanner
+            severity={issue.notice === null ? 'info' : ISSUE_SEVERITY[issue.notice]}
+            message={t(issue.notice === null ? 'proofs.issue.offline' : ISSUE_KEYS[issue.notice])}
+            {...(issue.issued === null ? {} : { hint: issue.issued.contentHash })}
+          />
+        </div>
+      )}
 
       <div style={{ marginTop: SPACE.lg }}>
         <PanelGrid min={300}>
@@ -272,3 +301,21 @@ const STATE_KEYS = {
   approved: 'proofs.state.approved',
   superseded: 'proofs.state.superseded',
 } as const;
+
+const ISSUE_KEYS = {
+  queued: 'proofs.issue.queued',
+  running: 'proofs.issue.running',
+  waiting: 'proofs.issue.waiting',
+  failed: 'proofs.issue.failed',
+  unavailable: 'proofs.issue.unavailable',
+  issued: 'proofs.issue.issued',
+} as const satisfies Record<ProofIssueNotice, string>;
+
+const ISSUE_SEVERITY = {
+  queued: 'info',
+  running: 'info',
+  waiting: 'warning',
+  failed: 'blocking',
+  unavailable: 'blocking',
+  issued: 'valid',
+} as const satisfies Record<ProofIssueNotice, 'info' | 'warning' | 'blocking' | 'valid'>;

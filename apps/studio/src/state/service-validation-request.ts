@@ -8,7 +8,7 @@
  */
 import type { Finding } from '@azimut/core-model';
 import type { SinkConfig } from './postgrest-sink.js';
-import { bearerToken } from '../auth/access-token.js';
+import { call, firstRow, jobHeaders as headers } from './service-job-http.js';
 
 /** Intervalle de lecture de l'état du travail. Constante technique. */
 export const SERVICE_POLL_MS = 2_000;
@@ -21,36 +21,6 @@ export const SERVICE_WAIT_MS = 120_000;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SEVERITIES = ['blocking', 'warning', 'info'] as const;
-
-function headers(config: SinkConfig, write: boolean): Record<string, string> {
-  return {
-    apikey: config.apiKey,
-    Authorization: `Bearer ${config.accessToken ?? bearerToken(config.apiKey)}`,
-    [write ? 'Content-Profile' : 'Accept-Profile']: config.schema,
-    'Content-Type': 'application/json',
-    Accept: 'application/json',
-    ...(write ? { Prefer: 'return=representation' } : {}),
-  };
-}
-
-async function firstRow(response: Response | null): Promise<Record<string, unknown> | null> {
-  if (response === null || !response.ok) return null;
-  try {
-    const rows = await response.json() as unknown;
-    const row = Array.isArray(rows) ? rows[0] as unknown : null;
-    return typeof row === 'object' && row !== null ? row as Record<string, unknown> : null;
-  } catch {
-    return null;
-  }
-}
-
-async function call(fetchImpl: typeof fetch, url: string, init: RequestInit): Promise<Response | null> {
-  try {
-    return await fetchImpl(url, init);
-  } catch {
-    return null;
-  }
-}
 
 /** Demande un travail `audit_site` pour le site. Rend son identifiant, ou `null`. */
 export async function requestServiceValidation(

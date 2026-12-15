@@ -39,6 +39,7 @@ import { loadInspectionRegistry } from './postgrest-inspection.js';
 import { loadAdvertisingData } from './postgrest-advertising.js';
 import { loadTenantRegistry } from './postgrest-tenant.js';
 import { loadSketch } from './postgrest-sketch.js';
+import { loadFaceTemplates, withFaceTemplates } from './postgrest-face-templates.js';
 import { loadScheduleRecords } from './postgrest-schedule-records.js';
 
 type SiteListRow = Pick<SiteRow, 'id' | 'org_id' | 'name' | 'country_code'>;
@@ -256,7 +257,7 @@ export function createPostgrestRepository(config: PostgrestConfig): SiteReposito
 
       const [
         footprints, planSources, nodes, categories, pictograms, travelProfiles,
-        supports, typologies,
+        supports, typologies, templates,
       ] =
         await Promise.all([
           queryIn<FootprintRow>(config, 'footprint', 'level_id', levelIds),
@@ -267,6 +268,7 @@ export function createPostgrestRepository(config: PostgrestConfig): SiteReposito
           query<TravelProfileRow>(config, 'travel_profile', `site_id=eq.${siteId}`),
           query<SupportRow>(config, 'support', `site_id=eq.${siteId}`),
           query<SupportTypologyRow>(config, 'support_typology', `org_id=eq.${site.org_id}`),
+          loadFaceTemplates(config, site.org_id),
         ]);
 
       const footprintIds = footprints.map(f => f.id);
@@ -313,7 +315,7 @@ export function createPostgrestRepository(config: PostgrestConfig): SiteReposito
         queryIn<SupportTypologyFaceRow>(config, 'support_typology_face', 'typology_id', typologies.map(t => t.id)),
       ]);
 
-      return readableSite(() => assembleSiteData({
+      return withFaceTemplates(readableSite(() => assembleSiteData({
         organization,
         site,
         rules_bindings: rulesBindings,
@@ -341,7 +343,7 @@ export function createPostgrestRepository(config: PostgrestConfig): SiteReposito
         zones,
         parking_spaces: parkingSpaces,
         temporary_closures: temporaryClosures,
-      }));
+      })), templates);
     },
 
     async loadVocabulary(siteId: string): Promise<SiteVocabulary> {

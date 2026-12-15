@@ -55,6 +55,7 @@ import { SYNC_STATUS_FR, SYNC_STATUS_EN } from './messages/sync-status.js';
 import { PRESENCE_FR, PRESENCE_EN } from './messages/presence.js';
 import { PROPAGATION_FR, PROPAGATION_EN } from './messages/propagation.js';
 import { SERVICE_VALIDATION_FR, SERVICE_VALIDATION_EN } from './messages/service-validation.js';
+import { PROOF_ISSUE_FR, PROOF_ISSUE_EN } from './messages/proof-issue.js';
 import { UNDO_CONFLICT_FR, UNDO_CONFLICT_EN } from './messages/undo-conflict.js';
 import { DECORATION_STORE_FR, DECORATION_STORE_EN } from './messages/decoration-store.js';
 import { CARNET_IMPORT_FR, CARNET_IMPORT_EN } from './messages/carnet-import.js';
@@ -115,6 +116,7 @@ export const MESSAGES_FR = {
   ...LEVEL_REPORT_FR,
   ...DIMENSIONS_FR,
   ...SERVICE_VALIDATION_FR,
+  ...PROOF_ISSUE_FR,
 } as const;
 
 export type UiMessageKey = keyof typeof MESSAGES_FR;
@@ -171,6 +173,7 @@ export const MESSAGES_EN: Readonly<Record<UiMessageKey, string>> = {
   ...LEVEL_REPORT_EN,
   ...DIMENSIONS_EN,
   ...SERVICE_VALIDATION_EN,
+  ...PROOF_ISSUE_EN,
 };
 
 export const UI_MESSAGES: Readonly<Record<string, Readonly<Record<UiMessageKey, string>>>> = {
