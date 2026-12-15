@@ -41,18 +41,18 @@ function SignedInOnly({ client, children }: {
   }), []);
 
   if (state.status === 'loading') {
-    return <p role="status" style={{ padding: SPACE.lg, fontSize: TEXT.small }}>{t('auth.loading')}</p>;
+    return <p role="status" style={{ padding: SPACE.lg, fontSize: TEXT.small }}>{t('shell.auth.loading')}</p>;
   }
   if (state.status === 'signed-out') return <LoginScreen onSignIn={session.signIn} />;
 
   return (
     <>
       <div style={bar}>
-        <span>{t('auth.signed_in_as', { email: state.email })}</span>
-        <Button rank="secondary" onClick={() => { void session.signOut(); }}>{t('auth.sign_out')}</Button>
+        <span>{t('shell.auth.signed_in_as', { email: state.email })}</span>
+        <Button rank="secondary" onClick={() => { void session.signOut(); }}>{t('shell.auth.sign_out')}</Button>
       </div>
       {config === null
-        ? <StateBanner severity="blocking" message={t('auth.identity.failed')} />
+        ? <StateBanner severity="blocking" message={t('shell.auth.identity.failed')} />
         : <IdentityGate client={client} config={config} userId={state.userId}>{children}</IdentityGate>}
     </>
   );

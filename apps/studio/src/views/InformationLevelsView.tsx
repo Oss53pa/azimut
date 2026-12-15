@@ -41,31 +41,31 @@ export function InformationLevelsView(): JSX.Element {
   const outside = bindings.filter(b => !siteKeys.has(b.typology_key)).length;
   const declared = rows.filter(r => r.levels.size > 0).length;
 
-  const header = <ScreenHeader title={t('hierarchy.title')} subtitle={t('hierarchy.subtitle')} />;
-  const banner = <RegistryBanner state={wayfinding} empty={bindings.length === 0} emptyMessage={t('wfregistry.empty.levels')} />;
+  const header = <ScreenHeader title={t('conception.hierarchy.title')} subtitle={t('conception.hierarchy.subtitle')} />;
+  const banner = <RegistryBanner state={wayfinding} empty={bindings.length === 0} emptyMessage={t('conception.wfregistry.empty.levels')} />;
   if (wayfinding.status !== 'ready') return <div>{header}{banner}</div>;
 
   const metrics: readonly Metric[] = [
-    { id: 'typologies', label: t('hierarchy.metric.typologies'), value: String(rows.length) },
-    { id: 'declared', label: t('hierarchy.metric.declared'), value: String(declared), severity: 'valid' },
+    { id: 'typologies', label: t('conception.hierarchy.metric.typologies'), value: String(rows.length) },
+    { id: 'declared', label: t('conception.hierarchy.metric.declared'), value: String(declared), severity: 'valid' },
     {
-      id: 'undeclared', label: t('hierarchy.metric.undeclared'), value: String(rows.length - declared),
+      id: 'undeclared', label: t('conception.hierarchy.metric.undeclared'), value: String(rows.length - declared),
       severity: rows.length - declared > 0 ? 'warning' : 'valid',
     },
-    { id: 'outside', label: t('hierarchy.metric.outside'), value: String(outside) },
+    { id: 'outside', label: t('conception.hierarchy.metric.outside'), value: String(outside) },
   ];
 
   const levelColumn = (level: InformationLevelRank): Column<HierarchyRow> => ({
     id: `level-${String(level)}`,
-    header: t('hierarchy.col.level', { level }),
-    cell: r => (r.levels.has(level) ? <Tag label={t('hierarchy.cell.declared')} severity="valid" /> : '—'),
+    header: t('conception.hierarchy.col.level', { level }),
+    cell: r => (r.levels.has(level) ? <Tag label={t('conception.hierarchy.cell.declared')} severity="valid" /> : '—'),
   });
 
   const columns: readonly Column<HierarchyRow>[] = [
-    { id: 'name', header: t('hierarchy.col.typology'), cell: r => r.name },
-    { id: 'key', header: t('hierarchy.col.key'), cell: r => r.key },
+    { id: 'name', header: t('conception.hierarchy.col.typology'), cell: r => r.name },
+    { id: 'key', header: t('conception.hierarchy.col.key'), cell: r => r.key },
     ...INFORMATION_LEVELS.map(levelColumn),
-    { id: 'count', header: t('hierarchy.col.count'), numeric: true, cell: r => String(r.levels.size) },
+    { id: 'count', header: t('conception.hierarchy.col.count'), numeric: true, cell: r => String(r.levels.size) },
   ];
 
   return (
@@ -74,11 +74,11 @@ export function InformationLevelsView(): JSX.Element {
       {banner}
       <MetricRow metrics={metrics} />
       <div style={{ marginTop: SPACE.lg }}>
-        <Panel title={t('hierarchy.panel.matrix')} note={String(rows.length)} padded={false}>
-          <DataTable columns={columns} rows={rows} rowKey={r => r.key} empty={t('hierarchy.empty')} />
+        <Panel title={t('conception.hierarchy.panel.matrix')} note={String(rows.length)} padded={false}>
+          <DataTable columns={columns} rows={rows} rowKey={r => r.key} empty={t('conception.hierarchy.empty')} />
         </Panel>
       </div>
-      <Note>{t('hierarchy.note')}</Note>
+      <Note>{t('conception.hierarchy.note')}</Note>
     </div>
   );
 }

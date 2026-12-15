@@ -18,11 +18,11 @@ type RegistryBannerProps = {
 export function RegistryBanner({ state, empty, emptyMessage }: RegistryBannerProps): JSX.Element | null {
   const { t } = useI18n();
   const banner = state.status === 'failed'
-    ? <StateBanner severity="blocking" message={t('wfregistry.failed')} hint={t('wfregistry.failed.hint')} />
+    ? <StateBanner severity="blocking" message={t('conception.wfregistry.failed')} hint={t('conception.wfregistry.failed.hint')} />
     : state.status === 'loading'
-      ? <StateBanner severity="info" message={t('wfregistry.loading')} />
+      ? <StateBanner severity="info" message={t('conception.wfregistry.loading')} />
       : empty
-        ? <StateBanner severity="info" message={emptyMessage} hint={t('wfregistry.empty.hint')} />
+        ? <StateBanner severity="info" message={emptyMessage} hint={t('conception.wfregistry.empty.hint')} />
         : null;
   return banner === null ? null : <div style={{ marginBottom: SPACE.lg }}>{banner}</div>;
 }

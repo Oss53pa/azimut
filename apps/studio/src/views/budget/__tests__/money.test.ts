@@ -4,7 +4,7 @@ import { formatMoney, share, variance } from '../money.js';
 
 function line(estimated: number | null, actual: number | null, currency = 'EUR'): BudgetLine {
   return {
-    id: 'bl', phase_key: 'budget.phase.interior', lot_id: null,
+    id: 'bl', phase_key: 'steering.budget.phase.interior', lot_id: null,
     estimated: estimated === null ? null : { minor: estimated, currency },
     quoted: null,
     actual: actual === null ? null : { minor: actual, currency },

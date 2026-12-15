@@ -143,7 +143,7 @@ export function Toolbar({ currentTool, dispatchTool }: ToolbarProps): JSX.Elemen
   }
 
   return (
-    <div style={TOOLBAR_STYLE} role="toolbar" aria-label={t('editor.toolbar.aria')}>
+    <div style={TOOLBAR_STYLE} role="toolbar" aria-label={t('conception.editor.toolbar.aria')}>
       {elements}
     </div>
   );

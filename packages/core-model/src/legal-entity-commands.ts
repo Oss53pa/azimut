@@ -62,7 +62,7 @@ function normalise(value: string): string {
  * formulaire de site emploie déjà (`DATA.NAME_REQUIRED`,
  * `DATA.NAME_DUPLICATE`, bloquants tous deux). Le pays suit
  * `DATA.COUNTRY_REQUIRED`. La devise n'a pas de code au catalogue pour une
- * entité : c'est un refus de saisie (`form.currency.invalid`).
+ * entité : c'est un refus de saisie (`shell.form.currency.invalid`).
  */
 export function validateLegalEntityDraft(
   draft: LegalEntityDraft,
@@ -82,7 +82,7 @@ export function validateLegalEntityDraft(
     }));
   }
   if (!CURRENCY_FORMAT.test(draft.currencyCode.trim())) {
-    notices.push(notice('form.currency.invalid', 'blocking', {
+    notices.push(notice('shell.form.currency.invalid', 'blocking', {
       given: draft.currencyCode.trim() === '' ? 'none' : draft.currencyCode.trim(),
     }));
   }

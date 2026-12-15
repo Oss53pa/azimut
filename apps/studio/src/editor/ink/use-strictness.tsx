@@ -8,9 +8,9 @@ import type { Strictness } from './recognition-thresholds.js';
 import { recallStrictness, rememberStrictness } from './strictness-memory.js';
 
 const LABEL: Readonly<Record<Strictness, UiMessageKey>> = {
-  strict: 'ink.strictness.strict',
-  normal: 'ink.strictness.normal',
-  permissive: 'ink.strictness.permissive',
+  strict: 'conception.ink.strictness.strict',
+  normal: 'conception.ink.strictness.normal',
+  permissive: 'conception.ink.strictness.permissive',
 };
 
 /**
@@ -22,7 +22,7 @@ export function useStrictness(id: string): { readonly level: Strictness; readonl
   const [level, setLevel] = useState<Strictness>(() => recallStrictness(browserStore()));
   const control = (
     <span style={{ display: 'inline-flex', gap: SPACE.sm, alignItems: 'center', fontSize: TEXT.small }}>
-      <label htmlFor={id}>{t('ink.strictness.label')}</label>
+      <label htmlFor={id}>{t('conception.ink.strictness.label')}</label>
       <select id={id} value={level} onChange={event => {
         const next = STRICTNESS_LEVELS.find(s => s === event.target.value);
         if (next === undefined) return;

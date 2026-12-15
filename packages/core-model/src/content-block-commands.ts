@@ -74,14 +74,14 @@ function checkTexts(site: SiteData, face: SupportFace, texts: FreeTexts): { bloc
   const blocking: FormNotice[] = [];
   for (const [lang, text] of Object.entries(texts)) {
     if (text.trim() !== '' && !langs.includes(lang)) {
-      blocking.push(notice('form.free_text.lang.outside_face', 'blocking', { lang }));
+      blocking.push(notice('shell.form.free_text.lang.outside_face', 'blocking', { lang }));
     }
   }
   const filled = langs.filter(l => (texts[l] ?? '').trim() !== '');
-  if (filled.length === 0) blocking.push(notice('form.free_text.empty'));
+  if (filled.length === 0) blocking.push(notice('shell.form.free_text.empty'));
   const warnings = filled.length === 0
     ? []
-    : langs.filter(l => !filled.includes(l)).map(lang => notice('form.free_text.lang.missing', 'warning', { lang }));
+    : langs.filter(l => !filled.includes(l)).map(lang => notice('shell.form.free_text.lang.missing', 'warning', { lang }));
   return { blocking, warnings };
 }
 
@@ -100,7 +100,7 @@ export function declareBlockCommand(
   if (checked.blocking.length > 0) return refusedBy(checked.blocking);
   const freeText = freeTextValue(faceLangs(site, face), texts);
   const support = site.supports.find(s => s.id === face.support_id);
-  if (support === undefined) return refusedBy([notice('form.face.support.unknown')]);
+  if (support === undefined) return refusedBy([notice('shell.form.face.support.unknown')]);
   const chosen = chooseSlot(site, support, face.face_index, kind, site.content_blocks.filter(b => b.face_id === face.id), slot);
   if (!chosen.ok) return chosen;
   const id = env.newId();

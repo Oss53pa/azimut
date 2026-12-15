@@ -29,10 +29,10 @@ export function MfaGate({ client, children }: {
   const [message, setMessage] = useState<UiMessageKey | null>(null);
 
   if (mfa.state.status === 'loading') {
-    return <p role="status" style={{ padding: SPACE.lg, fontSize: TEXT.small }}>{t('auth.mfa.loading')}</p>;
+    return <p role="status" style={{ padding: SPACE.lg, fontSize: TEXT.small }}>{t('shell.auth.mfa.loading')}</p>;
   }
   if (mfa.state.status === 'failed') {
-    return <div style={{ padding: SPACE.lg }}><StateBanner severity="blocking" message={t('auth.mfa.unavailable')} /></div>;
+    return <div style={{ padding: SPACE.lg }}><StateBanner severity="blocking" message={t('shell.auth.mfa.unavailable')} /></div>;
   }
   if (mfa.state.step === 'none') return <>{children}</>;
 
@@ -45,7 +45,7 @@ export function MfaGate({ client, children }: {
     setMessage(null);
     const started = await mfa.enrol();
     setBusy(false);
-    if (started === null) setMessage('auth.mfa.unavailable');
+    if (started === null) setMessage('shell.auth.mfa.unavailable');
     else setEnrolment(started);
   }
 
@@ -53,31 +53,31 @@ export function MfaGate({ client, children }: {
     event?.preventDefault();
     if (factorId === null) return;
     const valid = totpCode(code);
-    if (valid === null) { setMessage('auth.mfa.refusal.code'); return; }
+    if (valid === null) { setMessage('shell.auth.mfa.refusal.code'); return; }
     setBusy(true);
     setMessage(null);
     const failure = await mfa.verify(factorId, valid);
     setBusy(false);
     setCode('');
-    if (failure !== null) setMessage(failure === 'code_refused' ? 'auth.mfa.failed' : 'auth.mfa.unavailable');
+    if (failure !== null) setMessage(failure === 'code_refused' ? 'shell.auth.mfa.failed' : 'shell.auth.mfa.unavailable');
   }
 
   return (
-    <section aria-label={t('auth.mfa.title')} style={{ display: 'grid', gap: SPACE.md, padding: SPACE.lg, maxWidth: 480 }}>
-      <h1 style={{ ...LABEL_STYLE, margin: 0 }}>{t('auth.mfa.title')}</h1>
+    <section aria-label={t('shell.auth.mfa.title')} style={{ display: 'grid', gap: SPACE.md, padding: SPACE.lg, maxWidth: 480 }}>
+      <h1 style={{ ...LABEL_STYLE, margin: 0 }}>{t('shell.auth.mfa.title')}</h1>
       <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-muted)' }}>
-        {t(enrolling ? 'auth.mfa.intro_enroll' : 'auth.mfa.intro_verify')}
+        {t(enrolling ? 'shell.auth.mfa.intro_enroll' : 'shell.auth.mfa.intro_verify')}
       </p>
       {message !== null && <StateBanner severity="blocking" message={t(message)} />}
 
       {enrolling && enrolment === null && (
-        <Button onClick={() => { void start(); }} disabled={busy}>{t('auth.mfa.start')}</Button>
+        <Button onClick={() => { void start(); }} disabled={busy}>{t('shell.auth.mfa.start')}</Button>
       )}
 
       {enrolling && enrolment !== null && (
         <div style={{ display: 'grid', gap: SPACE.sm }}>
-          {qr !== null && <img src={qr} alt={t('auth.mfa.qr_alt')} width={200} height={200} />}
-          <p style={{ margin: 0, fontSize: TEXT.small }}>{t('auth.mfa.secret')}</p>
+          {qr !== null && <img src={qr} alt={t('shell.auth.mfa.qr_alt')} width={200} height={200} />}
+          <p style={{ margin: 0, fontSize: TEXT.small }}>{t('shell.auth.mfa.secret')}</p>
           <code style={{ fontSize: TEXT.small, wordBreak: 'break-all' }}>{enrolment.secret}</code>
         </div>
       )}
@@ -85,11 +85,11 @@ export function MfaGate({ client, children }: {
       {factorId !== null && (
         <form onSubmit={e => { void submit(e); }} style={{ display: 'grid', gap: SPACE.sm }}>
           <TextField
-            label={t('auth.mfa.code')} value={code} onChange={setCode}
+            label={t('shell.auth.mfa.code')} value={code} onChange={setCode}
             autoComplete="one-time-code" maxLength={8} disabled={busy} autoFocus
           />
           <Button type="submit" onClick={() => undefined} disabled={busy}>
-            {busy ? t('auth.mfa.submitting') : t('auth.mfa.submit')}
+            {busy ? t('shell.auth.mfa.submitting') : t('shell.auth.mfa.submit')}
           </Button>
         </form>
       )}

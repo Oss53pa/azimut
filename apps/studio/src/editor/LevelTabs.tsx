@@ -43,7 +43,7 @@ export function LevelTabs({
 }: LevelTabsProps): JSX.Element {
   const { t } = useI18n();
   return (
-    <div style={BAR_STYLE} role="tablist" aria-label={t('editor.levels.aria')}>
+    <div style={BAR_STYLE} role="tablist" aria-label={t('conception.editor.levels.aria')}>
       {levels.map(level => {
         const active = level.id === selectedId;
         return (

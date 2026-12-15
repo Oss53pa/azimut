@@ -73,24 +73,24 @@ export function ClientsSection({
   }
 
   return (
-    <section aria-label={t('clients.title')} style={{ display: 'grid', gap: SPACE.sm, padding: '16px 24px' }}>
+    <section aria-label={t('steering.clients.title')} style={{ display: 'grid', gap: SPACE.sm, padding: '16px 24px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: SPACE.md }}>
-        <h2 style={{ ...LABEL_STYLE, margin: 0 }}>{t('clients.title')}</h2>
+        <h2 style={{ ...LABEL_STYLE, margin: 0 }}>{t('steering.clients.title')}</h2>
         <Button rank="secondary" onClick={() => { setDone(false); setDialog({ ...CLOSED, open: true }); }}>
-          {t('clients.create.open')}
+          {t('steering.clients.create.open')}
         </Button>
       </div>
-      <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-muted)' }}>{t('clients.intro')}</p>
+      <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-muted)' }}>{t('steering.clients.intro')}</p>
 
-      {done && <StateBanner severity="valid" message={t('clients.create.done')} />}
+      {done && <StateBanner severity="valid" message={t('steering.clients.create.done')} />}
 
-      {entities.status === 'loading' && <p style={{ margin: 0, fontSize: TEXT.small }}>{t('clients.loading')}</p>}
-      {entities.status === 'failed' && <StateBanner severity="blocking" message={t('clients.failed')} />}
+      {entities.status === 'loading' && <p style={{ margin: 0, fontSize: TEXT.small }}>{t('steering.clients.loading')}</p>}
+      {entities.status === 'failed' && <StateBanner severity="blocking" message={t('steering.clients.failed')} />}
       {entities.status === 'ready' && list.length === 0 && (
-        <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-muted)' }}>{t('clients.empty')}</p>
+        <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-muted)' }}>{t('steering.clients.empty')}</p>
       )}
       {list.length > 0 && (
-        <ul aria-label={t('clients.col.name')} style={{ margin: 0, paddingLeft: SPACE.lg, fontSize: TEXT.small }}>
+        <ul aria-label={t('steering.clients.col.name')} style={{ margin: 0, paddingLeft: SPACE.lg, fontSize: TEXT.small }}>
           {list.map(entity => <li key={entity.id}>{entity.legal_name}</li>)}
         </ul>
       )}

@@ -27,27 +27,27 @@ export function ClosuresPanel({ onWithdraw, disabled = false }: ClosuresPanelPro
     return edge === undefined ? id : `${labels.node(edge.from_node_id)} — ${labels.node(edge.to_node_id)}`;
   };
   const columns: Column<TemporaryClosure>[] = [
-    { id: 'edge', header: t('closures.col.edge'), cell: c => c.edge_ids.map(edgeLabel).join(' ; ') },
-    { id: 'from', header: t('closures.col.from'), cell: c => c.from_at },
-    { id: 'to', header: t('closures.col.to'), cell: c => c.to_at },
-    { id: 'reason', header: t('closures.col.reason'), cell: c => c.reason },
+    { id: 'edge', header: t('conception.closures.col.edge'), cell: c => c.edge_ids.map(edgeLabel).join(' ; ') },
+    { id: 'from', header: t('conception.closures.col.from'), cell: c => c.from_at },
+    { id: 'to', header: t('conception.closures.col.to'), cell: c => c.to_at },
+    { id: 'reason', header: t('conception.closures.col.reason'), cell: c => c.reason },
   ];
   if (onWithdraw !== undefined) {
     columns.push({
       id: 'action',
-      header: t('closures.col.action'),
+      header: t('conception.closures.col.action'),
       cell: c => (
         <Button rank="quiet" disabled={disabled} onClick={() => { onWithdraw(c); }}>
-          {t('closures.withdraw')}
+          {t('conception.closures.withdraw')}
         </Button>
       ),
     });
   }
 
   return (
-    <Panel title={t('closures.panel')} note={String(rows.length)} padded={false}>
-      <DataTable columns={columns} rows={rows} rowKey={c => c.id} empty={t('closures.empty')} />
-      <Note>{t('closures.note')}</Note>
+    <Panel title={t('conception.closures.panel')} note={String(rows.length)} padded={false}>
+      <DataTable columns={columns} rows={rows} rowKey={c => c.id} empty={t('conception.closures.empty')} />
+      <Note>{t('conception.closures.note')}</Note>
     </Panel>
   );
 }

@@ -33,13 +33,13 @@ describe('T-2.14 — ouvrir une version brouillon (D9.1, 0094)', () => {
       expect(hasOpenVersion(site, support.id)).toBe(true);
       const out = openSupportVersionCommand(site, support.id, ENV);
       expect(out.ok).toBe(false);
-      expect(out.notices.map(n => n.key)).toEqual(['form.version.already_open']);
+      expect(out.notices.map(n => n.key)).toEqual(['shell.form.version.already_open']);
     }
   });
 
   it('un support inconnu est refusé', () => {
     const out = openSupportVersionCommand(withVersions([]), 'inconnu', ENV);
     expect(out.ok).toBe(false);
-    expect(out.notices.map(n => n.key)).toEqual(['form.version.support.unknown']);
+    expect(out.notices.map(n => n.key)).toEqual(['shell.form.version.support.unknown']);
   });
 });

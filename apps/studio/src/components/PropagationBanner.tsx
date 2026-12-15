@@ -15,8 +15,8 @@ export function PropagationBanner({ findings }: { readonly findings: readonly Fi
   return (
     <StateBanner
       severity="blocking"
-      message={t('propagation.blocking', { count: findings.length, commands: causesOf(findings) })}
-      hint={t('propagation.blocking.hint')}
+      message={t('conception.propagation.blocking', { count: findings.length, commands: causesOf(findings) })}
+      hint={t('conception.propagation.blocking.hint')}
     />
   );
 }

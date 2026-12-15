@@ -182,7 +182,7 @@ export function EditorView(): JSX.Element {
   const handlePaste = useCallback(() => {
     const result = clipboardActions.paste();
     if (result !== null && !result.ok) {
-      setAnnouncement(t('editor.paste.refused', { code: result.finding.code }));
+      setAnnouncement(t('conception.editor.paste.refused', { code: result.finding.code }));
     }
   }, [clipboardActions, t]);
 
@@ -256,9 +256,9 @@ export function EditorView(): JSX.Element {
             onToolChange={setToolState}
             onReady={handleCanvasReady}
             onGestureCommit={operations.commitShape}
-            onInkNotice={notice => { setAnnouncement(t(`editor.ink.${notice}`)); }}
+            onInkNotice={notice => { setAnnouncement(t(`conception.editor.ink.${notice}`)); }}
             onPointerSnap={setSnap}
-            ariaLabel={t('editor.canvas.aria', { level: levelName })}
+            ariaLabel={t('conception.editor.canvas.aria', { level: levelName })}
           >
             <FloorPlanScene
               site={site}
@@ -274,7 +274,7 @@ export function EditorView(): JSX.Element {
             />
           </EditorCanvas>
         ) : (
-          <div style={EMPTY_STYLE}>{t('floorplans.empty')}</div>
+          <div style={EMPTY_STYLE}>{t('conception.floorplans.empty')}</div>
         )}
       </div>
 

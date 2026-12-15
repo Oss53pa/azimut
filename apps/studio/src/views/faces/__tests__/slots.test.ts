@@ -36,10 +36,10 @@ describe('D8.3 — emplacements du gabarit', () => {
 
   it('refuse un emplacement d’une autre nature, et un emplacement déjà rempli', () => {
     const wrong = declareBlockCommand(SITE, FACE, 'free', { fr: 'Sortie' }, ENV, 0);
-    expect(!wrong.ok && wrong.notices.map(n => n.key)).toEqual(['form.block.slot.none']);
+    expect(!wrong.ok && wrong.notices.map(n => n.key)).toEqual(['shell.form.block.slot.none']);
     const filled: SiteData = { ...SITE, content_blocks: [{ id: 'b', org_id: first.org_id, face_id: 'face-1', block_index: 2, kind: 'free' }] };
     const taken = declareBlockCommand(filled, FACE, 'free', { fr: 'Sortie' }, ENV, 2);
-    expect(!taken.ok && taken.notices.map(n => n.key)).toEqual(['form.block.slot.taken']);
+    expect(!taken.ok && taken.notices.map(n => n.key)).toEqual(['shell.form.block.slot.taken']);
   });
 
   it('E1.4 — refuse toute autre nature que free, par EDIT.CONTEXT_VIOLATION', () => {

@@ -145,7 +145,7 @@ export function InkWorkZone(props: InkWorkZoneProps): JSX.Element {
         <svg
           ref={surface}
           role="img"
-          aria-label={t('ink.zone.label')}
+          aria-label={t('conception.ink.zone.label')}
           width={width}
           height={ZONE_HEIGHT_PX}
           style={{ display: 'block', background: 'var(--surface-canvas)', touchAction: 'none', cursor: 'crosshair' }}
@@ -196,7 +196,7 @@ export function InkWorkZone(props: InkWorkZoneProps): JSX.Element {
           {props.alternative !== null && (
             <>
               <span style={{ color: 'var(--text-secondary)' }}>{props.alternative}</span>
-              <Button rank="secondary" onClick={props.onAlternative}>{t('ink.take_alternative')}</Button>
+              <Button rank="secondary" onClick={props.onAlternative}>{t('conception.ink.take_alternative')}</Button>
             </>
           )}
         </div>

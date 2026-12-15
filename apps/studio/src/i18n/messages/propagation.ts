@@ -6,11 +6,11 @@
  * ne compile pas.
  */
 export const PROPAGATION_FR = {
-  'propagation.blocking': '{count} anomalie(s) bloquante(s) introduite(s) dans le graphe par des modifications reçues d’autres postes — commande(s) n° {commands} du journal.',
-  'propagation.blocking.hint': 'La publication attend une nouvelle validation du graphe.',
+  'conception.propagation.blocking': '{count} anomalie(s) bloquante(s) introduite(s) dans le graphe par des modifications reçues d’autres postes — commande(s) n° {commands} du journal.',
+  'conception.propagation.blocking.hint': 'La publication attend une nouvelle validation du graphe.',
 } as const;
 
 export const PROPAGATION_EN: Readonly<Record<keyof typeof PROPAGATION_FR, string>> = {
-  'propagation.blocking': '{count} blocking finding(s) introduced in the graph by changes received from other workstations — journal command(s) no. {commands}.',
-  'propagation.blocking.hint': 'Publication waits for a new graph validation.',
+  'conception.propagation.blocking': '{count} blocking finding(s) introduced in the graph by changes received from other workstations — journal command(s) no. {commands}.',
+  'conception.propagation.blocking.hint': 'Publication waits for a new graph validation.',
 };

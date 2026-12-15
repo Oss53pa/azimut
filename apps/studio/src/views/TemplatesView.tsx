@@ -81,40 +81,40 @@ export function TemplatesView({ onNavigate }: TemplatesViewProps): JSX.Element {
   const partial = rows.filter(r => r.coverage_pct < 100).length;
 
   const metrics: readonly Metric[] = [
-    { id: 'templates', label: t('templates.metric.templates'), value: String(rows.length) },
+    { id: 'templates', label: t('conception.templates.metric.templates'), value: String(rows.length) },
     {
       id: 'blocks',
-      label: t('templates.metric.blocks'),
+      label: t('conception.templates.metric.blocks'),
       value: String(rows.reduce((n, r) => n + r.template.blocks.length, 0)),
     },
     {
       id: 'partial',
-      label: t('templates.metric.partial'),
+      label: t('conception.templates.metric.partial'),
       value: String(partial),
       severity: partial > 0 ? 'warning' : 'valid',
     },
     {
       id: 'overlap',
-      label: t('templates.metric.overlap'),
+      label: t('conception.templates.metric.overlap'),
       value: String(withOverlap),
       severity: withOverlap > 0 ? 'warning' : 'valid',
     },
     {
       id: 'orphan',
-      label: t('templates.metric.orphan'),
+      label: t('conception.templates.metric.orphan'),
       value: String(orphan),
       severity: orphan > 0 ? 'blocking' : 'valid',
     },
   ];
 
   const columns: readonly Column<TemplateRow>[] = [
-    { id: 'name', header: t('templates.col.name'), cell: r => r.template.name },
-    { id: 'type', header: t('templates.col.typology'), cell: r => r.template.support_type_key },
-    { id: 'side', header: t('templates.col.side'), cell: r => r.template.side },
-    { id: 'blocks', header: t('templates.col.blocks'), numeric: true, cell: r => String(r.template.blocks.length) },
+    { id: 'name', header: t('conception.templates.col.name'), cell: r => r.template.name },
+    { id: 'type', header: t('conception.templates.col.typology'), cell: r => r.template.support_type_key },
+    { id: 'side', header: t('conception.templates.col.side'), cell: r => r.template.side },
+    { id: 'blocks', header: t('conception.templates.col.blocks'), numeric: true, cell: r => String(r.template.blocks.length) },
     {
       id: 'coverage',
-      header: t('templates.col.coverage'),
+      header: t('conception.templates.col.coverage'),
       numeric: true,
       cell: r => (
         <Tag
@@ -125,12 +125,12 @@ export function TemplatesView({ onNavigate }: TemplatesViewProps): JSX.Element {
     },
     {
       id: 'binding',
-      header: t('templates.col.binding'),
+      header: t('conception.templates.col.binding'),
       cell: r => (
         <Tag
           label={r.typologyFound
-            ? (r.sideFound ? t('templates.binding.ok') : t('templates.binding.noside'))
-            : t('templates.binding.notype')}
+            ? (r.sideFound ? t('conception.templates.binding.ok') : t('conception.templates.binding.noside'))
+            : t('conception.templates.binding.notype')}
           severity={r.typologyFound && r.sideFound ? 'valid' : 'blocking'}
         />
       ),
@@ -140,25 +140,25 @@ export function TemplatesView({ onNavigate }: TemplatesViewProps): JSX.Element {
   return (
     <div>
       <ScreenHeader
-        eyebrow={t('templates.eyebrow')}
-        title={t('templates.title')}
-        subtitle={t('templates.subtitle')}
+        eyebrow={t('conception.templates.eyebrow')}
+        title={t('conception.templates.title')}
+        subtitle={t('conception.templates.subtitle')}
         actions={[
-          { id: 'faces', label: t('templates.action.faces'), onSelect: () => { onNavigate('faces'); } },
+          { id: 'faces', label: t('conception.templates.action.faces'), onSelect: () => { onNavigate('faces'); } },
         ]}
       />
 
       <MetricRow metrics={metrics} />
 
       <div style={{ marginTop: SPACE.lg }}>
-        <Panel title={t('templates.panel.list')} note={t('templates.panel.list.note')} padded={false}>
+        <Panel title={t('conception.templates.panel.list')} note={t('conception.templates.panel.list.note')} padded={false}>
           <DataTable
             columns={columns}
             rows={rows}
             rowKey={r => r.template.id}
             selectedKey={selectedId}
             onSelect={r => { setSelectedId(r.template.id); }}
-            empty={t('templates.empty')}
+            empty={t('conception.templates.empty')}
           />
         </Panel>
       </div>
@@ -166,23 +166,23 @@ export function TemplatesView({ onNavigate }: TemplatesViewProps): JSX.Element {
       <div style={{ marginTop: SPACE.lg }}>
         <PanelGrid min={300}>
           <Panel
-            title={t('templates.panel.regions')}
+            title={t('conception.templates.panel.regions')}
             note={selected === undefined ? undefined : `${String(selected.coverage_pct)} %`}
           >
             {selected === undefined ? (
               <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-muted)' }}>
-                {t('templates.regions.none')}
+                {t('conception.templates.regions.none')}
               </p>
             ) : (
               <TemplateRegions template={selected.template} />
             )}
-            <Note>{t('templates.regions.note')}</Note>
+            <Note>{t('conception.templates.regions.note')}</Note>
           </Panel>
 
-          <Panel title={t('templates.panel.blocks')} note={String(selected?.template.blocks.length ?? 0)}>
+          <Panel title={t('conception.templates.panel.blocks')} note={String(selected?.template.blocks.length ?? 0)}>
             {selected === undefined ? (
               <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-muted)' }}>
-                {t('templates.blocks.none')}
+                {t('conception.templates.blocks.none')}
               </p>
             ) : (
               <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: SPACE.xs }}>
@@ -204,12 +204,12 @@ export function TemplatesView({ onNavigate }: TemplatesViewProps): JSX.Element {
                   ))}
               </ul>
             )}
-            <Note>{t('templates.blocks.note')}</Note>
+            <Note>{t('conception.templates.blocks.note')}</Note>
           </Panel>
         </PanelGrid>
       </div>
 
-      <Note>{t('templates.note')}</Note>
+      <Note>{t('conception.templates.note')}</Note>
     </div>
   );
 }

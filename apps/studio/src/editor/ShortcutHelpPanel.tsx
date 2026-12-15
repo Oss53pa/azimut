@@ -115,11 +115,11 @@ const KEY_STYLE: React.CSSProperties = {
 // ---------------------------------------------------------------------------
 
 const CATEGORY_KEYS: Record<string, UiMessageKey> = {
-  edit: 'editor.shortcuts.cat.edit',
-  view: 'editor.shortcuts.cat.view',
-  tool: 'editor.shortcuts.cat.tool',
-  selection: 'editor.shortcuts.cat.selection',
-  file: 'editor.shortcuts.cat.file',
+  edit: 'conception.editor.shortcuts.cat.edit',
+  view: 'conception.editor.shortcuts.cat.view',
+  tool: 'conception.editor.shortcuts.cat.tool',
+  selection: 'conception.editor.shortcuts.cat.selection',
+  file: 'conception.editor.shortcuts.cat.file',
 };
 
 const CATEGORY_ORDER: readonly string[] = ['edit', 'selection', 'view', 'tool', 'file'];
@@ -129,19 +129,19 @@ function formatKey(def: ShortcutDef, t: Translate): string {
   if (def.key === '?') return '?';
 
   const parts: string[] = [];
-  if (def.modifiers.ctrl) parts.push(t('editor.key.ctrl'));
-  if (def.modifiers.shift) parts.push(t('editor.key.shift'));
-  if (def.modifiers.alt) parts.push(t('editor.key.alt'));
-  if (def.modifiers.meta) parts.push(t('editor.key.meta'));
+  if (def.modifiers.ctrl) parts.push(t('conception.editor.key.ctrl'));
+  if (def.modifiers.shift) parts.push(t('conception.editor.key.shift'));
+  if (def.modifiers.alt) parts.push(t('conception.editor.key.alt'));
+  if (def.modifiers.meta) parts.push(t('conception.editor.key.meta'));
   parts.push(formatKeyName(def.key, t));
   return parts.join('+');
 }
 
 function formatKeyName(key: string, t: Translate): string {
   switch (key) {
-    case 'Escape': return t('editor.key.escape');
-    case 'Delete': return t('editor.key.delete');
-    case 'Tab': return t('editor.key.tab');
+    case 'Escape': return t('conception.editor.key.escape');
+    case 'Delete': return t('conception.editor.key.delete');
+    case 'Tab': return t('conception.editor.key.tab');
     case '=': return '+';
     case '-': return '−';
     default: return key.toUpperCase();
@@ -174,19 +174,19 @@ export function ShortcutHelpPanel({
       style={OVERLAY_STYLE}
       onClick={onClose}
       role="dialog"
-      aria-label={t('editor.shortcuts.title')}
+      aria-label={t('conception.editor.shortcuts.title')}
       aria-modal="true"
     >
       {/* Stop click propagation on the panel itself */}
       <div style={PANEL_STYLE} onClick={e => e.stopPropagation()}>
         <div style={HEADER_STYLE}>
-          <h2 style={TITLE_STYLE}>{t('editor.shortcuts.title')}</h2>
+          <h2 style={TITLE_STYLE}>{t('conception.editor.shortcuts.title')}</h2>
           <button
             type="button"
             style={CLOSE_BUTTON_STYLE}
             onClick={onClose}
-            aria-label={t('editor.shortcuts.close')}
-            title={t('editor.shortcuts.close.title')}
+            aria-label={t('conception.editor.shortcuts.close')}
+            title={t('conception.editor.shortcuts.close.title')}
           >
             ✕
           </button>

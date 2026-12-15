@@ -67,9 +67,9 @@ export function acceptVolume(draft: VolumeDraft, materials: readonly string[]): 
     });
   }
   if (draft.base_elevation_m === null || !Number.isFinite(draft.base_elevation_m)) {
-    notices.push(notice('form.volume.base.required'));
+    notices.push(notice('shell.form.volume.base.required'));
   }
-  if (!materials.includes(draft.material_key)) notices.push(notice('form.volume.material.required'));
+  if (!materials.includes(draft.material_key)) notices.push(notice('shell.form.volume.material.required'));
   if (findings.length > 0 || notices.length > 0 || draft.height_m === null || draft.base_elevation_m === null) {
     return { ok: false, findings, notices };
   }

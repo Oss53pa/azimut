@@ -102,39 +102,39 @@ export function FoundationView({ onNavigate }: FoundationViewProps): JSX.Element
   const blocking = report.findings.filter(f => f.severity === 'blocking');
 
   const metrics: readonly Metric[] = [
-    { id: 'levels', label: t('foundation.metric.levels'), value: String(site.levels.length) },
-    { id: 'nodes', label: t('foundation.metric.nodes'), value: String(site.graph.nodes.length) },
-    { id: 'edges', label: t('foundation.metric.edges'), value: String(site.graph.edges.length) },
-    { id: 'footprints', label: t('foundation.metric.footprints'), value: String(site.footprints.length) },
-    { id: 'destinations', label: t('foundation.metric.destinations'), value: String(site.destinations.length) },
+    { id: 'levels', label: t('conception.foundation.metric.levels'), value: String(site.levels.length) },
+    { id: 'nodes', label: t('conception.foundation.metric.nodes'), value: String(site.graph.nodes.length) },
+    { id: 'edges', label: t('conception.foundation.metric.edges'), value: String(site.graph.edges.length) },
+    { id: 'footprints', label: t('conception.foundation.metric.footprints'), value: String(site.footprints.length) },
+    { id: 'destinations', label: t('conception.foundation.metric.destinations'), value: String(site.destinations.length) },
     {
       id: 'blocking',
-      label: t('foundation.metric.blocking'),
+      label: t('conception.foundation.metric.blocking'),
       value: String(blocking.length),
       severity: blocking.length > 0 ? 'blocking' : 'valid',
     },
   ];
 
   const actions: readonly ScreenAction[] = [
-    { id: 'plan', label: t('foundation.action.plan'), onSelect: () => { onNavigate('floor-plans'); } },
-    { id: 'checks', label: t('foundation.action.checks'), primary: true, onSelect: () => { onNavigate('checks'); } },
+    { id: 'plan', label: t('conception.foundation.action.plan'), onSelect: () => { onNavigate('floor-plans'); } },
+    { id: 'checks', label: t('conception.foundation.action.checks'), primary: true, onSelect: () => { onNavigate('checks'); } },
   ];
 
   const levelColumns: readonly Column<LevelRow>[] = [
-    { id: 'ordinal', header: t('foundation.col.ordinal'), numeric: true, cell: r => String(r.ordinal) },
-    { id: 'name', header: t('foundation.col.level'), cell: r => r.name },
-    { id: 'building', header: t('foundation.col.building'), cell: r => r.building },
-    { id: 'nodes', header: t('foundation.col.nodes'), numeric: true, cell: r => String(r.nodes) },
-    { id: 'footprints', header: t('foundation.col.footprints'), numeric: true, cell: r => String(r.footprints) },
-    { id: 'destinations', header: t('foundation.col.destinations'), numeric: true, cell: r => String(r.destinations) },
+    { id: 'ordinal', header: t('conception.foundation.col.ordinal'), numeric: true, cell: r => String(r.ordinal) },
+    { id: 'name', header: t('conception.foundation.col.level'), cell: r => r.name },
+    { id: 'building', header: t('conception.foundation.col.building'), cell: r => r.building },
+    { id: 'nodes', header: t('conception.foundation.col.nodes'), numeric: true, cell: r => String(r.nodes) },
+    { id: 'footprints', header: t('conception.foundation.col.footprints'), numeric: true, cell: r => String(r.footprints) },
+    { id: 'destinations', header: t('conception.foundation.col.destinations'), numeric: true, cell: r => String(r.destinations) },
   ];
 
   return (
     <div>
       <ScreenHeader
-        eyebrow={t('foundation.eyebrow')}
-        title={t('foundation.title')}
-        subtitle={t('foundation.subtitle')}
+        eyebrow={t('conception.foundation.eyebrow')}
+        title={t('conception.foundation.title')}
+        subtitle={t('conception.foundation.subtitle')}
         actions={actions}
       />
 
@@ -142,115 +142,115 @@ export function FoundationView({ onNavigate }: FoundationViewProps): JSX.Element
       <MetricRow metrics={metrics} />
 
       <div style={{ marginTop: SPACE.lg }}>
-        <Panel title={t('foundation.panel.levels')} note={t('foundation.panel.levels.note')} padded={false}>
+        <Panel title={t('conception.foundation.panel.levels')} note={t('conception.foundation.panel.levels.note')} padded={false}>
           <DataTable
             columns={levelColumns}
             rows={levelRows}
             rowKey={r => r.id}
-            empty={t('foundation.levels.empty')}
+            empty={t('conception.foundation.levels.empty')}
           />
         </Panel>
       </div>
 
       <div style={{ marginTop: SPACE.lg }}>
         <PanelGrid min={280}>
-          <Panel title={t('foundation.panel.completeness')}>
+          <Panel title={t('conception.foundation.panel.completeness')}>
             <dl style={{ margin: 0, display: 'grid', gap: SPACE.sm }}>
               <CompletenessRow
-                label={t('foundation.completeness.coverage')}
+                label={t('conception.foundation.completeness.coverage')}
                 value={report.coverage === null
-                  ? t('foundation.notcomputed')
+                  ? t('conception.foundation.notcomputed')
                   : ratio(report.coverage.covered_decision_points, report.coverage.total_decision_points)}
               />
               <CompletenessRow
-                label={t('foundation.completeness.reachable')}
+                label={t('conception.foundation.completeness.reachable')}
                 value={report.access === null
-                  ? t('foundation.notcomputed')
+                  ? t('conception.foundation.notcomputed')
                   : ratio(report.access.reachable_destinations, report.access.total_destinations)}
               />
               <CompletenessRow
-                label={t('foundation.completeness.evacuation')}
+                label={t('conception.foundation.completeness.evacuation')}
                 value={report.evacuation === null
-                  ? t('foundation.notcomputed')
+                  ? t('conception.foundation.notcomputed')
                   : ratio(report.evacuation.nodes_with_evacuation_route, report.evacuation.total_nodes)}
               />
               <CompletenessRow
-                label={t('foundation.completeness.verticallinks')}
+                label={t('conception.foundation.completeness.verticallinks')}
                 value={String(site.graph.vertical_links.length)}
               />
               <CompletenessRow
-                label={t('foundation.completeness.faces')}
+                label={t('conception.foundation.completeness.faces')}
                 value={report.quantities === null
-                  ? t('foundation.notcomputed')
+                  ? t('conception.foundation.notcomputed')
                   : String(report.quantities.total_faces)}
               />
             </dl>
-            <Note>{t('foundation.completeness.note')}</Note>
+            <Note>{t('conception.foundation.completeness.note')}</Note>
           </Panel>
 
-          <Panel title={t('foundation.panel.declarations')}>
+          <Panel title={t('conception.foundation.panel.declarations')}>
             <dl style={{ margin: 0, display: 'grid', gap: SPACE.sm }}>
               <CompletenessRow
-                label={t('foundation.declarations.langs')}
+                label={t('conception.foundation.declarations.langs')}
                 value={site.site.active_langs.length === 0
-                  ? t('foundation.declarations.undeclared')
+                  ? t('conception.foundation.declarations.undeclared')
                   : site.site.active_langs.join(' · ')}
               />
               <CompletenessRow
-                label={t('foundation.declarations.elevation')}
+                label={t('conception.foundation.declarations.elevation')}
                 value={site.site.reference_elevation_m === undefined
-                  ? t('foundation.declarations.unsurveyed')
+                  ? t('conception.foundation.declarations.unsurveyed')
                   : `${site.site.reference_elevation_m.toFixed(2)} m`}
               />
               <CompletenessRow
-                label={t('foundation.declarations.hours')}
+                label={t('conception.foundation.declarations.hours')}
                 value={ratio(
                   site.buildings.filter(b => b.opening_hours !== undefined).length,
                   site.buildings.length,
                 )}
               />
               <CompletenessRow
-                label={t('foundation.declarations.edgewidth')}
+                label={t('conception.foundation.declarations.edgewidth')}
                 value={ratio(
                   site.buildings.filter(b => b.default_edge_width_m !== undefined).length,
                   site.buildings.length,
                 )}
               />
               <CompletenessRow
-                label={t('foundation.declarations.validity')}
+                label={t('conception.foundation.declarations.validity')}
                 value={ratio(
                   site.destinations.filter(d => d.valid_from !== undefined).length,
                   site.destinations.length,
                 )}
               />
             </dl>
-            <Note>{t('foundation.declarations.note')}</Note>
+            <Note>{t('conception.foundation.declarations.note')}</Note>
           </Panel>
 
-          <Panel title={t('foundation.panel.anomalies')} note={String(report.findings.length)}>
+          <Panel title={t('conception.foundation.panel.anomalies')} note={String(report.findings.length)}>
             <FindingList
               findings={report.findings}
-              empty={t('foundation.anomalies.empty')}
+              empty={t('conception.foundation.anomalies.empty')}
               limit={10}
             />
           </Panel>
 
-          <Panel title={t('foundation.panel.trace')}>
+          <Panel title={t('conception.foundation.panel.trace')}>
             <dl style={{ margin: 0, display: 'grid', gap: SPACE.sm }}>
               <CompletenessRow
-                label={t('foundation.trace.hash')}
-                value={report.inputsHash === '' ? t('foundation.notcomputed') : report.inputsHash.slice(0, 16)}
+                label={t('conception.foundation.trace.hash')}
+                value={report.inputsHash === '' ? t('conception.foundation.notcomputed') : report.inputsHash.slice(0, 16)}
               />
-              <CompletenessRow label={t('foundation.trace.organization')} value={site.organization.name} />
-              <CompletenessRow label={t('foundation.trace.country')} value={site.site.country_code} />
+              <CompletenessRow label={t('conception.foundation.trace.organization')} value={site.organization.name} />
+              <CompletenessRow label={t('conception.foundation.trace.country')} value={site.site.country_code} />
               <CompletenessRow
-                label={t('foundation.trace.rulespack')}
-                value={rulesPackLabel(site.rules_bindings) ?? t('foundation.trace.nopack')}
+                label={t('conception.foundation.trace.rulespack')}
+                value={rulesPackLabel(site.rules_bindings) ?? t('conception.foundation.trace.nopack')}
               />
             </dl>
             <div style={{ marginTop: SPACE.sm }}>
               <Tag
-                label={isBound(site.rules_bindings) ? t('foundation.trace.bound') : t('foundation.trace.unbound')}
+                label={isBound(site.rules_bindings) ? t('conception.foundation.trace.bound') : t('conception.foundation.trace.unbound')}
                 severity={isBound(site.rules_bindings) ? 'valid' : 'warning'}
               />
             </div>
@@ -258,7 +258,7 @@ export function FoundationView({ onNavigate }: FoundationViewProps): JSX.Element
         </PanelGrid>
       </div>
 
-      <Note>{t('foundation.note')}</Note>
+      <Note>{t('conception.foundation.note')}</Note>
     </div>
   );
 }

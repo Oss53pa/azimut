@@ -56,11 +56,11 @@ describe('O11 — fermetures temporaires', () => {
   });
 
   it('refuse, sans code au catalogue, une saisie incomplète ou incohérente', () => {
-    expect(keys({ ...DRAFT, edgeIds: [] })).toEqual(['form.closure.edges.required']);
-    expect(keys({ ...DRAFT, edgeIds: ['arete-inconnue'] })).toEqual(['form.closure.edge.unknown']);
-    expect(keys({ ...DRAFT, to: '2026-03-01T00:00:00' })).toEqual(['form.closure.range.invalid']);
-    expect(keys({ ...DRAFT, from: '03/03/2026' })).toEqual(['form.closure.range.invalid']);
-    expect(keys({ ...DRAFT, reason: '   ' })).toEqual(['form.closure.reason.required']);
+    expect(keys({ ...DRAFT, edgeIds: [] })).toEqual(['shell.form.closure.edges.required']);
+    expect(keys({ ...DRAFT, edgeIds: ['arete-inconnue'] })).toEqual(['shell.form.closure.edge.unknown']);
+    expect(keys({ ...DRAFT, to: '2026-03-01T00:00:00' })).toEqual(['shell.form.closure.range.invalid']);
+    expect(keys({ ...DRAFT, from: '03/03/2026' })).toEqual(['shell.form.closure.range.invalid']);
+    expect(keys({ ...DRAFT, reason: '   ' })).toEqual(['shell.form.closure.reason.required']);
   });
 
   it('retire une fermeture ; l’inverse la recrée à l’identique', () => {

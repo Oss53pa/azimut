@@ -48,32 +48,32 @@ export function WorksiteSlotsView({ siteKey }: WorksiteSlotsViewProps): JSX.Elem
   const planned = rows.filter(s => s.planned_on !== null);
 
   const filters: readonly RegisterFilter[] = [
-    { id: ALL, label: t('worksiteslots.filter.all') },
-    { id: PLANNED, label: t('worksiteslots.filter.planned') },
-    { id: UNPLANNED, label: t('worksiteslots.filter.unplanned') },
+    { id: ALL, label: t('realisation.worksiteslots.filter.all') },
+    { id: PLANNED, label: t('realisation.worksiteslots.filter.planned') },
+    { id: UNPLANNED, label: t('realisation.worksiteslots.filter.unplanned') },
   ];
-  const shift = (s: InstallSlot): string => (s.night_work ? t('worksite.shift.night') : t('worksite.shift.day'));
+  const shift = (s: InstallSlot): string => (s.night_work ? t('realisation.worksite.shift.night') : t('realisation.worksite.shift.day'));
 
   const columns: readonly Column<InstallSlot>[] = [
-    { id: 'slot', header: t('worksiteslots.col.slot'), cell: s => s.id.slice(0, SLOT_REF_LENGTH) },
-    { id: 'zone', header: t('worksite.col.zone'), cell: s => s.zone_label },
-    { id: 'supports', header: t('worksite.col.supports'), numeric: true, cell: s => String(s.support_ids.length) },
-    { id: 'shift', header: t('worksite.col.shift'), cell: shift },
+    { id: 'slot', header: t('realisation.worksiteslots.col.slot'), cell: s => s.id.slice(0, SLOT_REF_LENGTH) },
+    { id: 'zone', header: t('realisation.worksite.col.zone'), cell: s => s.zone_label },
+    { id: 'supports', header: t('realisation.worksite.col.supports'), numeric: true, cell: s => String(s.support_ids.length) },
+    { id: 'shift', header: t('realisation.worksite.col.shift'), cell: shift },
     {
       id: 'state',
-      header: t('worksite.col.state'),
+      header: t('realisation.worksite.col.state'),
       cell: s => (s.planned_on === null
-        ? <Tag label={t('worksite.slot.unplanned')} severity="warning" />
-        : <Tag label={t('worksiteslots.state.planned')} severity="valid" />),
+        ? <Tag label={t('realisation.worksite.slot.unplanned')} severity="warning" />
+        : <Tag label={t('realisation.worksiteslots.state.planned')} severity="valid" />),
     },
-    { id: 'date', header: t('worksite.col.date'), cell: s => formatDay(s.planned_on ?? undefined, lang) ?? '—' },
+    { id: 'date', header: t('realisation.worksite.col.date'), cell: s => formatDay(s.planned_on ?? undefined, lang) ?? '—' },
   ];
 
   // O11 — les fermetures qui portent une arête aboutissant aux supports du créneau, le jour de pose.
   const closureInfo = (slot: InstallSlot): readonly InspectorRow[] => {
-    if (slot.planned_on === null) return [{ id: 'undated', label: t('worksiteslots.closures.undated'), value: '' }];
+    if (slot.planned_on === null) return [{ id: 'undated', label: t('realisation.worksiteslots.closures.undated'), value: '' }];
     const closures = closuresOnDay(site, slot.support_ids, slot.planned_on);
-    if (closures.length === 0) return [{ id: 'none', label: t('worksiteslots.closures.none'), value: '' }];
+    if (closures.length === 0) return [{ id: 'none', label: t('realisation.worksiteslots.closures.none'), value: '' }];
     return closures.map(c => ({
       id: c.id,
       label: c.reason,
@@ -83,31 +83,31 @@ export function WorksiteSlotsView({ siteKey }: WorksiteSlotsViewProps): JSX.Elem
   };
 
   const inspector = selected === null
-    ? <InspectorEmpty text={t('worksiteslots.inspector.empty')} />
+    ? <InspectorEmpty text={t('realisation.worksiteslots.inspector.empty')} />
     : (
       <Inspector
         title={selected.id.slice(0, SLOT_REF_LENGTH)}
-        subtitle={t('worksiteslots.inspector.subtitle', { zone: selected.zone_label, shift: shift(selected) })}
+        subtitle={t('realisation.worksiteslots.inspector.subtitle', { zone: selected.zone_label, shift: shift(selected) })}
         sections={[
           {
             id: 'slot',
-            title: t('worksiteslots.section.slot'),
+            title: t('realisation.worksiteslots.section.slot'),
             rows: [
-              { id: 'zone', label: t('worksite.col.zone'), value: selected.zone_label },
-              { id: 'date', label: t('worksite.col.date'), value: formatDay(selected.planned_on ?? undefined, lang) ?? t('worksite.slot.unplanned') },
-              { id: 'shift', label: t('worksite.col.shift'), value: shift(selected) },
+              { id: 'zone', label: t('realisation.worksite.col.zone'), value: selected.zone_label },
+              { id: 'date', label: t('realisation.worksite.col.date'), value: formatDay(selected.planned_on ?? undefined, lang) ?? t('realisation.worksite.slot.unplanned') },
+              { id: 'shift', label: t('realisation.worksite.col.shift'), value: shift(selected) },
             ],
           },
           {
             id: 'computed',
-            title: t('sitesheet.section.computed'),
+            title: t('conception.sitesheet.section.computed'),
             rows: [
-              { id: 'supports', label: t('worksite.col.supports'), value: String(selected.support_ids.length), computed: true },
+              { id: 'supports', label: t('realisation.worksite.col.supports'), value: String(selected.support_ids.length), computed: true },
             ],
           },
           {
             id: 'closures',
-            title: t('worksiteslots.section.closures'),
+            title: t('realisation.worksiteslots.section.closures'),
             // O11 — les fermetures qui portent une arête aboutissant aux supports du créneau, le jour de pose.
             rows: closureInfo(selected),
           },
@@ -119,25 +119,25 @@ export function WorksiteSlotsView({ siteKey }: WorksiteSlotsViewProps): JSX.Elem
     <div>
       <RegistryStatus state={state} />
       <RegisterLayout
-        title={t('worksite.panel.slots')}
-        summary={t('worksiteslots.summary', {
+        title={t('realisation.worksite.panel.slots')}
+        summary={t('realisation.worksiteslots.summary', {
           count: rows.length,
           planned: planned.reduce((n, s) => n + s.support_ids.length, 0),
           unplanned: rows.filter(s => s.planned_on === null).reduce((n, s) => n + s.support_ids.length, 0),
         })}
-        filtersLabel={t('register.filters')}
+        filtersLabel={t('conception.register.filters')}
         filters={filters}
         filter={filter}
         onFilter={id => { setFilter(id); setSelectedId(null); }}
-        shown={t('worksiteslots.shown', { count: visible.length })}
+        shown={t('realisation.worksiteslots.shown', { count: visible.length })}
         inspector={inspector}
-        note={t('worksiteslots.note')}
+        note={t('realisation.worksiteslots.note')}
       >
         <DataTable
           columns={columns}
           rows={visible}
           rowKey={s => s.id}
-          empty={t('worksite.slots.empty')}
+          empty={t('realisation.worksite.slots.empty')}
           onSelect={s => { setSelectedId(s.id); }}
           selectedKey={selected?.id}
         />

@@ -6,6 +6,7 @@ import {
   interpolate,
   type UiMessageKey,
 } from '../index.js';
+import { MODULE_FAMILIES } from '../../product-map.js';
 
 describe('D12.1 — UI message catalogue', () => {
   const keys = Object.keys(MESSAGES_FR) as UiMessageKey[];
@@ -26,23 +27,31 @@ describe('D12.1 — UI message catalogue', () => {
   });
 
   it('keys follow the domain.screen.element convention (lowercase dotted)', () => {
-    // Lowercase, dot-separated segments; underscores and digits allowed inside
+    // At least three lowercase segments; underscores and digits allowed inside
     // a segment so keys can mirror action/tool identifiers (e.g. select_all).
-    const pattern = /^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$/;
+    const pattern = /^[a-z][a-z0-9_]*(\.[a-z0-9_]+){2,}$/;
     for (const key of keys) {
-      expect(pattern.test(key)).toBe(true);
+      expect(pattern.test(key), key).toBe(true);
+    }
+  });
+
+  it('the domain segment is a module family or the shared shell', () => {
+    // T-0.15: domain = product-map family; `shell` holds the chrome common to all.
+    const domains = new Set<string>([...MODULE_FAMILIES, 'shell']);
+    for (const key of keys) {
+      expect(domains.has(key.split('.')[0] ?? ''), key).toBe(true);
     }
   });
 });
 
 describe('D12.1 — translator', () => {
   it('translates by language', () => {
-    expect(makeTranslate('fr')('nav.item.checks')).toBe('Contrôles');
-    expect(makeTranslate('en')('nav.item.checks')).toBe('Checks');
+    expect(makeTranslate('fr')('shell.nav.item.checks')).toBe('Contrôles');
+    expect(makeTranslate('en')('shell.nav.item.checks')).toBe('Checks');
   });
 
   it('falls back to French for an unknown language', () => {
-    expect(makeTranslate('de')('nav.item.checks')).toBe('Contrôles');
+    expect(makeTranslate('de')('shell.nav.item.checks')).toBe('Contrôles');
   });
 
   it('interpolates named placeholders', () => {
@@ -55,6 +64,6 @@ describe('D12.1 — translator', () => {
 
   it('interpolates through the translator', () => {
     const t = makeTranslate('en');
-    expect(t('validation.skipped.message', { list: 'A, B' })).toBe('Checks skipped: A, B');
+    expect(t('conception.validation.skipped.message', { list: 'A, B' })).toBe('Checks skipped: A, B');
   });
 });

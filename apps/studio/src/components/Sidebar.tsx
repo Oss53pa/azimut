@@ -127,7 +127,7 @@ export function Sidebar(
               type="button"
               style={CHEVRON_STYLE}
               aria-expanded={expanded}
-              aria-label={t('shell.nav.screens', { module: t(module.nameKey) })}
+              aria-label={t('shell.shell.nav.screens', { module: t(module.nameKey) })}
               onClick={() => { toggle(module.number); }}
             >
               <Icon name={expanded ? 'chevD' : 'chev'} size={16} />
@@ -137,7 +137,7 @@ export function Sidebar(
         {expanded && (
           <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
             <li style={{ display: 'flex', margin: '2px 8px' }}>
-              {row(module.entry, module.entryLabelKey ?? 'shell.nav.overview', null, currentView === module.entry)}
+              {row(module.entry, module.entryLabelKey ?? 'shell.shell.nav.overview', null, currentView === module.entry)}
             </li>
             {module.screens.map(s => (
               <li key={s.view} style={{ display: 'flex', margin: '2px 8px' }}>
@@ -151,10 +151,10 @@ export function Sidebar(
   }
 
   return (
-    <nav style={navStyle(collapsed)} aria-label={t('nav.aria.main')}>
+    <nav style={navStyle(collapsed)} aria-label={t('shell.nav.aria.main')}>
       <div style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', padding: `${String(SPACE.md)}px 0` }}>
         <div style={{ display: 'flex', margin: '0 8px' }}>
-          {row('dashboard', 'shell.nav.home', 'home', currentView === 'dashboard')}
+          {row('dashboard', 'shell.shell.nav.home', 'home', currentView === 'dashboard')}
         </div>
         {SIDEBAR_FAMILIES.map(family => (
           <section key={family} aria-label={t(FAMILY_LABEL_KEYS[family])}>
@@ -176,7 +176,7 @@ export function Sidebar(
           type="button"
           onClick={onToggleCollapsed}
           aria-expanded={!collapsed}
-          title={collapsed ? t('shell.nav.expand') : undefined}
+          title={collapsed ? t('shell.shell.nav.expand') : undefined}
           style={{
             ...rowStyle(false, 0, collapsed),
             width: '100%',
@@ -186,8 +186,8 @@ export function Sidebar(
         >
           <Icon name={collapsed ? 'expand' : 'collapse'} size={18} />
           {collapsed
-            ? <span className="az-visually-hidden">{t('shell.nav.expand')}</span>
-            : <span>{t('shell.nav.collapse')}</span>}
+            ? <span className="az-visually-hidden">{t('shell.shell.nav.expand')}</span>
+            : <span>{t('shell.shell.nav.collapse')}</span>}
         </button>
       </div>
     </nav>

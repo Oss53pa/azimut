@@ -170,7 +170,7 @@ export function GraphView(props: GraphViewProps): JSX.Element {
     <svg
       ref={surface}
       role="group"
-      aria-label={t('graph.view.label')}
+      aria-label={t('conception.graph.view.label')}
       viewBox={`0 0 ${String(VIEWPORT.width_px)} ${String(VIEWPORT.height_px)}`}
       style={{
         width: '100%', flex: '1 1 0px', minHeight: VIEW_MIN_HEIGHT_PX,
@@ -211,7 +211,7 @@ export function GraphView(props: GraphViewProps): JSX.Element {
             <polygon
               tabIndex={0}
               role="button"
-              aria-label={t('graph.view.edge', {
+              aria-label={t('conception.graph.view.edge', {
                 from: edge.from_node_id, to: edge.to_node_id,
                 length: edge.length_m.toFixed(3),
               })}
@@ -241,9 +241,9 @@ export function GraphView(props: GraphViewProps): JSX.Element {
             key={node.id}
             tabIndex={0}
             role="button"
-            aria-label={t('graph.view.node', {
-              kind: t(`graph.node.kind.${node.kind}`),
-              label: node.label === '' ? t('graph.view.unlabelled') : node.label,
+            aria-label={t('conception.graph.view.node', {
+              kind: t(`conception.graph.node.kind.${node.kind}`),
+              label: node.label === '' ? t('conception.graph.view.unlabelled') : node.label,
               x: node.position.x_m.toFixed(3),
               y: node.position.y_m.toFixed(3),
             })}

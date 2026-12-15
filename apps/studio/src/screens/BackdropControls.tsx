@@ -18,11 +18,11 @@ export function BackdropControls(props: {
   const { settings } = props;
   const percent = Math.round(settings.opacity * 100);
   return (
-    <div role="group" aria-label={t('ink.backdrop.controls')}
+    <div role="group" aria-label={t('conception.ink.backdrop.controls')}
       style={{ display: 'flex', gap: SPACE.md, flexWrap: 'wrap', alignItems: 'center', fontSize: TEXT.small }}>
       {props.hasBackground && (
         <label htmlFor={`${props.id}-opacity`} style={{ display: 'inline-flex', gap: SPACE.sm, alignItems: 'center' }}>
-          {t('ink.backdrop.opacity')}
+          {t('conception.ink.backdrop.opacity')}
           <input id={`${props.id}-opacity`} type="range" min={0} max={1} step={OPACITY_STEP}
             value={settings.opacity}
             onChange={event => { props.onChange({ ...settings, opacity: Number(event.target.value) }); }} />
@@ -32,7 +32,7 @@ export function BackdropControls(props: {
       <label htmlFor={`${props.id}-shapes`} style={{ display: 'inline-flex', gap: SPACE.xs, alignItems: 'center' }}>
         <input id={`${props.id}-shapes`} type="checkbox" checked={settings.showShapes}
           onChange={event => { props.onChange({ ...settings, showShapes: event.target.checked }); }} />
-        {t('ink.backdrop.show_shapes')}
+        {t('conception.ink.backdrop.show_shapes')}
       </label>
     </div>
   );

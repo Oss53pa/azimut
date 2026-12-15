@@ -56,57 +56,57 @@ export function AdInventoryView({ siteKey }: AdInventoryViewProps): JSX.Element 
   const visible = filter === ALL ? rows : rows.filter(r => r.state === filter);
   const selected = rows.find(r => r.placement.id === selectedId) ?? visible[0] ?? null;
 
-  const stateLabel = (s: BookingState): string => t(`ads.state.${s}` as UiMessageKey);
+  const stateLabel = (s: BookingState): string => t(`exploitation.ads.state.${s}` as UiMessageKey);
   const presentStates = [...new Set(rows.map(r => r.state))];
   const filters: readonly RegisterFilter[] = [
-    { id: ALL, label: t('adinventory.filter.all') },
+    { id: ALL, label: t('exploitation.adinventory.filter.all') },
     ...presentStates.map(s => ({ id: s, label: stateLabel(s) })),
   ];
   const rate = (r: InventoryRow): string =>
     `${formatNumber((r.heldMonths / r.windowMonths) * 100, lang, 1)} %`;
 
   const columns: readonly Column<InventoryRow>[] = [
-    { id: 'code', header: t('ads.col.placement'), cell: r => r.placement.code },
-    { id: 'typology', header: t('ads.col.typology'), cell: r => r.placement.typology_key },
-    { id: 'level', header: t('adinventory.col.level'), cell: r => labels.level(r.placement.level_id) },
-    { id: 'area', header: t('ads.col.area'), numeric: true, cell: r => formatNumber(r.placement.area_m2, lang, 2) },
-    { id: 'advertiser', header: t('ads.col.advertiser'), cell: r => r.advertiser ?? '—' },
+    { id: 'code', header: t('exploitation.ads.col.placement'), cell: r => r.placement.code },
+    { id: 'typology', header: t('exploitation.ads.col.typology'), cell: r => r.placement.typology_key },
+    { id: 'level', header: t('exploitation.adinventory.col.level'), cell: r => labels.level(r.placement.level_id) },
+    { id: 'area', header: t('exploitation.ads.col.area'), numeric: true, cell: r => formatNumber(r.placement.area_m2, lang, 2) },
+    { id: 'advertiser', header: t('exploitation.ads.col.advertiser'), cell: r => r.advertiser ?? '—' },
     {
       id: 'state',
-      header: t('sitesheet.col.state'),
+      header: t('conception.sitesheet.col.state'),
       cell: r => (r.conflicts.length > 0
-        ? <Tag label={t('adinventory.state.conflict')} severity="blocking" />
+        ? <Tag label={t('exploitation.adinventory.state.conflict')} severity="blocking" />
         : <Tag label={stateLabel(r.state)} severity={STATE_SEVERITY[r.state]} />),
     },
-    { id: 'rate', header: t('adinventory.col.rate'), numeric: true, cell: rate },
+    { id: 'rate', header: t('exploitation.adinventory.col.rate'), numeric: true, cell: rate },
   ];
 
   const inspector = selected === null
-    ? <InspectorEmpty text={t('adinventory.inspector.empty')} />
+    ? <InspectorEmpty text={t('exploitation.adinventory.inspector.empty')} />
     : (
       <Inspector
         title={selected.placement.code}
-        subtitle={t('adinventory.inspector.subtitle', {
+        subtitle={t('exploitation.adinventory.inspector.subtitle', {
           typology: selected.placement.typology_key,
           state: stateLabel(selected.state),
         })}
         sections={[
           {
             id: 'placement',
-            title: t('adinventory.section.placement'),
+            title: t('exploitation.adinventory.section.placement'),
             rows: [
-              { id: 'typology', label: t('ads.col.typology'), value: selected.placement.typology_key },
-              { id: 'level', label: t('adinventory.col.level'), value: labels.level(selected.placement.level_id) },
-              { id: 'area', label: t('ads.col.area'), value: formatNumber(selected.placement.area_m2, lang, 2) },
-              { id: 'advertiser', label: t('ads.col.advertiser'), value: selected.advertiser ?? '—' },
+              { id: 'typology', label: t('exploitation.ads.col.typology'), value: selected.placement.typology_key },
+              { id: 'level', label: t('exploitation.adinventory.col.level'), value: labels.level(selected.placement.level_id) },
+              { id: 'area', label: t('exploitation.ads.col.area'), value: formatNumber(selected.placement.area_m2, lang, 2) },
+              { id: 'advertiser', label: t('exploitation.ads.col.advertiser'), value: selected.advertiser ?? '—' },
             ],
           },
           {
             id: 'bookings',
-            title: t('adinventory.section.bookings'),
+            title: t('exploitation.adinventory.section.bookings'),
             rows: selected.bookings.map(b => ({
               id: b.id,
-              label: t('adinventory.booking.period', {
+              label: t('exploitation.adinventory.booking.period', {
                 from: formatDay(b.from_date, lang) ?? b.from_date,
                 to: formatDay(b.to_date, lang) ?? b.to_date,
               }),
@@ -115,13 +115,13 @@ export function AdInventoryView({ siteKey }: AdInventoryViewProps): JSX.Element 
           },
           {
             id: 'computed',
-            title: t('sitesheet.section.computed'),
-            note: t('adinventory.section.computed.note', { months: WINDOW_MONTHS }),
+            title: t('conception.sitesheet.section.computed'),
+            note: t('exploitation.adinventory.section.computed.note', { months: WINDOW_MONTHS }),
             rows: [
-              { id: 'rate', label: t('adinventory.col.rate'), value: rate(selected), computed: true },
-              { id: 'held', label: t('adinventory.field.held'), value: `${String(selected.heldMonths)} / ${String(selected.windowMonths)}`, computed: true },
-              { id: 'free', label: t('adinventory.field.firstfree'), value: selected.firstFree ?? t('adinventory.field.firstfree.none'), computed: true },
-              { id: 'conflicts', label: t('adinventory.field.conflicts'), value: String(selected.conflicts.length), computed: true },
+              { id: 'rate', label: t('exploitation.adinventory.col.rate'), value: rate(selected), computed: true },
+              { id: 'held', label: t('exploitation.adinventory.field.held'), value: `${String(selected.heldMonths)} / ${String(selected.windowMonths)}`, computed: true },
+              { id: 'free', label: t('exploitation.adinventory.field.firstfree'), value: selected.firstFree ?? t('exploitation.adinventory.field.firstfree.none'), computed: true },
+              { id: 'conflicts', label: t('exploitation.adinventory.field.conflicts'), value: String(selected.conflicts.length), computed: true },
             ],
           },
         ]}
@@ -138,21 +138,21 @@ export function AdInventoryView({ siteKey }: AdInventoryViewProps): JSX.Element 
     <div>
       <RegistryStatus state={state} />
       <RegisterLayout
-        title={t('adinventory.title')}
-        summary={t('adinventory.summary', { count: rows.length })}
-        filtersLabel={t('register.filters')}
+        title={t('exploitation.adinventory.title')}
+        summary={t('exploitation.adinventory.summary', { count: rows.length })}
+        filtersLabel={t('conception.register.filters')}
         filters={filters}
         filter={filter}
         onFilter={id => { setFilter(id); setSelectedId(null); }}
-        shown={t('adinventory.shown', { count: visible.length })}
+        shown={t('exploitation.adinventory.shown', { count: visible.length })}
         inspector={inspector}
-        note={t('adinventory.note')}
+        note={t('exploitation.adinventory.note')}
       >
         <DataTable
           columns={columns}
           rows={visible}
           rowKey={r => r.placement.id}
-          empty={t('adinventory.empty')}
+          empty={t('exploitation.adinventory.empty')}
           onSelect={r => { setSelectedId(r.placement.id); }}
           selectedKey={selected?.placement.id}
         />

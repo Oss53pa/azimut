@@ -94,61 +94,61 @@ export function NewSiteDialog({
 
   return (
     <Dialog
-      title={t('sites.create.title')}
+      title={t('conception.sites.create.title')}
       onClose={onClose}
       actions={
         <>
-          <Button rank="secondary" onClick={onClose}>{t('sites.create.cancel')}</Button>
+          <Button rank="secondary" onClick={onClose}>{t('conception.sites.create.cancel')}</Button>
           <Button rank="primary" onClick={submit} disabled={busy}>
-            {busy ? t('sites.create.submitting') : t('sites.create.submit')}
+            {busy ? t('conception.sites.create.submitting') : t('conception.sites.create.submit')}
           </Button>
         </>
       }
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: SPACE.lg }}>
         <TextField
-          label={t('sites.create.name')}
+          label={t('conception.sites.create.name')}
           value={name}
           onChange={setName}
           maxLength={SITE_NAME_MAX}
           autoFocus
           disabled={busy}
-          hint={t('sites.create.name.hint')}
+          hint={t('conception.sites.create.name.hint')}
           error={messageFor('DATA.NAME_REQUIRED', 'DATA.NAME_DUPLICATE')}
         />
 
         <SelectField
-          label={t('sites.create.country')}
+          label={t('conception.sites.create.country')}
           value={country}
           options={countries}
           onChange={pickCountry}
-          placeholder={t('sites.create.country.placeholder')}
+          placeholder={t('conception.sites.create.country.placeholder')}
           disabled={busy}
           error={messageFor('DATA.COUNTRY_REQUIRED')}
         />
 
         <SelectField
-          label={t('sites.create.timezone')}
+          label={t('conception.sites.create.timezone')}
           value={timezone}
           options={timezones}
           onChange={setTimezone}
-          placeholder={t('sites.create.timezone.placeholder')}
+          placeholder={t('conception.sites.create.timezone.placeholder')}
           disabled={busy}
           hint={country === ''
-            ? t('sites.create.timezone.needs.country')
-            : t('sites.create.timezone.hint')}
+            ? t('conception.sites.create.timezone.needs.country')
+            : t('conception.sites.create.timezone.hint')}
           error={messageFor('DATA.TIMEZONE_REQUIRED')}
         />
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: SPACE.xs }}>
           <SelectField
-            label={t('sites.create.pack')}
+            label={t('conception.sites.create.pack')}
             value={pack}
             options={rulesPacks}
             onChange={setPack}
-            placeholder={t('sites.create.pack.none')}
+            placeholder={t('conception.sites.create.pack.none')}
             disabled={busy}
-            hint={t('sites.create.pack.hint')}
+            hint={t('conception.sites.create.pack.hint')}
           />
           {/*
             M1 (partie M), version 6 : « aucune anomalie à la création ;
@@ -157,7 +157,7 @@ export function NewSiteDialog({
             pas un défaut, c'est une conséquence à connaître.
           */}
           {pack === '' && (
-            <StateBanner severity="info" message={t('sites.create.pack.note')} />
+            <StateBanner severity="info" message={t('conception.sites.create.pack.note')} />
           )}
         </div>
 
@@ -169,20 +169,20 @@ export function NewSiteDialog({
         */}
         {legalEntities.length > 0 ? (
           <SelectField
-            label={t('sites.create.entity')}
+            label={t('conception.sites.create.entity')}
             value={legalEntity}
             options={legalEntities}
             onChange={setLegalEntity}
-            placeholder={t('sites.create.entity.none')}
+            placeholder={t('conception.sites.create.entity.none')}
             disabled={busy}
-            hint={t('sites.create.entity.hint')}
+            hint={t('conception.sites.create.entity.hint')}
           />
         ) : (
-          <StateBanner severity="info" message={t('sites.create.entity.absent')} />
+          <StateBanner severity="info" message={t('conception.sites.create.entity.absent')} />
         )}
 
         <MultiChoice
-          label={t('sites.create.langs')}
+          label={t('conception.sites.create.langs')}
           options={langs}
           selected={active}
           onChange={setActive}

@@ -27,7 +27,7 @@ export function FacesView(): JSX.Element {
     return (
       <div>
         <h1 style={{ margin: '0 0 16px', fontSize: 22, color: 'var(--text-primary)' }}>
-          {t('faces.title')}
+          {t('conception.faces.title')}
         </h1>
         <div style={{
           marginTop: 16,
@@ -38,7 +38,7 @@ export function FacesView(): JSX.Element {
           color: 'var(--text-secondary)',
           fontSize: 13,
         }}>
-          {t('faces.empty.notemplate')}
+          {t('conception.faces.empty.notemplate')}
         </div>
       </div>
     );
@@ -47,10 +47,10 @@ export function FacesView(): JSX.Element {
   return (
     <div>
       <h1 style={{ margin: '0 0 8px', fontSize: 22, color: 'var(--text-primary)' }}>
-        {t('faces.title')}
+        {t('conception.faces.title')}
       </h1>
       <p style={{ color: 'var(--text-secondary)', fontSize: 13, marginBottom: 16 }}>
-        {t('faces.subtitle')}
+        {t('conception.faces.subtitle')}
       </p>
 
       <div style={{ display: 'flex', gap: 8, marginBottom: 16, flexWrap: 'wrap' }}>
@@ -80,7 +80,7 @@ export function FacesView(): JSX.Element {
           fontSize: 12,
           color: 'var(--text-secondary)',
         }}>
-          {t('faces.meta', {
+          {t('conception.faces.meta', {
             type: selected.support_type_key,
             side: selected.side,
             blocks: selected.blocks.length,
@@ -101,7 +101,7 @@ export function FacesView(): JSX.Element {
             fontSize: 12,
             color: 'var(--text-secondary)',
           }}>
-            {t('faces.previewnode', {
+            {t('conception.faces.previewnode', {
               label: preview.node.label,
               kind: preview.node.kind,
             })}
@@ -121,8 +121,8 @@ export function FacesView(): JSX.Element {
           fontSize: 13,
         }}>
           {!profile
-            ? t('faces.noprofile')
-            : t('faces.nopreview')}
+            ? t('conception.faces.noprofile')
+            : t('conception.faces.nopreview')}
         </div>
       )}
     </div>

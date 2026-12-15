@@ -92,7 +92,7 @@ describe('T-1.2c — fusion de cellules, attributs arbitrés', () => {
   it('une empreinte absorbée que cite une destination refuse la fusion, et dit pourquoi', () => {
     const cited = session([...start.rows, { table: 'destination', id: 'd', values: { footprint_id: 'a' } }]);
     const out = fuseFootprints(cited, { keepId: 'b', absorbId: 'a' }, write());
-    expect(!out.ok && out.notices.map(n => n.key)).toEqual(['form.cell.absorbed_referenced']);
+    expect(!out.ok && out.notices.map(n => n.key)).toEqual(['shell.form.cell.absorbed_referenced']);
     expect(fuseFootprints(cited, { keepId: 'a', absorbId: 'b' }, write()).ok).toBe(true);
   });
 
@@ -136,7 +136,7 @@ describe('T-1.2c — décalage parallèle : une cloison d’épaisseur donnée',
   it('une épaisseur absente, nulle ou négative est demandée, jamais supposée', () => {
     for (const thickness of [null, 0, -0.1]) {
       const out = partitionFromAxis(start, { ...axis, thickness_m: thickness }, write());
-      expect(!out.ok && out.notices.map(n => n.key)).toEqual(['form.partition.thickness.required']);
+      expect(!out.ok && out.notices.map(n => n.key)).toEqual(['shell.form.partition.thickness.required']);
     }
   });
 

@@ -30,21 +30,21 @@ export function UndoConflictBanner({ conflict, onDismiss, onDiscard }: {
   if (conflict === null) return null;
   const located = conflict.reason !== 'unlocated';
   const message = located
-    ? t(conflict.side === 'undo' ? 'undo.conflict.undo' : 'undo.conflict.redo',
+    ? t(conflict.side === 'undo' ? 'shell.undo.conflict.undo' : 'shell.undo.conflict.redo',
       { table: conflict.table ?? '', id: (conflict.id ?? '').slice(0, 8) })
-    : t('undo.conflict.unlocated.title');
+    : t('shell.undo.conflict.unlocated.title');
   return (
-    <StateBanner severity="warning" message={message} hint={t('undo.conflict.hint')}>
+    <StateBanner severity="warning" message={message} hint={t('shell.undo.conflict.hint')}>
       <div style={{ fontSize: TEXT.small, marginTop: SPACE.xs }}>
-        {t(located ? `undo.conflict.${conflict.reason}` : 'undo.conflict.unlocated')}
+        {t(located ? `shell.undo.conflict.${conflict.reason}` : 'shell.undo.conflict.unlocated')}
       </div>
       {conflict.reason === 'row_changed' && conflict.columns.length > 0 && (
         <table style={{ fontSize: TEXT.micro, borderCollapse: 'collapse', marginTop: SPACE.xs }}>
           <thead>
             <tr>
-              <th scope="col" style={cell}>{t('undo.conflict.column')}</th>
-              <th scope="col" style={cell}>{t('undo.conflict.current')}</th>
-              <th scope="col" style={cell}>{t('undo.conflict.wanted')}</th>
+              <th scope="col" style={cell}>{t('shell.undo.conflict.column')}</th>
+              <th scope="col" style={cell}>{t('shell.undo.conflict.current')}</th>
+              <th scope="col" style={cell}>{t('shell.undo.conflict.wanted')}</th>
             </tr>
           </thead>
           <tbody>
@@ -59,8 +59,8 @@ export function UndoConflictBanner({ conflict, onDismiss, onDiscard }: {
         </table>
       )}
       <div style={{ display: 'flex', gap: SPACE.sm, marginTop: SPACE.sm }}>
-        <Button rank="secondary" onClick={onDiscard}>{t('undo.conflict.discard')}</Button>
-        <Button rank="quiet" onClick={onDismiss}>{t('undo.conflict.dismiss')}</Button>
+        <Button rank="secondary" onClick={onDiscard}>{t('shell.undo.conflict.discard')}</Button>
+        <Button rank="quiet" onClick={onDismiss}>{t('shell.undo.conflict.dismiss')}</Button>
       </div>
     </StateBanner>
   );

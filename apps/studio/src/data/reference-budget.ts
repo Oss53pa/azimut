@@ -16,25 +16,25 @@ export const REFERENCE_BUDGET: BudgetRegistry = {
   ],
   budget_lines: [
     {
-      id: 'bl-01', phase_key: 'budget.phase.interior', lot_id: 'lot-01',
+      id: 'bl-01', phase_key: 'steering.budget.phase.interior', lot_id: 'lot-01',
       estimated: { minor: 18_420_000, currency: 'EUR' },
       quoted: { minor: 19_140_000, currency: 'EUR' },
       actual: { minor: 18_806_000, currency: 'EUR' },
     },
     {
-      id: 'bl-02', phase_key: 'budget.phase.parking', lot_id: 'lot-02',
+      id: 'bl-02', phase_key: 'steering.budget.phase.parking', lot_id: 'lot-02',
       estimated: { minor: 6_280_000, currency: 'EUR' },
       quoted: { minor: 5_990_000, currency: 'EUR' },
       actual: { minor: 5_990_000, currency: 'EUR' },
     },
     {
-      id: 'bl-03', phase_key: 'budget.phase.wall_plans', lot_id: 'lot-03',
+      id: 'bl-03', phase_key: 'steering.budget.phase.wall_plans', lot_id: 'lot-03',
       estimated: null,
       quoted: { minor: 3_450_000, currency: 'EUR' },
       actual: null,
     },
     {
-      id: 'bl-04', phase_key: 'budget.phase.cell_turnover', lot_id: null,
+      id: 'bl-04', phase_key: 'steering.budget.phase.cell_turnover', lot_id: null,
       estimated: { minor: 740_000, currency: 'EUR' },
       quoted: null,
       actual: null,

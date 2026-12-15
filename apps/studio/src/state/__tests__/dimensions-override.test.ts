@@ -35,12 +35,12 @@ describe('T-2.4 — la dérogation de format', () => {
   it('une dérogation sans cote, à zéro, négative ou fractionnaire, est refusée', () => {
     for (const [w, h] of [[null, 400], [600, null], [0, 400], [600, -1], [600.5, 400]] as const) {
       const out = dimensionsCommand(SUPPORT, { mode: 'overridden', width_mm: w, height_mm: h }, T);
-      expect(!out.ok && out.notices.map(n => n.key)).toEqual(['form.dimensions.required']);
+      expect(!out.ok && out.notices.map(n => n.key)).toEqual(['shell.form.dimensions.required']);
     }
   });
 
   it('rien ne s’écrit quand rien ne change', () => {
     const out = dimensionsCommand(SUPPORT, { mode: 'computed', width_mm: null, height_mm: null }, T);
-    expect(!out.ok && out.notices.map(n => n.key)).toEqual(['form.dimensions.unchanged']);
+    expect(!out.ok && out.notices.map(n => n.key)).toEqual(['shell.form.dimensions.unchanged']);
   });
 });

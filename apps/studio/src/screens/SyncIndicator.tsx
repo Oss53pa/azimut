@@ -21,11 +21,11 @@ export function SyncIndicator(): JSX.Element {
   const status = useContext(SyncStatusContext);
   const { t } = useI18n();
   const value = status.kind === 'pending'
-    ? t('sync.pending', { count: status.count })
-    : t(`sync.${status.kind}`);
+    ? t('shell.sync.pending', { count: status.count })
+    : t(`shell.sync.${status.kind}`);
   return (
     <span role="status" aria-live="polite" style={{ display: 'inline-flex', gap: SPACE.xs, marginLeft: 'auto' }}>
-      <span style={{ color: 'var(--text-muted)' }}>{t('sync.label')}</span>
+      <span style={{ color: 'var(--text-muted)' }}>{t('shell.sync.label')}</span>
       <span style={{ color: severityColor(SEVERITY[status.kind]) }}>{value}</span>
     </span>
   );

@@ -39,7 +39,7 @@ export function InformationLevelDeclaration(
   }
 
   return (
-    <Panel title={t('schedule.levels.title')} note={t('schedule.levels.note')}>
+    <Panel title={t('conception.schedule.levels.title')} note={t('conception.schedule.levels.note')}>
       <div style={{ display: 'grid', gap: SPACE.sm }}>
         {declarations.map(declaration => (
           <div
@@ -71,14 +71,14 @@ export function InformationLevelDeclaration(
           </div>
         ))}
       </div>
-      <Note>{t('schedule.levels.help')}</Note>
+      <Note>{t('conception.schedule.levels.help')}</Note>
     </Panel>
   );
 }
 
 const LEVEL_KEYS = {
-  1: 'schedule.level.1',
-  2: 'schedule.level.2',
-  3: 'schedule.level.3',
-  4: 'schedule.level.4',
+  1: 'conception.schedule.level.1',
+  2: 'conception.schedule.level.2',
+  3: 'conception.schedule.level.3',
+  4: 'conception.schedule.level.4',
 } as const;

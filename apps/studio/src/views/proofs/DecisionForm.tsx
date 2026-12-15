@@ -9,10 +9,10 @@ import { SelectField, TextField, Button, StateBanner, SPACE, type Option } from 
 import { DECISION_COMMENT_MAX, decideProof, decisionIsValid, type DecisionOutcome } from '../../state/proof-decision.js';
 
 const OUTCOME = {
-  recorded: { key: 'proofs.decision.recorded', severity: 'valid' },
-  invalid: { key: 'proofs.decision.invalid', severity: 'blocking' },
-  no_proof: { key: 'proofs.decision.noproof', severity: 'blocking' },
-  refused: { key: 'proofs.decision.refused', severity: 'blocking' },
+  recorded: { key: 'conception.proofs.decision.recorded', severity: 'valid' },
+  invalid: { key: 'conception.proofs.decision.invalid', severity: 'blocking' },
+  no_proof: { key: 'conception.proofs.decision.noproof', severity: 'blocking' },
+  refused: { key: 'conception.proofs.decision.refused', severity: 'blocking' },
 } as const satisfies Record<DecisionOutcome, { key: string; severity: 'valid' | 'blocking' }>;
 
 /**
@@ -56,19 +56,19 @@ export function DecisionForm(): JSX.Element | null {
   return (
     <section style={{ padding: '12px 16px', display: 'grid', gap: SPACE.md }}>
       <SelectField
-        label={t('proofs.decision.version')}
+        label={t('conception.proofs.decision.version')}
         value={versionId}
         options={options}
         onChange={setVersionId}
-        placeholder={t('proofs.decision.version.placeholder')}
+        placeholder={t('conception.proofs.decision.version.placeholder')}
         disabled={busy || options.length === 0}
       />
       <TextField
-        label={t('proofs.decision.comment')}
+        label={t('conception.proofs.decision.comment')}
         value={comment}
         onChange={setComment}
         maxLength={DECISION_COMMENT_MAX}
-        hint={t('proofs.decision.comment.hint')}
+        hint={t('conception.proofs.decision.comment.hint')}
         disabled={busy}
       />
       {outcome !== null && (
@@ -76,10 +76,10 @@ export function DecisionForm(): JSX.Element | null {
       )}
       <div style={{ display: 'flex', gap: SPACE.sm }}>
         <Button rank="primary" onClick={() => { decide('approved'); }} disabled={!ready}>
-          {t('proofs.decision.approve')}
+          {t('conception.proofs.decision.approve')}
         </Button>
         <Button rank="secondary" onClick={() => { decide('rejected'); }} disabled={!ready || !rejectable}>
-          {t('proofs.decision.reject')}
+          {t('conception.proofs.decision.reject')}
         </Button>
       </div>
     </section>

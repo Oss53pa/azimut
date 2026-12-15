@@ -43,12 +43,12 @@ export function ValidationScreen(props: ValidationScreenProps): JSX.Element {
   return (
     <ScreenStates
       state={props.state}
-      skeleton={<StateBanner severity="info" message={t('valid.loading')} />}
+      skeleton={<StateBanner severity="info" message={t('conception.valid.loading')} />}
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: SPACE.lg }}>
         <div style={{ display: 'flex', gap: SPACE.sm, alignItems: 'center', flexWrap: 'wrap' }}>
           <Button rank="primary" onClick={props.onRun}>
-            {presentation.kind === 'invite' ? t('valid.action.run') : t('valid.action.rerun')}
+            {presentation.kind === 'invite' ? t('conception.valid.action.run') : t('conception.valid.action.rerun')}
           </Button>
           <Button
             rank="secondary"
@@ -56,11 +56,11 @@ export function ValidationScreen(props: ValidationScreenProps): JSX.Element {
             // Exporter ce qui n'a pas été calculé produirait un document qui ment.
             disabled={props.validation.kind !== 'ran'}
           >
-            {t('valid.action.export')}
+            {t('conception.valid.action.export')}
           </Button>
           {props.validation.kind === 'ran' && (
             <span style={{ fontSize: TEXT.small, color: 'var(--text-secondary)' }}>
-              {t('valid.duration', { ms: String(props.validation.durationMs) })}
+              {t('conception.valid.duration', { ms: String(props.validation.durationMs) })}
             </span>
           )}
         </div>
@@ -72,29 +72,29 @@ export function ValidationScreen(props: ValidationScreenProps): JSX.Element {
         {presentation.kind === 'invite' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: SPACE.sm, padding: SPACE.xl }}>
             <p style={{ margin: 0, fontSize: TEXT.lead, color: 'var(--text-secondary)' }}>
-              {t('valid.never_run')}
+              {t('conception.valid.never_run')}
             </p>
-            <Button rank="primary" onClick={props.onRun}>{t('valid.action.run')}</Button>
+            <Button rank="primary" onClick={props.onRun}>{t('conception.valid.action.run')}</Button>
           </div>
         )}
 
         {presentation.kind === 'progress' && (props.serviceNotice ?? null) === null && (
-          <StateBanner severity="info" message={t('valid.running')} />
+          <StateBanner severity="info" message={t('conception.valid.running')} />
         )}
 
         {(props.serviceNotice ?? null) !== null && (
           <StateBanner
             severity={props.serviceNotice === 'failed' || props.serviceNotice === 'unavailable' ? 'blocking' : 'info'}
-            message={t(`valid.service.${props.serviceNotice ?? 'queued'}`)}
+            message={t(`conception.valid.service.${props.serviceNotice ?? 'queued'}`)}
           />
         )}
 
         {presentation.kind === 'clean' && (
           <StateBanner
             severity="valid"
-            message={t('valid.clean')}
+            message={t('conception.valid.clean')}
             // M5 (partie M) : « la complétude n'est pas la justesse ».
-            hint={t('valid.clean.hint')}
+            hint={t('conception.valid.clean.hint')}
           />
         )}
 
@@ -108,7 +108,7 @@ export function ValidationScreen(props: ValidationScreenProps): JSX.Element {
 
         {props.rulesPack !== null && (
           <p style={{ margin: 0, fontSize: TEXT.micro, color: 'var(--text-muted)' }}>
-            {t('valid.rulespack', { key: props.rulesPack.key, version: props.rulesPack.version })}
+            {t('conception.valid.rulespack', { key: props.rulesPack.key, version: props.rulesPack.version })}
           </p>
         )}
       </div>
@@ -143,14 +143,14 @@ function Coverage({ display }: {
   const { t } = useI18n();
   return (
     <div style={{ display: 'flex', gap: SPACE.xs, alignItems: 'baseline', fontSize: TEXT.small }}>
-      <span style={{ color: 'var(--text-secondary)' }}>{t('valid.coverage')}</span>
+      <span style={{ color: 'var(--text-secondary)' }}>{t('conception.valid.coverage')}</span>
       {display.kind === 'value'
         ? <span style={{ fontVariantNumeric: 'tabular-nums' }}>{display.ratePct} %</span>
         : (
           <Tag
             label={display.on === 'never_run'
-              ? t('valid.coverage.awaiting_run')
-              : t('valid.coverage.awaiting_clean')}
+              ? t('conception.valid.coverage.awaiting_run')
+              : t('conception.valid.coverage.awaiting_clean')}
             muted
           />
         )}
@@ -165,7 +165,7 @@ function Group({ group, lang, onOpen }: {
 }): JSX.Element {
   const { t } = useI18n();
   const title = group.entity === null
-    ? t('valid.group.site')
+    ? t('conception.valid.group.site')
     : `${group.entity.kind} ${group.entity.id}`;
 
   return (
@@ -183,7 +183,7 @@ function Line({ finding, lang, onOpen, t }: {
   readonly finding: Finding;
   readonly lang: string;
   readonly onOpen: (entity: { readonly kind: string; readonly id: string }) => void;
-  readonly t: (key: 'valid.action.open') => string;
+  readonly t: (key: 'conception.valid.action.open') => string;
 }): JSX.Element {
   const line = toLine(finding);
   return (
@@ -201,7 +201,7 @@ function Line({ finding, lang, onOpen, t }: {
       )}
       {line.openable && line.entity !== null && (
         <Button rank="quiet" onClick={() => { onOpen(line.entity as { kind: string; id: string }); }}>
-          {t('valid.action.open')}
+          {t('conception.valid.action.open')}
         </Button>
       )}
     </li>
@@ -212,8 +212,8 @@ function groupKey(group: EntityGroup): string {
   return group.entity === null ? 'site' : `${group.entity.kind}:${group.entity.id}`;
 }
 
-function severityKey(severity: Severity): 'valid.severity.blocking' | 'valid.severity.warning' | 'valid.severity.info' {
-  return severity === 'blocking' ? 'valid.severity.blocking'
-    : severity === 'warning' ? 'valid.severity.warning'
-      : 'valid.severity.info';
+function severityKey(severity: Severity): 'conception.valid.severity.blocking' | 'conception.valid.severity.warning' | 'conception.valid.severity.info' {
+  return severity === 'blocking' ? 'conception.valid.severity.blocking'
+    : severity === 'warning' ? 'conception.valid.severity.warning'
+      : 'conception.valid.severity.info';
 }

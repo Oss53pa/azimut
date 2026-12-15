@@ -63,62 +63,62 @@ export function BudgetTrackingView({ siteKey }: BudgetTrackingViewProps): JSX.El
   const present = [...new Set(rows.map(lineState))];
 
   const pct = (v: number | null, signed: boolean): string => {
-    if (v === null) return t('budget.novariance');
+    if (v === null) return t('steering.budget.novariance');
     return `${signed && v >= 0 ? '+' : ''}${formatNumber(v, lang, 1)} %`;
   };
   const phase = (l: BudgetLine): string => { const key = phaseKey(l.phase_key); return key === null ? l.phase_key : t(key); };
   const lot = (l: BudgetLine): string => (l.lot_id === null ? '—' : lotCodes.get(l.lot_id) ?? l.lot_id);
   const money = (l: BudgetLine, which: 'estimated' | 'quoted' | 'actual'): string =>
-    formatMoney(l[which], lang, which === 'estimated' ? t('budget.unpriced') : '—');
+    formatMoney(l[which], lang, which === 'estimated' ? t('steering.budget.unpriced') : '—');
 
   const filters: readonly RegisterFilter[] = [
-    { id: ALL, label: t('budgettrack.filter.all') },
-    ...present.map(s => ({ id: s, label: t(`budgettrack.state.${s}`) })),
+    { id: ALL, label: t('realisation.budgettrack.filter.all') },
+    ...present.map(s => ({ id: s, label: t(`realisation.budgettrack.state.${s}`) })),
   ];
 
   const columns: readonly Column<BudgetLine>[] = [
-    { id: 'phase', header: t('budget.col.phase'), cell: phase },
-    { id: 'lot', header: t('budget.col.lot'), cell: lot },
-    { id: 'estimated', header: t('budget.col.estimated'), numeric: true, cell: l => money(l, 'estimated') },
-    { id: 'quoted', header: t('budget.col.quoted'), numeric: true, cell: l => money(l, 'quoted') },
-    { id: 'actual', header: t('budget.col.actual'), numeric: true, cell: l => money(l, 'actual') },
+    { id: 'phase', header: t('steering.budget.col.phase'), cell: phase },
+    { id: 'lot', header: t('steering.budget.col.lot'), cell: lot },
+    { id: 'estimated', header: t('steering.budget.col.estimated'), numeric: true, cell: l => money(l, 'estimated') },
+    { id: 'quoted', header: t('steering.budget.col.quoted'), numeric: true, cell: l => money(l, 'quoted') },
+    { id: 'actual', header: t('steering.budget.col.actual'), numeric: true, cell: l => money(l, 'actual') },
     {
       id: 'state',
-      header: t('budgettrack.col.state'),
-      cell: l => <Tag label={t(`budgettrack.state.${lineState(l)}`)} severity={STATE_SEVERITY[lineState(l)]} />,
+      header: t('realisation.budgettrack.col.state'),
+      cell: l => <Tag label={t(`realisation.budgettrack.state.${lineState(l)}`)} severity={STATE_SEVERITY[lineState(l)]} />,
     },
-    { id: 'variance', header: t('budget.col.variance'), numeric: true, cell: l => pct(variance(l), true) },
+    { id: 'variance', header: t('steering.budget.col.variance'), numeric: true, cell: l => pct(variance(l), true) },
   ];
 
   const inspector = selected === null
-    ? <InspectorEmpty text={t('budgettrack.inspector.empty')} />
+    ? <InspectorEmpty text={t('realisation.budgettrack.inspector.empty')} />
     : (
       <Inspector
         title={phase(selected)}
-        subtitle={t('budgettrack.inspector.subtitle', {
+        subtitle={t('realisation.budgettrack.inspector.subtitle', {
           lot: lot(selected),
-          state: t(`budgettrack.state.${lineState(selected)}`),
+          state: t(`realisation.budgettrack.state.${lineState(selected)}`),
         })}
         sections={[
           {
             id: 'amounts',
-            title: t('budgettrack.section.amounts'),
+            title: t('realisation.budgettrack.section.amounts'),
             rows: [
-              { id: 'estimated', label: t('budget.col.estimated'), value: money(selected, 'estimated') },
-              { id: 'quoted', label: t('budget.col.quoted'), value: money(selected, 'quoted') },
-              { id: 'actual', label: t('budget.col.actual'), value: money(selected, 'actual') },
+              { id: 'estimated', label: t('steering.budget.col.estimated'), value: money(selected, 'estimated') },
+              { id: 'quoted', label: t('steering.budget.col.quoted'), value: money(selected, 'quoted') },
+              { id: 'actual', label: t('steering.budget.col.actual'), value: money(selected, 'actual') },
             ],
           },
           {
             id: 'computed',
-            title: t('sitesheet.section.computed'),
-            note: t('budgettrack.section.computed.note'),
+            title: t('conception.sitesheet.section.computed'),
+            note: t('realisation.budgettrack.section.computed.note'),
             rows: [
-              { id: 'variance', label: t('budget.col.variance'), value: pct(variance(selected), true), computed: true },
-              { id: 'consumed', label: t('budgettrack.field.consumed'), value: pct(share(selected.actual, selected.quoted), false), computed: true },
+              { id: 'variance', label: t('steering.budget.col.variance'), value: pct(variance(selected), true), computed: true },
+              { id: 'consumed', label: t('realisation.budgettrack.field.consumed'), value: pct(share(selected.actual, selected.quoted), false), computed: true },
               {
                 id: 'quote',
-                label: t('budgettrack.field.quotevsestimate'),
+                label: t('realisation.budgettrack.field.quotevsestimate'),
                 value: pct(quoteGap(selected), true),
                 computed: true,
               },
@@ -132,21 +132,21 @@ export function BudgetTrackingView({ siteKey }: BudgetTrackingViewProps): JSX.El
     <div>
       <RegistryStatus state={state} />
       <RegisterLayout
-        title={t('budgettrack.title')}
-        summary={t('budgettrack.summary', { count: rows.length, unpriced: rows.filter(l => l.estimated === null).length })}
-        filtersLabel={t('register.filters')}
+        title={t('realisation.budgettrack.title')}
+        summary={t('realisation.budgettrack.summary', { count: rows.length, unpriced: rows.filter(l => l.estimated === null).length })}
+        filtersLabel={t('conception.register.filters')}
         filters={filters}
         filter={filter}
         onFilter={id => { setFilter(id); setSelectedId(null); }}
-        shown={t('budgettrack.shown', { count: visible.length })}
+        shown={t('realisation.budgettrack.shown', { count: visible.length })}
         inspector={inspector}
-        note={t('budget.note')}
+        note={t('steering.budget.note')}
       >
         <DataTable
           columns={columns}
           rows={visible}
           rowKey={l => l.id}
-          empty={t('budget.lines.empty')}
+          empty={t('steering.budget.lines.empty')}
           onSelect={l => { setSelectedId(l.id); }}
           selectedKey={selected?.id}
         />

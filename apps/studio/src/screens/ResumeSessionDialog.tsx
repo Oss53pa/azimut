@@ -30,21 +30,21 @@ export function ResumeSessionDialog({
   const { t } = useI18n();
   return (
     <Dialog
-      title={t('session.resume.title')}
+      title={t('shell.session.resume.title')}
       onClose={onDiscard}
       actions={
         <>
-          <Button rank="secondary" onClick={onDiscard}>{t('session.resume.discard')}</Button>
-          <Button rank="primary" onClick={onAccept}>{t('session.resume.accept')}</Button>
+          <Button rank="secondary" onClick={onDiscard}>{t('shell.session.resume.discard')}</Button>
+          <Button rank="primary" onClick={onAccept}>{t('shell.session.resume.accept')}</Button>
         </>
       }
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: SPACE.sm }}>
         <p style={{ margin: 0, fontSize: TEXT.body, lineHeight: 1.5 }}>
-          {t('session.resume.body')}
+          {t('shell.session.resume.body')}
         </p>
         <p style={{ margin: 0, fontSize: TEXT.body, lineHeight: 1.5 }}>
-          {t('session.resume.count', {
+          {t('shell.session.resume.count', {
             rows: String(rowCount),
             queued: String(queuedCount),
           })}
@@ -53,7 +53,7 @@ export function ResumeSessionDialog({
           data-consequence="true"
           style={{ margin: 0, fontSize: TEXT.body, lineHeight: 1.5 }}
         >
-          {t('session.resume.warning')}
+          {t('shell.session.resume.warning')}
         </p>
       </div>
     </Dialog>

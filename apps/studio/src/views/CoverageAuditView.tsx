@@ -45,14 +45,14 @@ export function CoverageAuditView({ onNavigate }: CoverageAuditViewProps): JSX.E
 
   const header = (
     <ScreenHeader
-      title={t('coverage.title')}
-      subtitle={t('coverage.subtitle')}
-      actions={[{ id: 'staggering', label: t('coverage.action.staggering'), onSelect: () => { onNavigate('staggering'); } }]}
+      title={t('conception.coverage.title')}
+      subtitle={t('conception.coverage.subtitle')}
+      actions={[{ id: 'staggering', label: t('conception.coverage.action.staggering'), onSelect: () => { onNavigate('staggering'); } }]}
     >
       {site.travel_profiles.length > 1 && (
         <div style={{ width: 280 }}>
           <SelectField
-            label={t('coverage.profile')}
+            label={t('conception.coverage.profile')}
             value={profile?.id ?? ''}
             options={site.travel_profiles.map(p => ({ value: p.id, label: p.name }))}
             onChange={setProfileId}
@@ -63,17 +63,17 @@ export function CoverageAuditView({ onNavigate }: CoverageAuditViewProps): JSX.E
   );
 
   if (profile === undefined || result === null) {
-    return <div>{header}<StateBanner severity="warning" message={t('staggering.noprofile')} /></div>;
+    return <div>{header}<StateBanner severity="warning" message={t('conception.staggering.noprofile')} /></div>;
   }
 
   if (!result.ok) {
     return (
       <div>
         {header}
-        <StateBanner severity="blocking" code="GRAPH.NOT_VALIDATED" message={t('coverage.refused')} hint={t('coverage.refused.hint')} />
+        <StateBanner severity="blocking" code="GRAPH.NOT_VALIDATED" message={t('conception.coverage.refused')} hint={t('conception.coverage.refused.hint')} />
         <div style={{ marginTop: SPACE.lg }}>
-          <Panel title={t('coverage.panel.causes')} note={String(result.findings.length)}>
-            <FindingList findings={result.findings} empty={t('coverage.none')} limit={20} />
+          <Panel title={t('conception.coverage.panel.causes')} note={String(result.findings.length)}>
+            <FindingList findings={result.findings} empty={t('conception.coverage.none')} limit={20} />
           </Panel>
         </div>
       </div>
@@ -95,30 +95,30 @@ export function CoverageAuditView({ onNavigate }: CoverageAuditViewProps): JSX.E
     (total === 0 ? '—' : `${formatNumber((covered / total) * 100, lang, 1)} %`);
 
   const metrics: readonly Metric[] = [
-    { id: 'points', label: t('coverage.metric.points'), value: String(report.total_decision_points) },
-    { id: 'covered', label: t('coverage.metric.covered'), value: String(report.covered_decision_points), severity: 'valid' },
+    { id: 'points', label: t('conception.coverage.metric.points'), value: String(report.total_decision_points) },
+    { id: 'covered', label: t('conception.coverage.metric.covered'), value: String(report.covered_decision_points), severity: 'valid' },
     {
-      id: 'uncovered', label: t('coverage.metric.uncovered'), value: String(report.uncovered_points.length),
+      id: 'uncovered', label: t('conception.coverage.metric.uncovered'), value: String(report.uncovered_points.length),
       severity: report.uncovered_points.length > 0 ? 'blocking' : 'valid',
     },
     {
-      id: 'ratio', label: t('coverage.metric.ratio'),
+      id: 'ratio', label: t('conception.coverage.metric.ratio'),
       value: pct(report.covered_decision_points, report.total_decision_points),
       note: profile.name,
     },
   ];
 
   const uncoveredColumns: readonly Column<UncoveredRow>[] = [
-    { id: 'point', header: t('coverage.col.point'), cell: r => labels.node(r.nodeId) },
-    { id: 'level', header: t('placement.col.level'), cell: r => (r.levelId === null ? '—' : labels.level(r.levelId)) },
-    { id: 'branches', header: t('coverage.col.branches'), numeric: true, cell: r => String(r.branches) },
-    { id: 'severity', header: t('coverage.col.severity'), cell: () => <Tag label={t('coverage.severity.blocking')} severity="blocking" /> },
+    { id: 'point', header: t('conception.coverage.col.point'), cell: r => labels.node(r.nodeId) },
+    { id: 'level', header: t('conception.placement.col.level'), cell: r => (r.levelId === null ? '—' : labels.level(r.levelId)) },
+    { id: 'branches', header: t('conception.coverage.col.branches'), numeric: true, cell: r => String(r.branches) },
+    { id: 'severity', header: t('conception.coverage.col.severity'), cell: () => <Tag label={t('conception.coverage.severity.blocking')} severity="blocking" /> },
   ];
   const levelColumns: readonly Column<LevelRow>[] = [
-    { id: 'level', header: t('placement.col.level'), cell: r => labels.level(r.levelId) },
-    { id: 'points', header: t('coverage.metric.points'), numeric: true, cell: r => String(r.points) },
-    { id: 'covered', header: t('coverage.metric.covered'), numeric: true, cell: r => String(r.covered) },
-    { id: 'ratio', header: t('coverage.metric.ratio'), numeric: true, cell: r => pct(r.covered, r.points) },
+    { id: 'level', header: t('conception.placement.col.level'), cell: r => labels.level(r.levelId) },
+    { id: 'points', header: t('conception.coverage.metric.points'), numeric: true, cell: r => String(r.points) },
+    { id: 'covered', header: t('conception.coverage.metric.covered'), numeric: true, cell: r => String(r.covered) },
+    { id: 'ratio', header: t('conception.coverage.metric.ratio'), numeric: true, cell: r => pct(r.covered, r.points) },
   ];
 
   return (
@@ -127,20 +127,20 @@ export function CoverageAuditView({ onNavigate }: CoverageAuditViewProps): JSX.E
       <MetricRow metrics={metrics} />
       <div style={{ marginTop: SPACE.lg }}>
         <PanelGrid min={360}>
-          <Panel title={t('coverage.panel.uncovered')} note={String(uncovered.length)} padded={false}>
-            <DataTable columns={uncoveredColumns} rows={uncovered} rowKey={r => r.nodeId} empty={t('coverage.none')} />
+          <Panel title={t('conception.coverage.panel.uncovered')} note={String(uncovered.length)} padded={false}>
+            <DataTable columns={uncoveredColumns} rows={uncovered} rowKey={r => r.nodeId} empty={t('conception.coverage.none')} />
           </Panel>
-          <Panel title={t('coverage.panel.levels')} note={String(byLevel.length)} padded={false}>
-            <DataTable columns={levelColumns} rows={byLevel} rowKey={r => r.levelId} empty={t('coverage.none')} />
+          <Panel title={t('conception.coverage.panel.levels')} note={String(byLevel.length)} padded={false}>
+            <DataTable columns={levelColumns} rows={byLevel} rowKey={r => r.levelId} empty={t('conception.coverage.none')} />
           </Panel>
         </PanelGrid>
       </div>
       <div style={{ marginTop: SPACE.lg }}>
-        <Panel title={t('coverage.panel.findings')} note={String(report.findings.length)}>
-          <FindingList findings={report.findings} empty={t('coverage.none')} limit={20} />
+        <Panel title={t('conception.coverage.panel.findings')} note={String(report.findings.length)}>
+          <FindingList findings={report.findings} empty={t('conception.coverage.none')} limit={20} />
         </Panel>
       </div>
-      <Note>{t('coverage.method')}</Note>
+      <Note>{t('conception.coverage.method')}</Note>
     </div>
   );
 }

@@ -28,25 +28,25 @@ export function NewVersionForm(): JSX.Element {
     const outcome = openSupportVersionCommand(site, supportId, {
       newId: () => crypto.randomUUID(), timestamp: new Date().toISOString(),
     });
-    void write.send(asList(outcome), 'proofs.version.opened').then(ok => { if (ok) setSupportId(''); });
+    void write.send(asList(outcome), 'conception.proofs.version.opened').then(ok => { if (ok) setSupportId(''); });
   }
 
   return (
     <section style={{ padding: '12px 16px', display: 'grid', gap: SPACE.md }}>
       <SelectField
-        label={t('proofs.version.support')}
+        label={t('conception.proofs.version.support')}
         value={supportId}
         options={options}
         onChange={setSupportId}
-        placeholder={t('proofs.version.support.placeholder')}
-        hint={t('proofs.version.support.hint')}
+        placeholder={t('conception.proofs.version.support.placeholder')}
+        hint={t('conception.proofs.version.support.hint')}
         disabled={inactive || options.length === 0}
       />
       <FindingList findings={write.findings} empty="" />
       <NoticeList notices={write.notices} />
       <div>
         <Button rank="secondary" onClick={submit} disabled={inactive || supportId === ''}>
-          {t('proofs.version.open')}
+          {t('conception.proofs.version.open')}
         </Button>
       </div>
     </section>

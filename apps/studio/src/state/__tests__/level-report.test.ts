@@ -58,10 +58,10 @@ describe('T-1.2c — report de niveau', () => {
 
   it('le même niveau, un niveau inconnu, ou un niveau sans rien à reporter, sont refusés et dits', () => {
     expect(reportLevel(START, { sourceLevelId: 'rdc', targetLevelId: 'rdc' }, write()))
-      .toMatchObject({ ok: false, notices: [{ key: 'form.report.same_level' }] });
+      .toMatchObject({ ok: false, notices: [{ key: 'shell.form.report.same_level' }] });
     expect(reportLevel(START, { sourceLevelId: 'rdc', targetLevelId: 'ailleurs' }, write()))
-      .toMatchObject({ ok: false, notices: [{ key: 'form.report.target_unknown' }] });
+      .toMatchObject({ ok: false, notices: [{ key: 'shell.form.report.target_unknown' }] });
     expect(reportLevel(START, { sourceLevelId: 'r2', targetLevelId: 'r1' }, write()))
-      .toMatchObject({ ok: false, notices: [{ key: 'form.report.nothing' }] });
+      .toMatchObject({ ok: false, notices: [{ key: 'shell.form.report.nothing' }] });
   });
 });

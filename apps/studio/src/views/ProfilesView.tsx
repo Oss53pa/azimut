@@ -50,75 +50,75 @@ export function ProfilesView(): JSX.Element {
   const reference = site.travel_profiles[0];
 
   const kindLabel = (kind: string): string => (NODE_KINDS.has(kind)
-    ? t(`graph.node.kind.${kind}` as UiMessageKey)
+    ? t(`conception.graph.node.kind.${kind}` as UiMessageKey)
     : kind);
   const constraints = (p: TravelProfile): string => {
     const parts = [
-      ...(p.require_accessible ? [t('profiles.constraint.accessible')] : []),
-      ...p.excluded_edge_kinds.map(k => t('profiles.constraint.without', { kind: kindLabel(k).toLocaleLowerCase(lang) })),
-      ...(p.honor_hours ? [t('profiles.constraint.hours')] : []),
+      ...(p.require_accessible ? [t('conception.profiles.constraint.accessible')] : []),
+      ...p.excluded_edge_kinds.map(k => t('conception.profiles.constraint.without', { kind: kindLabel(k).toLocaleLowerCase(lang) })),
+      ...(p.honor_hours ? [t('conception.profiles.constraint.hours')] : []),
     ];
-    return parts.length === 0 ? t('profiles.constraint.none') : parts.join(' · ');
+    return parts.length === 0 ? t('conception.profiles.constraint.none') : parts.join(' · ');
   };
   const detour = (r: ProfileRoutes | undefined): string => (r?.meanDetour === null || r === undefined
     ? EMPTY
     : `${r.meanDetour >= 0 ? '+' : ''}${formatNumber(r.meanDetour * 100, lang, 1)} %`);
 
   const filters: readonly RegisterFilter[] = [
-    { id: ALL, label: t('profiles.filter.all') },
-    { id: ACCESSIBLE, label: t('profiles.filter.accessible') },
+    { id: ALL, label: t('conception.profiles.filter.all') },
+    { id: ACCESSIBLE, label: t('conception.profiles.filter.accessible') },
   ];
 
   const columns: readonly Column<ProfileRow>[] = [
-    { id: 'key', header: t('profiles.col.key'), cell: r => r.profile.key },
-    { id: 'name', header: t('profiles.col.name'), cell: r => r.profile.name },
-    { id: 'constraints', header: t('profiles.col.constraints'), cell: r => constraints(r.profile) },
+    { id: 'key', header: t('conception.profiles.col.key'), cell: r => r.profile.key },
+    { id: 'name', header: t('conception.profiles.col.name'), cell: r => r.profile.name },
+    { id: 'constraints', header: t('conception.profiles.col.constraints'), cell: r => constraints(r.profile) },
     {
       id: 'routes',
-      header: t('profiles.col.routes'),
+      header: t('conception.profiles.col.routes'),
       numeric: true,
       cell: r => `${String(r.routes?.solved ?? 0)} / ${String(r.routes?.pairs ?? 0)}`,
     },
     {
       id: 'unsolved',
-      header: t('profiles.col.unsolved'),
+      header: t('conception.profiles.col.unsolved'),
       cell: r => ((r.routes?.unsolved ?? 0) > 0
         ? <Tag label={String(r.routes?.unsolved ?? 0)} severity="warning" />
         : '0'),
     },
-    { id: 'detour', header: t('profiles.col.detour'), numeric: true, cell: r => detour(r.routes) },
+    { id: 'detour', header: t('conception.profiles.col.detour'), numeric: true, cell: r => detour(r.routes) },
   ];
 
-  const yesNo = (v: boolean): string => (v ? t('placement.point.yes') : t('placement.point.no'));
+  const yesNo = (v: boolean): string => (v ? t('conception.placement.point.yes') : t('conception.placement.point.no'));
 
   const inspector = selected === null
-    ? <InspectorEmpty text={t('profiles.inspector.empty')} />
+    ? <InspectorEmpty text={t('conception.profiles.inspector.empty')} />
     : (
       <Inspector
         title={selected.profile.key}
         subtitle={selected.profile.id === reference?.id
-          ? t('profiles.inspector.reference', { name: selected.profile.name })
+          ? t('conception.profiles.inspector.reference', { name: selected.profile.name })
           : selected.profile.name}
         sections={[
           {
             id: 'constraints',
-            title: t('profiles.section.constraints'),
+            title: t('conception.profiles.section.constraints'),
             rows: [
-              { id: 'accessible', label: t('profiles.field.accessible'), value: yesNo(selected.profile.require_accessible) },
-              { id: 'hours', label: t('profiles.field.hours'), value: yesNo(selected.profile.honor_hours) },
+              { id: 'accessible', label: t('conception.profiles.field.accessible'), value: yesNo(selected.profile.require_accessible) },
+              { id: 'hours', label: t('conception.profiles.field.hours'), value: yesNo(selected.profile.honor_hours) },
               ...selected.profile.excluded_edge_kinds.map(k => ({
-                id: `x-${k}`, label: kindLabel(k), value: t('profiles.field.excluded'),
+                id: `x-${k}`, label: kindLabel(k), value: t('conception.profiles.field.excluded'),
               })),
             ],
           },
           {
             id: 'computed',
-            title: t('sitesheet.section.computed'),
-            note: t('profiles.section.computed.note'),
+            title: t('conception.sitesheet.section.computed'),
+            note: t('conception.profiles.section.computed.note'),
             rows: [
-              { id: 'solved', label: t('profiles.field.solved'), value: String(selected.routes?.solved ?? 0), computed: true },
-              { id: 'unsolved', label: t('profiles.col.unsolved'), value: String(selected.routes?.unsolved ?? 0), computed: true },
-              { id: 'detour', label: t('profiles.col.detour'), value: detour(selected.routes), computed: true },
+              { id: 'solved', label: t('conception.profiles.field.solved'), value: String(selected.routes?.solved ?? 0), computed: true },
+              { id: 'unsolved', label: t('conception.profiles.col.unsolved'), value: String(selected.routes?.unsolved ?? 0), computed: true },
+              { id: 'detour', label: t('conception.profiles.col.detour'), value: detour(selected.routes), computed: true },
             ],
           },
         ]}
@@ -129,34 +129,34 @@ export function ProfilesView(): JSX.Element {
     <div>
       <div style={{ maxWidth: 360, marginBottom: SPACE.lg }}>
         <TextField
-          label={t('closures.at.label')}
+          label={t('conception.closures.at.label')}
           value={instant}
           onChange={setInstant}
-          hint={t('closures.at.hint')}
-          error={instant !== '' && at === undefined ? t('closures.at.invalid') : undefined}
+          hint={t('conception.closures.at.hint')}
+          error={instant !== '' && at === undefined ? t('conception.closures.at.invalid') : undefined}
         />
       </div>
       {closedNow.length > 0 && (
         <div style={{ marginBottom: SPACE.lg }}>
-          <StateBanner severity="warning" message={t('closures.active', { count: closedNow.length })} />
+          <StateBanner severity="warning" message={t('conception.closures.active', { count: closedNow.length })} />
         </div>
       )}
       <RegisterLayout
-        title={t('profiles.title')}
-        summary={t('profiles.summary', { count: rows.length, site: site.site.name })}
-        filtersLabel={t('register.filters')}
+        title={t('conception.profiles.title')}
+        summary={t('conception.profiles.summary', { count: rows.length, site: site.site.name })}
+        filtersLabel={t('conception.register.filters')}
         filters={filters}
         filter={filter}
         onFilter={id => { setFilter(id); setSelectedId(null); }}
-        shown={t('profiles.shown', { count: visible.length })}
+        shown={t('conception.profiles.shown', { count: visible.length })}
         inspector={inspector}
-        note={t('profiles.note')}
+        note={t('conception.profiles.note')}
       >
         <DataTable
           columns={columns}
           rows={visible}
           rowKey={r => r.profile.id}
-          empty={t('profiles.empty')}
+          empty={t('conception.profiles.empty')}
           onSelect={r => { setSelectedId(r.profile.id); }}
           selectedKey={selected?.profile.id}
         />

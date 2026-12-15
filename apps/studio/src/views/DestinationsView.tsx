@@ -41,10 +41,10 @@ const MISSING = 'missing';
 const EMPTY = '—';
 
 const STATUS_KEYS: Readonly<Record<OccupancyStatus, UiMessageKey>> = {
-  occupied: 'status.occupied',
-  vacant: 'status.vacant',
-  reserved: 'status.reserved',
-  under_fit_out: 'status.underfitout',
+  occupied: 'conception.status.occupied',
+  vacant: 'conception.status.vacant',
+  reserved: 'conception.status.reserved',
+  under_fit_out: 'conception.status.underfitout',
 };
 
 function findingsOf(result: { ok: boolean; warnings?: Finding[]; findings?: Finding[] }): readonly Finding[] {
@@ -118,24 +118,24 @@ export function DestinationsView({ onNavigate }: DestinationsViewProps): JSX.Ele
     : Math.round(((rows.length - incomplete.length) / rows.length) * 100);
 
   const metrics: readonly Metric[] = [
-    { id: 'destinations', label: t('destinations.metric.destinations'), value: String(rows.length) },
-    { id: 'names', label: t('destinations.metric.names'), value: String(site.destination_names.length) },
+    { id: 'destinations', label: t('conception.destinations.metric.destinations'), value: String(rows.length) },
+    { id: 'names', label: t('conception.destinations.metric.names'), value: String(site.destination_names.length) },
     {
       id: 'coverage',
-      label: t('destinations.metric.coverage'),
+      label: t('conception.destinations.metric.coverage'),
       value: `${String(coverage)} %`,
       note: langs.join(' · '),
       severity: coverage === 100 ? 'valid' : 'warning',
     },
     {
       id: 'incomplete',
-      label: t('destinations.metric.incomplete'),
+      label: t('conception.destinations.metric.incomplete'),
       value: String(incomplete.length),
       severity: incomplete.length > 0 ? 'warning' : 'valid',
     },
     {
       id: 'collisions',
-      label: t('destinations.metric.collisions'),
+      label: t('conception.destinations.metric.collisions'),
       value: String(collisionFindings.length),
       severity: collisionFindings.length > 0 ? 'blocking' : 'valid',
     },
@@ -143,73 +143,73 @@ export function DestinationsView({ onNavigate }: DestinationsViewProps): JSX.Ele
 
   const levelsWithDestinations = site.levels.filter(l => rows.some(r => r.levelId === l.id));
   const filters: readonly RegisterFilter[] = [
-    { id: ALL, label: t('occupants.filter.all') },
+    { id: ALL, label: t('conception.occupants.filter.all') },
     ...levelsWithDestinations.map(l => ({ id: l.id, label: l.name })),
-    { id: MISSING, label: t('occupants.filter.missing') },
+    { id: MISSING, label: t('conception.occupants.filter.missing') },
   ];
 
   const columns: readonly Column<DirectoryRow>[] = [
-    { id: 'code', header: t('occupants.col.code'), cell: r => r.code ?? EMPTY },
+    { id: 'code', header: t('conception.occupants.col.code'), cell: r => r.code ?? EMPTY },
     {
       id: 'name',
-      header: t('occupants.col.name'),
+      header: t('conception.occupants.col.name'),
       cell: r => r.names.get(langs[0] ?? 'fr') ?? r.occupant,
     },
-    { id: 'level', header: t('destinations.col.level'), cell: r => r.level },
-    { id: 'category', header: t('occupants.col.category'), cell: r => r.category },
+    { id: 'level', header: t('conception.destinations.col.level'), cell: r => r.level },
+    { id: 'category', header: t('conception.occupants.col.category'), cell: r => r.category },
     {
       id: 'status',
-      header: t('destinations.col.status'),
+      header: t('conception.destinations.col.status'),
       cell: r => (isIncomplete(r)
-        ? <Tag label={t('occupants.names.incomplete')} severity="warning" />
+        ? <Tag label={t('conception.occupants.names.incomplete')} severity="warning" />
         : <Tag label={t(STATUS_KEYS[r.status])} severity={r.status === 'vacant' ? 'warning' : 'valid'} />),
     },
-    { id: 'priority', header: t('destinations.col.priority'), numeric: true, cell: r => String(r.priority) },
+    { id: 'priority', header: t('conception.destinations.col.priority'), numeric: true, cell: r => String(r.priority) },
   ];
 
   const nameRows: readonly InspectorRow[] = langs.map(l => ({
     id: l,
     label: l.toUpperCase(),
-    value: selected?.names.get(l) ?? t('destinations.name.missing'),
+    value: selected?.names.get(l) ?? t('conception.destinations.name.missing'),
   }));
   const supportsAtNode = selected === null
     ? 0
     : site.supports.filter(s => s.node_id === selected.nodeId).length;
 
   const inspector = selected === null
-    ? <InspectorEmpty text={t('occupants.inspector.empty')} />
+    ? <InspectorEmpty text={t('conception.occupants.inspector.empty')} />
     : (
       <Inspector
         title={selected.code ?? selected.occupant}
-        subtitle={t('occupants.inspector.subtitle', {
+        subtitle={t('conception.occupants.inspector.subtitle', {
           category: selected.category,
           status: t(STATUS_KEYS[selected.status]),
         })}
         sections={[
-          { id: 'names', title: t('occupants.section.names'), rows: nameRows },
+          { id: 'names', title: t('conception.occupants.section.names'), rows: nameRows },
           {
             id: 'occupancy',
-            title: t('occupants.section.occupancy'),
+            title: t('conception.occupants.section.occupancy'),
             rows: [
-              { id: 'occupant', label: t('destinations.col.occupant'), value: selected.occupant },
-              { id: 'level', label: t('destinations.col.level'), value: selected.level },
-              { id: 'node', label: t('destinations.col.node'), value: selected.node },
-              { id: 'from', label: t('occupants.field.from'), value: formatDay(selected.validFrom, lang) ?? EMPTY },
-              { id: 'to', label: t('occupants.field.to'), value: formatDay(selected.validTo, lang) ?? EMPTY },
+              { id: 'occupant', label: t('conception.destinations.col.occupant'), value: selected.occupant },
+              { id: 'level', label: t('conception.destinations.col.level'), value: selected.level },
+              { id: 'node', label: t('conception.destinations.col.node'), value: selected.node },
+              { id: 'from', label: t('conception.occupants.field.from'), value: formatDay(selected.validFrom, lang) ?? EMPTY },
+              { id: 'to', label: t('conception.occupants.field.to'), value: formatDay(selected.validTo, lang) ?? EMPTY },
             ],
           },
           {
             id: 'computed',
-            title: t('sitesheet.section.computed'),
+            title: t('conception.sitesheet.section.computed'),
             rows: [
               ...langs.map(l => ({
                 id: `length-${l}`,
-                label: t('occupants.field.length', { lang: l.toUpperCase() }),
+                label: t('conception.occupants.field.length', { lang: l.toUpperCase() }),
                 value: String([...(selected.names.get(l) ?? '')].length),
-                unit: t('occupants.unit.chars'),
+                unit: t('conception.occupants.unit.chars'),
                 computed: true,
               })),
-              { id: 'supports', label: t('occupants.field.supports'), value: String(supportsAtNode), computed: true },
+              { id: 'supports', label: t('conception.occupants.field.supports'), value: String(supportsAtNode), computed: true },
             ],
           },
         ]}
@@ -219,11 +219,11 @@ export function DestinationsView({ onNavigate }: DestinationsViewProps): JSX.Ele
   return (
     <div>
       <ScreenHeader
-        eyebrow={t('destinations.eyebrow')}
-        title={t('destinations.title')}
-        subtitle={t('destinations.subtitle')}
+        eyebrow={t('conception.destinations.eyebrow')}
+        title={t('conception.destinations.title')}
+        subtitle={t('conception.destinations.subtitle')}
         actions={[
-          { id: 'schedule', label: t('destinations.action.schedule'), onSelect: () => { onNavigate('message-schedule'); } },
+          { id: 'schedule', label: t('conception.destinations.action.schedule'), onSelect: () => { onNavigate('message-schedule'); } },
         ]}
       />
 
@@ -231,21 +231,21 @@ export function DestinationsView({ onNavigate }: DestinationsViewProps): JSX.Ele
 
       <div style={{ marginTop: SPACE.lg }}>
         <RegisterLayout
-          title={t('occupants.title')}
-          summary={t('occupants.summary', { destinations: rows.length, categories: site.categories.length })}
-          filtersLabel={t('register.filters')}
+          title={t('conception.occupants.title')}
+          summary={t('conception.occupants.summary', { destinations: rows.length, categories: site.categories.length })}
+          filtersLabel={t('conception.register.filters')}
           filters={filters}
           filter={filter}
           onFilter={id => { setFilter(id); setSelectedId(null); }}
-          shown={t('destinations.filter.shown', { shown: visible.length, total: rows.length })}
+          shown={t('conception.destinations.filter.shown', { shown: visible.length, total: rows.length })}
           inspector={inspector}
-          note={t('destinations.note')}
+          note={t('conception.destinations.note')}
         >
           <DataTable
             columns={columns}
             rows={visible}
             rowKey={r => r.id}
-            empty={t('destinations.empty')}
+            empty={t('conception.destinations.empty')}
             onSelect={r => { setSelectedId(r.id); }}
             selectedKey={selected?.id}
           />
@@ -254,12 +254,12 @@ export function DestinationsView({ onNavigate }: DestinationsViewProps): JSX.Ele
 
       <div style={{ marginTop: SPACE.lg }}>
         <PanelGrid min={300}>
-          <Panel title={t('destinations.panel.directoryfindings')} note={String(directoryFindings.length)}>
-            <FindingList findings={directoryFindings} empty={t('destinations.findings.empty')} limit={10} />
+          <Panel title={t('conception.destinations.panel.directoryfindings')} note={String(directoryFindings.length)}>
+            <FindingList findings={directoryFindings} empty={t('conception.destinations.findings.empty')} limit={10} />
           </Panel>
-          <Panel title={t('destinations.panel.collisions')} note={String(collisionFindings.length)}>
-            <FindingList findings={collisionFindings} empty={t('destinations.collisions.empty')} limit={10} />
-            <Note>{t('destinations.collisions.note')}</Note>
+          <Panel title={t('conception.destinations.panel.collisions')} note={String(collisionFindings.length)}>
+            <FindingList findings={collisionFindings} empty={t('conception.destinations.collisions.empty')} limit={10} />
+            <Note>{t('conception.destinations.collisions.note')}</Note>
           </Panel>
         </PanelGrid>
       </div>

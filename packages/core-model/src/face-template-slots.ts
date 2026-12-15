@@ -104,10 +104,10 @@ export function chooseSlot(
   const template = faceTemplate(site, support, faceIndex);
   if (template === null) {
     const index = requested ?? existing.reduce((max, b) => Math.max(max, b.block_index + 1), 0);
-    if (taken.has(index)) return refusedBy([notice('form.block.slot.taken', 'blocking', { ...params, block_index: index })]);
+    if (taken.has(index)) return refusedBy([notice('shell.form.block.slot.taken', 'blocking', { ...params, block_index: index })]);
     return {
       ok: true,
-      value: { index, notices: [notice('form.block.template.not_at_hand', 'warning', { ...params, block_index: index })] },
+      value: { index, notices: [notice('shell.form.block.template.not_at_hand', 'warning', { ...params, block_index: index })] },
       warnings: [],
       notices: [],
     };
@@ -117,8 +117,8 @@ export function chooseSlot(
     .filter(index => fitsSlot(template, { kind, block_index: index }));
   const index = requested ?? fitting.find(i => !taken.has(i));
   if (index === undefined || !fitting.includes(index)) {
-    return refusedBy([notice('form.block.slot.none', 'blocking', { ...params, block_index: index ?? -1 })]);
+    return refusedBy([notice('shell.form.block.slot.none', 'blocking', { ...params, block_index: index ?? -1 })]);
   }
-  if (taken.has(index)) return refusedBy([notice('form.block.slot.taken', 'blocking', { ...params, block_index: index })]);
+  if (taken.has(index)) return refusedBy([notice('shell.form.block.slot.taken', 'blocking', { ...params, block_index: index })]);
   return { ok: true, value: { index, notices: [] }, warnings: [], notices: [] };
 }

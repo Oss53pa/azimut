@@ -28,8 +28,8 @@ export function openSupportVersionCommand(
   env: FaceEnvironment,
 ): FormOutcome<EntityCommand> {
   const support = site.supports.find(s => s.id === supportId);
-  if (support === undefined) return refusedBy([notice('form.version.support.unknown')]);
-  if (hasOpenVersion(site, supportId)) return refusedBy([notice('form.version.already_open')]);
+  if (support === undefined) return refusedBy([notice('shell.form.version.support.unknown')]);
+  if (hasOpenVersion(site, supportId)) return refusedBy([notice('shell.form.version.already_open')]);
   const id = env.newId();
   return asFormOutcome(buildCommand({
     operation: 'create', module: MODULE, table: 'support_version', id, org_id: support.org_id,

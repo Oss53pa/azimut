@@ -55,7 +55,7 @@ T-2.7, T-2.10 et T-2.13, puis après T-1.3, T-0.10, T-2.1, T-1.2c, T-1.10, T-1.9
 | T-0.12 Auto-hébergement | partielle, faible | base nue, PostgREST et service d'authentification en CI | aucun passage quotidien ; e2e non joués sur l'instance ; ni Storage ni fonctions |
 | T-0.13 Composants et états | partielle, faible | focus visible seulement | liste fermée de F6, sept états, non-régression visuelle : à faire |
 | T-0.14 Icônes | partielle, faible | `no-emoji-icons` | contrôle aplat et forme pleine absent ; aucun texte de remplacement ; taille de base 18 px au lieu de 16 |
-| T-0.15 Bilinguisme | tenue | `i18n-errors`, `no-hardcoded-strings`, `a11y-axe` (fr, en) | le motif de clé admet deux segments, D12 en veut trois |
+| T-0.15 Bilinguisme | tenue | `i18n-errors`, `no-hardcoded-strings`, `a11y-axe` (fr, en), `messages` (trois segments, domaine = famille ou `shell`) | — |
 | T-0.16 Métriques de police | partielle | `font-embedding`, `font-registry` | extraction, mesure de référence, invalidation, registre en base, branchement du contrôle d'incorporation |
 
 ## Incrément 1. Audit de signalétique

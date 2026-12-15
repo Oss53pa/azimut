@@ -7,17 +7,17 @@
  * ne compile pas.
  */
 export const SUPPORT_TYPOLOGY_FR = {
-  'typology.untyped': '{count} support(s) sur {total} sans typologie : la typologie « {type} » leur est supposée.',
-  'typology.untyped.notype': '{count} support(s) sur {total} sans typologie, et le site n’en déclare aucune.',
-  'typology.untyped.hint': 'Rattacher chaque support à sa typologie (A5.6) lève la supposition ; les supports rattachés ne sont pas concernés.',
-  'placement.col.typology': 'Typologie',
-  'placement.typology.none': 'Non rattachée',
+  'conception.typology.untyped': '{count} support(s) sur {total} sans typologie : la typologie « {type} » leur est supposée.',
+  'conception.typology.untyped.notype': '{count} support(s) sur {total} sans typologie, et le site n’en déclare aucune.',
+  'conception.typology.untyped.hint': 'Rattacher chaque support à sa typologie (A5.6) lève la supposition ; les supports rattachés ne sont pas concernés.',
+  'conception.placement.col.typology': 'Typologie',
+  'conception.placement.typology.none': 'Non rattachée',
 } as const;
 
 export const SUPPORT_TYPOLOGY_EN: Readonly<Record<keyof typeof SUPPORT_TYPOLOGY_FR, string>> = {
-  'typology.untyped': '{count} of {total} support(s) have no typology: “{type}” is assumed for them.',
-  'typology.untyped.notype': '{count} of {total} support(s) have no typology, and the site declares none.',
-  'typology.untyped.hint': 'Linking each support to its typology (A5.6) lifts the assumption; linked supports are not affected.',
-  'placement.col.typology': 'Typology',
-  'placement.typology.none': 'Not linked',
+  'conception.typology.untyped': '{count} of {total} support(s) have no typology: “{type}” is assumed for them.',
+  'conception.typology.untyped.notype': '{count} of {total} support(s) have no typology, and the site declares none.',
+  'conception.typology.untyped.hint': 'Linking each support to its typology (A5.6) lifts the assumption; linked supports are not affected.',
+  'conception.placement.col.typology': 'Typology',
+  'conception.placement.typology.none': 'Not linked',
 };

@@ -32,10 +32,10 @@ type ModuleRight = {
 
 /** Ce qui manque encore au module 11, énoncé plutôt que simulé. */
 const MISSING_BRICKS = [
-  'crosscutting.missing.notifications',
-  'crosscutting.missing.search',
-  'crosscutting.missing.attachments',
-  'crosscutting.missing.tasks',
+  'steering.crosscutting.missing.notifications',
+  'steering.crosscutting.missing.search',
+  'steering.crosscutting.missing.attachments',
+  'steering.crosscutting.missing.tasks',
 ] as const;
 
 /**
@@ -61,33 +61,33 @@ export function CrossCuttingView(): JSX.Element {
   const errorCodes = Object.keys(ERROR_CATALOG).length;
 
   const metrics: readonly Metric[] = [
-    { id: 'keys', label: t('crosscutting.metric.keys'), value: String(keyCount) },
+    { id: 'keys', label: t('steering.crosscutting.metric.keys'), value: String(keyCount) },
     {
       id: 'coverage',
-      label: t('crosscutting.metric.coverage'),
+      label: t('steering.crosscutting.metric.coverage'),
       value: `${String(Math.round((translated / Math.max(keyCount, 1)) * 100))} %`,
       severity: translated === keyCount ? 'valid' : 'warning',
     },
-    { id: 'codes', label: t('crosscutting.metric.codes'), value: String(errorCodes) },
+    { id: 'codes', label: t('steering.crosscutting.metric.codes'), value: String(errorCodes) },
     {
       id: 'navigable',
-      label: t('crosscutting.metric.navigable'),
+      label: t('steering.crosscutting.metric.navigable'),
       value: String(rights.filter(r => r.navigable).length),
     },
     {
       id: 'missing',
-      label: t('crosscutting.metric.missing'),
+      label: t('steering.crosscutting.metric.missing'),
       value: String(MISSING_BRICKS.length),
       severity: 'warning',
     },
   ];
 
   const columns: readonly Column<ModuleRight>[] = [
-    { id: 'number', header: t('crosscutting.col.module'), cell: r => r.module.number },
-    { id: 'name', header: t('crosscutting.col.name'), cell: r => t(r.module.nameKey) },
+    { id: 'number', header: t('steering.crosscutting.col.module'), cell: r => r.module.number },
+    { id: 'name', header: t('steering.crosscutting.col.name'), cell: r => t(r.module.nameKey) },
     {
       id: 'state',
-      header: t('crosscutting.col.subscription'),
+      header: t('steering.crosscutting.col.subscription'),
       cell: r => {
         const entitlement = DEMO_ENTITLEMENTS.find(e => e.module_key === r.module.number);
         const state = entitlement?.state ?? 'expired';
@@ -96,20 +96,20 @@ export function CrossCuttingView(): JSX.Element {
     },
     {
       id: 'navigable',
-      header: t('crosscutting.col.navigable'),
+      header: t('steering.crosscutting.col.navigable'),
       cell: r => (
         <Tag
-          label={r.navigable ? t('crosscutting.yes') : t('crosscutting.no')}
+          label={r.navigable ? t('steering.crosscutting.yes') : t('steering.crosscutting.no')}
           severity={r.navigable ? 'valid' : 'warning'}
         />
       ),
     },
     {
       id: 'export',
-      header: t('crosscutting.col.export'),
+      header: t('steering.crosscutting.col.export'),
       cell: r => (
         <Tag
-          label={r.exportable ? t('crosscutting.yes') : t('crosscutting.no')}
+          label={r.exportable ? t('steering.crosscutting.yes') : t('steering.crosscutting.no')}
           severity={r.exportable ? 'valid' : 'blocking'}
         />
       ),
@@ -119,16 +119,16 @@ export function CrossCuttingView(): JSX.Element {
   return (
     <div>
       <ScreenHeader
-        eyebrow={t('crosscutting.eyebrow')}
-        title={t('crosscutting.title')}
-        subtitle={t('crosscutting.subtitle')}
+        eyebrow={t('steering.crosscutting.eyebrow')}
+        title={t('steering.crosscutting.title')}
+        subtitle={t('steering.crosscutting.subtitle')}
       />
 
       <div style={{ marginBottom: SPACE.md }}>
         <StateBanner
           severity="info"
-          message={t('crosscutting.entitlements.message')}
-          hint={t('crosscutting.entitlements.hint')}
+          message={t('steering.crosscutting.entitlements.message')}
+          hint={t('steering.crosscutting.entitlements.hint')}
         />
       </div>
 
@@ -136,7 +136,7 @@ export function CrossCuttingView(): JSX.Element {
 
       <div style={{ marginTop: SPACE.lg }}>
         <PanelGrid min={300}>
-          <Panel title={t('crosscutting.panel.language')}>
+          <Panel title={t('steering.crosscutting.panel.language')}>
             <div style={{ display: 'flex', gap: SPACE.sm }}>
               {(['fr', 'en'] as const).map(code => (
                 <button
@@ -159,34 +159,34 @@ export function CrossCuttingView(): JSX.Element {
                 </button>
               ))}
             </div>
-            <Note>{t('crosscutting.language.note')}</Note>
+            <Note>{t('steering.crosscutting.language.note')}</Note>
           </Panel>
 
-          <Panel title={t('crosscutting.panel.missing')} note={String(MISSING_BRICKS.length)}>
+          <Panel title={t('steering.crosscutting.panel.missing')} note={String(MISSING_BRICKS.length)}>
             <ul style={{ margin: 0, paddingLeft: 20, display: 'grid', gap: SPACE.xs, fontSize: TEXT.small, color: 'var(--text-secondary)' }}>
               {MISSING_BRICKS.map(key => (
                 <li key={key}>{t(key)}</li>
               ))}
             </ul>
-            <Note>{t('crosscutting.missing.note')}</Note>
+            <Note>{t('steering.crosscutting.missing.note')}</Note>
           </Panel>
         </PanelGrid>
       </div>
 
       <div style={{ marginTop: SPACE.lg }}>
-        <Panel title={t('crosscutting.panel.rights')} note={t('crosscutting.panel.rights.note')} padded={false}>
-          <DataTable columns={columns} rows={rights} rowKey={r => r.module.number} empty={t('crosscutting.rights.empty')} />
+        <Panel title={t('steering.crosscutting.panel.rights')} note={t('steering.crosscutting.panel.rights.note')} padded={false}>
+          <DataTable columns={columns} rows={rights} rowKey={r => r.module.number} empty={t('steering.crosscutting.rights.empty')} />
         </Panel>
       </div>
 
-      <Note>{t('crosscutting.note')}</Note>
+      <Note>{t('steering.crosscutting.note')}</Note>
     </div>
   );
 }
 
 const STATE_KEYS = {
-  active: 'crosscutting.state.active',
-  trial: 'crosscutting.state.trial',
-  suspended: 'crosscutting.state.suspended',
-  expired: 'crosscutting.state.expired',
+  active: 'steering.crosscutting.state.active',
+  trial: 'steering.crosscutting.state.trial',
+  suspended: 'steering.crosscutting.state.suspended',
+  expired: 'steering.crosscutting.state.expired',
 } as const;

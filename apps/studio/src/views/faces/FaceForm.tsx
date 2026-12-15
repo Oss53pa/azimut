@@ -50,7 +50,7 @@ export function FaceForm({ slot, write }: FaceFormProps): JSX.Element {
   const offered = own.length > 0 ? own : site.face_templates;
   const current = slot.face?.template_key;
   const templateOptions: readonly Option[] = [
-    { value: INHERITED, label: t('supportfaces.template.inherited') },
+    { value: INHERITED, label: t('conception.supportfaces.template.inherited') },
     ...offered.map(tpl => ({ value: tpl.id, label: tpl.name })),
     ...(current !== undefined && !offered.some(tpl => tpl.id === current) ? [{ value: current, label: current }] : []),
   ];
@@ -64,40 +64,40 @@ export function FaceForm({ slot, write }: FaceFormProps): JSX.Element {
       const outcome = declareFaceCommand(site, slot.support.id, slot.faceIndex, draft, {
         newId: () => crypto.randomUUID(), timestamp,
       });
-      void write.send(asList(outcome), 'supportfaces.form.declared');
+      void write.send(asList(outcome), 'conception.supportfaces.form.declared');
     } else {
-      void write.send(asList(updateFaceCommand(site, base, draft, timestamp)), 'supportfaces.form.saved');
+      void write.send(asList(updateFaceCommand(site, base, draft, timestamp)), 'conception.supportfaces.form.saved');
     }
   }
 
   return (
     <section style={{ padding: '12px 16px', display: 'grid', gap: SPACE.md }}>
       <SelectField
-        label={t('supportfaces.form.template')}
+        label={t('conception.supportfaces.form.template')}
         value={template}
         options={templateOptions}
         onChange={setTemplate}
-        hint={t('supportfaces.form.template.hint')}
+        hint={t('conception.supportfaces.form.template.hint')}
         disabled={inactive}
       />
       <MultiChoice
-        label={t('supportfaces.form.langs')}
+        label={t('conception.supportfaces.form.langs')}
         options={langOptions}
         selected={langs}
         onChange={setLangs}
-        hint={t('supportfaces.form.langs.hint')}
+        hint={t('conception.supportfaces.form.langs.hint')}
         disabled={inactive}
       />
       {changed && (
-        <StateBanner severity="warning" message={t('supportfaces.form.changed')}>
-          <Button rank="secondary" onClick={restart}>{t('supportfaces.form.restart')}</Button>
+        <StateBanner severity="warning" message={t('conception.supportfaces.form.changed')}>
+          <Button rank="secondary" onClick={restart}>{t('conception.supportfaces.form.restart')}</Button>
         </StateBanner>
       )}
       <FindingList findings={[...lock.findings, ...write.findings]} empty="" />
       <NoticeList notices={write.notices} />
       <div>
         <Button rank="primary" onClick={submit} disabled={inactive}>
-          {base === undefined ? t('supportfaces.form.declare') : t('supportfaces.form.save')}
+          {base === undefined ? t('conception.supportfaces.form.declare') : t('conception.supportfaces.form.save')}
         </Button>
       </div>
     </section>

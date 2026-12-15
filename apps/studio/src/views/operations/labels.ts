@@ -1,10 +1,10 @@
 import type { UiMessageKey } from '../../i18n/messages.js';
 
 const NATURE_KEYS = {
-  'operations.nature.lamp_out': 'operations.nature.lamp_out',
-  'operations.nature.soiled': 'operations.nature.soiled',
-  'operations.nature.fixing': 'operations.nature.fixing',
-  'operations.nature.content_diverges': 'operations.nature.content_diverges',
+  'exploitation.operations.nature.lamp_out': 'exploitation.operations.nature.lamp_out',
+  'exploitation.operations.nature.soiled': 'exploitation.operations.nature.soiled',
+  'exploitation.operations.nature.fixing': 'exploitation.operations.nature.fixing',
+  'exploitation.operations.nature.content_diverges': 'exploitation.operations.nature.content_diverges',
 } as const satisfies Readonly<Record<string, UiMessageKey>>;
 
 type NatureKey = keyof typeof NATURE_KEYS;

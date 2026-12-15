@@ -3,17 +3,17 @@ import type { ArticleAxis } from './articles.js';
 
 /** L'objet de chaque article, par axe du règlement. */
 export const AXIS_KEYS: Readonly<Record<ArticleAxis, UiMessageKey>> = {
-  height: 'tenant.axis.height',
-  overhang: 'tenant.axis.overhang',
-  material: 'tenant.axis.material',
-  lighting: 'tenant.axis.lighting',
-  forbidden_feature: 'tenant.axis.forbidden',
+  height: 'exploitation.tenant.axis.height',
+  overhang: 'exploitation.tenant.axis.overhang',
+  material: 'exploitation.tenant.axis.material',
+  lighting: 'exploitation.tenant.axis.lighting',
+  forbidden_feature: 'exploitation.tenant.axis.forbidden',
 };
 
 const PART_KEYS: Readonly<Record<string, UiMessageKey>> = {
-  elevation: 'tenant.part.elevation',
-  section: 'tenant.part.section',
-  material_samples: 'tenant.part.samples',
+  elevation: 'exploitation.tenant.part.elevation',
+  section: 'exploitation.tenant.part.section',
+  material_samples: 'exploitation.tenant.part.samples',
 };
 
 /**

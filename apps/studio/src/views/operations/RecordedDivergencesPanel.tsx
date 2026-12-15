@@ -29,40 +29,40 @@ export function RecordedDivergencesPanel({ siteKey }: RecordedDivergencesPanelPr
   const labels = useMemo(() => siteLabels(site, lang), [site, lang]);
   const target = (r: RecordedDivergenceRow): string => {
     if (r.supportId !== null) return codes.get(r.supportId) ?? r.supportId;
-    return t('recorded.point', { node: r.nodeId === null ? '' : labels.node(r.nodeId) });
+    return t('exploitation.recorded.point', { node: r.nodeId === null ? '' : labels.node(r.nodeId) });
   };
 
   const columns: readonly Column<RecordedDivergenceRow>[] = [
-    { id: 'kind', header: t('recorded.col.kind'), cell: r => t(`maint.kind.${r.divergence.kind}`) },
+    { id: 'kind', header: t('exploitation.recorded.col.kind'), cell: r => t(`exploitation.maint.kind.${r.divergence.kind}`) },
     {
       id: 'support',
-      header: t('recorded.col.support'),
+      header: t('exploitation.recorded.col.support'),
       cell: target,
     },
     {
       id: 'detected',
-      header: t('recorded.col.detected'),
+      header: t('exploitation.recorded.col.detected'),
       cell: r => formatDay(r.divergence.detected_at.slice(0, 10), lang) ?? r.divergence.detected_at,
     },
     {
       id: 'state',
-      header: t('recorded.col.state'),
+      header: t('exploitation.recorded.col.state'),
       cell: r => (isOpen(r.divergence)
-        ? <Tag label={t('maint.divergence.open')} severity="blocking" />
-        : <Tag label={t('maint.divergence.resolved')} severity="valid" />),
+        ? <Tag label={t('exploitation.maint.divergence.open')} severity="blocking" />
+        : <Tag label={t('exploitation.maint.divergence.resolved')} severity="valid" />),
     },
-    { id: 'detail', header: t('recorded.col.detail'), cell: r => jsonText(r.divergence.detail) },
+    { id: 'detail', header: t('exploitation.recorded.col.detail'), cell: r => jsonText(r.divergence.detail) },
   ];
 
   return (
     <div style={{ marginTop: SPACE.lg }}>
       <MaintenanceBanner state={state} empty={false} emptyMessage="" />
       {state.status === 'ready' && (
-        <Panel title={t('recorded.panel')} note={String(rows.length)} padded={false}>
-          <DataTable columns={columns} rows={rows} rowKey={r => r.divergence.id} empty={t('recorded.empty')} />
+        <Panel title={t('exploitation.recorded.panel')} note={String(rows.length)} padded={false}>
+          <DataTable columns={columns} rows={rows} rowKey={r => r.divergence.id} empty={t('exploitation.recorded.empty')} />
         </Panel>
       )}
-      <Note>{t('recorded.note')}</Note>
+      <Note>{t('exploitation.recorded.note')}</Note>
     </div>
   );
 }

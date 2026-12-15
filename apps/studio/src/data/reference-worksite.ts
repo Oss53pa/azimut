@@ -28,19 +28,19 @@ export const REFERENCE_WORKSITE: WorksiteRegistry = {
   ],
   reserves: [
     {
-      id: 'rs-0028', support_id: 'S-N2-03', lot_id: 'lot-02', observation_key: 'worksite.observation.plumb',
+      id: 'rs-0028', support_id: 'S-N2-03', lot_id: 'lot-02', observation_key: 'realisation.worksite.observation.plumb',
       observed_by: 'l.marchand', observed_at: '2026-09-09T09:00:00Z', lifted_at: '2026-09-13T09:00:00Z', photo_path: null,
     },
     {
-      id: 'rs-0031', support_id: 'S-N0-14', lot_id: 'lot-01', observation_key: 'worksite.observation.fixing',
+      id: 'rs-0031', support_id: 'S-N0-14', lot_id: 'lot-01', observation_key: 'realisation.worksite.observation.fixing',
       observed_by: 'a.dieng', observed_at: '2026-09-10T09:00:00Z', lifted_at: null, photo_path: null,
     },
     {
-      id: 'rs-0032', support_id: 'S-N1-07', lot_id: 'lot-01', observation_key: 'worksite.observation.scratch',
+      id: 'rs-0032', support_id: 'S-N1-07', lot_id: 'lot-01', observation_key: 'realisation.worksite.observation.scratch',
       observed_by: 'a.dieng', observed_at: '2026-09-10T10:00:00Z', lifted_at: null, photo_path: null,
     },
     {
-      id: 'rs-0035', support_id: 'S-N-1-02', lot_id: 'lot-02', observation_key: 'worksite.observation.lamp',
+      id: 'rs-0035', support_id: 'S-N-1-02', lot_id: 'lot-02', observation_key: 'realisation.worksite.observation.lamp',
       observed_by: 'l.marchand', observed_at: '2026-09-11T09:00:00Z', lifted_at: null, photo_path: null,
     },
   ],

@@ -139,7 +139,7 @@ export function useEditorOperations(
     const command = createShapesCommand(document, [shape], layer, now());
     if (command === null) return;
     execute(command);
-    announce(t('editor.announce.created'));
+    announce(t('conception.editor.announce.created'));
   }, [document, execute, orgId, layer, now, newId, announce, t]);
 
   // ---- Deletion ----
@@ -148,7 +148,7 @@ export function useEditorOperations(
     const command = deleteShapesCommand(document, selectedIds, now());
     if (command === null) return;
     execute(command);
-    announce(t('editor.announce.deleted', { count: command.before.slots.length }));
+    announce(t('conception.editor.announce.deleted', { count: command.before.slots.length }));
   }, [document, execute, selectedIds, now, announce, t]);
 
   // ---- Alignment and distribution ----
@@ -158,7 +158,7 @@ export function useEditorOperations(
     const command = moveShapesCommand(document, deltas, now());
     if (command === null) return;
     execute(command);
-    announce(t('editor.announce.aligned'));
+    announce(t('conception.editor.announce.aligned'));
   }, [document, execute, selectedIds, now, announce, t]);
 
   const distribute = useCallback((axis: DistributeAxis) => {
@@ -166,7 +166,7 @@ export function useEditorOperations(
     const command = moveShapesCommand(document, deltas, now());
     if (command === null) return;
     execute(command);
-    announce(t('editor.announce.distributed'));
+    announce(t('conception.editor.announce.distributed'));
   }, [document, execute, selectedIds, now, announce, t]);
 
   // ---- Draw order ----
@@ -176,7 +176,7 @@ export function useEditorOperations(
     const command = reorderShapesCommand(document, order, now());
     if (command === null) return;
     execute(command);
-    announce(t('editor.announce.reordered'));
+    announce(t('conception.editor.announce.reordered'));
   }, [document, execute, selectedIds, now, announce, t]);
 
   // ---- Clipboard ----
@@ -196,14 +196,14 @@ export function useEditorOperations(
     );
     if (command === null) return;
     execute(command);
-    announce(t('editor.announce.pasted', { count: shapes.length }));
+    announce(t('conception.editor.announce.pasted', { count: shapes.length }));
   }, [document, execute, orgId, layer, now, newId, announce, t]);
 
   const cut = useCallback((ids: readonly string[]) => {
     const command = deleteShapesCommand(document, ids, now());
     if (command === null) return;
     execute(command);
-    announce(t('editor.announce.cut', { count: command.before.slots.length }));
+    announce(t('conception.editor.announce.cut', { count: command.before.slots.length }));
   }, [document, execute, now, announce, t]);
 
   return {

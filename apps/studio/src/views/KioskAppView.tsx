@@ -16,16 +16,16 @@ export function KioskAppView({ onNavigate }: KioskAppViewProps): JSX.Element {
     <ModuleOutlineView
       moduleNumber="13"
       available={[
-        { labelKey: 'nav.item.destinations', noteKey: 'kioskapp.available.destinations', view: 'destinations' },
-        { labelKey: 'nav.item.floorplans', noteKey: 'kioskapp.available.floorplans', view: 'floor-plans' },
+        { labelKey: 'shell.nav.item.destinations', noteKey: 'deliverables.kioskapp.available.destinations', view: 'destinations' },
+        { labelKey: 'shell.nav.item.floorplans', noteKey: 'deliverables.kioskapp.available.floorplans', view: 'floor-plans' },
       ]}
       planned={[
-        'kioskapp.planned.portrait',
-        'kioskapp.planned.landscape',
-        'kioskapp.planned.phone',
-        'kioskapp.planned.fleet',
+        'deliverables.kioskapp.planned.portrait',
+        'deliverables.kioskapp.planned.landscape',
+        'deliverables.kioskapp.planned.phone',
+        'deliverables.kioskapp.planned.fleet',
       ]}
-      noteKey="kioskapp.note"
+      noteKey="deliverables.kioskapp.note"
       onNavigate={onNavigate}
     />
   );

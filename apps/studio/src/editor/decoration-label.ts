@@ -12,10 +12,10 @@ import type { Translate } from '../i18n/i18n-context.js';
 import type { UiMessageKey } from '../i18n/messages.js';
 
 const KIND_KEYS: Readonly<Record<string, UiMessageKey>> = {
-  area: 'editor.decoration.area',
-  path: 'editor.decoration.path',
-  symbol: 'editor.decoration.symbol',
-  group: 'editor.decoration.group',
+  area: 'conception.editor.decoration.area',
+  path: 'conception.editor.decoration.path',
+  symbol: 'conception.editor.decoration.symbol',
+  group: 'conception.editor.decoration.group',
 };
 
 /**
@@ -25,6 +25,6 @@ const KIND_KEYS: Readonly<Record<string, UiMessageKey>> = {
  */
 export function decorationLabel(shape: DecorationShape, t: Translate): string {
   const key = KIND_KEYS[shape.kind];
-  const kindLabel = key ? t(key) : t('editor.decoration.fallback');
+  const kindLabel = key ? t(key) : t('conception.editor.decoration.fallback');
   return shape.label === '' ? `${kindLabel} ${shape.id}` : `${kindLabel} ${shape.label}`;
 }

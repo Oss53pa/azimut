@@ -54,14 +54,14 @@ describe('Q5 — déclarer une entité juridique', () => {
   });
 
   it('refuse une devise hors du format à trois majuscules, sans code au catalogue', () => {
-    expect(codes({ ...DRAFT, currencyCode: '' })).toEqual(['form.currency.invalid']);
-    expect(codes({ ...DRAFT, currencyCode: 'xof' })).toEqual(['form.currency.invalid']);
-    expect(codes({ ...DRAFT, currencyCode: 'EURO' })).toEqual(['form.currency.invalid']);
+    expect(codes({ ...DRAFT, currencyCode: '' })).toEqual(['shell.form.currency.invalid']);
+    expect(codes({ ...DRAFT, currencyCode: 'xof' })).toEqual(['shell.form.currency.invalid']);
+    expect(codes({ ...DRAFT, currencyCode: 'EURO' })).toEqual(['shell.form.currency.invalid']);
   });
 
   it('rend toutes les anomalies ensemble', () => {
     expect(codes({ ...DRAFT, legalName: '', countryCode: '', currencyCode: '' })).toEqual([
-      'DATA.NAME_REQUIRED', 'DATA.COUNTRY_REQUIRED', 'form.currency.invalid',
+      'DATA.NAME_REQUIRED', 'DATA.COUNTRY_REQUIRED', 'shell.form.currency.invalid',
     ]);
   });
 

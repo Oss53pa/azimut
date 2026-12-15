@@ -40,7 +40,7 @@ export function SupportFacesView(): JSX.Element {
   });
   const selected = rows.find(r => slotKey(r) === selectedKey) ?? visible[0] ?? null;
   const templateName = (key: string | undefined): string => {
-    if (key === undefined) return t('supportfaces.template.inherited');
+    if (key === undefined) return t('conception.supportfaces.template.inherited');
     return site.face_templates.find(tpl => tpl.id === key)?.name ?? key;
   };
   const level = (r: FaceSlot): string => {
@@ -49,42 +49,42 @@ export function SupportFacesView(): JSX.Element {
   };
 
   const filters: readonly RegisterFilter[] = [
-    { id: ALL, label: t('supportfaces.filter.all') },
-    { id: DECLARED, label: t('supportfaces.filter.declared') },
-    { id: UNDECLARED, label: t('supportfaces.filter.undeclared') },
+    { id: ALL, label: t('conception.supportfaces.filter.all') },
+    { id: DECLARED, label: t('conception.supportfaces.filter.declared') },
+    { id: UNDECLARED, label: t('conception.supportfaces.filter.undeclared') },
   ];
   const state = (r: FaceSlot): JSX.Element => {
-    if (r.outOfRange) return <Tag label={t('supportfaces.state.outofrange')} severity="blocking" />;
-    if (r.face === undefined) return <Tag label={t('supportfaces.state.undeclared')} severity="warning" />;
-    return <Tag label={t('supportfaces.state.declared')} severity="valid" />;
+    if (r.outOfRange) return <Tag label={t('conception.supportfaces.state.outofrange')} severity="blocking" />;
+    if (r.face === undefined) return <Tag label={t('conception.supportfaces.state.undeclared')} severity="warning" />;
+    return <Tag label={t('conception.supportfaces.state.declared')} severity="valid" />;
   };
   const langsOf = (r: FaceSlot): string => (r.face?.langs === undefined || r.face.langs.length === 0
-    ? t('supportfaces.langs.none')
+    ? t('conception.supportfaces.langs.none')
     : r.face.langs.join(' · '));
 
   const columns: readonly Column<FaceSlot>[] = [
-    { id: 'support', header: t('supportfaces.col.support'), cell: r => r.support.code ?? r.support.id },
-    { id: 'level', header: t('supportfaces.col.level'), cell: level },
-    { id: 'face', header: t('supportfaces.col.face'), numeric: true, cell: r => String(r.faceIndex) },
-    { id: 'template', header: t('supportfaces.col.template'), cell: r => (r.face === undefined ? '—' : templateName(r.face.template_key)) },
-    { id: 'langs', header: t('supportfaces.col.langs'), cell: r => (r.face === undefined ? '—' : langsOf(r)) },
-    { id: 'blocks', header: t('supportfaces.col.blocks'), numeric: true, cell: r => String(r.blocks) },
-    { id: 'state', header: t('supportfaces.col.state'), cell: state },
+    { id: 'support', header: t('conception.supportfaces.col.support'), cell: r => r.support.code ?? r.support.id },
+    { id: 'level', header: t('conception.supportfaces.col.level'), cell: level },
+    { id: 'face', header: t('conception.supportfaces.col.face'), numeric: true, cell: r => String(r.faceIndex) },
+    { id: 'template', header: t('conception.supportfaces.col.template'), cell: r => (r.face === undefined ? '—' : templateName(r.face.template_key)) },
+    { id: 'langs', header: t('conception.supportfaces.col.langs'), cell: r => (r.face === undefined ? '—' : langsOf(r)) },
+    { id: 'blocks', header: t('conception.supportfaces.col.blocks'), numeric: true, cell: r => String(r.blocks) },
+    { id: 'state', header: t('conception.supportfaces.col.state'), cell: state },
   ];
 
   const inspector = selected === null
-    ? <InspectorEmpty text={t('supportfaces.inspector.empty')} />
+    ? <InspectorEmpty text={t('conception.supportfaces.inspector.empty')} />
     : (
       <Inspector
         title={`${selected.support.code ?? selected.support.id} · ${String(selected.faceIndex)}`}
-        subtitle={t('supportfaces.inspector.subtitle', { face: selected.faceIndex, node: labels.node(selected.support.node_id) })}
+        subtitle={t('conception.supportfaces.inspector.subtitle', { face: selected.faceIndex, node: labels.node(selected.support.node_id) })}
         sections={[]}
       >
         <FacePreview support={selected.support} faceIndex={selected.faceIndex} />
         <FaceForm key={`${slotKey(selected)}:${selected.face?.id ?? 'new'}`} slot={selected} write={write} />
         <DimensionsForm key={`dims:${selected.support.id}`} support={selected.support} write={write} />
         {selected.face === undefined
-          ? <p style={{ margin: 0, padding: '0 16px 12px', fontSize: TEXT.small, color: 'var(--text-muted)' }}>{t('faceblocks.undeclared')}</p>
+          ? <p style={{ margin: 0, padding: '0 16px 12px', fontSize: TEXT.small, color: 'var(--text-muted)' }}>{t('conception.faceblocks.undeclared')}</p>
           : <FaceBlocks key={selected.face.id} face={selected.face} write={write} />}
       </Inspector>
     );
@@ -93,7 +93,7 @@ export function SupportFacesView(): JSX.Element {
     <div>
       {write.readonly && (
         <div style={{ marginBottom: SPACE.lg }}>
-          <StateBanner severity="info" message={t('supportfaces.form.readonly')} />
+          <StateBanner severity="info" message={t('conception.supportfaces.form.readonly')} />
         </div>
       )}
       {write.done !== null && (
@@ -107,21 +107,21 @@ export function SupportFacesView(): JSX.Element {
         </div>
       )}
       <RegisterLayout
-        title={t('supportfaces.title')}
-        summary={t('supportfaces.summary', { count: rows.length, declared: rows.filter(r => r.face !== undefined).length })}
-        filtersLabel={t('register.filters')}
+        title={t('conception.supportfaces.title')}
+        summary={t('conception.supportfaces.summary', { count: rows.length, declared: rows.filter(r => r.face !== undefined).length })}
+        filtersLabel={t('conception.register.filters')}
         filters={filters}
         filter={filter}
         onFilter={id => { setFilter(id); setSelectedKey(null); }}
-        shown={t('supportfaces.shown', { count: visible.length })}
+        shown={t('conception.supportfaces.shown', { count: visible.length })}
         inspector={inspector}
-        note={t('supportfaces.note')}
+        note={t('conception.supportfaces.note')}
       >
         <DataTable
           columns={columns}
           rows={visible}
           rowKey={slotKey}
-          empty={t('supportfaces.empty')}
+          empty={t('conception.supportfaces.empty')}
           onSelect={r => { setSelectedKey(slotKey(r)); write.clear(); }}
           selectedKey={selected === null ? undefined : slotKey(selected)}
         />

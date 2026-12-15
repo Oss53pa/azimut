@@ -60,7 +60,7 @@ describe('T-1.3 — acceptation d’un volume', () => {
   it('une matière non choisie, ou hors de la liste, est refusée', () => {
     for (const material of ['', 'marbre']) {
       const out = acceptVolume({ ...draft, material_key: material }, KEYS);
-      expect(!out.ok && out.notices.map(n => n.key)).toEqual(['form.volume.material.required']);
+      expect(!out.ok && out.notices.map(n => n.key)).toEqual(['shell.form.volume.material.required']);
     }
   });
 
@@ -69,7 +69,7 @@ describe('T-1.3 — acceptation d’un volume', () => {
     expect(out.ok).toBe(false);
     if (out.ok) return;
     expect(out.findings.map(f => f.code)).toEqual(['GEOM.VOLUME_NO_HEIGHT']);
-    expect(out.notices.map(n => n.key)).toEqual(['form.volume.base.required', 'form.volume.material.required']);
+    expect(out.notices.map(n => n.key)).toEqual(['shell.form.volume.base.required', 'shell.form.volume.material.required']);
   });
 
   it('« non précisée » est une matière de la liste', () => {

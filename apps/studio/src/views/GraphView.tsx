@@ -87,39 +87,39 @@ export function GraphView({ onNavigate }: GraphViewProps): JSX.Element {
   const evacuation = site.graph.edges.filter(e => e.evacuation_route).length;
 
   const metrics: readonly Metric[] = [
-    { id: 'nodes', label: t('graph.metric.nodes'), value: String(site.graph.nodes.length) },
-    { id: 'edges', label: t('graph.metric.edges'), value: String(site.graph.edges.length) },
-    { id: 'accessible', label: t('graph.metric.accessible'), value: String(accessible) },
-    { id: 'evacuation', label: t('graph.metric.evacuation'), value: String(evacuation) },
-    { id: 'vertical', label: t('graph.metric.vertical'), value: String(site.graph.vertical_links.length) },
+    { id: 'nodes', label: t('conception.graph.metric.nodes'), value: String(site.graph.nodes.length) },
+    { id: 'edges', label: t('conception.graph.metric.edges'), value: String(site.graph.edges.length) },
+    { id: 'accessible', label: t('conception.graph.metric.accessible'), value: String(accessible) },
+    { id: 'evacuation', label: t('conception.graph.metric.evacuation'), value: String(evacuation) },
+    { id: 'vertical', label: t('conception.graph.metric.vertical'), value: String(site.graph.vertical_links.length) },
     {
       id: 'decision',
-      label: t('graph.metric.decision'),
+      label: t('conception.graph.metric.decision'),
       value: decisionPoints === null ? '—' : String(decisionPoints.length),
     },
   ];
 
   const columns: readonly Column<EdgeRow>[] = [
-    { id: 'id', header: t('graph.col.edge'), cell: r => r.edge.id },
-    { id: 'from', header: t('graph.col.from'), cell: r => r.from },
-    { id: 'to', header: t('graph.col.to'), cell: r => r.to },
+    { id: 'id', header: t('conception.graph.col.edge'), cell: r => r.edge.id },
+    { id: 'from', header: t('conception.graph.col.from'), cell: r => r.from },
+    { id: 'to', header: t('conception.graph.col.to'), cell: r => r.to },
     {
       id: 'width',
-      header: t('graph.col.width'),
+      header: t('conception.graph.col.width'),
       numeric: true,
       cell: r => r.edge.width_m.toFixed(2),
     },
     {
       id: 'direction',
-      header: t('graph.col.direction'),
+      header: t('conception.graph.col.direction'),
       cell: r => t(DIRECTION_KEYS[r.edge.direction]),
     },
     {
       id: 'accessible',
-      header: t('graph.col.accessible'),
+      header: t('conception.graph.col.accessible'),
       cell: r => (
         <Tag
-          label={r.edge.accessible ? t('graph.yes') : t('graph.no')}
+          label={r.edge.accessible ? t('conception.graph.yes') : t('conception.graph.no')}
           severity={r.edge.accessible ? 'valid' : undefined}
           muted={!r.edge.accessible}
         />
@@ -127,10 +127,10 @@ export function GraphView({ onNavigate }: GraphViewProps): JSX.Element {
     },
     {
       id: 'evacuation',
-      header: t('graph.col.evacuation'),
+      header: t('conception.graph.col.evacuation'),
       cell: r => (
         <Tag
-          label={r.edge.evacuation_route ? t('graph.yes') : t('graph.no')}
+          label={r.edge.evacuation_route ? t('conception.graph.yes') : t('conception.graph.no')}
           severity={r.edge.evacuation_route ? 'info' : undefined}
           muted={!r.edge.evacuation_route}
         />
@@ -138,10 +138,10 @@ export function GraphView({ onNavigate }: GraphViewProps): JSX.Element {
     },
     {
       id: 'cross',
-      header: t('graph.col.crosslevel'),
+      header: t('conception.graph.col.crosslevel'),
       cell: r => (
         r.crossLevel
-          ? <Tag label={t('graph.crosslevel')} severity="warning" />
+          ? <Tag label={t('conception.graph.crosslevel')} severity="warning" />
           : null
       ),
     },
@@ -150,11 +150,11 @@ export function GraphView({ onNavigate }: GraphViewProps): JSX.Element {
   return (
     <div>
       <ScreenHeader
-        eyebrow={t('graph.eyebrow')}
-        title={t('graph.title')}
-        subtitle={t('graph.subtitle')}
+        eyebrow={t('conception.graph.eyebrow')}
+        title={t('conception.graph.title')}
+        subtitle={t('conception.graph.subtitle')}
         actions={[
-          { id: 'atelier', label: t('graph.action.atelier'), onSelect: () => { onNavigate('editor'); } },
+          { id: 'atelier', label: t('conception.graph.action.atelier'), onSelect: () => { onNavigate('editor'); } },
         ]}
       />
 
@@ -162,7 +162,7 @@ export function GraphView({ onNavigate }: GraphViewProps): JSX.Element {
 
       <div style={{ display: 'flex', gap: SPACE.md, alignItems: 'center', margin: `${String(SPACE.lg)}px 0 ${String(SPACE.sm)}px` }}>
         <label style={{ display: 'flex', alignItems: 'center', gap: SPACE.sm, fontSize: TEXT.small }}>
-          {t('graph.filter.level')}
+          {t('conception.graph.filter.level')}
           <select
             value={levelId}
             onChange={(e) => { setLevelId(e.target.value); }}
@@ -176,7 +176,7 @@ export function GraphView({ onNavigate }: GraphViewProps): JSX.Element {
               fontFamily: 'inherit',
             }}
           >
-            <option value="">{t('graph.filter.alllevels')}</option>
+            <option value="">{t('conception.graph.filter.alllevels')}</option>
             {levels.map(level => (
               <option key={level.id} value={level.id}>{level.name}</option>
             ))}
@@ -184,13 +184,13 @@ export function GraphView({ onNavigate }: GraphViewProps): JSX.Element {
         </label>
       </div>
 
-      <Panel title={t('graph.panel.edges')} note={String(edgeRows.length)} padded={false}>
-        <DataTable columns={columns} rows={edgeRows} rowKey={r => r.edge.id} empty={t('graph.edges.empty')} />
+      <Panel title={t('conception.graph.panel.edges')} note={String(edgeRows.length)} padded={false}>
+        <DataTable columns={columns} rows={edgeRows} rowKey={r => r.edge.id} empty={t('conception.graph.edges.empty')} />
       </Panel>
 
       <div style={{ marginTop: SPACE.lg }}>
         <PanelGrid min={280}>
-          <Panel title={t('graph.panel.kinds')}>
+          <Panel title={t('conception.graph.panel.kinds')}>
             <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: SPACE.xs }}>
               {kindCounts.map(([kind, count]) => (
                 <li key={kind} style={{ display: 'flex', justifyContent: 'space-between', gap: SPACE.md, fontSize: TEXT.small }}>
@@ -199,13 +199,13 @@ export function GraphView({ onNavigate }: GraphViewProps): JSX.Element {
                 </li>
               ))}
             </ul>
-            <Note>{t('graph.kinds.note')}</Note>
+            <Note>{t('conception.graph.kinds.note')}</Note>
           </Panel>
 
-          <Panel title={t('graph.panel.decision')} note={decisionPoints === null ? '' : String(decisionPoints.length)}>
+          <Panel title={t('conception.graph.panel.decision')} note={decisionPoints === null ? '' : String(decisionPoints.length)}>
             {decisionPoints === null ? (
               <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-muted)' }}>
-                {t('graph.decision.unavailable')}
+                {t('conception.graph.decision.unavailable')}
               </p>
             ) : (
               <ul style={{
@@ -218,28 +218,28 @@ export function GraphView({ onNavigate }: GraphViewProps): JSX.Element {
                       {nodeLabel.get(point.node_id) ?? point.node_id}
                     </span>
                     <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>
-                      {t('graph.decision.branches', { count: point.branch_count })}
+                      {t('conception.graph.decision.branches', { count: point.branch_count })}
                     </span>
                   </li>
                 ))}
               </ul>
             )}
-            <Note>{t('graph.decision.note')}</Note>
+            <Note>{t('conception.graph.decision.note')}</Note>
           </Panel>
 
-          <Panel title={t('graph.panel.findings')} note={String(graphFindings.length)}>
-            <FindingList findings={graphFindings} empty={t('graph.findings.empty')} limit={10} />
+          <Panel title={t('conception.graph.panel.findings')} note={String(graphFindings.length)}>
+            <FindingList findings={graphFindings} empty={t('conception.graph.findings.empty')} limit={10} />
           </Panel>
         </PanelGrid>
       </div>
 
-      <Note>{t('graph.note')}</Note>
+      <Note>{t('conception.graph.note')}</Note>
     </div>
   );
 }
 
 const DIRECTION_KEYS = {
-  both: 'graph.direction.both',
-  forward: 'graph.direction.forward',
-  backward: 'graph.direction.backward',
+  both: 'conception.graph.direction.both',
+  forward: 'conception.graph.direction.forward',
+  backward: 'conception.graph.direction.backward',
 } as const;

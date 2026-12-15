@@ -38,10 +38,10 @@ export type FilterBarProps = {
 };
 
 const GROUPING_KEYS: Readonly<Record<Grouping, UiMessageKey>> = {
-  support: 'msgtable.grouping.support',
-  zone: 'msgtable.grouping.zone',
-  level: 'msgtable.grouping.level',
-  decision_point: 'msgtable.grouping.decision_point',
+  support: 'conception.msgtable.grouping.support',
+  zone: 'conception.msgtable.grouping.zone',
+  level: 'conception.msgtable.grouping.level',
+  decision_point: 'conception.msgtable.grouping.decision_point',
 };
 
 export function FilterBar(props: FilterBarProps): JSX.Element {
@@ -54,7 +54,7 @@ export function FilterBar(props: FilterBarProps): JSX.Element {
 
   return (
     <section
-      aria-label={t('msgtable.filters')}
+      aria-label={t('conception.msgtable.filters')}
       style={{
         display: 'flex', flexDirection: 'column', gap: SPACE.sm,
         padding: SPACE.md, borderBottom: '1px solid var(--border-hairline)',
@@ -62,7 +62,7 @@ export function FilterBar(props: FilterBarProps): JSX.Element {
     >
       <div style={{ display: 'flex', gap: SPACE.lg, flexWrap: 'wrap', alignItems: 'flex-end' }}>
         <SelectField
-          label={t('msgtable.grouping')}
+          label={t('conception.msgtable.grouping')}
           value={props.grouping}
           options={GROUPINGS.map(g => ({ value: g, label: t(GROUPING_KEYS[g]) }))}
           onChange={value => { props.onGrouping(value as Grouping); }}
@@ -70,9 +70,9 @@ export function FilterBar(props: FilterBarProps): JSX.Element {
 
         <div id={props.searchId} style={{ minWidth: 220 }}>
           <TextField
-            label={t('msgtable.search')}
+            label={t('conception.msgtable.search')}
             value={filters.search}
-            hint={t('msgtable.search.hint')}
+            hint={t('conception.msgtable.search.hint')}
             onChange={search => { set({ search }); }}
           />
         </div>
@@ -80,19 +80,19 @@ export function FilterBar(props: FilterBarProps): JSX.Element {
 
       <div style={{ display: 'flex', gap: SPACE.lg, flexWrap: 'wrap' }}>
         <MultiChoice
-          label={t('msgtable.filter.support')}
+          label={t('conception.msgtable.filter.support')}
           options={props.supportOptions}
           selected={filters.supportIds}
           onChange={supportIds => { set({ supportIds }); }}
         />
         <MultiChoice
-          label={t('msgtable.filter.direction')}
+          label={t('conception.msgtable.filter.direction')}
           options={props.directionOptions}
           selected={filters.directions}
           onChange={directions => { set({ directions }); }}
         />
         <MultiChoice
-          label={t('msgtable.filter.information_level')}
+          label={t('conception.msgtable.filter.information_level')}
           options={props.levelOptions}
           selected={filters.informationLevels.map(String)}
           onChange={values => {
@@ -100,7 +100,7 @@ export function FilterBar(props: FilterBarProps): JSX.Element {
           }}
         />
         <MultiChoice
-          label={t('msgtable.filter.decision_point')}
+          label={t('conception.msgtable.filter.decision_point')}
           options={props.decisionPointOptions}
           selected={filters.decisionPointIds}
           onChange={decisionPointIds => { set({ decisionPointIds }); }}
@@ -109,18 +109,18 @@ export function FilterBar(props: FilterBarProps): JSX.Element {
 
       <div style={{ display: 'flex', gap: SPACE.lg, flexWrap: 'wrap' }}>
         <Toggle
-          label={t('msgtable.filter.stale_only')}
+          label={t('conception.msgtable.filter.stale_only')}
           checked={filters.staleOnly}
           onChange={staleOnly => { set({ staleOnly }); }}
         />
         <Toggle
-          label={t('msgtable.filter.anomalies_only')}
+          label={t('conception.msgtable.filter.anomalies_only')}
           checked={filters.anomaliesOnly}
           onChange={anomaliesOnly => { set({ anomaliesOnly }); }}
         />
         {/* R9 : masquées par défaut, visibles par ce filtre. */}
         <Toggle
-          label={t('msgtable.filter.excluded')}
+          label={t('conception.msgtable.filter.excluded')}
           checked={filters.showExcluded}
           onChange={showExcluded => { set({ showExcluded }); }}
         />
@@ -134,7 +134,7 @@ export function FilterBar(props: FilterBarProps): JSX.Element {
           role="status"
           style={{ margin: 0, fontSize: TEXT.micro, color: 'var(--text-secondary)' }}
         >
-          {t('msgtable.filter.hidden', { count: props.hidden })}
+          {t('conception.msgtable.filter.hidden', { count: props.hidden })}
         </p>
       )}
     </section>
@@ -150,21 +150,21 @@ function ActiveChips({ filters, onFilters }: {
 
   const chips: readonly { key: UiMessageKey; clear: Partial<ScheduleFilters> }[] = [
     ...(filters.supportIds.length > 0
-      ? [{ key: 'msgtable.filter.support' as const, clear: { supportIds: [] } }] : []),
+      ? [{ key: 'conception.msgtable.filter.support' as const, clear: { supportIds: [] } }] : []),
     ...(filters.directions.length > 0
-      ? [{ key: 'msgtable.filter.direction' as const, clear: { directions: [] } }] : []),
+      ? [{ key: 'conception.msgtable.filter.direction' as const, clear: { directions: [] } }] : []),
     ...(filters.informationLevels.length > 0
-      ? [{ key: 'msgtable.filter.information_level' as const, clear: { informationLevels: [] } }] : []),
+      ? [{ key: 'conception.msgtable.filter.information_level' as const, clear: { informationLevels: [] } }] : []),
     ...(filters.decisionPointIds.length > 0
-      ? [{ key: 'msgtable.filter.decision_point' as const, clear: { decisionPointIds: [] } }] : []),
+      ? [{ key: 'conception.msgtable.filter.decision_point' as const, clear: { decisionPointIds: [] } }] : []),
     ...(filters.staleOnly
-      ? [{ key: 'msgtable.filter.stale_only' as const, clear: { staleOnly: false } }] : []),
+      ? [{ key: 'conception.msgtable.filter.stale_only' as const, clear: { staleOnly: false } }] : []),
     ...(filters.anomaliesOnly
-      ? [{ key: 'msgtable.filter.anomalies_only' as const, clear: { anomaliesOnly: false } }] : []),
+      ? [{ key: 'conception.msgtable.filter.anomalies_only' as const, clear: { anomaliesOnly: false } }] : []),
     ...(filters.showExcluded
-      ? [{ key: 'msgtable.filter.excluded' as const, clear: { showExcluded: false } }] : []),
+      ? [{ key: 'conception.msgtable.filter.excluded' as const, clear: { showExcluded: false } }] : []),
     ...(filters.search.trim() !== ''
-      ? [{ key: 'msgtable.search' as const, clear: { search: '' } }] : []),
+      ? [{ key: 'conception.msgtable.search' as const, clear: { search: '' } }] : []),
   ];
 
   if (chips.length === 0) return null;
@@ -177,7 +177,7 @@ function ActiveChips({ filters, onFilters }: {
           rank="secondary"
           onClick={() => { onFilters({ ...filters, ...chip.clear }); }}
         >
-          {`${t(chip.key)} · ${t('msgtable.filter.clear')}`}
+          {`${t(chip.key)} · ${t('conception.msgtable.filter.clear')}`}
         </Button>
       ))}
     </div>

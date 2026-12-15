@@ -29,33 +29,33 @@ export function ScheduleTable({ lines }: ScheduleTableProps): JSX.Element {
   const { t } = useI18n();
 
   const columns: readonly Column<MessageLine>[] = [
-    { id: 'id', header: t('schedule.col.line'), cell: l => l.id },
+    { id: 'id', header: t('conception.schedule.col.line'), cell: l => l.id },
     {
       id: 'position',
-      header: t('schedule.col.position'),
+      header: t('conception.schedule.col.position'),
       cell: l => `${l.support_id} · F${String(l.face_index + 1)} · b${String(l.block_index + 1)}`,
     },
-    { id: 'fr', header: t('schedule.col.fr'), cell: l => orEmpty(lineText(l, 'fr')) },
-    { id: 'en', header: t('schedule.col.en'), cell: l => orEmpty(lineText(l, 'en')) },
-    { id: 'picto', header: t('schedule.col.pictogram'), cell: l => orEmpty(l.pictogram_id) },
-    { id: 'dir', header: t('schedule.col.direction'), cell: l => orEmpty(l.direction) },
+    { id: 'fr', header: t('conception.schedule.col.fr'), cell: l => orEmpty(lineText(l, 'fr')) },
+    { id: 'en', header: t('conception.schedule.col.en'), cell: l => orEmpty(lineText(l, 'en')) },
+    { id: 'picto', header: t('conception.schedule.col.pictogram'), cell: l => orEmpty(l.pictogram_id) },
+    { id: 'dir', header: t('conception.schedule.col.direction'), cell: l => orEmpty(l.direction) },
     {
       id: 'level',
-      header: t('schedule.col.level'),
+      header: t('conception.schedule.col.level'),
       numeric: true,
       cell: l => (l.information_level === null ? EMPTY_CELL : String(l.information_level)),
     },
     {
       id: 'point',
-      header: t('schedule.col.decisionpoint'),
+      header: t('conception.schedule.col.decisionpoint'),
       cell: l => l.decision_point_id,
     },
     {
       id: 'state',
-      header: t('schedule.col.state'),
+      header: t('conception.schedule.col.state'),
       cell: l => (
         <Tag
-          label={l.stale ? t('schedule.state.stale') : t('schedule.state.current')}
+          label={l.stale ? t('conception.schedule.state.stale') : t('conception.schedule.state.current')}
           severity={l.stale ? 'warning' : 'valid'}
         />
       ),
@@ -67,7 +67,7 @@ export function ScheduleTable({ lines }: ScheduleTableProps): JSX.Element {
       columns={columns}
       rows={lines}
       rowKey={l => l.id}
-      empty={t('schedule.table.empty')}
+      empty={t('conception.schedule.table.empty')}
     />
   );
 }

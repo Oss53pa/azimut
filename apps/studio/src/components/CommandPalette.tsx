@@ -68,7 +68,7 @@ export function CommandPalette({ onNavigate, onClose }: CommandPaletteProps): JS
       <div
         role="dialog"
         aria-modal="true"
-        aria-label={t('shell.search.aria')}
+        aria-label={t('shell.shell.search.aria')}
         onMouseDown={e => { e.stopPropagation(); }}
         style={{
           width: 'min(600px, calc(100vw - 32px))',
@@ -90,8 +90,8 @@ export function CommandPalette({ onNavigate, onClose }: CommandPaletteProps): JS
             value={query}
             onChange={e => { setQuery(e.target.value); setIndex(0); }}
             onKeyDown={onKeyDown}
-            placeholder={t('shell.search.placeholder')}
-            aria-label={t('shell.search.aria')}
+            placeholder={t('shell.shell.search.placeholder')}
+            aria-label={t('shell.shell.search.aria')}
             role="combobox"
             aria-expanded="true"
             aria-controls={LIST_ID}
@@ -101,7 +101,7 @@ export function CommandPalette({ onNavigate, onClose }: CommandPaletteProps): JS
               font: 'inherit', fontSize: TEXT.lead, color: 'var(--text-primary)',
             }}
           />
-          <kbd style={{ ...NUMERIC_STYLE, fontSize: TEXT.micro }}>{t('shell.search.hint.close')}</kbd>
+          <kbd style={{ ...NUMERIC_STYLE, fontSize: TEXT.micro }}>{t('shell.shell.search.hint.close')}</kbd>
         </div>
         <ul id={LIST_ID} role="listbox" style={{ listStyle: 'none', margin: 0, padding: SPACE.xs, maxHeight: 360, overflowY: 'auto' }}>
           {results.map((entry, i) => (
@@ -125,19 +125,19 @@ export function CommandPalette({ onNavigate, onClose }: CommandPaletteProps): JS
                 <span style={{ display: 'block', fontSize: TEXT.body }}>{t(entry.labelKey)}</span>
                 {entry.kind === 'screen' && entry.moduleNameKey !== null && (
                   <span style={{ display: 'block', fontSize: TEXT.micro, color: 'var(--text-muted)' }}>
-                    {t('shell.search.module', { number: entry.moduleNumber ?? '', module: t(entry.moduleNameKey) })}
+                    {t('shell.shell.search.module', { number: entry.moduleNumber ?? '', module: t(entry.moduleNameKey) })}
                   </span>
                 )}
               </span>
               <span style={LABEL_STYLE}>
-                {t(entry.kind === 'module' ? 'shell.search.kind.module' : 'shell.search.kind.screen')}
+                {t(entry.kind === 'module' ? 'shell.shell.search.kind.module' : 'shell.shell.search.kind.screen')}
               </span>
             </li>
           ))}
         </ul>
         {results.length === 0 && (
           <p style={{ padding: '24px 16px', textAlign: 'center', fontSize: TEXT.body, color: 'var(--text-muted)' }}>
-            {t('shell.search.empty')}
+            {t('shell.shell.search.empty')}
           </p>
         )}
         <div style={{
@@ -145,8 +145,8 @@ export function CommandPalette({ onNavigate, onClose }: CommandPaletteProps): JS
           borderTop: '1px solid var(--border-hairline)', background: 'var(--surface-page)',
           fontSize: TEXT.micro, color: 'var(--text-muted)',
         }}>
-          <span>{t('shell.search.hint.move')}</span>
-          <span>{t('shell.search.hint.open')}</span>
+          <span>{t('shell.shell.search.hint.move')}</span>
+          <span>{t('shell.shell.search.hint.open')}</span>
         </div>
       </div>
     </div>

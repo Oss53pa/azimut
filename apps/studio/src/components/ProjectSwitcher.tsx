@@ -63,7 +63,7 @@ export function ProjectSwitcher({ sites, currentId, onOpenSite, onNavigate }: Pr
     };
   }, [open]);
 
-  const buildingName = site.buildings[0]?.name ?? t('header.building.fallback');
+  const buildingName = site.buildings[0]?.name ?? t('shell.header.building.fallback');
 
   function go(action: () => void): void {
     setOpen(false);
@@ -88,7 +88,7 @@ export function ProjectSwitcher({ sites, currentId, onOpenSite, onNavigate }: Pr
         <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', lineHeight: 1.2 }}>
           <span style={{ fontSize: TEXT.body, fontWeight: 500 }}>{site.site.name}</span>
           <span style={{ fontSize: TEXT.micro, color: 'var(--text-muted)' }}>
-            {t('shell.project.meta', { building: buildingName, organization: site.organization.name })}
+            {t('shell.shell.project.meta', { building: buildingName, organization: site.organization.name })}
           </span>
         </span>
         <span style={{ color: 'var(--text-muted)' }}><Icon name="chevD" size={16} /></span>
@@ -99,7 +99,7 @@ export function ProjectSwitcher({ sites, currentId, onOpenSite, onNavigate }: Pr
           background: 'var(--surface-panel)', border: '1px solid var(--border-strong)',
           borderRadius: 6, boxShadow: 'var(--shadow-float)', padding: SPACE.xs,
         }}>
-          <div style={{ ...LABEL_STYLE, padding: '8px 12px 4px' }}>{t('shell.project.menu')}</div>
+          <div style={{ ...LABEL_STYLE, padding: '8px 12px 4px' }}>{t('shell.shell.project.menu')}</div>
           {sitesByName(sites, lang).map(s => (
             <button
               key={s.id}
@@ -120,11 +120,11 @@ export function ProjectSwitcher({ sites, currentId, onOpenSite, onNavigate }: Pr
           <div style={{ height: 1, margin: '4px 0', background: 'var(--border-hairline)' }} />
           <button type="button" role="menuitem" style={MENU_ITEM} onClick={() => { go(() => { onNavigate('portfolio'); }); }}>
             <Icon name="grid" size={18} />
-            <span>{t('shell.project.portfolio')}</span>
+            <span>{t('shell.shell.project.portfolio')}</span>
           </button>
           <button type="button" role="menuitem" style={MENU_ITEM} onClick={() => { go(() => { onNavigate('sites'); }); }}>
             <Icon name="layers" size={18} />
-            <span>{t('shell.project.all')}</span>
+            <span>{t('shell.shell.project.all')}</span>
           </button>
         </div>
       )}

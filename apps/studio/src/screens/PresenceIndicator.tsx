@@ -17,16 +17,16 @@ export function PresenceIndicator(): JSX.Element | null {
 
   const time = new Intl.DateTimeFormat(lang, { hour: '2-digit', minute: '2-digit' });
   const describe = (p: Presence): string => {
-    const who = p.displayName ?? t(`auth.role.${p.role}`);
+    const who = p.displayName ?? t(`shell.auth.role.${p.role}`);
     return p.lastChangeAt === null
-      ? t('presence.unchanged', { who })
-      : t('presence.changed', { who, time: time.format(new Date(p.lastChangeAt)) });
+      ? t('shell.presence.unchanged', { who })
+      : t('shell.presence.changed', { who, time: time.format(new Date(p.lastChangeAt)) });
   };
-  const value = present.length === 0 ? t('presence.none') : present.map(describe).join(' · ');
+  const value = present.length === 0 ? t('shell.presence.none') : present.map(describe).join(' · ');
 
   return (
     <span role="status" aria-live="polite" style={{ display: 'inline-flex', gap: SPACE.xs }}>
-      <span style={{ color: 'var(--text-muted)' }}>{t('presence.label')}</span>
+      <span style={{ color: 'var(--text-muted)' }}>{t('shell.presence.label')}</span>
       <span>{value}</span>
     </span>
   );

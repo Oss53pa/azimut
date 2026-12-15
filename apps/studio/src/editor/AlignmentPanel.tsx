@@ -83,24 +83,24 @@ type BtnConfig = {
 };
 
 const ALIGN_BUTTONS: readonly (BtnConfig & { axis: AlignAxis })[] = [
-  { axis: 'left', label: '⫷', titleKey: 'editor.align.title.left' },
-  { axis: 'center_h', label: '⫿', titleKey: 'editor.align.title.center_h' },
-  { axis: 'right', label: '⫸', titleKey: 'editor.align.title.right' },
-  { axis: 'top', label: '⊤', titleKey: 'editor.align.title.top' },
-  { axis: 'center_v', label: '⊖', titleKey: 'editor.align.title.center_v' },
-  { axis: 'bottom', label: '⊥', titleKey: 'editor.align.title.bottom' },
+  { axis: 'left', label: '⫷', titleKey: 'conception.editor.align.title.left' },
+  { axis: 'center_h', label: '⫿', titleKey: 'conception.editor.align.title.center_h' },
+  { axis: 'right', label: '⫸', titleKey: 'conception.editor.align.title.right' },
+  { axis: 'top', label: '⊤', titleKey: 'conception.editor.align.title.top' },
+  { axis: 'center_v', label: '⊖', titleKey: 'conception.editor.align.title.center_v' },
+  { axis: 'bottom', label: '⊥', titleKey: 'conception.editor.align.title.bottom' },
 ];
 
 const DISTRIBUTE_BUTTONS: readonly (BtnConfig & { axis: DistributeAxis })[] = [
-  { axis: 'horizontal', label: '⇔', titleKey: 'editor.align.title.dist_h' },
-  { axis: 'vertical', label: '⇕', titleKey: 'editor.align.title.dist_v' },
+  { axis: 'horizontal', label: '⇔', titleKey: 'conception.editor.align.title.dist_h' },
+  { axis: 'vertical', label: '⇕', titleKey: 'conception.editor.align.title.dist_v' },
 ];
 
 const ZORDER_BUTTONS: readonly (BtnConfig & { op: ZOrderOp })[] = [
-  { op: 'bring_front', label: '⤒', titleKey: 'editor.align.title.front' },
-  { op: 'bring_forward', label: '↑', titleKey: 'editor.align.title.forward' },
-  { op: 'send_backward', label: '↓', titleKey: 'editor.align.title.backward' },
-  { op: 'send_back', label: '⤓', titleKey: 'editor.align.title.back' },
+  { op: 'bring_front', label: '⤒', titleKey: 'conception.editor.align.title.front' },
+  { op: 'bring_forward', label: '↑', titleKey: 'conception.editor.align.title.forward' },
+  { op: 'send_backward', label: '↓', titleKey: 'conception.editor.align.title.backward' },
+  { op: 'send_back', label: '⤓', titleKey: 'conception.editor.align.title.back' },
 ];
 
 // ---------------------------------------------------------------------------
@@ -119,9 +119,9 @@ export function AlignmentPanel({
   const canDistribute = selectedCount >= 3;
 
   return (
-    <div style={PANEL_STYLE} role="toolbar" aria-label={t('editor.align.aria')}>
+    <div style={PANEL_STYLE} role="toolbar" aria-label={t('conception.editor.align.aria')}>
       {/* Alignment */}
-      <span style={LABEL_STYLE}>{t('editor.align.section.align')}</span>
+      <span style={LABEL_STYLE}>{t('conception.editor.align.section.align')}</span>
       {ALIGN_BUTTONS.map(btn => (
         <button
           key={btn.axis}
@@ -138,7 +138,7 @@ export function AlignmentPanel({
       <div style={SEPARATOR_STYLE} />
 
       {/* Distribution */}
-      <span style={LABEL_STYLE}>{t('editor.align.section.distribute')}</span>
+      <span style={LABEL_STYLE}>{t('conception.editor.align.section.distribute')}</span>
       {DISTRIBUTE_BUTTONS.map(btn => (
         <button
           key={btn.axis}
@@ -160,7 +160,7 @@ export function AlignmentPanel({
       <div style={SEPARATOR_STYLE} />
 
       {/* Z-order */}
-      <span style={LABEL_STYLE}>{t('editor.align.section.order')}</span>
+      <span style={LABEL_STYLE}>{t('conception.editor.align.section.order')}</span>
       {ZORDER_BUTTONS.map(btn => (
         <button
           key={btn.op}

@@ -31,12 +31,12 @@ const STATE_SEVERITY: Readonly<Record<BookingState, Severity | undefined>> = {
 };
 
 const STATE_KEYS = {
-  free: 'ads.state.free',
-  option: 'ads.state.option',
-  reserved: 'ads.state.reserved',
-  occupied: 'ads.state.occupied',
-  maintenance: 'ads.state.maintenance',
-  retired: 'ads.state.retired',
+  free: 'exploitation.ads.state.free',
+  option: 'exploitation.ads.state.option',
+  reserved: 'exploitation.ads.state.reserved',
+  occupied: 'exploitation.ads.state.occupied',
+  maintenance: 'exploitation.ads.state.maintenance',
+  retired: 'exploitation.ads.state.retired',
 } as const;
 
 type PlacementRow = {
@@ -117,7 +117,7 @@ export function AdvertisingView({ siteKey }: AdvertisingViewProps): JSX.Element 
       })),
     })), [placements, bookings, months, today]);
 
-  const header = <ScreenHeader eyebrow={t('ads.eyebrow')} title={t('ads.title')} subtitle={t('ads.subtitle')} />;
+  const header = <ScreenHeader eyebrow={t('exploitation.ads.eyebrow')} title={t('exploitation.ads.title')} subtitle={t('exploitation.ads.subtitle')} />;
   if (state.status !== 'ready') return <div>{header}<RegistryStatus state={state} /></div>;
 
   const firstMonth = months[0] ?? '';
@@ -125,34 +125,34 @@ export function AdvertisingView({ siteKey }: AdvertisingViewProps): JSX.Element 
   const toReview = creatives.filter(c => c.verdict === 'human_review').length;
 
   const metrics: readonly Metric[] = [
-    { id: 'rate', label: t('ads.metric.rate'), value: `${String(rate)} %`, note: firstMonth },
-    { id: 'placements', label: t('ads.metric.placements'), value: String(placements.length) },
+    { id: 'rate', label: t('exploitation.ads.metric.rate'), value: `${String(rate)} %`, note: firstMonth },
+    { id: 'placements', label: t('exploitation.ads.metric.placements'), value: String(placements.length) },
     {
       id: 'conflicts',
-      label: t('ads.metric.conflicts'),
+      label: t('exploitation.ads.metric.conflicts'),
       value: String(conflicts.length),
       severity: conflicts.length > 0 ? 'blocking' : 'valid',
     },
     {
       id: 'options',
-      label: t('ads.metric.expired'),
+      label: t('exploitation.ads.metric.expired'),
       value: String(expiredOptions.length),
       severity: expiredOptions.length > 0 ? 'warning' : 'valid',
     },
-    { id: 'review', label: t('ads.metric.review'), value: String(toReview) },
+    { id: 'review', label: t('exploitation.ads.metric.review'), value: String(toReview) },
     {
       id: 'unrenderable',
-      label: t('ads.metric.unrenderable'),
+      label: t('exploitation.ads.metric.unrenderable'),
       value: String(unrenderable),
-      note: t('ads.metric.unrenderable.note'),
+      note: t('exploitation.ads.metric.unrenderable.note'),
       severity: unrenderable > 0 ? 'warning' : 'valid',
     },
   ];
 
   const columns: readonly Column<PlacementRow>[] = [
-    { id: 'id', header: t('ads.col.placement'), cell: r => r.code },
-    { id: 'typology', header: t('ads.col.typology'), cell: r => r.typology },
-    { id: 'area', header: t('ads.col.area'), numeric: true, cell: r => r.area_m2.toFixed(1) },
+    { id: 'id', header: t('exploitation.ads.col.placement'), cell: r => r.code },
+    { id: 'typology', header: t('exploitation.ads.col.typology'), cell: r => r.typology },
+    { id: 'area', header: t('exploitation.ads.col.area'), numeric: true, cell: r => r.area_m2.toFixed(1) },
     ...months.map((month): Column<PlacementRow> => ({
       id: month,
       header: month.slice(5),
@@ -164,17 +164,17 @@ export function AdvertisingView({ siteKey }: AdvertisingViewProps): JSX.Element 
     })),
     {
       id: 'advertiser',
-      header: t('ads.col.advertiser'),
-      cell: r => r.advertiser ?? t('ads.noadvertiser'),
+      header: t('exploitation.ads.col.advertiser'),
+      cell: r => r.advertiser ?? t('exploitation.ads.noadvertiser'),
     },
   ];
 
   const creativeColumns: readonly Column<CreativeRow>[] = [
-    { id: 'id', header: t('ads.creative.col.id'), cell: c => c.creative.id },
-    { id: 'placement', header: t('ads.creative.col.placement'), cell: c => c.placement_id },
+    { id: 'id', header: t('exploitation.ads.creative.col.id'), cell: c => c.creative.id },
+    { id: 'placement', header: t('exploitation.ads.creative.col.placement'), cell: c => c.placement_id },
     {
       id: 'intake',
-      header: t('ads.creative.col.intake'),
+      header: t('exploitation.ads.creative.col.intake'),
       cell: c => (
         <Tag
           label={t(SANITATION_KEYS[c.sanitation])}
@@ -184,10 +184,10 @@ export function AdvertisingView({ siteKey }: AdvertisingViewProps): JSX.Element 
     },
     {
       id: 'checks',
-      header: t('ads.creative.col.checks'),
+      header: t('exploitation.ads.creative.col.checks'),
       cell: c => {
-        if (c.mismatches === null) return t('adcreatives.control.unchecked');
-        if (c.findings.length === 0) return t('ads.creative.conform');
+        if (c.mismatches === null) return t('exploitation.adcreatives.control.unchecked');
+        if (c.findings.length === 0) return t('exploitation.ads.creative.conform');
         return c.findings
           .map(f => String(f.params['axis'] ?? f.params['reason'] ?? ''))
           .join(' · ');
@@ -195,7 +195,7 @@ export function AdvertisingView({ siteKey }: AdvertisingViewProps): JSX.Element 
     },
     {
       id: 'verdict',
-      header: t('ads.creative.col.verdict'),
+      header: t('exploitation.ads.creative.col.verdict'),
       cell: c => (
         <Tag
           label={t(VERDICT_KEYS[c.verdict])}
@@ -214,87 +214,87 @@ export function AdvertisingView({ siteKey }: AdvertisingViewProps): JSX.Element 
           <StateBanner
             severity="blocking"
             code="AD.RULES_PACK_MISSING"
-            message={t('ads.rulespack.missing')}
-            hint={t('ads.rulespack.hint')}
+            message={t('exploitation.ads.rulespack.missing')}
+            hint={t('exploitation.ads.rulespack.hint')}
           />
         )}
-        {spec === null && <StateBanner severity="info" message={t('ads.nospec')} hint={t('ads.nospec.hint')} />}
+        {spec === null && <StateBanner severity="info" message={t('exploitation.ads.nospec')} hint={t('exploitation.ads.nospec.hint')} />}
       </div>
 
       <MetricRow metrics={metrics} />
 
       <div style={{ marginTop: SPACE.lg }}>
-        <Panel title={t('ads.panel.schedule')} note={t('ads.panel.schedule.note', { date: today })} padded={false}>
-          <DataTable columns={columns} rows={rows} rowKey={r => r.id} empty={t('ads.empty')} />
+        <Panel title={t('exploitation.ads.panel.schedule')} note={t('exploitation.ads.panel.schedule.note', { date: today })} padded={false}>
+          <DataTable columns={columns} rows={rows} rowKey={r => r.id} empty={t('exploitation.ads.empty')} />
         </Panel>
       </div>
 
       <div style={{ marginTop: SPACE.lg }}>
-        <Panel title={t('ads.panel.creatives')} note={t('ads.panel.creatives.note')} padded={false}>
+        <Panel title={t('exploitation.ads.panel.creatives')} note={t('exploitation.ads.panel.creatives.note')} padded={false}>
           <DataTable
             columns={creativeColumns}
             rows={creatives}
             rowKey={c => c.creative.id}
-            empty={t('ads.creatives.empty')}
+            empty={t('exploitation.ads.creatives.empty')}
           />
         </Panel>
       </div>
 
       <div style={{ marginTop: SPACE.lg }}>
         <PanelGrid min={300}>
-          <Panel title={t('ads.panel.conflicts')}>
-            <FindingList findings={conflicts} empty={t('ads.conflicts.empty')} />
+          <Panel title={t('exploitation.ads.panel.conflicts')}>
+            <FindingList findings={conflicts} empty={t('exploitation.ads.conflicts.empty')} />
           </Panel>
-          <Panel title={t('ads.panel.options')}>
-            <FindingList findings={expiredOptions} empty={t('ads.options.empty')} />
+          <Panel title={t('exploitation.ads.panel.options')}>
+            <FindingList findings={expiredOptions} empty={t('exploitation.ads.options.empty')} />
           </Panel>
-          <Panel title={t('ads.panel.rulespack')}>
-            <FindingList findings={rulesPackFindings} empty={t('ads.rulespack.attached')} />
-            <Note>{t('ads.rulespack.note')}</Note>
+          <Panel title={t('exploitation.ads.panel.rulespack')}>
+            <FindingList findings={rulesPackFindings} empty={t('exploitation.ads.rulespack.attached')} />
+            <Note>{t('exploitation.ads.rulespack.note')}</Note>
           </Panel>
-          <Panel title={t('ads.panel.intake')}>
+          <Panel title={t('exploitation.ads.panel.intake')}>
             <FindingList
               findings={creatives.flatMap(c => c.findings)}
-              empty={t('ads.intake.empty')}
+              empty={t('exploitation.ads.intake.empty')}
               limit={8}
             />
-            <Note>{t('ads.intake.note')}</Note>
+            <Note>{t('exploitation.ads.intake.note')}</Note>
           </Panel>
-          <Panel title={t('ads.panel.spec')}>
+          <Panel title={t('exploitation.ads.panel.spec')}>
             {spec === null
-              ? <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-muted)' }}>{t('ads.nospec')}</p>
+              ? <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-muted)' }}>{t('exploitation.ads.nospec')}</p>
               : (
                 <dl style={{ margin: 0, display: 'grid', gap: SPACE.xs, fontSize: TEXT.small }}>
-                  <SpecRow label={t('ads.spec.format')} value={spec.format} />
-                  <SpecRow label={t('ads.spec.resolution')} value={`${String(spec.min_resolution_dpi)} dpi`} />
-                  <SpecRow label={t('ads.spec.safezone')} value={`${String(spec.safe_zone_mm)} mm`} />
-                  <SpecRow label={t('ads.spec.profile')} value={spec.color_profile} />
+                  <SpecRow label={t('exploitation.ads.spec.format')} value={spec.format} />
+                  <SpecRow label={t('exploitation.ads.spec.resolution')} value={`${String(spec.min_resolution_dpi)} dpi`} />
+                  <SpecRow label={t('exploitation.ads.spec.safezone')} value={`${String(spec.safe_zone_mm)} mm`} />
+                  <SpecRow label={t('exploitation.ads.spec.profile')} value={spec.color_profile} />
                   <SpecRow
-                    label={t('ads.spec.weight')}
+                    label={t('exploitation.ads.spec.weight')}
                     value={`${String(Math.round(spec.max_weight_bytes / 1_048_576))} Mo`}
                   />
                 </dl>
               )}
-            <Note>{t('ads.spec.note')}</Note>
+            <Note>{t('exploitation.ads.spec.note')}</Note>
           </Panel>
         </PanelGrid>
       </div>
 
-      <Note>{t('ads.note')}</Note>
+      <Note>{t('exploitation.ads.note')}</Note>
     </div>
   );
 }
 
 const SANITATION_KEYS = {
-  clean: 'ads.sanitation.clean',
-  failed: 'ads.sanitation.failed',
-  deferred: 'ads.sanitation.deferred',
+  clean: 'exploitation.ads.sanitation.clean',
+  failed: 'exploitation.ads.sanitation.failed',
+  deferred: 'exploitation.ads.sanitation.deferred',
 } as const;
 
 const VERDICT_KEYS = {
-  approved: 'ads.verdict.approved',
-  refused: 'ads.verdict.refused',
-  human_review: 'ads.verdict.review',
+  approved: 'exploitation.ads.verdict.approved',
+  refused: 'exploitation.ads.verdict.refused',
+  human_review: 'exploitation.ads.verdict.review',
 } as const;
 
 type SpecRowProps = {

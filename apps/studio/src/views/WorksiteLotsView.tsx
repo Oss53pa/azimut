@@ -41,61 +41,61 @@ export function WorksiteLotsView({ siteKey }: WorksiteLotsViewProps): JSX.Elemen
   const states = [...new Set(rows.map(r => r.lot.state))];
 
   const filters: readonly RegisterFilter[] = [
-    { id: ALL, label: t('worksitelots.filter.all') },
+    { id: ALL, label: t('realisation.worksitelots.filter.all') },
     ...states.map(s => ({ id: s, label: t(LOT_STATE_KEYS[s]) })),
   ];
 
   const columns: readonly Column<LotRow>[] = [
-    { id: 'lot', header: t('worksite.col.lot'), cell: r => r.lot.code },
-    { id: 'manufacturer', header: t('worksite.col.manufacturer'), cell: r => r.lot.manufacturer_name },
-    { id: 'supports', header: t('worksite.col.supports'), numeric: true, cell: r => String(r.lot.support_ids.length) },
+    { id: 'lot', header: t('realisation.worksite.col.lot'), cell: r => r.lot.code },
+    { id: 'manufacturer', header: t('realisation.worksite.col.manufacturer'), cell: r => r.lot.manufacturer_name },
+    { id: 'supports', header: t('realisation.worksite.col.supports'), numeric: true, cell: r => String(r.lot.support_ids.length) },
     {
       id: 'state',
-      header: t('worksite.col.state'),
+      header: t('realisation.worksite.col.state'),
       cell: r => <Tag label={t(LOT_STATE_KEYS[r.lot.state])} severity={LOT_STATE_SEVERITY[r.lot.state]} />,
     },
     {
       id: 'open',
-      header: t('worksite.metric.reserves'),
+      header: t('realisation.worksite.metric.reserves'),
       cell: r => (r.open === 0
-        ? <Tag label={t('worksitelots.reserves.none')} severity="valid" />
+        ? <Tag label={t('realisation.worksitelots.reserves.none')} severity="valid" />
         : <Tag label={String(r.open)} severity="warning" />),
     },
   ];
 
   const inspector = selected === null
-    ? <InspectorEmpty text={t('worksitelots.inspector.empty')} />
+    ? <InspectorEmpty text={t('realisation.worksitelots.inspector.empty')} />
     : (
       <Inspector
         title={selected.lot.code}
-        subtitle={t('worksitelots.inspector.subtitle', {
+        subtitle={t('realisation.worksitelots.inspector.subtitle', {
           manufacturer: selected.lot.manufacturer_name,
           state: t(LOT_STATE_KEYS[selected.lot.state]),
         })}
         sections={[
           {
             id: 'reserves',
-            title: t('worksite.panel.reserves'),
+            title: t('realisation.worksite.panel.reserves'),
             rows: selected.reserves.map(r => ({
               id: r.reserve.id,
-              label: t('worksitelots.reserve.label', {
+              label: t('realisation.worksitelots.reserve.label', {
                 reserve: r.reserve.id,
                 support: supportCodes.get(r.reserve.support_id) ?? r.reserve.support_id,
               }),
-              value: r.finding === null ? t('worksite.reserve.lifted') : t('worksite.reserve.open'),
+              value: r.finding === null ? t('realisation.worksite.reserve.lifted') : t('realisation.worksite.reserve.open'),
             })),
           },
           {
             id: 'computed',
-            title: t('sitesheet.section.computed'),
-            note: t('worksitelots.section.computed.note'),
+            title: t('conception.sitesheet.section.computed'),
+            note: t('realisation.worksitelots.section.computed.note'),
             rows: [
-              { id: 'supports', label: t('worksite.col.supports'), value: String(selected.lot.support_ids.length), computed: true },
-              { id: 'open', label: t('worksite.metric.reserves'), value: String(selected.open), computed: true },
+              { id: 'supports', label: t('realisation.worksite.col.supports'), value: String(selected.lot.support_ids.length), computed: true },
+              { id: 'open', label: t('realisation.worksite.metric.reserves'), value: String(selected.open), computed: true },
               {
                 id: 'ready',
-                label: t('worksitelots.field.ready'),
-                value: selected.open === 0 ? t('placement.point.yes') : t('placement.point.no'),
+                label: t('realisation.worksitelots.field.ready'),
+                value: selected.open === 0 ? t('conception.placement.point.yes') : t('conception.placement.point.no'),
                 computed: true,
               },
             ],
@@ -108,24 +108,24 @@ export function WorksiteLotsView({ siteKey }: WorksiteLotsViewProps): JSX.Elemen
     <div>
       <RegistryStatus state={state} />
       <RegisterLayout
-        title={t('worksite.panel.lots')}
-        summary={t('worksitelots.summary', {
+        title={t('realisation.worksite.panel.lots')}
+        summary={t('realisation.worksitelots.summary', {
           lots: rows.length,
           supports: rows.reduce((n, r) => n + r.lot.support_ids.length, 0),
         })}
-        filtersLabel={t('register.filters')}
+        filtersLabel={t('conception.register.filters')}
         filters={filters}
         filter={filter}
         onFilter={id => { setFilter(id); setSelectedId(null); }}
-        shown={t('worksitelots.shown', { count: visible.length })}
+        shown={t('realisation.worksitelots.shown', { count: visible.length })}
         inspector={inspector}
-        note={t('worksitelots.note')}
+        note={t('realisation.worksitelots.note')}
       >
         <DataTable
           columns={columns}
           rows={visible}
           rowKey={r => r.lot.id}
-          empty={t('worksite.lots.empty')}
+          empty={t('realisation.worksite.lots.empty')}
           onSelect={r => { setSelectedId(r.lot.id); }}
           selectedKey={selected?.lot.id}
         />

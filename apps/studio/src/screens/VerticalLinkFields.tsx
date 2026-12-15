@@ -70,9 +70,9 @@ export function VerticalLinkFields(props: VerticalLinkFieldsProps): JSX.Element 
 
   if (props.levels.length === 0) {
     return (
-      <Panel title={t('graph.link.title')}>
+      <Panel title={t('conception.graph.link.title')}>
         <div style={{ padding: SPACE.md }}>
-          <StateBanner severity="info" message={t('graph.link.no_other_level')} />
+          <StateBanner severity="info" message={t('conception.graph.link.no_other_level')} />
         </div>
       </Panel>
     );
@@ -81,7 +81,7 @@ export function VerticalLinkFields(props: VerticalLinkFieldsProps): JSX.Element 
   const ready = props.fromNodeLabel !== null && props.targetNodeId !== '';
 
   return (
-    <Panel title={t('graph.link.title')}>
+    <Panel title={t('conception.graph.link.title')}>
       <div style={{
         display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end',
         gap: SPACE.sm, padding: SPACE.md,
@@ -89,12 +89,12 @@ export function VerticalLinkFields(props: VerticalLinkFieldsProps): JSX.Element 
       >
         <p style={{ margin: 0, minWidth: 200, color: 'var(--text-muted)' }}>
           {props.fromNodeLabel === null
-            ? t('graph.link.pick_source')
-            : t('graph.link.source', { node: props.fromNodeLabel })}
+            ? t('conception.graph.link.pick_source')
+            : t('conception.graph.link.source', { node: props.fromNodeLabel })}
         </p>
 
         <SelectField
-          label={t('graph.link.level')}
+          label={t('conception.graph.link.level')}
           value={props.targetLevelId}
           options={props.levels.map(level => ({ value: level.id, label: level.name }))}
           onChange={props.onTargetLevel}
@@ -106,10 +106,10 @@ export function VerticalLinkFields(props: VerticalLinkFieldsProps): JSX.Element 
           chargement en cours.
         */}
         {props.targetNodes.length === 0 ? (
-          <StateBanner severity="info" message={t('graph.link.no_node_on_level')} />
+          <StateBanner severity="info" message={t('conception.graph.link.no_node_on_level')} />
         ) : (
           <SelectField
-            label={t('graph.link.node')}
+            label={t('conception.graph.link.node')}
             value={props.targetNodeId}
             options={props.targetNodes.map(node => ({ value: node.id, label: node.label }))}
             onChange={props.onTargetNode}
@@ -117,7 +117,7 @@ export function VerticalLinkFields(props: VerticalLinkFieldsProps): JSX.Element 
         )}
 
         <SelectField
-          label={t('graph.link.kind')}
+          label={t('conception.graph.link.kind')}
           value={props.kind}
           options={VERTICAL_LINK_KINDS.map(kind => ({
             value: kind, label: t(linkKindKey(kind)),
@@ -126,38 +126,38 @@ export function VerticalLinkFields(props: VerticalLinkFieldsProps): JSX.Element 
         />
 
         <Toggle
-          label={t('graph.link.accessible')}
+          label={t('conception.graph.link.accessible')}
           checked={props.accessible}
           onChange={props.onAccessible}
         />
 
         <NumericField
-          label={t('graph.link.capacity')}
-          unit={t('unit.person')}
+          label={t('conception.graph.link.capacity')}
+          unit={t('conception.unit.person')}
           value={props.capacity}
           step={1}
           min={1}
           onChange={props.onCapacity}
-          hint={t('graph.link.capacity.hint')}
+          hint={t('conception.graph.link.capacity.hint')}
         />
 
         {props.crossesBuildings && (
           <Toggle
-            label={t('graph.link.sheltered')}
+            label={t('conception.graph.link.sheltered')}
             checked={props.sheltered}
             onChange={props.onSheltered}
-            hint={t('graph.link.sheltered.hint')}
+            hint={t('conception.graph.link.sheltered.hint')}
           />
         )}
 
         <Button rank="primary" onClick={props.onCreate} disabled={!ready}>
-          {t('graph.link.action')}
+          {t('conception.graph.link.action')}
         </Button>
       </div>
     </Panel>
   );
 }
 
-function linkKindKey(kind: VerticalLinkKind): `graph.link.kind.${VerticalLinkKind}` {
-  return `graph.link.kind.${kind}`;
+function linkKindKey(kind: VerticalLinkKind): `conception.graph.link.kind.${VerticalLinkKind}` {
+  return `conception.graph.link.kind.${kind}`;
 }

@@ -59,24 +59,24 @@ export function IdentityGate({ client, config, userId, children }: {
   );
 
   if (load.status === 'loading') {
-    return <p role="status" style={{ padding: SPACE.lg, fontSize: TEXT.small }}>{t('auth.identity.loading')}</p>;
+    return <p role="status" style={{ padding: SPACE.lg, fontSize: TEXT.small }}>{t('shell.auth.identity.loading')}</p>;
   }
   if (load.status === 'failed') {
-    return <div style={{ padding: SPACE.lg }}><StateBanner severity="blocking" message={t('auth.identity.failed')} /></div>;
+    return <div style={{ padding: SPACE.lg }}><StateBanner severity="blocking" message={t('shell.auth.identity.failed')} /></div>;
   }
   if (memberships.length === 0) {
-    return <div style={{ padding: SPACE.lg }}><StateBanner severity="warning" message={t('auth.identity.none')} /></div>;
+    return <div style={{ padding: SPACE.lg }}><StateBanner severity="warning" message={t('shell.auth.identity.none')} /></div>;
   }
 
   if (identity === null) {
     return (
-      <section aria-label={t('auth.identity.choose')} style={{ display: 'grid', gap: SPACE.sm, padding: SPACE.lg, maxWidth: 480 }}>
-        <h1 style={{ ...LABEL_STYLE, margin: 0 }}>{t('auth.identity.choose')}</h1>
+      <section aria-label={t('shell.auth.identity.choose')} style={{ display: 'grid', gap: SPACE.sm, padding: SPACE.lg, maxWidth: 480 }}>
+        <h1 style={{ ...LABEL_STYLE, margin: 0 }}>{t('shell.auth.identity.choose')}</h1>
         {memberships.map(m => (
           <Button key={m.orgId} rank="secondary" onClick={() => { setChosen(m.orgId); }}>
-            {t('auth.identity.option', {
-              org: m.orgName === '' ? t('auth.identity.unnamed') : m.orgName,
-              role: t(`auth.role.${m.role}`),
+            {t('shell.auth.identity.option', {
+              org: m.orgName === '' ? t('shell.auth.identity.unnamed') : m.orgName,
+              role: t(`shell.auth.role.${m.role}`),
             })}
           </Button>
         ))}
@@ -88,7 +88,7 @@ export function IdentityGate({ client, config, userId, children }: {
     <SessionIdentityContext.Provider value={identity}>
       {memberships.length > 1 && (
         <div style={{ display: 'flex', justifyContent: 'flex-end', padding: `0 ${String(SPACE.md)}px` }}>
-          <Button rank="secondary" onClick={() => { setChosen(null); }}>{t('auth.identity.switch')}</Button>
+          <Button rank="secondary" onClick={() => { setChosen(null); }}>{t('shell.auth.identity.switch')}</Button>
         </div>
       )}
       <MfaGate client={client}>{children}</MfaGate>

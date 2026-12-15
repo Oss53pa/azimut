@@ -42,7 +42,7 @@ export function dimensionsCommand(
   write: { readonly timestamp: string },
 ): FormOutcome<readonly EntityCommand[]> {
   if (draft.mode === 'overridden' && (!positiveInteger(draft.width_mm) || !positiveInteger(draft.height_mm))) {
-    return { ok: false, findings: [], notices: [notice('form.dimensions.required')] };
+    return { ok: false, findings: [], notices: [notice('shell.form.dimensions.required')] };
   }
   const after = draft.mode === 'overridden'
     ? { width_mm: draft.width_mm, height_mm: draft.height_mm, dimensions_source: 'overridden' }
@@ -54,7 +54,7 @@ export function dimensionsCommand(
   };
   if (before.width_mm === after.width_mm && before.height_mm === after.height_mm
     && (before.dimensions_source ?? 'computed') === after.dimensions_source) {
-    return { ok: false, findings: [], notices: [notice('form.dimensions.unchanged', 'warning')] };
+    return { ok: false, findings: [], notices: [notice('shell.form.dimensions.unchanged', 'warning')] };
   }
   const built = buildCommand({
     operation: 'update', module: '04-signaletique', table: 'support', id: support.id, org_id: support.org_id,

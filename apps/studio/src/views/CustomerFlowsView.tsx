@@ -135,21 +135,21 @@ export function CustomerFlowsView(): JSX.Element {
   const metrics: readonly Metric[] = [
     {
       id: 'hypotheses',
-      label: t('flows.metric.hypotheses'),
+      label: t('steering.flows.metric.hypotheses'),
       value: String(
         (hypotheses.entry_weights.length > 0 ? 1 : 0)
         + (hypotheses.attraction_weights.length > 0 ? 1 : 0)
         + (hypotheses.visibility_cones.length > 0 ? 1 : 0),
       ),
-      note: t('flows.metric.hypotheses.note'),
+      note: t('steering.flows.metric.hypotheses.note'),
       severity: guard.ok ? 'valid' : 'blocking',
     },
-    { id: 'entries', label: t('flows.metric.entries'), value: String(entrances.length) },
-    { id: 'destinations', label: t('flows.metric.destinations'), value: String(site.destinations.length) },
+    { id: 'entries', label: t('steering.flows.metric.entries'), value: String(entrances.length) },
+    { id: 'destinations', label: t('steering.flows.metric.destinations'), value: String(site.destinations.length) },
     {
       id: 'exportable',
-      label: t('flows.metric.exportable'),
-      value: exportGuard.ok ? t('flows.exportable.yes') : t('flows.exportable.no'),
+      label: t('steering.flows.metric.exportable'),
+      value: exportGuard.ok ? t('steering.flows.exportable.yes') : t('steering.flows.exportable.no'),
       severity: exportGuard.ok ? 'valid' : 'blocking',
     },
   ];
@@ -157,41 +157,41 @@ export function CustomerFlowsView(): JSX.Element {
   const actions: readonly ScreenAction[] = [
     {
       id: 'declare',
-      label: declared ? t('flows.action.withdraw') : t('flows.action.declare'),
+      label: declared ? t('steering.flows.action.withdraw') : t('steering.flows.action.declare'),
       primary: !declared,
       onSelect: () => { setDeclared(!declared); },
     },
     {
       id: 'export',
-      label: t('flows.action.export'),
+      label: t('steering.flows.action.export'),
       disabled: !exportGuard.ok,
     },
   ];
 
   const columns: readonly Column<ExposureRow>[] = [
-    { id: 'destination', header: t('flows.col.destination'), cell: r => r.destination_id },
-    { id: 'occupant', header: t('flows.col.occupant'), cell: r => r.occupant },
-    { id: 'footprint', header: t('flows.col.footprint'), cell: r => r.footprint_id },
+    { id: 'destination', header: t('steering.flows.col.destination'), cell: r => r.destination_id },
+    { id: 'occupant', header: t('steering.flows.col.occupant'), cell: r => r.occupant },
+    { id: 'footprint', header: t('steering.flows.col.footprint'), cell: r => r.footprint_id },
     {
       id: 'passing',
-      header: t('flows.col.passing'),
+      header: t('steering.flows.col.passing'),
       numeric: true,
-      cell: () => <Tag label={t('flows.notcomputed')} muted />,
+      cell: () => <Tag label={t('steering.flows.notcomputed')} muted />,
     },
     {
       id: 'score',
-      header: t('flows.col.score'),
+      header: t('steering.flows.col.score'),
       numeric: true,
-      cell: () => <Tag label={t('flows.notcomputed')} muted />,
+      cell: () => <Tag label={t('steering.flows.notcomputed')} muted />,
     },
   ];
 
   return (
     <div>
       <ScreenHeader
-        eyebrow={t('flows.eyebrow')}
-        title={t('flows.title')}
-        subtitle={t('flows.subtitle')}
+        eyebrow={t('steering.flows.eyebrow')}
+        title={t('steering.flows.title')}
+        subtitle={t('steering.flows.subtitle')}
         actions={actions}
       />
 
@@ -200,11 +200,11 @@ export function CustomerFlowsView(): JSX.Element {
           <StateBanner
             severity="blocking"
             code="FLOW.HYPOTHESIS_MISSING"
-            message={t('flows.blocked.message')}
-            hint={t('flows.blocked.hint')}
+            message={t('steering.flows.blocked.message')}
+            hint={t('steering.flows.blocked.hint')}
           />
         )}
-        <StateBanner severity="info" message={t('flows.simulation.message')} />
+        <StateBanner severity="info" message={t('steering.flows.simulation.message')} />
       </div>
 
       <MetricRow metrics={metrics} />
@@ -212,10 +212,10 @@ export function CustomerFlowsView(): JSX.Element {
       <div style={{ marginTop: SPACE.lg }}>
         <PanelGrid min={300}>
           <Panel
-            title={t('flows.panel.entries')}
+            title={t('steering.flows.panel.entries')}
             note={hypotheses.entry_weights.length === 0
               ? String(hypotheses.entry_weights.length)
-              : t('flows.entries.sum', {
+              : t('steering.flows.entries.sum', {
                 sum: (entryWeightSum(hypotheses.entry_weights) * 100).toFixed(1),
                 expected: ENTRY_WEIGHT_TOTAL * 100,
               })}
@@ -225,42 +225,42 @@ export function CustomerFlowsView(): JSX.Element {
                 key: w.access_id,
                 value: `${(w.weight * 100).toFixed(1)} %`,
               }))}
-              empty={t('flows.entries.empty')}
+              empty={t('steering.flows.entries.empty')}
             />
           </Panel>
-          <Panel title={t('flows.panel.attraction')} note={String(hypotheses.attraction_weights.length)}>
+          <Panel title={t('steering.flows.panel.attraction')} note={String(hypotheses.attraction_weights.length)}>
             <WeightList
               rows={hypotheses.attraction_weights.map(w => ({
                 key: w.destination_id,
                 value: w.weight.toFixed(2),
               }))}
-              empty={t('flows.attraction.empty')}
+              empty={t('steering.flows.attraction.empty')}
             />
           </Panel>
-          <Panel title={t('flows.panel.cones')} note={String(hypotheses.visibility_cones.length)}>
+          <Panel title={t('steering.flows.panel.cones')} note={String(hypotheses.visibility_cones.length)}>
             <WeightList
               rows={hypotheses.visibility_cones.map(c => ({
                 key: c.typology,
                 value: `${String(c.angle_deg)}° · ${String(c.distance_m)} m`,
               }))}
-              empty={t('flows.cones.empty')}
+              empty={t('steering.flows.cones.empty')}
             />
           </Panel>
         </PanelGrid>
       </div>
 
       <div style={{ marginTop: SPACE.lg }}>
-        <Panel title={t('flows.panel.exposure')} note={t('flows.panel.exposure.note')} padded={false}>
-          <DataTable columns={columns} rows={rows} rowKey={r => r.destination_id} empty={t('flows.exposure.empty')} />
+        <Panel title={t('steering.flows.panel.exposure')} note={t('steering.flows.panel.exposure.note')} padded={false}>
+          <DataTable columns={columns} rows={rows} rowKey={r => r.destination_id} empty={t('steering.flows.exposure.empty')} />
         </Panel>
       </div>
 
       <div style={{ marginTop: SPACE.lg }}>
-        <Panel title={t('flows.panel.monetary')}>
+        <Panel title={t('steering.flows.panel.monetary')}>
           <div style={{ display: 'grid', gap: SPACE.md }}>
-            <StateBanner severity="info" message={t('flows.monetary.imported')} />
+            <StateBanner severity="info" message={t('steering.flows.monetary.imported')} />
             <label style={{ display: 'grid', gap: SPACE.xs }}>
-              <span style={LABEL_STYLE}>{t('flows.monetary.threshold')}</span>
+              <span style={LABEL_STYLE}>{t('steering.flows.monetary.threshold')}</span>
               <input
                 type="text"
                 inputMode="decimal"
@@ -277,35 +277,35 @@ export function CustomerFlowsView(): JSX.Element {
                 }}
               />
               <span style={{ fontSize: TEXT.micro, color: 'var(--text-muted)' }}>
-                {t('flows.monetary.threshold.hint')}
+                {t('steering.flows.monetary.threshold.hint')}
               </span>
             </label>
             <WeightList
               rows={[
                 {
-                  key: t('flows.monetary.method'),
-                  value: t(`flows.monetary.method.${assessment.method}`),
+                  key: t('steering.flows.monetary.method'),
+                  value: t(`steering.flows.monetary.method.${assessment.method}`),
                 },
-                { key: t('flows.monetary.pairs'), value: String(assessment.pairs) },
+                { key: t('steering.flows.monetary.pairs'), value: String(assessment.pairs) },
                 {
-                  key: t('flows.monetary.dropped'),
+                  key: t('steering.flows.monetary.dropped'),
                   value: String(assessment.dropped_unsourced),
                 },
                 {
-                  key: t('flows.monetary.coefficient'),
+                  key: t('steering.flows.monetary.coefficient'),
                   value: assessment.coefficient === null
-                    ? t(`flows.monetary.status.${assessment.status}`)
+                    ? t(`steering.flows.monetary.status.${assessment.status}`)
                     : assessment.coefficient.toFixed(3),
                 },
               ]}
-              empty={t('flows.guards.empty')}
+              empty={t('steering.flows.guards.empty')}
             />
             <div style={{ display: 'flex', alignItems: 'center', gap: SPACE.sm }}>
-              <span style={LABEL_STYLE}>{t('flows.monetary.amount')}</span>
+              <span style={LABEL_STYLE}>{t('steering.flows.monetary.amount')}</span>
               <Tag
                 label={monetaryGuard.ok
-                  ? t('flows.monetary.amount.allowed')
-                  : t('flows.monetary.amount.refused')}
+                  ? t('steering.flows.monetary.amount.allowed')
+                  : t('steering.flows.monetary.amount.refused')}
                 severity={monetaryGuard.ok ? 'valid' : 'blocking'}
               />
             </div>
@@ -313,28 +313,28 @@ export function CustomerFlowsView(): JSX.Element {
               <StateBanner
                 severity="blocking"
                 code="FLOW.WEIGHTS_UNDECLARED"
-                message={t('flows.monetary.undeclared')}
+                message={t('steering.flows.monetary.undeclared')}
               />
             )}
           </div>
-          <Note>{t('flows.monetary.note')}</Note>
+          <Note>{t('steering.flows.monetary.note')}</Note>
         </Panel>
       </div>
 
       <div style={{ marginTop: SPACE.lg }}>
-        <Panel title={t('flows.panel.guards')}>
+        <Panel title={t('steering.flows.panel.guards')}>
           <FindingList
             findings={[
               ...findingsOf(guard),
               ...findingsOf(exportGuard),
               ...findingsOf(monetaryGuard),
             ]}
-            empty={t('flows.guards.empty')}
+            empty={t('steering.flows.guards.empty')}
           />
         </Panel>
       </div>
 
-      <Note>{t('flows.note')}</Note>
+      <Note>{t('steering.flows.note')}</Note>
     </div>
   );
 }

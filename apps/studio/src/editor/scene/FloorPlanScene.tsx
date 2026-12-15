@@ -117,7 +117,7 @@ export function FloorPlanScene({
               strokeWidth={isSelected ? 0.15 : 0.05}
               style={{ cursor: 'pointer' }}
               role="graphics-symbol"
-              aria-label={t('scene.footprint.aria', { kind: fp.kind, id: fp.id })}
+              aria-label={t('conception.scene.footprint.aria', { kind: fp.kind, id: fp.id })}
               onClick={(e) => handleClick(fp.id, e)}
             />
           );
@@ -146,7 +146,7 @@ export function FloorPlanScene({
                 strokeDasharray={edge.evacuation_route ? '0.3 0.15' : undefined}
                 style={{ cursor: 'pointer' }}
                 role="graphics-symbol"
-                aria-label={t('scene.edge.aria', { id: edge.id })}
+                aria-label={t('conception.scene.edge.aria', { id: edge.id })}
                 onClick={(e) => handleClick(edge.id, e)}
               />
             );
@@ -176,7 +176,7 @@ export function FloorPlanScene({
               strokeWidth={isSelected ? 0.1 : 0.03}
               style={{ cursor: 'pointer' }}
               role="graphics-symbol"
-              aria-label={t('scene.node.aria', { kind: node.kind, label: node.label ?? node.id })}
+              aria-label={t('conception.scene.node.aria', { kind: node.kind, label: node.label ?? node.id })}
               tabIndex={0}
               onClick={(e) => handleClick(node.id, e)}
             />

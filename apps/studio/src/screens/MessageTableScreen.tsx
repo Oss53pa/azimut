@@ -124,17 +124,17 @@ export function MessageTableScreen(props: MessageTableScreenProps): JSX.Element 
     <ScreenStates
       state={props.state}
       invitation={{
-        message: t('msgtable.empty.message'),
-        actionLabel: t('msgtable.empty.action'),
+        message: t('conception.msgtable.empty.message'),
+        actionLabel: t('conception.msgtable.empty.action'),
         onAction: props.onEmptyAction,
       }}
-      skeleton={<StateBanner severity="info" message={t('msgtable.loading')} />}
+      skeleton={<StateBanner severity="info" message={t('conception.msgtable.loading')} />}
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: SPACE.md, minHeight: 0 }}>
         <ScreenHeader
-          eyebrow={t('msgtable.eyebrow')}
-          title={t('msgtable.title')}
-          subtitle={t('msgtable.subtitle')}
+          eyebrow={t('conception.msgtable.eyebrow')}
+          title={t('conception.msgtable.title')}
+          subtitle={t('conception.msgtable.subtitle')}
         />
 
         <Banners {...props} />
@@ -173,7 +173,7 @@ export function MessageTableScreen(props: MessageTableScreenProps): JSX.Element 
               selectedIds={props.selection.selectedIds}
               onFocusRow={props.onFocusRow}
               onKeyDown={handleKey}
-              emptyLabel={t('msgtable.table.empty')}
+              emptyLabel={t('conception.msgtable.table.empty')}
               tableId={tableId}
             />
           </div>
@@ -204,7 +204,7 @@ export function MessageTableScreen(props: MessageTableScreenProps): JSX.Element 
 
         {/* R8 et M02.W6 : l'écran le dit, il ne se contente pas de ne pas
             offrir la saisie. */}
-        <Note>{t('msgtable.readonly')}</Note>
+        <Note>{t('conception.msgtable.readonly')}</Note>
       </div>
     </ScreenStates>
   );
@@ -217,7 +217,7 @@ function Banners(props: MessageTableScreenProps): JSX.Element {
     <div style={{ display: 'flex', flexDirection: 'column', gap: SPACE.xs }}>
       {props.refusals.length > 0 && (
         <p role="alert" style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-primary)' }}>
-          {t('msgtable.refused')}
+          {t('conception.msgtable.refused')}
         </p>
       )}
       {props.refusals.map(f => (
@@ -229,56 +229,56 @@ function Banners(props: MessageTableScreenProps): JSX.Element {
         />
       ))}
       {!props.online && (
-        <StateBanner severity="info" message={t('msgtable.offline')} />
+        <StateBanner severity="info" message={t('conception.msgtable.offline')} />
       )}
       {props.schedule.state === 'approved' && (props.approval === null ? (
-        <StateBanner severity="info" message={t('msgtable.banner.approved.unread')} />
+        <StateBanner severity="info" message={t('conception.msgtable.banner.approved.unread')} />
       ) : (
         <StateBanner
           severity="info"
-          message={t('msgtable.banner.approved', {
+          message={t('conception.msgtable.banner.approved', {
             // R4 (partie R), pour l'empreinte : huit premiers caractères, la
             // valeur complète dite à côté. L'identifiant suit la même règle.
             approver: props.approval.approverId.slice(0, 8),
             date: props.approval.decidedAt,
           })}
-          hint={t('msgtable.banner.approved.approver', { id: props.approval.approverId })}
+          hint={t('conception.msgtable.banner.approved.approver', { id: props.approval.approverId })}
         />
       ))}
       {!props.graphValidated && (
         <StateBanner
           severity="blocking"
           code="GRAPH.NOT_VALIDATED"
-          message={t('msgtable.banner.graph_not_validated')}
-          hint={t('msgtable.banner.graph_not_validated.hint')}
+          message={t('conception.msgtable.banner.graph_not_validated')}
+          hint={t('conception.msgtable.banner.graph_not_validated.hint')}
         />
       )}
       {!props.rulesPackBound && (
         <StateBanner
           severity="warning"
           code="RULES.PACK_NOT_BOUND"
-          message={t('msgtable.banner.no_rules_pack')}
+          message={t('conception.msgtable.banner.no_rules_pack')}
         />
       )}
       {props.staleCount > 0 && (
         <StateBanner
           severity="warning"
           code="WAYFIND.SCHEDULE_STALE"
-          message={t('msgtable.banner.stale', { count: props.staleCount })}
-          hint={t('msgtable.banner.stale.action')}
+          message={t('conception.msgtable.banner.stale', { count: props.staleCount })}
+          hint={t('conception.msgtable.banner.stale.action')}
         />
       )}
       {props.openAnnotationCount > 0 && (
         <StateBanner
           severity="blocking"
           code="REVIEW.ANNOTATION_OPEN"
-          message={t('review.blocking', { count: props.openAnnotationCount })}
+          message={t('conception.review.blocking', { count: props.openAnnotationCount })}
         />
       )}
       {props.unreadableCount > 0 && (
         <StateBanner
           severity="blocking"
-          message={t('msgtable.banner.unreadable', { count: props.unreadableCount })}
+          message={t('conception.msgtable.banner.unreadable', { count: props.unreadableCount })}
         />
       )}
     </div>
@@ -296,13 +296,13 @@ function StatusLine(props: {
 }): JSX.Element {
   const { t } = useI18n();
   const parts = [
-    t('msgtable.status.lines', { count: props.lines }),
-    t('msgtable.status.stale', { count: props.stale }),
-    t('msgtable.status.blocking', { count: props.blocking }),
-    t('msgtable.status.excluded', { count: props.excluded }),
-    props.online ? t('msgtable.status.sync') : t('msgtable.status.offline'),
+    t('conception.msgtable.status.lines', { count: props.lines }),
+    t('conception.msgtable.status.stale', { count: props.stale }),
+    t('conception.msgtable.status.blocking', { count: props.blocking }),
+    t('conception.msgtable.status.excluded', { count: props.excluded }),
+    props.online ? t('conception.msgtable.status.sync') : t('conception.msgtable.status.offline'),
   ];
-  if (props.selected > 0) parts.push(t('msgtable.selection', { count: props.selected }));
+  if (props.selected > 0) parts.push(t('conception.msgtable.selection', { count: props.selected }));
 
   return (
     <p

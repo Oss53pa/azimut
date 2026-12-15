@@ -29,7 +29,7 @@ export function PresenceOverlay({ project, nodeAt, edgeEnds }: {
   const present = useContext(PresenceContext);
   const { t } = useI18n();
   if (present === null || present.length === 0) return null;
-  const nameOf = (p: Presence): string => p.displayName ?? t(`auth.role.${p.role}`);
+  const nameOf = (p: Presence): string => p.displayName ?? t(`shell.auth.role.${p.role}`);
 
   return (
     <g aria-hidden="true" pointerEvents="none">

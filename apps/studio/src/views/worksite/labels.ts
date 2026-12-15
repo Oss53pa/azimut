@@ -3,10 +3,10 @@ import type { FabricationLotState as LotState } from '@azimut/core-model';
 import type { Severity } from '../../components/ui/index.js';
 
 export const LOT_STATE_KEYS: Readonly<Record<LotState, UiMessageKey>> = {
-  ordered: 'worksite.lot.ordered',
-  in_production: 'worksite.lot.inproduction',
-  delivered: 'worksite.lot.delivered',
-  installed: 'worksite.lot.installed',
+  ordered: 'realisation.worksite.lot.ordered',
+  in_production: 'realisation.worksite.lot.inproduction',
+  delivered: 'realisation.worksite.lot.delivered',
+  installed: 'realisation.worksite.lot.installed',
 };
 
 export const LOT_STATE_SEVERITY: Readonly<Record<LotState, Severity>> = {
@@ -18,10 +18,10 @@ export const LOT_STATE_SEVERITY: Readonly<Record<LotState, Severity>> = {
 
 /** Constats de pose que l'interface sait nommer. */
 const OBSERVATION_KEYS: ReadonlySet<string> = new Set([
-  'worksite.observation.fixing',
-  'worksite.observation.scratch',
-  'worksite.observation.plumb',
-  'worksite.observation.lamp',
+  'realisation.worksite.observation.fixing',
+  'realisation.worksite.observation.scratch',
+  'realisation.worksite.observation.plumb',
+  'realisation.worksite.observation.lamp',
 ] satisfies readonly UiMessageKey[]);
 
 /**

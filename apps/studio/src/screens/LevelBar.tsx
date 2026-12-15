@@ -42,7 +42,7 @@ export function LevelBar(props: LevelBarProps): JSX.Element | null {
 
   return (
     <nav
-      aria-label={t('level.bar')}
+      aria-label={t('conception.level.bar')}
       style={{
         display: 'flex', alignItems: 'baseline', flexWrap: 'wrap',
         gap: SPACE.sm, padding: `${SPACE.xs} ${SPACE.md}`,
@@ -50,7 +50,7 @@ export function LevelBar(props: LevelBarProps): JSX.Element | null {
       }}
     >
       <span style={{ fontSize: TEXT.small, color: 'var(--text-muted)' }}>
-        {t('level.bar')}
+        {t('conception.level.bar')}
       </span>
       {props.levels.map(level => {
         const current = level.id === props.currentId;
@@ -75,7 +75,7 @@ export function LevelBar(props: LevelBarProps): JSX.Element | null {
           >
             {level.buildingName === null
               ? level.name
-              : t('level.in_building', { level: level.name, building: level.buildingName })}
+              : t('conception.level.in_building', { level: level.name, building: level.buildingName })}
           </button>
         );
       })}

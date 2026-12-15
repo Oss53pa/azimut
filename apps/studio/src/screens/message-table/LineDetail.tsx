@@ -37,11 +37,11 @@ export const SOURCE_KEYS = [
 export type SourceKey = (typeof SOURCE_KEYS)[number];
 
 const SOURCE_LABELS: Readonly<Record<SourceKey, UiMessageKey>> = {
-  directory: 'msgtable.source.directory',
-  zoning: 'msgtable.source.zoning',
-  placement: 'msgtable.source.placement',
-  wayfinding: 'msgtable.source.wayfinding',
-  pictogram: 'msgtable.source.pictogram',
+  directory: 'conception.msgtable.source.directory',
+  zoning: 'conception.msgtable.source.zoning',
+  placement: 'conception.msgtable.source.placement',
+  wayfinding: 'conception.msgtable.source.wayfinding',
+  pictogram: 'conception.msgtable.source.pictogram',
 };
 
 export function LineDetail(props: LineDetailProps): JSX.Element {
@@ -49,34 +49,34 @@ export function LineDetail(props: LineDetailProps): JSX.Element {
   const { row } = props;
 
   return (
-    <Panel title={t('msgtable.detail')}>
+    <Panel title={t('conception.msgtable.detail')}>
       <div style={{
         display: 'flex', flexDirection: 'column', gap: SPACE.lg,
         padding: SPACE.md, minWidth: 260, maxWidth: 360,
       }}>
         {row === null ? (
           <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-muted)' }}>
-            {t('msgtable.detail.none')}
+            {t('conception.msgtable.detail.none')}
           </p>
         ) : (
           <>
-            <Section title={t('msgtable.detail.justification')}>
+            <Section title={t('conception.msgtable.detail.justification')}>
               {/* M02.W4 : une ligne sans point de décision ne peut pas exister,
                   l'écran n'a donc jamais à afficher une justification vide. */}
-              <Row label={t('msgtable.detail.decision_point')} value={row.line.decision_point_id} numeric />
+              <Row label={t('conception.msgtable.detail.decision_point')} value={row.line.decision_point_id} numeric />
               <Row
-                label={t('msgtable.detail.profiles')}
+                label={t('conception.msgtable.detail.profiles')}
                 value={props.profilesAtDecisionPoint.join(', ')}
               />
               <Row
-                label={t('msgtable.detail.destination')}
+                label={t('conception.msgtable.detail.destination')}
                 value={destinationsOf(row)}
               />
             </Section>
 
-            <Section title={t('msgtable.detail.continuity')}>
+            <Section title={t('conception.msgtable.detail.continuity')}>
               <p style={{ margin: 0, fontSize: TEXT.micro, color: 'var(--text-muted)' }}>
-                {t('msgtable.detail.continuity.unavailable')}
+                {t('conception.msgtable.detail.continuity.unavailable')}
               </p>
               {row.findings
                 .filter(f => f.code === 'WAYFIND.CONTINUITY_BROKEN')
@@ -91,9 +91,9 @@ export function LineDetail(props: LineDetailProps): JSX.Element {
             </Section>
 
             {row.exclusion !== null && (
-              <Section title={t('msgtable.detail.exclusion')}>
+              <Section title={t('conception.msgtable.detail.exclusion')}>
                 <p style={{ margin: 0, fontSize: TEXT.micro, color: 'var(--text-secondary)' }}>
-                  {t('msgtable.detail.exclusion.body', {
+                  {t('conception.msgtable.detail.exclusion.body', {
                     cap: row.exclusion.cap,
                     rule: row.exclusion.ruleRef,
                     excluded: row.exclusion.excludedPriority,
@@ -103,7 +103,7 @@ export function LineDetail(props: LineDetailProps): JSX.Element {
               </Section>
             )}
 
-            <Section title={t('msgtable.detail.sources')}>
+            <Section title={t('conception.msgtable.detail.sources')}>
               {SOURCE_KEYS.map(key => (
                 <button
                   key={key}
@@ -114,13 +114,13 @@ export function LineDetail(props: LineDetailProps): JSX.Element {
                   {t(SOURCE_LABELS[key])}
                 </button>
               ))}
-              <Note>{t('msgtable.detail.sources.note')}</Note>
+              <Note>{t('conception.msgtable.detail.sources.note')}</Note>
             </Section>
 
-            <Section title={t('msgtable.detail.annotations')}>
+            <Section title={t('conception.msgtable.detail.annotations')}>
               {props.annotations ?? (
                 <p style={{ margin: 0, fontSize: TEXT.micro, color: 'var(--text-muted)' }}>
-                  {t('msgtable.detail.annotations.none')}
+                  {t('conception.msgtable.detail.annotations.none')}
                 </p>
               )}
             </Section>

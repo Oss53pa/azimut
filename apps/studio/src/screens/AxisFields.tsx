@@ -31,20 +31,20 @@ export function AxisFields({ axis, onPoint, onAdd, onRemove, onDraw, report }: {
   const { t } = useI18n();
   return (
     <fieldset style={{ border: 'none', margin: 0, padding: 0 }}>
-      <legend style={{ padding: 0, marginBottom: SPACE.sm }}>{t('graph.axis.title')}</legend>
+      <legend style={{ padding: 0, marginBottom: SPACE.sm }}>{t('conception.graph.axis.title')}</legend>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: SPACE.sm, alignItems: 'flex-end' }}>
         {axis.map((point, index) => (
           <div key={`axis-${String(index)}`} style={{ display: 'flex', gap: SPACE.sm }}>
             <NumericField
-              label={t('graph.axis.point_x', { n: index + 1 })}
-              unit={t('unit.metre')}
+              label={t('conception.graph.axis.point_x', { n: index + 1 })}
+              unit={t('conception.unit.metre')}
               value={point.x_m}
               step={0.001}
               onChange={value => { onPoint(index, 'x_m', value); }}
             />
             <NumericField
-              label={t('graph.axis.point_y', { n: index + 1 })}
-              unit={t('unit.metre')}
+              label={t('conception.graph.axis.point_y', { n: index + 1 })}
+              unit={t('conception.unit.metre')}
               value={point.y_m}
               step={0.001}
               onChange={value => { onPoint(index, 'y_m', value); }}
@@ -53,22 +53,22 @@ export function AxisFields({ axis, onPoint, onAdd, onRemove, onDraw, report }: {
         ))}
       </div>
       <p style={{ margin: `${SPACE.sm} 0 0`, color: 'var(--text-muted)' }}>
-        {t('graph.axis.hint')}
+        {t('conception.graph.axis.hint')}
       </p>
       <div style={{ display: 'flex', gap: SPACE.sm, marginTop: SPACE.sm }}>
-        <Button rank="secondary" onClick={onAdd}>{t('graph.axis.add')}</Button>
+        <Button rank="secondary" onClick={onAdd}>{t('conception.graph.axis.add')}</Button>
         <Button rank="secondary" onClick={onRemove} disabled={axis.length <= 2}>
-          {t('graph.axis.remove')}
+          {t('conception.graph.axis.remove')}
         </Button>
         <Button rank="primary" onClick={onDraw} disabled={axis.length < 2}>
-          {t('graph.axis.draw')}
+          {t('conception.graph.axis.draw')}
         </Button>
       </div>
       {report !== null && (
         <div style={{ marginTop: SPACE.sm }}>
           <StateBanner
             severity="info"
-            message={t('graph.axis.done', {
+            message={t('conception.graph.axis.done', {
               nodes: report.nodes, edges: report.edges,
               reused: report.reused, skipped: report.skipped,
             })}

@@ -19,9 +19,9 @@ const REVIEW = 'review';
 const MB = 1024 * 1024;
 
 const VERDICT_KEYS = {
-  approved: 'ads.verdict.approved',
-  refused: 'ads.verdict.refused',
-  human_review: 'ads.verdict.review',
+  approved: 'exploitation.ads.verdict.approved',
+  refused: 'exploitation.ads.verdict.refused',
+  human_review: 'exploitation.ads.verdict.review',
 } as const satisfies Readonly<Record<AdCreativeVerdict, string>>;
 
 const VERDICT_SEVERITY: Readonly<Record<AdCreativeVerdict, Severity>> = {
@@ -69,31 +69,31 @@ export function AdCreativesView({ siteKey }: AdCreativesViewProps): JSX.Element 
   const selected = rows.find(r => r.creative.id === selectedId) ?? visible[0] ?? null;
 
   const filters: readonly RegisterFilter[] = [
-    { id: ALL, label: t('adcreatives.filter.all') },
-    { id: CONFORM, label: t('adcreatives.filter.conform') },
-    { id: REWORK, label: t('adcreatives.filter.rework') },
-    { id: REVIEW, label: t('adcreatives.filter.review') },
+    { id: ALL, label: t('exploitation.adcreatives.filter.all') },
+    { id: CONFORM, label: t('exploitation.adcreatives.filter.conform') },
+    { id: REWORK, label: t('exploitation.adcreatives.filter.rework') },
+    { id: REVIEW, label: t('exploitation.adcreatives.filter.review') },
   ];
 
   const control = (r: CreativeRow): JSX.Element => {
-    if (r.mismatches === null) return <Tag label={t('adcreatives.control.unchecked')} muted />;
+    if (r.mismatches === null) return <Tag label={t('exploitation.adcreatives.control.unchecked')} muted />;
     return r.mismatches === 0
-      ? <Tag label={t('adcreatives.control.ok')} severity="valid" />
-      : <Tag label={t('adcreatives.control.mismatch', { count: r.mismatches })} severity="blocking" />;
+      ? <Tag label={t('exploitation.adcreatives.control.ok')} severity="valid" />
+      : <Tag label={t('exploitation.adcreatives.control.mismatch', { count: r.mismatches })} severity="blocking" />;
   };
-  const origin = (r: CreativeRow): string => t(r.origin === 'stored' ? 'adcreatives.origin.stored' : 'adcreatives.origin.received');
+  const origin = (r: CreativeRow): string => t(r.origin === 'stored' ? 'exploitation.adcreatives.origin.stored' : 'exploitation.adcreatives.origin.received');
 
   const columns: readonly Column<CreativeRow>[] = [
-    { id: 'id', header: t('adcreatives.col.creative'), cell: r => r.creative.id },
-    { id: 'placement', header: t('ads.col.placement'), cell: r => r.placement_id },
-    { id: 'format', header: t('ads.spec.format'), cell: r => r.creative.format },
-    { id: 'dpi', header: t('adcreatives.col.dpi'), numeric: true, cell: r => String(r.creative.resolution_dpi) },
-    { id: 'weight', header: t('adcreatives.col.weight'), numeric: true, cell: r => formatNumber(r.creative.weight_bytes / MB, lang, 1) },
-    { id: 'control', header: t('adcreatives.col.control'), cell: control },
-    { id: 'sanitation', header: t('adcreatives.col.sanitation'), cell: r => t(`ads.sanitation.${r.sanitation}`) },
+    { id: 'id', header: t('exploitation.adcreatives.col.creative'), cell: r => r.creative.id },
+    { id: 'placement', header: t('exploitation.ads.col.placement'), cell: r => r.placement_id },
+    { id: 'format', header: t('exploitation.ads.spec.format'), cell: r => r.creative.format },
+    { id: 'dpi', header: t('exploitation.adcreatives.col.dpi'), numeric: true, cell: r => String(r.creative.resolution_dpi) },
+    { id: 'weight', header: t('exploitation.adcreatives.col.weight'), numeric: true, cell: r => formatNumber(r.creative.weight_bytes / MB, lang, 1) },
+    { id: 'control', header: t('exploitation.adcreatives.col.control'), cell: control },
+    { id: 'sanitation', header: t('exploitation.adcreatives.col.sanitation'), cell: r => t(`exploitation.ads.sanitation.${r.sanitation}`) },
     {
       id: 'verdict',
-      header: t('adcreatives.col.verdict'),
+      header: t('exploitation.adcreatives.col.verdict'),
       cell: r => <Tag label={t(VERDICT_KEYS[r.verdict])} severity={VERDICT_SEVERITY[r.verdict]} />,
     },
   ];
@@ -101,47 +101,47 @@ export function AdCreativesView({ siteKey }: AdCreativesViewProps): JSX.Element 
   const sections = (r: CreativeRow): readonly InspectorSection[] => [
     {
       id: 'received',
-      title: t('adcreatives.section.received'),
+      title: t('exploitation.adcreatives.section.received'),
       rows: [
-        { id: 'format', label: t('ads.spec.format'), value: r.creative.format },
-        { id: 'dpi', label: t('adcreatives.field.resolution'), value: String(r.creative.resolution_dpi), unit: 'dpi' },
-        { id: 'safe', label: t('ads.spec.safezone'), value: String(r.creative.safe_zone_mm), unit: 'mm' },
-        { id: 'profile', label: t('ads.spec.profile'), value: r.creative.color_profile },
-        { id: 'weight', label: t('adcreatives.field.weight'), value: formatNumber(r.creative.weight_bytes / MB, lang, 1), unit: 'Mo' },
+        { id: 'format', label: t('exploitation.ads.spec.format'), value: r.creative.format },
+        { id: 'dpi', label: t('exploitation.adcreatives.field.resolution'), value: String(r.creative.resolution_dpi), unit: 'dpi' },
+        { id: 'safe', label: t('exploitation.ads.spec.safezone'), value: String(r.creative.safe_zone_mm), unit: 'mm' },
+        { id: 'profile', label: t('exploitation.ads.spec.profile'), value: r.creative.color_profile },
+        { id: 'weight', label: t('exploitation.adcreatives.field.weight'), value: formatNumber(r.creative.weight_bytes / MB, lang, 1), unit: 'Mo' },
       ],
     },
     ...(spec === null ? [] : [{
       id: 'spec',
-      title: t('adcreatives.section.spec'),
-      note: t('ads.spec.note'),
+      title: t('exploitation.adcreatives.section.spec'),
+      note: t('exploitation.ads.spec.note'),
       rows: [
-        { id: 'format', label: t('ads.spec.format'), value: spec.format },
-        { id: 'dpi', label: t('ads.spec.resolution'), value: String(spec.min_resolution_dpi), unit: 'dpi' },
-        { id: 'safe', label: t('ads.spec.safezone'), value: String(spec.safe_zone_mm), unit: 'mm' },
-        { id: 'profile', label: t('ads.spec.profile'), value: spec.color_profile },
-        { id: 'weight', label: t('ads.spec.weight'), value: formatNumber(spec.max_weight_bytes / MB, lang, 1), unit: 'Mo' },
+        { id: 'format', label: t('exploitation.ads.spec.format'), value: spec.format },
+        { id: 'dpi', label: t('exploitation.ads.spec.resolution'), value: String(spec.min_resolution_dpi), unit: 'dpi' },
+        { id: 'safe', label: t('exploitation.ads.spec.safezone'), value: String(spec.safe_zone_mm), unit: 'mm' },
+        { id: 'profile', label: t('exploitation.ads.spec.profile'), value: spec.color_profile },
+        { id: 'weight', label: t('exploitation.ads.spec.weight'), value: formatNumber(spec.max_weight_bytes / MB, lang, 1), unit: 'Mo' },
       ],
     }]),
     {
       id: 'computed',
-      title: t('sitesheet.section.computed'),
+      title: t('conception.sitesheet.section.computed'),
       rows: [
         {
-          id: 'mismatches', label: t('adcreatives.field.mismatches'),
-          value: r.mismatches === null ? t('adcreatives.control.unchecked') : String(r.mismatches), computed: true,
+          id: 'mismatches', label: t('exploitation.adcreatives.field.mismatches'),
+          value: r.mismatches === null ? t('exploitation.adcreatives.control.unchecked') : String(r.mismatches), computed: true,
         },
-        { id: 'sanitation', label: t('adcreatives.col.sanitation'), value: t(`ads.sanitation.${r.sanitation}`), computed: true },
-        { id: 'origin', label: t('adcreatives.col.origin'), value: origin(r) },
+        { id: 'sanitation', label: t('exploitation.adcreatives.col.sanitation'), value: t(`exploitation.ads.sanitation.${r.sanitation}`), computed: true },
+        { id: 'origin', label: t('exploitation.adcreatives.col.origin'), value: origin(r) },
       ],
     },
   ];
 
   const inspector = selected === null
-    ? <InspectorEmpty text={t('adcreatives.inspector.empty')} />
+    ? <InspectorEmpty text={t('exploitation.adcreatives.inspector.empty')} />
     : (
       <Inspector
         title={selected.creative.id}
-        subtitle={t('adcreatives.inspector.subtitle', {
+        subtitle={t('exploitation.adcreatives.inspector.subtitle', {
           placement: selected.placement_id,
           verdict: t(VERDICT_KEYS[selected.verdict]),
         })}
@@ -152,14 +152,14 @@ export function AdCreativesView({ siteKey }: AdCreativesViewProps): JSX.Element 
             <div
               className="az-svg-fit"
               role="img"
-              aria-label={t('adcreatives.preview.aria', { creative: selected.creative.id })}
+              aria-label={t('exploitation.adcreatives.preview.aria', { creative: selected.creative.id })}
               style={{ border: '1px solid var(--border-hairline)', borderRadius: 4, marginBottom: SPACE.sm, color: 'var(--text-primary)' }}
               dangerouslySetInnerHTML={{ __html: selected.clean_svg }}
             />
           )}
-          <FindingList findings={selected.findings} empty={t('adcreatives.findings.none')} />
+          <FindingList findings={selected.findings} empty={t('exploitation.adcreatives.findings.none')} />
           <p style={{ margin: `${String(SPACE.sm)}px 0 0`, fontSize: TEXT.micro, color: 'var(--text-muted)' }}>
-            {t('adcreatives.inspector.note')}
+            {t('exploitation.adcreatives.inspector.note')}
           </p>
         </section>
       </Inspector>
@@ -170,28 +170,28 @@ export function AdCreativesView({ siteKey }: AdCreativesViewProps): JSX.Element 
       <RegistryStatus state={state} />
       {spec === null && (
         <div style={{ marginBottom: SPACE.lg }}>
-          <StateBanner severity="info" message={t('ads.nospec')} hint={t('ads.nospec.hint')} />
+          <StateBanner severity="info" message={t('exploitation.ads.nospec')} hint={t('exploitation.ads.nospec.hint')} />
         </div>
       )}
       <RegisterLayout
-        title={t('adcreatives.title')}
-        summary={t('adcreatives.summary', {
+        title={t('exploitation.adcreatives.title')}
+        summary={t('exploitation.adcreatives.summary', {
           count: rows.length,
           rework: rows.filter(r => r.mismatches !== null && r.mismatches > 0).length,
         })}
-        filtersLabel={t('register.filters')}
+        filtersLabel={t('conception.register.filters')}
         filters={filters}
         filter={filter}
         onFilter={id => { setFilter(id); setSelectedId(null); }}
-        shown={t('adcreatives.shown', { count: visible.length })}
+        shown={t('exploitation.adcreatives.shown', { count: visible.length })}
         inspector={inspector}
-        note={t('adcreatives.note')}
+        note={t('exploitation.adcreatives.note')}
       >
         <DataTable
           columns={columns}
           rows={visible}
           rowKey={r => r.creative.id}
-          empty={t('adcreatives.empty')}
+          empty={t('exploitation.adcreatives.empty')}
           onSelect={r => { setSelectedId(r.creative.id); }}
           selectedKey={selected?.creative.id}
         />

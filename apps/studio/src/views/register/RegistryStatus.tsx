@@ -16,11 +16,11 @@ type RegistryStatusProps = {
 export function RegistryStatus({ state }: RegistryStatusProps): JSX.Element | null {
   const { t } = useI18n();
   const banner = state.status === 'failed'
-    ? <StateBanner severity="blocking" message={t('registry.failed')} hint={t('registry.failed.hint')} />
+    ? <StateBanner severity="blocking" message={t('exploitation.registry.failed')} hint={t('exploitation.registry.failed.hint')} />
     : state.status === 'loading'
-      ? <StateBanner severity="info" message={t('registry.loading')} />
+      ? <StateBanner severity="info" message={t('exploitation.registry.loading')} />
       : state.demo
-        ? <StateBanner severity="info" message={t('demo.dataset.message')} hint={t('demo.reference.hint')} />
+        ? <StateBanner severity="info" message={t('exploitation.demo.dataset.message')} hint={t('exploitation.demo.reference.hint')} />
         : null;
   return banner === null ? null : <div style={{ marginBottom: SPACE.lg }}>{banner}</div>;
 }

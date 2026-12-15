@@ -15,7 +15,7 @@ export function DecorationNotices({ store }: { readonly store: DecorationStore }
   if (store.refusal.length === 0 && !store.loadFailed && store.unreadable === 0) return null;
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-      {stale && <StateBanner severity="warning" message={t('decoration.refused.stale')} />}
+      {stale && <StateBanner severity="warning" message={t('conception.decoration.refused.stale')} />}
       {!stale && store.refusal.map(finding => (
         <StateBanner
           key={finding.code}
@@ -24,9 +24,9 @@ export function DecorationNotices({ store }: { readonly store: DecorationStore }
           message={getErrorMessage(finding.code as ErrorCode, lang === 'en' ? 'en' : 'fr') ?? finding.code}
         />
       ))}
-      {store.loadFailed && <StateBanner severity="warning" message={t('decoration.load.failed')} />}
+      {store.loadFailed && <StateBanner severity="warning" message={t('conception.decoration.load.failed')} />}
       {store.unreadable > 0 && (
-        <StateBanner severity="warning" message={t('decoration.unreadable', { count: store.unreadable })} />
+        <StateBanner severity="warning" message={t('conception.decoration.unreadable', { count: store.unreadable })} />
       )}
     </div>
   );

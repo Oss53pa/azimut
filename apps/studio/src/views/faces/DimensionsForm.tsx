@@ -24,30 +24,30 @@ export function DimensionsForm({ support, write }: {
   const overridden = draft.mode === 'overridden';
 
   function submit(): void {
-    void write.send(dimensionsCommand(support, draft, { timestamp: new Date().toISOString() }), 'dims.saved');
+    void write.send(dimensionsCommand(support, draft, { timestamp: new Date().toISOString() }), 'conception.dims.saved');
   }
 
   return (
-    <section aria-label={t('dims.title')} style={{ padding: '12px 16px', display: 'grid', gap: SPACE.md }}>
+    <section aria-label={t('conception.dims.title')} style={{ padding: '12px 16px', display: 'grid', gap: SPACE.md }}>
       <SelectField
-        label={t('dims.mode')}
+        label={t('conception.dims.mode')}
         value={draft.mode}
         options={[
-          { value: 'computed', label: t('dims.mode.computed') },
-          { value: 'overridden', label: t('dims.mode.overridden') },
+          { value: 'computed', label: t('conception.dims.mode.computed') },
+          { value: 'overridden', label: t('conception.dims.mode.overridden') },
         ]}
         onChange={value => { setDraft(d => ({ ...d, mode: value === 'overridden' ? 'overridden' : 'computed' })); }}
         disabled={inactive}
       />
       <div style={{ display: 'flex', gap: SPACE.md, flexWrap: 'wrap' }}>
-        <NumericField label={t('dims.width')} unit={t('unit.millimetre')} step={1} min={1} value={draft.width_mm}
+        <NumericField label={t('conception.dims.width')} unit={t('conception.unit.millimetre')} step={1} min={1} value={draft.width_mm}
           disabled={inactive || !overridden} onChange={value => { setDraft(d => ({ ...d, width_mm: value })); }} />
-        <NumericField label={t('dims.height')} unit={t('unit.millimetre')} step={1} min={1} value={draft.height_mm}
+        <NumericField label={t('conception.dims.height')} unit={t('conception.unit.millimetre')} step={1} min={1} value={draft.height_mm}
           disabled={inactive || !overridden} onChange={value => { setDraft(d => ({ ...d, height_mm: value })); }} />
       </div>
-      <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-muted)' }}>{t('dims.hint')}</p>
+      <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-muted)' }}>{t('conception.dims.hint')}</p>
       <div>
-        <Button rank="primary" onClick={submit} disabled={inactive}>{t('dims.save')}</Button>
+        <Button rank="primary" onClick={submit} disabled={inactive}>{t('conception.dims.save')}</Button>
       </div>
     </section>
   );

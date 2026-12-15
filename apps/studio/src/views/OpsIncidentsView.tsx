@@ -40,52 +40,52 @@ export function OpsIncidentsView({ siteKey }: OpsIncidentsViewProps): JSX.Elemen
   const blocking = rows.filter(o => o.severity === 'blocking').length;
 
   const filters: readonly RegisterFilter[] = [
-    { id: ALL, label: t('opsincidents.filter.all') },
-    { id: 'blocking', label: t('opsincidents.severity.blocking') },
-    { id: 'warning', label: t('opsincidents.severity.warning') },
+    { id: ALL, label: t('exploitation.opsincidents.filter.all') },
+    { id: 'blocking', label: t('exploitation.opsincidents.severity.blocking') },
+    { id: 'warning', label: t('exploitation.opsincidents.severity.warning') },
   ];
   const severityTag = (o: InspectionFinding): JSX.Element => (
     <Tag
-      label={t(o.severity === 'blocking' ? 'opsincidents.severity.blocking' : 'opsincidents.severity.warning')}
+      label={t(o.severity === 'blocking' ? 'exploitation.opsincidents.severity.blocking' : 'exploitation.opsincidents.severity.warning')}
       severity={o.severity}
     />
   );
 
   const columns: readonly Column<InspectionFinding>[] = [
-    { id: 'id', header: t('operations.col.observation'), cell: o => o.id },
-    { id: 'support', header: t('operations.col.support'), cell: o => o.support_id },
-    { id: 'nature', header: t('operations.col.nature'), cell: o => nature(o.nature_key) },
-    { id: 'severity', header: t('operations.col.severity'), cell: severityTag },
-    { id: 'round', header: t('operations.col.round'), cell: o => o.round_id },
-    { id: 'date', header: t('operations.col.surveyed'), cell: o => formatDay(rounds.get(o.round_id)?.surveyed_on ?? undefined, lang) ?? '—' },
+    { id: 'id', header: t('exploitation.operations.col.observation'), cell: o => o.id },
+    { id: 'support', header: t('exploitation.operations.col.support'), cell: o => o.support_id },
+    { id: 'nature', header: t('exploitation.operations.col.nature'), cell: o => nature(o.nature_key) },
+    { id: 'severity', header: t('exploitation.operations.col.severity'), cell: severityTag },
+    { id: 'round', header: t('exploitation.operations.col.round'), cell: o => o.round_id },
+    { id: 'date', header: t('exploitation.operations.col.surveyed'), cell: o => formatDay(rounds.get(o.round_id)?.surveyed_on ?? undefined, lang) ?? '—' },
   ];
 
   const round = selected === null ? undefined : rounds.get(selected.round_id);
   const inspector = selected === null
-    ? <InspectorEmpty text={t('opsincidents.inspector.empty')} />
+    ? <InspectorEmpty text={t('exploitation.opsincidents.inspector.empty')} />
     : (
       <Inspector
         title={selected.id}
-        subtitle={t('opsincidents.inspector.subtitle', {
+        subtitle={t('exploitation.opsincidents.inspector.subtitle', {
           support: selected.support_id,
-          severity: t(selected.severity === 'blocking' ? 'opsincidents.severity.blocking' : 'opsincidents.severity.warning'),
+          severity: t(selected.severity === 'blocking' ? 'exploitation.opsincidents.severity.blocking' : 'exploitation.opsincidents.severity.warning'),
         })}
         sections={[
           {
             id: 'incident',
-            title: t('opsincidents.section.incident'),
+            title: t('exploitation.opsincidents.section.incident'),
             rows: [
-              { id: 'nature', label: t('operations.col.nature'), value: nature(selected.nature_key) },
-              { id: 'round', label: t('operations.col.round'), value: selected.round_id },
-              { id: 'zone', label: t('operations.col.zone'), value: round?.zone_label ?? '—' },
-              { id: 'by', label: t('operations.col.surveyor'), value: round?.surveyor_id ?? '—' },
+              { id: 'nature', label: t('exploitation.operations.col.nature'), value: nature(selected.nature_key) },
+              { id: 'round', label: t('exploitation.operations.col.round'), value: selected.round_id },
+              { id: 'zone', label: t('exploitation.operations.col.zone'), value: round?.zone_label ?? '—' },
+              { id: 'by', label: t('exploitation.operations.col.surveyor'), value: round?.surveyor_id ?? '—' },
               {
                 id: 'sync',
-                label: t('operations.col.sync'),
-                value: round?.sync_state === 'synced' ? t('operations.sync.synced') : t('operations.sync.pending'),
+                label: t('exploitation.operations.col.sync'),
+                value: round?.sync_state === 'synced' ? t('exploitation.operations.sync.synced') : t('exploitation.operations.sync.pending'),
               },
             ],
-            note: t('opsincidents.section.incident.note'),
+            note: t('exploitation.opsincidents.section.incident.note'),
           },
         ]}
       />
@@ -95,21 +95,21 @@ export function OpsIncidentsView({ siteKey }: OpsIncidentsViewProps): JSX.Elemen
     <div>
       <RegistryStatus state={state} />
       <RegisterLayout
-        title={t('opsincidents.title')}
-        summary={t('opsincidents.summary', { count: rows.length, blocking })}
-        filtersLabel={t('register.filters')}
+        title={t('exploitation.opsincidents.title')}
+        summary={t('exploitation.opsincidents.summary', { count: rows.length, blocking })}
+        filtersLabel={t('conception.register.filters')}
         filters={filters}
         filter={filter}
         onFilter={id => { setFilter(id); setSelectedId(null); }}
-        shown={t('opsincidents.shown', { count: visible.length })}
+        shown={t('exploitation.opsincidents.shown', { count: visible.length })}
         inspector={inspector}
-        note={t('opsincidents.note')}
+        note={t('exploitation.opsincidents.note')}
       >
         <DataTable
           columns={columns}
           rows={visible}
           rowKey={o => o.id}
-          empty={t('operations.observations.empty')}
+          empty={t('exploitation.operations.observations.empty')}
           onSelect={o => { setSelectedId(o.id); }}
           selectedKey={selected?.id}
         />

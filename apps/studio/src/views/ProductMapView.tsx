@@ -41,27 +41,27 @@ export function ProductMapView({ onNavigate }: ProductMapViewProps): JSX.Element
   const { t } = useI18n();
 
   const metrics: readonly Metric[] = [
-    { id: 'modules', label: t('productmap.stat.modules'), value: String(PRODUCT_MODULES.length) },
+    { id: 'modules', label: t('shell.productmap.stat.modules'), value: String(PRODUCT_MODULES.length) },
     {
       id: 'screens',
-      label: t('productmap.stat.screens'),
+      label: t('shell.productmap.stat.screens'),
       value: String(PRODUCT_MODULES.reduce((n, m) => n + screenCount(m), 0)),
     },
     {
       id: 'complete',
-      label: t('productmap.stat.engines.complete'),
+      label: t('shell.productmap.stat.engines.complete'),
       value: String(countEngines('complete')),
       severity: 'valid',
     },
     {
       id: 'partial',
-      label: t('productmap.stat.engines.partial'),
+      label: t('shell.productmap.stat.engines.partial'),
       value: String(countEngines('partial')),
       severity: 'warning',
     },
     {
       id: 'absent',
-      label: t('productmap.stat.engines.absent'),
+      label: t('shell.productmap.stat.engines.absent'),
       value: String(countEngines('absent')),
       severity: 'blocking',
     },
@@ -70,9 +70,9 @@ export function ProductMapView({ onNavigate }: ProductMapViewProps): JSX.Element
   return (
     <div>
       <ScreenHeader
-        eyebrow={t('productmap.eyebrow')}
-        title={t('productmap.title')}
-        subtitle={t('productmap.subtitle')}
+        eyebrow={t('shell.productmap.eyebrow')}
+        title={t('shell.productmap.title')}
+        subtitle={t('shell.productmap.subtitle')}
       />
       <MetricRow metrics={metrics} />
 
@@ -97,7 +97,7 @@ export function ProductMapView({ onNavigate }: ProductMapViewProps): JSX.Element
         </section>
       ))}
 
-      <Note>{t('productmap.note')}</Note>
+      <Note>{t('shell.productmap.note')}</Note>
     </div>
   );
 }
@@ -143,7 +143,7 @@ function ModuleCard({ module, onOpen }: ModuleCardProps): JSX.Element {
       </p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: SPACE.xs, alignItems: 'center' }}>
         <Tag label={t(ENGINE_LABEL_KEYS[module.engine])} severity={engineSeverity(module.engine)} />
-        <Tag label={t('productmap.screens.count', { count: screenCount(module) })} muted />
+        <Tag label={t('shell.productmap.screens.count', { count: screenCount(module) })} muted />
       </div>
       <div style={{
         marginTop: SPACE.sm,

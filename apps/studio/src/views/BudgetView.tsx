@@ -35,7 +35,7 @@ export function BudgetView({ siteKey }: BudgetViewProps): JSX.Element {
   const formatMoney = (money: Money | null, unpriced: string): string => formatMoneyIn(money, lang, unpriced);
   const missing = useMemo(() => missingCostFindings(site, references), [site, references]);
 
-  const header = <ScreenHeader eyebrow={t('budget.eyebrow')} title={t('budget.title')} subtitle={t('budget.subtitle')} />;
+  const header = <ScreenHeader eyebrow={t('steering.budget.eyebrow')} title={t('steering.budget.title')} subtitle={t('steering.budget.subtitle')} />;
   if (state.status !== 'ready') return <div>{header}<RegistryStatus state={state} /></div>;
 
   const currencies = new Set<string>();
@@ -54,61 +54,61 @@ export function BudgetView({ siteKey }: BudgetViewProps): JSX.Element {
   const metrics: readonly Metric[] = [
     {
       id: 'committed',
-      label: t('budget.metric.committed'),
+      label: t('steering.budget.metric.committed'),
       value: singleCurrency
-        ? formatMoney({ minor: committedMinor, currency }, t('budget.unpriced'))
-        : t('budget.mixed'),
+        ? formatMoney({ minor: committedMinor, currency }, t('steering.budget.unpriced'))
+        : t('steering.budget.mixed'),
     },
     {
       id: 'actual',
-      label: t('budget.metric.actual'),
+      label: t('steering.budget.metric.actual'),
       value: singleCurrency
-        ? formatMoney({ minor: actualMinor, currency }, t('budget.unpriced'))
-        : t('budget.mixed'),
+        ? formatMoney({ minor: actualMinor, currency }, t('steering.budget.unpriced'))
+        : t('steering.budget.mixed'),
     },
     {
       id: 'unpriced',
-      label: t('budget.metric.unpriced'),
+      label: t('steering.budget.metric.unpriced'),
       value: String(unpriced),
       severity: unpriced > 0 ? 'warning' : 'valid',
     },
     {
       id: 'missing',
-      label: t('budget.metric.missingrefs'),
+      label: t('steering.budget.metric.missingrefs'),
       value: String(missing.length),
       severity: missing.length > 0 ? 'warning' : 'valid',
     },
-    { id: 'currencies', label: t('budget.metric.currencies'), value: [...currencies].sort().join(' · ') },
+    { id: 'currencies', label: t('steering.budget.metric.currencies'), value: [...currencies].sort().join(' · ') },
   ];
 
   const lineColumns: readonly Column<BudgetLine>[] = [
-    { id: 'phase', header: t('budget.col.phase'), cell: l => { const key = phaseKey(l.phase_key); return key === null ? l.phase_key : t(key); } },
-    { id: 'lot', header: t('budget.col.lot'), cell: l => (l.lot_id === null ? '—' : lotCodes.get(l.lot_id) ?? l.lot_id) },
+    { id: 'phase', header: t('steering.budget.col.phase'), cell: l => { const key = phaseKey(l.phase_key); return key === null ? l.phase_key : t(key); } },
+    { id: 'lot', header: t('steering.budget.col.lot'), cell: l => (l.lot_id === null ? '—' : lotCodes.get(l.lot_id) ?? l.lot_id) },
     {
       id: 'estimated',
-      header: t('budget.col.estimated'),
+      header: t('steering.budget.col.estimated'),
       numeric: true,
-      cell: l => formatMoney(l.estimated, t('budget.unpriced')),
+      cell: l => formatMoney(l.estimated, t('steering.budget.unpriced')),
     },
     {
       id: 'quoted',
-      header: t('budget.col.quoted'),
+      header: t('steering.budget.col.quoted'),
       numeric: true,
       cell: l => formatMoney(l.quoted, '—'),
     },
     {
       id: 'actual',
-      header: t('budget.col.actual'),
+      header: t('steering.budget.col.actual'),
       numeric: true,
       cell: l => formatMoney(l.actual, '—'),
     },
     {
       id: 'variance',
-      header: t('budget.col.variance'),
+      header: t('steering.budget.col.variance'),
       numeric: true,
       cell: l => {
         const v = variance(l);
-        if (v === null) return <Tag label={t('budget.novariance')} muted />;
+        if (v === null) return <Tag label={t('steering.budget.novariance')} muted />;
         return (
           <Tag
             label={`${v > 0 ? '+' : ''}${v.toFixed(1)} %`}
@@ -120,18 +120,18 @@ export function BudgetView({ siteKey }: BudgetViewProps): JSX.Element {
   ];
 
   const referenceColumns: readonly Column<CostReference>[] = [
-    { id: 'typology', header: t('budget.col.typology'), cell: r => r.typology_key },
-    { id: 'substrate', header: t('budget.col.substrate'), cell: r => r.substrate_key },
-    { id: 'manufacturer', header: t('budget.col.manufacturer'), cell: r => r.manufacturer_name ?? '—' },
+    { id: 'typology', header: t('steering.budget.col.typology'), cell: r => r.typology_key },
+    { id: 'substrate', header: t('steering.budget.col.substrate'), cell: r => r.substrate_key },
+    { id: 'manufacturer', header: t('steering.budget.col.manufacturer'), cell: r => r.manufacturer_name ?? '—' },
     {
       id: 'cost',
-      header: t('budget.col.unitcost'),
+      header: t('steering.budget.col.unitcost'),
       numeric: true,
       cell: r => r.unit_cost === null
-        ? <Tag label={t('budget.reference.absent')} severity="warning" />
-        : formatMoney(r.unit_cost, t('budget.unpriced')),
+        ? <Tag label={t('steering.budget.reference.absent')} severity="warning" />
+        : formatMoney(r.unit_cost, t('steering.budget.unpriced')),
     },
-    { id: 'since', header: t('budget.col.since'), cell: r => r.since ?? '—' },
+    { id: 'since', header: t('steering.budget.col.since'), cell: r => r.since ?? '—' },
   ];
 
   return (
@@ -143,8 +143,8 @@ export function BudgetView({ siteKey }: BudgetViewProps): JSX.Element {
           <StateBanner
             severity="warning"
             code="COST.REFERENCE_MISSING"
-            message={t('budget.missing.message', { count: missing.length })}
-            hint={t('budget.missing.hint')}
+            message={t('steering.budget.missing.message', { count: missing.length })}
+            hint={t('steering.budget.missing.hint')}
           />
         )}
       </div>
@@ -152,29 +152,29 @@ export function BudgetView({ siteKey }: BudgetViewProps): JSX.Element {
       <MetricRow metrics={metrics} />
 
       <div style={{ marginTop: SPACE.lg }}>
-        <Panel title={t('budget.panel.lines')} note={t('budget.panel.lines.note')} padded={false}>
-          <DataTable columns={lineColumns} rows={lines} rowKey={l => l.id} empty={t('budget.lines.empty')} />
+        <Panel title={t('steering.budget.panel.lines')} note={t('steering.budget.panel.lines.note')} padded={false}>
+          <DataTable columns={lineColumns} rows={lines} rowKey={l => l.id} empty={t('steering.budget.lines.empty')} />
         </Panel>
       </div>
 
       <div style={{ marginTop: SPACE.lg }}>
         <PanelGrid min={340}>
-          <Panel title={t('budget.panel.references')} note={t('budget.panel.references.note')} padded={false}>
+          <Panel title={t('steering.budget.panel.references')} note={t('steering.budget.panel.references.note')} padded={false}>
             <DataTable
               columns={referenceColumns}
               rows={references}
               rowKey={r => r.id}
-              empty={t('budget.references.empty')}
+              empty={t('steering.budget.references.empty')}
             />
           </Panel>
-          <Panel title={t('budget.panel.audit')} note={String(missing.length)}>
-            <FindingList findings={missing} empty={t('budget.audit.empty')} />
-            <Note>{t('budget.audit.note')}</Note>
+          <Panel title={t('steering.budget.panel.audit')} note={String(missing.length)}>
+            <FindingList findings={missing} empty={t('steering.budget.audit.empty')} />
+            <Note>{t('steering.budget.audit.note')}</Note>
           </Panel>
         </PanelGrid>
       </div>
 
-      <Note>{t('budget.note')}</Note>
+      <Note>{t('steering.budget.note')}</Note>
     </div>
   );
 }

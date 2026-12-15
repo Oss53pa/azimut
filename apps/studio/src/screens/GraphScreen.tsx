@@ -140,10 +140,10 @@ export function GraphScreen(props: GraphScreenProps): JSX.Element {
   }));
 
   const status: readonly StatusItem[] = [
-    { id: 'level', label: t('graph.level.current'), value: props.levelName },
-    { id: 'nodes', label: t('graph.status.nodes'), value: String(props.nodeCount) },
-    { id: 'edges', label: t('graph.status.edges'), value: String(props.edgeCount) },
-    { id: 'links', label: t('graph.status.links'), value: String(props.linkCount) },
+    { id: 'level', label: t('conception.graph.level.current'), value: props.levelName },
+    { id: 'nodes', label: t('conception.graph.status.nodes'), value: String(props.nodeCount) },
+    { id: 'edges', label: t('conception.graph.status.edges'), value: String(props.edgeCount) },
+    { id: 'links', label: t('conception.graph.status.links'), value: String(props.linkCount) },
   ];
 
   return (
@@ -154,16 +154,16 @@ export function GraphScreen(props: GraphScreenProps): JSX.Element {
       // l'opérateur va travailler.
       emptyKeepsContent
       invitation={{
-        message: t('graph.empty.message'),
-        actionLabel: t('graph.empty.action'),
+        message: t('conception.graph.empty.message'),
+        actionLabel: t('conception.graph.empty.action'),
         onAction: props.onPlaceNode,
       }}
-      skeleton={<StateBanner severity="info" message={t('graph.loading')} />}
+      skeleton={<StateBanner severity="info" message={t('conception.graph.loading')} />}
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: SPACE.md, flex: 1, minHeight: 0 }}>
         <div style={{ display: 'flex', flex: 1, gap: SPACE.md, minHeight: 0 }}>
           <Toolbar
-            label={t('graph.toolbar')}
+            label={t('conception.graph.toolbar')}
             items={tools}
             active={props.tool}
             onSelect={id => { props.onTool(id as GraphTool); }}
@@ -174,10 +174,10 @@ export function GraphScreen(props: GraphScreenProps): JSX.Element {
 
           {/* F5.1 — le panneau défile en lui-même, la zone de travail garde sa hauteur. */}
           <div style={{ overflowY: 'auto', minHeight: 0 }}>
-            <Panel title={t('graph.properties')}>
+            <Panel title={t('conception.graph.properties')}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: SPACE.md, padding: SPACE.md, minWidth: 260 }}>
                 {props.selection === null && (
-                  <p style={{ margin: 0, color: 'var(--text-muted)' }}>{t('graph.no_selection')}</p>
+                  <p style={{ margin: 0, color: 'var(--text-muted)' }}>{t('conception.graph.no_selection')}</p>
                 )}
                 {props.selection !== null && (
                   <Button
@@ -185,34 +185,34 @@ export function GraphScreen(props: GraphScreenProps): JSX.Element {
                     onClick={props.onApplyProperties}
                     disabled={!props.propertiesDirty}
                   >
-                    {t('graph.action.apply')}
+                    {t('conception.graph.action.apply')}
                   </Button>
                 )}
 
                 {props.selection?.kind === 'node' && (
                   <>
                     <SelectField
-                      label={t('graph.node.kind')}
+                      label={t('conception.graph.node.kind')}
                       value={props.selection.nodeKind}
                       options={NODE_KINDS.map(kind => ({ value: kind, label: t(nodeKindKey(kind)) }))}
                       onChange={value => { props.onNodeKind(value as NodeKind); }}
                     />
                     <TextField
-                      label={t('graph.node.label')}
+                      label={t('conception.graph.node.label')}
                       value={props.selection.label}
                       onChange={props.onNodeLabel}
-                      hint={t('graph.node.label.hint')}
+                      hint={t('conception.graph.node.label.hint')}
                     />
                     <NumericField
-                      label={t('graph.node.x')}
-                      unit={t('unit.metre')}
+                      label={t('conception.graph.node.x')}
+                      unit={t('conception.unit.metre')}
                       value={props.selection.position.x_m}
                       step={0.001}
                       onChange={value => { props.onNodePosition('x_m', value); }}
                     />
                     <NumericField
-                      label={t('graph.node.y')}
-                      unit={t('unit.metre')}
+                      label={t('conception.graph.node.y')}
+                      unit={t('conception.unit.metre')}
                       value={props.selection.position.y_m}
                       step={0.001}
                       onChange={value => { props.onNodePosition('y_m', value); }}
@@ -223,16 +223,16 @@ export function GraphScreen(props: GraphScreenProps): JSX.Element {
                 {props.selection?.kind === 'edge' && (
                   <>
                     <NumericField
-                      label={t('graph.edge.width')}
-                      unit={t('unit.metre')}
+                      label={t('conception.graph.edge.width')}
+                      unit={t('conception.unit.metre')}
                       value={props.selection.widthM}
                       step={0.01}
                       min={0.01}
                       onChange={props.onEdgeWidth}
                     />
                     <NumericField
-                      label={t('graph.edge.slope')}
-                      unit={t('unit.percent')}
+                      label={t('conception.graph.edge.slope')}
+                      unit={t('conception.unit.percent')}
                       value={props.selection.slopePct}
                       step={0.1}
                       min={SLOPE_MIN_PCT}
@@ -240,29 +240,29 @@ export function GraphScreen(props: GraphScreenProps): JSX.Element {
                       onChange={props.onEdgeSlope}
                     />
                     <Toggle
-                      label={t('graph.edge.accessible')}
+                      label={t('conception.graph.edge.accessible')}
                       checked={props.selection.accessible}
                       onChange={props.onEdgeAccessible}
                     />
                     <SelectField
-                      label={t('graph.edge.direction')}
+                      label={t('conception.graph.edge.direction')}
                       value={props.selection.direction}
                       options={EDGE_DIRECTIONS.map(d => ({ value: d, label: t(directionKey(d)) }))}
                       onChange={value => { props.onEdgeDirection(value as EdgeDirection); }}
                     />
                     <Toggle
-                      label={t('graph.edge.evacuation')}
+                      label={t('conception.graph.edge.evacuation')}
                       checked={props.selection.evacuationRoute}
                       onChange={props.onEdgeEvacuation}
                     />
                     {/* M4 (partie M) : jamais saisissable, recalculée à tout déplacement. */}
                     <NumericField
-                      label={t('graph.edge.length')}
-                      unit={t('unit.metre')}
+                      label={t('conception.graph.edge.length')}
+                      unit={t('conception.unit.metre')}
                       value={props.selection.lengthM}
                       onChange={() => { /* lecture seule */ }}
                       computed
-                      hint={t('graph.edge.length.hint')}
+                      hint={t('conception.graph.edge.length.hint')}
                     />
                   </>
                 )}
@@ -282,9 +282,9 @@ export function GraphScreen(props: GraphScreenProps): JSX.Element {
         {/* M4 (partie M) : « Refus, avec proposition de créer la liaison. » */}
         {props.remedy !== null && (
           <div style={{ display: 'flex', alignItems: 'center', gap: SPACE.sm }}>
-            <StateBanner severity="info" message={t('graph.remedy.vertical_link')} />
+            <StateBanner severity="info" message={t('conception.graph.remedy.vertical_link')} />
             <Button rank="primary" onClick={props.onApplyRemedy}>
-              {t('graph.remedy.action')}
+              {t('conception.graph.remedy.action')}
             </Button>
           </div>
         )}
@@ -292,14 +292,14 @@ export function GraphScreen(props: GraphScreenProps): JSX.Element {
         <div style={{ display: 'flex', gap: SPACE.sm, alignItems: 'flex-end' }}>
           {/* M4 (partie M) : le type précède le geste, et se lit à côté de lui. */}
           <SelectField
-            label={t('graph.node.kind.next')}
+            label={t('conception.graph.node.kind.next')}
             value={props.nextNodeKind}
             options={NODE_KINDS.map(kind => ({ value: kind, label: t(nodeKindKey(kind)) }))}
             onChange={value => { props.onNextNodeKind(value as NodeKind); }}
-            hint={t('graph.node.kind.next.hint')}
+            hint={t('conception.graph.node.kind.next.hint')}
           />
           <Button rank="primary" onClick={props.onPlaceNode}>
-            {t('graph.action.place_node')}
+            {t('conception.graph.action.place_node')}
           </Button>
           <Button
             rank="secondary"
@@ -307,7 +307,7 @@ export function GraphScreen(props: GraphScreenProps): JSX.Element {
             // Une arête relie deux nœuds distincts (A5.3) : il en faut deux.
             disabled={props.nodeCount < 2}
           >
-            {t('graph.action.draw_edges')}
+            {t('conception.graph.action.draw_edges')}
           </Button>
         </div>
 
@@ -330,12 +330,12 @@ export function GraphScreen(props: GraphScreenProps): JSX.Element {
   );
 }
 
-function nodeKindKey(kind: NodeKind): `graph.node.kind.${NodeKind}` {
-  return `graph.node.kind.${kind}`;
+function nodeKindKey(kind: NodeKind): `conception.graph.node.kind.${NodeKind}` {
+  return `conception.graph.node.kind.${kind}`;
 }
 
-function directionKey(direction: EdgeDirection): `graph.edge.direction.${EdgeDirection}` {
-  return `graph.edge.direction.${direction}`;
+function directionKey(direction: EdgeDirection): `conception.graph.edge.direction.${EdgeDirection}` {
+  return `conception.graph.edge.direction.${direction}`;
 }
 
 export type { GraphTool } from '../state/graph-shortcuts.js';

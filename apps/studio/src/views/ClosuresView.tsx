@@ -48,13 +48,13 @@ export function ClosuresView(): JSX.Element {
     const outcome = declareClosureCommand(site, { edgeIds, from, to, reason }, {
       newId: () => crypto.randomUUID(), timestamp: new Date().toISOString(),
     });
-    void write.send(asList(outcome), 'closures.form.done').then(ok => {
+    void write.send(asList(outcome), 'conception.closures.form.done').then(ok => {
       if (ok) { setEdgeIds([]); setFrom(''); setTo(''); setReason(''); }
     });
   }
 
   function withdraw(closure: TemporaryClosure): void {
-    void write.send(asList(withdrawClosureCommand(closure, new Date().toISOString())), 'closures.form.withdrawn');
+    void write.send(asList(withdrawClosureCommand(closure, new Date().toISOString())), 'conception.closures.form.withdrawn');
   }
 
   const inactive = readonly || busy;
@@ -62,13 +62,13 @@ export function ClosuresView(): JSX.Element {
   return (
     <div>
       <ScreenHeader
-        eyebrow={t('closures.eyebrow')}
-        title={t('closures.title')}
-        subtitle={t('closures.subtitle', { count: rows.length, edges: edgesTouched })}
+        eyebrow={t('conception.closures.eyebrow')}
+        title={t('conception.closures.title')}
+        subtitle={t('conception.closures.subtitle', { count: rows.length, edges: edgesTouched })}
       />
       {readonly && (
         <div style={{ marginBottom: SPACE.lg }}>
-          <StateBanner severity="info" message={t('closures.form.readonly')} />
+          <StateBanner severity="info" message={t('conception.closures.form.readonly')} />
         </div>
       )}
       {done !== null && (
@@ -77,31 +77,31 @@ export function ClosuresView(): JSX.Element {
         </div>
       )}
       <PanelGrid min={360}>
-        <Panel title={t('closures.form.panel')}>
+        <Panel title={t('conception.closures.form.panel')}>
           <div style={{ display: 'grid', gap: SPACE.md }}>
             <MultiChoice
-              label={t('closures.form.edge')}
+              label={t('conception.closures.form.edge')}
               options={edgeOptions}
               selected={edgeIds}
               onChange={setEdgeIds}
               disabled={inactive}
             />
             <TextField
-              label={t('closures.form.from')}
+              label={t('conception.closures.form.from')}
               value={from}
               onChange={setFrom}
-              hint={t('closures.form.instant.hint')}
+              hint={t('conception.closures.form.instant.hint')}
               disabled={inactive}
             />
             <TextField
-              label={t('closures.form.to')}
+              label={t('conception.closures.form.to')}
               value={to}
               onChange={setTo}
-              hint={t('closures.form.instant.hint')}
+              hint={t('conception.closures.form.instant.hint')}
               disabled={inactive}
             />
             <TextField
-              label={t('closures.form.reason')}
+              label={t('conception.closures.form.reason')}
               value={reason}
               onChange={setReason}
               disabled={inactive}
@@ -110,7 +110,7 @@ export function ClosuresView(): JSX.Element {
             <NoticeList notices={notices} />
             <div>
               <Button rank="primary" onClick={declare} disabled={inactive}>
-                {t('closures.form.submit')}
+                {t('conception.closures.form.submit')}
               </Button>
             </div>
           </div>

@@ -70,38 +70,38 @@ export function WallPlansView(): JSX.Element {
   }, [site, selected]);
 
   const filters: readonly RegisterFilter[] = [
-    { id: ALL, label: t('placement.filter.all') },
+    { id: ALL, label: t('conception.placement.filter.all') },
     ...levels.map(l => ({ id: l.id, label: l.name })),
   ];
 
   const columns: readonly Column<WallPlanRow>[] = [
-    { id: 'support', header: t('placement.col.code'), cell: r => r.support.code ?? r.support.id },
-    { id: 'level', header: t('placement.col.level'), cell: r => (r.levelId === null ? '—' : labels.level(r.levelId)) },
-    { id: 'node', header: t('placement.col.node'), cell: r => labels.node(r.support.node_id) },
-    { id: 'azimuth', header: t('placement.col.azimuth'), numeric: true, cell: r => formatNumber(r.support.azimuth_deg, lang, 0) },
-    { id: 'rotation', header: t('wallplans.col.rotation'), numeric: true, cell: r => formatNumber(r.rotationDeg, lang, 2) },
+    { id: 'support', header: t('conception.placement.col.code'), cell: r => r.support.code ?? r.support.id },
+    { id: 'level', header: t('conception.placement.col.level'), cell: r => (r.levelId === null ? '—' : labels.level(r.levelId)) },
+    { id: 'node', header: t('conception.placement.col.node'), cell: r => labels.node(r.support.node_id) },
+    { id: 'azimuth', header: t('conception.placement.col.azimuth'), numeric: true, cell: r => formatNumber(r.support.azimuth_deg, lang, 0) },
+    { id: 'rotation', header: t('conception.wallplans.col.rotation'), numeric: true, cell: r => formatNumber(r.rotationDeg, lang, 2) },
     {
       id: 'state',
-      header: t('sitesheet.col.state'),
+      header: t('conception.sitesheet.col.state'),
       cell: r => (r.levelId === null
-        ? <Tag label={t('wallplans.state.orphan')} severity="blocking" />
-        : <Tag label={t('wallplans.state.oriented')} severity="valid" />),
+        ? <Tag label={t('conception.wallplans.state.orphan')} severity="blocking" />
+        : <Tag label={t('conception.wallplans.state.oriented')} severity="valid" />),
     },
   ];
 
   const inspector = selected === null
-    ? <InspectorEmpty text={t('wallplans.inspector.empty')} />
+    ? <InspectorEmpty text={t('conception.wallplans.inspector.empty')} />
     : (
       <Inspector
         title={selected.support.code ?? selected.support.id}
-        subtitle={t('wallplans.inspector.subtitle', { node: labels.node(selected.support.node_id) })}
+        subtitle={t('conception.wallplans.inspector.subtitle', { node: labels.node(selected.support.node_id) })}
         sections={[
           {
             id: 'plan',
-            title: t('wallplans.section.plan'),
+            title: t('conception.wallplans.section.plan'),
             rows: [
-              { id: 'azimuth', label: t('wallplans.field.azimuth'), value: formatNumber(selected.support.azimuth_deg, lang, 0), unit: '°' },
-              { id: 'rotation', label: t('wallplans.col.rotation'), value: formatNumber(selected.rotationDeg, lang, 2), unit: '°', computed: true },
+              { id: 'azimuth', label: t('conception.wallplans.field.azimuth'), value: formatNumber(selected.support.azimuth_deg, lang, 0), unit: '°' },
+              { id: 'rotation', label: t('conception.wallplans.col.rotation'), value: formatNumber(selected.rotationDeg, lang, 2), unit: '°', computed: true },
             ],
           },
         ]}
@@ -112,14 +112,14 @@ export function WallPlansView(): JSX.Element {
               <div
                 className="az-svg-fit"
                 role="img"
-                aria-label={t('wallplans.preview.aria', { support: selected.support.code ?? selected.support.id })}
+                aria-label={t('conception.wallplans.preview.aria', { support: selected.support.code ?? selected.support.id })}
                 style={{ border: '1px solid var(--border-hairline)', borderRadius: 4, overflow: 'hidden' }}
                 dangerouslySetInnerHTML={{ __html: preview.value }}
               />
             )
-            : <FindingList findings={preview?.ok === false ? preview.findings : []} empty={t('wallplans.preview.none')} />}
+            : <FindingList findings={preview?.ok === false ? preview.findings : []} empty={t('conception.wallplans.preview.none')} />}
           <p style={{ margin: `${String(SPACE.sm)}px 0 0`, fontSize: TEXT.micro, color: 'var(--text-muted)' }}>
-            {t('wallplans.preview.note')}
+            {t('conception.wallplans.preview.note')}
           </p>
         </section>
       </Inspector>
@@ -128,21 +128,21 @@ export function WallPlansView(): JSX.Element {
   return (
     <div>
       <RegisterLayout
-        title={t('wallplans.title')}
-        summary={t('wallplans.summary', { count: rows.length })}
-        filtersLabel={t('register.filters')}
+        title={t('conception.wallplans.title')}
+        summary={t('conception.wallplans.summary', { count: rows.length })}
+        filtersLabel={t('conception.register.filters')}
         filters={filters}
         filter={filter}
         onFilter={id => { setFilter(id); setSelectedId(null); }}
-        shown={t('placement.shown', { count: visible.length })}
+        shown={t('conception.placement.shown', { count: visible.length })}
         inspector={inspector}
-        note={t('wallplans.note')}
+        note={t('conception.wallplans.note')}
       >
         <DataTable
           columns={columns}
           rows={visible}
           rowKey={r => r.support.id}
-          empty={t('wallplans.empty')}
+          empty={t('conception.wallplans.empty')}
           onSelect={r => { setSelectedId(r.support.id); }}
           selectedKey={selected?.support.id}
         />

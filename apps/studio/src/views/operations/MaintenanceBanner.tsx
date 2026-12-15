@@ -17,11 +17,11 @@ type MaintenanceBannerProps = {
 export function MaintenanceBanner({ state, empty, emptyMessage }: MaintenanceBannerProps): JSX.Element | null {
   const { t } = useI18n();
   const banner = state.status === 'failed'
-    ? <StateBanner severity="blocking" message={t('maint.failed')} hint={t('maint.failed.hint')} />
+    ? <StateBanner severity="blocking" message={t('exploitation.maint.failed')} hint={t('exploitation.maint.failed.hint')} />
     : state.status === 'loading'
-      ? <StateBanner severity="info" message={t('maint.loading')} />
+      ? <StateBanner severity="info" message={t('exploitation.maint.loading')} />
       : empty
-        ? <StateBanner severity="info" message={emptyMessage} hint={t('maint.empty.hint')} />
+        ? <StateBanner severity="info" message={emptyMessage} hint={t('exploitation.maint.empty.hint')} />
         : null;
   return banner === null ? null : <div style={{ marginBottom: SPACE.lg }}>{banner}</div>;
 }

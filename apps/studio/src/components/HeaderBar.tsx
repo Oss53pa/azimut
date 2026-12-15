@@ -53,28 +53,28 @@ export function HeaderBar({ onNavigate, onOpenSearch, sites, currentSiteId, onOp
   const publishable = gate.publishable;
 
   const publishTitle = gate.vocabularyRefusal === 'failed'
-    ? t('header.publish.unreadable')
+    ? t('shell.header.publish.unreadable')
     : gate.vocabularyRefusal === 'loading'
-      ? t('header.publish.loading')
+      ? t('shell.header.publish.loading')
       : blocking.length > 0
-        ? t('header.publish.blocked', { count: blocking.length })
+        ? t('shell.header.publish.blocked', { count: blocking.length })
         : gate.unchecked.length > 0
-          ? `${t('header.publish.ready')} ${t('header.publish.unchecked', { count: gate.unchecked.length })}`
-          : t('header.publish.ready');
+          ? `${t('shell.header.publish.ready')} ${t('shell.header.publish.unchecked', { count: gate.unchecked.length })}`
+          : t('shell.header.publish.ready');
 
   return (
     <header style={HEADER_STYLE}>
       <button
         type="button"
         onClick={() => { onNavigate('dashboard'); }}
-        aria-label={t('shell.brand.home')}
+        aria-label={t('shell.shell.brand.home')}
         style={{
           border: 'none', background: 'transparent', cursor: 'pointer', padding: 0,
           fontFamily: 'var(--font-brand)', fontSize: TEXT.title, fontWeight: 400,
           color: 'var(--text-primary)', lineHeight: 1,
         }}
       >
-        {t('header.product')}
+        {t('shell.header.product')}
       </button>
       <ProjectSwitcher sites={sites} currentId={currentSiteId} onOpenSite={onOpenSite} onNavigate={onNavigate} />
       <div style={{ flex: 1 }} />
@@ -91,13 +91,13 @@ export function HeaderBar({ onNavigate, onOpenSearch, sites, currentSiteId, onOp
         }}
       >
         <Icon name="search" size={16} />
-        <span style={{ flex: 1, textAlign: 'left' }}>{t('shell.search.placeholder')}</span>
+        <span style={{ flex: 1, textAlign: 'left' }}>{t('shell.shell.search.placeholder')}</span>
         <kbd style={{
           fontSize: TEXT.micro, padding: '2px 6px', borderRadius: 4,
           border: '1px solid var(--border-strong)', background: 'var(--surface-panel)',
           color: 'var(--text-secondary)', fontFamily: 'inherit',
         }}>
-          {t('shell.search.shortcut')}
+          {t('shell.shell.search.shortcut')}
         </kbd>
       </button>
       <div style={{ display: 'flex', alignItems: 'center', gap: SPACE.sm }}>
@@ -127,7 +127,7 @@ export function HeaderBar({ onNavigate, onOpenSearch, sites, currentSiteId, onOp
           onClick={() => { onNavigate('checks'); }}
           style={BUTTON_STYLE}
         >
-          {t('header.action.openaudit')}
+          {t('shell.header.action.openaudit')}
         </button>
         <button
           type="button"
@@ -141,7 +141,7 @@ export function HeaderBar({ onNavigate, onOpenSearch, sites, currentSiteId, onOp
             borderColor: publishable ? 'var(--text-primary)' : severityColor('blocking'),
           }}
         >
-          {t('header.action.publish')}
+          {t('shell.header.action.publish')}
         </button>
       </div>
     </header>

@@ -5,7 +5,7 @@
  * Elle n'indexe que la carte du produit — modules et écrans — parce que c'est
  * la seule chose que l'application sait nommer partout. Chercher dans les
  * données du site relève du module 11, qui n'a pas de moteur de recherche
- * (`crosscutting.missing.search`) ; la palette ne le simule pas.
+ * (`steering.crosscutting.missing.search`) ; la palette ne le simule pas.
  */
 import type { ViewId } from '../views.js';
 import type { UiMessageKey } from '../i18n/messages.js';
@@ -24,8 +24,8 @@ export type CommandEntry = {
 
 /** Les écrans hors module, cherchables comme les autres. */
 const CHROME_ENTRIES: readonly CommandEntry[] = [
-  { view: 'dashboard', kind: 'screen', labelKey: 'shell.nav.home', moduleNumber: null, moduleNameKey: null },
-  { view: 'product-map', kind: 'screen', labelKey: 'nav.item.productmap', moduleNumber: null, moduleNameKey: null },
+  { view: 'dashboard', kind: 'screen', labelKey: 'shell.shell.nav.home', moduleNumber: null, moduleNameKey: null },
+  { view: 'product-map', kind: 'screen', labelKey: 'shell.nav.item.productmap', moduleNumber: null, moduleNameKey: null },
 ];
 
 /** Toutes les destinations, dans l'ordre de la carte du produit. */

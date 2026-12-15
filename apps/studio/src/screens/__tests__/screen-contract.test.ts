@@ -111,13 +111,13 @@ describe('M6 (partie M) — aucun composant hors de la liste fermée', () => {
 describe('M7.3 (partie M) — les valeurs calculées se disent calculées', () => {
   it('la surface d’une empreinte est marquée calculée', () => {
     const body = source('FootprintsScreen.tsx');
-    const area = body.slice(body.indexOf("label={t('fp.field.area')}"));
+    const area = body.slice(body.indexOf("label={t('conception.fp.field.area')}"));
     expect(area.slice(0, 300)).toContain('computed');
   });
 
   it('la longueur d’une arête est marquée calculée', () => {
     const body = source('GraphScreen.tsx');
-    const length = body.slice(body.indexOf("label={t('graph.edge.length')}"));
+    const length = body.slice(body.indexOf("label={t('conception.graph.edge.length')}"));
     expect(length.slice(0, 400)).toContain('computed');
   });
 });

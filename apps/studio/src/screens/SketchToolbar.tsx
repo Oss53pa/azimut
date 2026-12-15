@@ -33,18 +33,18 @@ export type SketchToolbarProps = {
 const PENS: readonly SketchPen[] = [...SKETCH_TOOLS, 'eraser', 'lasso'];
 
 const PEN_LABEL: Readonly<Record<SketchPen, UiMessageKey>> = {
-  pencil: 'ink.sketch.tool.pencil',
-  felt: 'ink.sketch.tool.felt',
-  marker: 'ink.sketch.tool.marker',
-  eraser: 'ink.sketch.tool.eraser',
-  lasso: 'ink.sketch.tool.lasso',
+  pencil: 'conception.ink.sketch.tool.pencil',
+  felt: 'conception.ink.sketch.tool.felt',
+  marker: 'conception.ink.sketch.tool.marker',
+  eraser: 'conception.ink.sketch.tool.eraser',
+  lasso: 'conception.ink.sketch.tool.lasso',
 };
 
 const COLOR_LABEL: Readonly<Record<SketchColor, UiMessageKey>> = {
-  graphite: 'ink.sketch.color.graphite',
-  brick: 'ink.sketch.color.brick',
-  ultramarine: 'ink.sketch.color.ultramarine',
-  fir: 'ink.sketch.color.fir',
+  graphite: 'conception.ink.sketch.color.graphite',
+  brick: 'conception.ink.sketch.color.brick',
+  ultramarine: 'conception.ink.sketch.color.ultramarine',
+  fir: 'conception.ink.sketch.color.fir',
 };
 
 function chip(selected: boolean): CSSProperties {
@@ -61,12 +61,12 @@ function chip(selected: boolean): CSSProperties {
 export function SketchToolbar(props: SketchToolbarProps): JSX.Element {
   const { t } = useI18n();
   return (
-    <div role="group" aria-label={t('ink.sketch.toolbar')}
+    <div role="group" aria-label={t('conception.ink.sketch.toolbar')}
       style={{ display: 'flex', flexDirection: 'column', gap: SPACE.xs }}>
       <div style={{ display: 'flex', gap: SPACE.sm, flexWrap: 'wrap', alignItems: 'center' }}>
         <button type="button" aria-pressed={props.active} style={chip(props.active)}
           onClick={() => { props.onActive(!props.active); }}>
-          {t('ink.sketch.mode')}
+          {t('conception.ink.sketch.mode')}
         </button>
         {props.active && PENS.filter(pen => pen !== 'lasso' || props.canLasso).map(pen => (
           <button key={pen} type="button" aria-pressed={props.pen === pen} style={chip(props.pen === pen)}
@@ -76,18 +76,18 @@ export function SketchToolbar(props: SketchToolbarProps): JSX.Element {
         ))}
         {props.active && props.selectedCount > 0 && (
           <Button rank="primary" onClick={props.onPromote}>
-            {t('ink.sketch.promote', { count: props.selectedCount })}
+            {t('conception.ink.sketch.promote', { count: props.selectedCount })}
           </Button>
         )}
         <Button rank="secondary" onClick={() => { props.onVisible(!props.visible); }}>
-          {t(props.visible ? 'ink.sketch.hide' : 'ink.sketch.show')}
+          {t(props.visible ? 'conception.ink.sketch.hide' : 'conception.ink.sketch.show')}
         </Button>
         <span style={{ fontSize: TEXT.small, color: 'var(--text-secondary)' }}>
-          {t('ink.sketch.count', { count: props.strokeCount })}
+          {t('conception.ink.sketch.count', { count: props.strokeCount })}
         </span>
       </div>
       {props.active && (
-        <div role="group" aria-label={t('ink.sketch.colors')}
+        <div role="group" aria-label={t('conception.ink.sketch.colors')}
           style={{ display: 'flex', gap: SPACE.sm, flexWrap: 'wrap', alignItems: 'center' }}>
           {SKETCH_COLORS.map(color => (
             <button key={color} type="button" aria-pressed={props.color === color} style={chip(props.color === color)}
@@ -98,7 +98,7 @@ export function SketchToolbar(props: SketchToolbarProps): JSX.Element {
               {t(COLOR_LABEL[color])}
             </button>
           ))}
-          <span style={{ fontSize: TEXT.small, color: 'var(--text-muted)' }}>{t('ink.sketch.mode_hint')}</span>
+          <span style={{ fontSize: TEXT.small, color: 'var(--text-muted)' }}>{t('conception.ink.sketch.mode_hint')}</span>
         </div>
       )}
     </div>

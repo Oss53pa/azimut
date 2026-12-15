@@ -25,9 +25,9 @@ export function UntypedSupportsBanner({ assumedTypeKey }: UntypedSupportsBannerP
       <StateBanner
         severity="warning"
         message={assumed === undefined
-          ? t('typology.untyped.notype', params)
-          : t('typology.untyped', { ...params, type: assumed.name })}
-        hint={t('typology.untyped.hint')}
+          ? t('conception.typology.untyped.notype', params)
+          : t('conception.typology.untyped', { ...params, type: assumed.name })}
+        hint={t('conception.typology.untyped.hint')}
       />
     </div>
   );

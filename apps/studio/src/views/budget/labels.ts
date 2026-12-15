@@ -1,10 +1,10 @@
 import type { UiMessageKey } from '../../i18n/messages.js';
 
 const PHASE_KEYS = {
-  'budget.phase.interior': 'budget.phase.interior',
-  'budget.phase.parking': 'budget.phase.parking',
-  'budget.phase.wall_plans': 'budget.phase.wall_plans',
-  'budget.phase.cell_turnover': 'budget.phase.cell_turnover',
+  'steering.budget.phase.interior': 'steering.budget.phase.interior',
+  'steering.budget.phase.parking': 'steering.budget.phase.parking',
+  'steering.budget.phase.wall_plans': 'steering.budget.phase.wall_plans',
+  'steering.budget.phase.cell_turnover': 'steering.budget.phase.cell_turnover',
 } as const satisfies Readonly<Record<string, UiMessageKey>>;
 
 type PhaseKey = keyof typeof PHASE_KEYS;

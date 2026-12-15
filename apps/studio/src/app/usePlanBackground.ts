@@ -38,8 +38,8 @@ export function usePlanBackground(session: TrancheSession, levelId: string): Pla
     return () => { alive = false; URL.revokeObjectURL(href); };
   }, [displayable, plan, image]);
 
-  if (plan === null) return { background: null, notice: 'ink.background.none' };
-  if (!isDisplayableImage(plan.mediaType)) return { background: null, notice: 'ink.background.not_image' };
-  if (image === undefined) return { background: null, notice: 'ink.background.not_kept' };
+  if (plan === null) return { background: null, notice: 'conception.ink.background.none' };
+  if (!isDisplayableImage(plan.mediaType)) return { background: null, notice: 'conception.ink.background.not_image' };
+  if (image === undefined) return { background: null, notice: 'conception.ink.background.not_kept' };
   return { background: loaded, notice: null };
 }

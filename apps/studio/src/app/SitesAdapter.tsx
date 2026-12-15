@@ -77,8 +77,8 @@ export function SitesAdapter(): JSX.Element {
     now: () => new Date().toISOString(),
     existingNames: sites.map(site => site.name),
     countries,
-    defaultBuildingName: t('sites.create.building.default'),
-    defaultLevelName: t('sites.create.level.default'),
+    defaultBuildingName: t('conception.sites.create.building.default'),
+    defaultLevelName: t('conception.sites.create.level.default'),
   });
 
   /**
@@ -109,7 +109,7 @@ export function SitesAdapter(): JSX.Element {
       />
 
       {creation.state.created !== null && (
-        <StateBanner severity="valid" message={t('sites.create.done')} />
+        <StateBanner severity="valid" message={t('conception.sites.create.done')} />
       )}
 
       {creation.state.open && (

@@ -118,7 +118,7 @@ function TrancheWorkspace({ route }: {
         laisser croire que le site ne porte rien.
       */}
       {session.loadFailed && (
-        <StateBanner severity="blocking" message={t('session.load.failed')} />
+        <StateBanner severity="blocking" message={t('shell.session.load.failed')} />
       )}
       {/* S6.5, S-21 — ce que des commandes reçues ont rendu incohérent. */}
       <PropagationBanner findings={session.propagation} />

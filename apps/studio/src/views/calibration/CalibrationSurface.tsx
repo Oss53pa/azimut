@@ -42,7 +42,7 @@ export function CalibrationSurface(
       viewBox={`0 0 ${String(SURFACE_WIDTH)} ${String(SURFACE_HEIGHT)}`}
       width="100%"
       role="img"
-      aria-label={t('calibration.surface.aria')}
+      aria-label={t('conception.calibration.surface.aria')}
       onClick={handleClick}
       style={{ display: 'block', background: 'var(--surface-canvas)', cursor: 'crosshair' }}
     >

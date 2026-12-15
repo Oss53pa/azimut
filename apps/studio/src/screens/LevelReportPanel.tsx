@@ -43,17 +43,17 @@ export function LevelReportPanel({ session, levelId }: {
   }
 
   return (
-    <Panel title={t('report.panel')} note={t('report.note')}>
-      {others.length === 0 ? <StateBanner severity="info" message={t('report.single')} /> : (
+    <Panel title={t('conception.report.panel')} note={t('conception.report.note')}>
+      {others.length === 0 ? <StateBanner severity="info" message={t('conception.report.single')} /> : (
         <div style={{ display: 'grid', gap: SPACE.md }}>
           <div style={{ display: 'flex', gap: SPACE.md, alignItems: 'end', flexWrap: 'wrap' }}>
-            <SelectField label={t('report.target')} value={target} placeholder={t('report.choose')}
+            <SelectField label={t('conception.report.target')} value={target} placeholder={t('conception.report.choose')}
               options={others.map(l => ({ value: l.id, label: l.name }))} onChange={setTarget} />
-            <Button rank="primary" onClick={run} disabled={target === ''}>{t('report.run')}</Button>
+            <Button rank="primary" onClick={run} disabled={target === ''}>{t('conception.report.run')}</Button>
           </div>
           <FindingList findings={findings} empty="" />
           <NoticeList notices={notices} />
-          {done && <StateBanner severity="valid" message={t('report.done')} />}
+          {done && <StateBanner severity="valid" message={t('conception.report.done')} />}
         </div>
       )}
     </Panel>

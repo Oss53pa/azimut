@@ -91,13 +91,13 @@ export function useSketchInk(
   }
 
   function onStroke(points: readonly Point[], detail: StrokeDetail, pxPerMeter: number, pointer: PointerKind): void {
-    if (!visible) { onNotice('ink.sketch.hidden'); return; }
+    if (!visible) { onNotice('conception.ink.sketch.hidden'); return; }
     // J1.5 — le bout gomme ou le bouton latéral du stylet gomment, quel que
     // soit l'outil choisi.
     if (pen === 'eraser' || detail.eraser) {
-      if (sketch.layer?.locked === true) { onNotice('ink.sketch.locked'); return; }
+      if (sketch.layer?.locked === true) { onNotice('conception.ink.sketch.locked'); return; }
       const touched = strokesTouched(points, sketch.strokes, ERASER_REACH_PX / pxPerMeter);
-      if (touched.length === 0) { onNotice('ink.sketch.nothing_erased'); return; }
+      if (touched.length === 0) { onNotice('conception.ink.sketch.nothing_erased'); return; }
       const out = eraseCommands(touched, { orgId: identity.orgId, timestamp: session.now() });
       if (out.ok) { onNotice(null); write(out.value); }
       return;
@@ -106,10 +106,10 @@ export function useSketchInk(
     if (pen === 'lasso') {
       const ids = strokesInside(points, sketch.strokes);
       setSelection(ids.length === 0 ? null : { ids, pointer, pxPerMeter });
-      onNotice(ids.length === 0 ? 'ink.sketch.nothing_selected' : null);
+      onNotice(ids.length === 0 ? 'conception.ink.sketch.nothing_selected' : null);
       return;
     }
-    if (sketch.layer?.locked === true) { onNotice('ink.sketch.locked'); return; }
+    if (sketch.layer?.locked === true) { onNotice('conception.ink.sketch.locked'); return; }
     const timestamp = session.now();
     const out = sketchStrokeCommands(
       sketch.layer ?? { newId: session.newId(), name: DEFAULT_LAYER_NAME },

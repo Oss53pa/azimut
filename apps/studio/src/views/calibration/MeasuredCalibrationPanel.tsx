@@ -78,7 +78,7 @@ export function MeasuredCalibrationPanel(
     setEntryX('');
     setEntryY('');
     // E6.3 — le résultat de l'opération est annoncé, pas seulement dessiné.
-    setAnnouncement(t('measured.announce.placed', {
+    setAnnouncement(t('conception.measured.announce.placed', {
       landmark: label,
       x: Math.round(point.x_px),
       y: Math.round(point.y_px),
@@ -113,7 +113,7 @@ export function MeasuredCalibrationPanel(
     setArmedId(null);
     setEntryX('');
     setEntryY('');
-    setAnnouncement(t('measured.announce.reset'));
+    setAnnouncement(t('conception.measured.announce.reset'));
   }
 
   const residualById = new Map(
@@ -132,10 +132,10 @@ export function MeasuredCalibrationPanel(
     });
 
   const columns: readonly Column<ResidualRow>[] = [
-    { id: 'label', header: t('measured.col.landmark'), cell: (row) => row.label },
+    { id: 'label', header: t('conception.measured.col.landmark'), cell: (row) => row.label },
     {
       id: 'residual',
-      header: t('measured.col.residual'),
+      header: t('conception.measured.col.residual'),
       numeric: true,
       cell: (row) => (row.residual_mm === null ? '—' : String(row.residual_mm)),
     },
@@ -144,23 +144,23 @@ export function MeasuredCalibrationPanel(
   const metrics: readonly Metric[] = [
     {
       id: 'pairs',
-      label: t('measured.metric.pairs'),
+      label: t('conception.measured.metric.pairs'),
       value: String(drafts.length),
       note: state.missing_pairs > 0
-        ? t('measured.metric.pairs.missing', { count: state.missing_pairs })
-        : t('measured.metric.pairs.note', { minimum: MIN_CALIBRATION_POINTS }),
+        ? t('conception.measured.metric.pairs.missing', { count: state.missing_pairs })
+        : t('conception.measured.metric.pairs.note', { minimum: MIN_CALIBRATION_POINTS }),
     },
     {
       id: 'mean',
-      label: t('measured.metric.mean'),
+      label: t('conception.measured.metric.mean'),
       value: state.calibration === null ? '—' : String(Math.round(state.calibration.mean_residual_m * 1000)),
-      note: t('measured.unit.mm'),
+      note: t('conception.measured.unit.mm'),
     },
     {
       id: 'max',
-      label: t('measured.metric.max'),
+      label: t('conception.measured.metric.max'),
       value: state.calibration === null ? '—' : String(Math.round(state.calibration.max_residual_m * 1000)),
-      note: t('measured.unit.mm'),
+      note: t('conception.measured.unit.mm'),
     },
   ];
 
@@ -169,8 +169,8 @@ export function MeasuredCalibrationPanel(
       <MetricRow metrics={metrics} />
       <PanelGrid>
         <Panel
-          title={t('measured.panel.surface')}
-          note={t('measured.panel.surface.note', { placed: drafts.length, total: landmarks.length })}
+          title={t('conception.measured.panel.surface')}
+          note={t('conception.measured.panel.surface.note', { placed: drafts.length, total: landmarks.length })}
         >
           <div style={{ border: '1px solid var(--border-hairline)' }}>
             <MeasuredSurface
@@ -184,18 +184,18 @@ export function MeasuredCalibrationPanel(
           </div>
           <Note>
             {armed === null
-              ? t('measured.surface.pick')
-              : t('measured.surface.place', { landmark: armed.label })}
+              ? t('conception.measured.surface.pick')
+              : t('conception.measured.surface.place', { landmark: armed.label })}
           </Note>
           <Note>
-            {t('measured.surface.hint', { width: SURFACE_WIDTH, height: SURFACE_HEIGHT })}
+            {t('conception.measured.surface.hint', { width: SURFACE_WIDTH, height: SURFACE_HEIGHT })}
           </Note>
           <button type="button" style={BUTTON_STYLE} onClick={reset} disabled={drafts.length === 0}>
-            {t('measured.action.reset')}
+            {t('conception.measured.action.reset')}
           </button>
         </Panel>
 
-        <Panel title={t('measured.panel.landmarks')}>
+        <Panel title={t('conception.measured.panel.landmarks')}>
           <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: SPACE.xs }}>
             {landmarks.map((node) => {
               const done = drafts.some((d) => d.node_id === node.id);
@@ -219,69 +219,69 @@ export function MeasuredCalibrationPanel(
             })}
           </ul>
           {landmarks.length === 0 && (
-            <Note>{t('measured.landmarks.empty')}</Note>
+            <Note>{t('conception.measured.landmarks.empty')}</Note>
           )}
 
           {armed !== null && (
             <div style={{ display: 'grid', gap: SPACE.md, marginTop: SPACE.md }}>
               <Field
-                label={t('measured.field.x')}
-                hint={t('measured.field.px')}
+                label={t('conception.measured.field.x')}
+                hint={t('conception.measured.field.px')}
                 value={entryX}
                 onChange={setEntryX}
                 inputMode="decimal"
               />
               <Field
-                label={t('measured.field.y')}
-                hint={t('measured.field.px')}
+                label={t('conception.measured.field.y')}
+                hint={t('conception.measured.field.px')}
                 value={entryY}
                 onChange={setEntryY}
                 inputMode="decimal"
               />
               <button type="button" style={BUTTON_STYLE} onClick={placeFromEntry}>
-                {t('measured.action.place', { landmark: armed.label })}
+                {t('conception.measured.action.place', { landmark: armed.label })}
               </button>
-              <Note>{t('measured.entry.note')}</Note>
+              <Note>{t('conception.measured.entry.note')}</Note>
             </div>
           )}
         </Panel>
       </PanelGrid>
 
       <PanelGrid>
-        <Panel title={t('measured.panel.tolerance')}>
+        <Panel title={t('conception.measured.panel.tolerance')}>
           <div style={{ display: 'grid', gap: SPACE.md }}>
             <Field
-              label={t('measured.field.mean')}
-              hint={t('measured.field.unit')}
+              label={t('conception.measured.field.mean')}
+              hint={t('conception.measured.field.unit')}
               value={meanTolerance}
               onChange={setMeanTolerance}
               inputMode="decimal"
             />
             <Field
-              label={t('measured.field.point')}
-              hint={t('measured.field.unit')}
+              label={t('conception.measured.field.point')}
+              hint={t('conception.measured.field.unit')}
               value={pointTolerance}
               onChange={setPointTolerance}
               inputMode="decimal"
             />
           </div>
-          <Note>{t('measured.tolerance.note')}</Note>
-          {state.unjudged && <Note>{t('measured.tolerance.unjudged')}</Note>}
+          <Note>{t('conception.measured.tolerance.note')}</Note>
+          {state.unjudged && <Note>{t('conception.measured.tolerance.unjudged')}</Note>}
         </Panel>
 
-        <Panel title={t('measured.panel.residuals')}>
+        <Panel title={t('conception.measured.panel.residuals')}>
           <DataTable
             columns={columns}
             rows={rows}
             rowKey={(row) => row.id}
-            empty={t('measured.residuals.empty')}
+            empty={t('conception.measured.residuals.empty')}
           />
-          <Note>{t('measured.residuals.note')}</Note>
+          <Note>{t('conception.measured.residuals.note')}</Note>
         </Panel>
       </PanelGrid>
 
-      <Panel title={t('measured.panel.findings')}>
-        <FindingList findings={state.findings} empty={t('measured.findings.empty')} />
+      <Panel title={t('conception.measured.panel.findings')}>
+        <FindingList findings={state.findings} empty={t('conception.measured.findings.empty')} />
       </Panel>
 
       <p

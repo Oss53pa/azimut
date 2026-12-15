@@ -79,21 +79,21 @@ export function FootprintsView({ onNavigate }: FootprintsViewProps): JSX.Element
   const flagged = rows.filter(row => row.findings.length > 0).length;
 
   const metrics: readonly Metric[] = [
-    { id: 'count', label: t('footprints.metric.count'), value: String(rows.length) },
+    { id: 'count', label: t('conception.footprints.metric.count'), value: String(rows.length) },
     {
       id: 'area',
-      label: t('footprints.metric.area'),
+      label: t('conception.footprints.metric.area'),
       value: totalArea.toFixed(1),
-      note: t('footprints.unit.m2'),
+      note: t('conception.footprints.unit.m2'),
     },
     {
       id: 'kinds',
-      label: t('footprints.metric.kinds'),
+      label: t('conception.footprints.metric.kinds'),
       value: String(new Set(rows.map(r => r.footprint.kind)).size),
     },
     {
       id: 'flagged',
-      label: t('footprints.metric.flagged'),
+      label: t('conception.footprints.metric.flagged'),
       value: String(flagged),
       severity: flagged > 0 ? 'warning' : 'valid',
     },
@@ -102,34 +102,34 @@ export function FootprintsView({ onNavigate }: FootprintsViewProps): JSX.Element
   const columns: readonly Column<FootprintRow>[] = [
     {
       id: 'unit',
-      header: t('footprints.col.unitcode'),
+      header: t('conception.footprints.col.unitcode'),
       cell: r => (
         isCellFootprint(r.footprint.kind) && (r.footprint.unit_code ?? '').trim().length === 0
-          ? <Tag label={t('footprints.unitcode.missing')} severity="blocking" />
-          : (r.footprint.unit_code ?? t('footprints.unitcode.none'))
+          ? <Tag label={t('conception.footprints.unitcode.missing')} severity="blocking" />
+          : (r.footprint.unit_code ?? t('conception.footprints.unitcode.none'))
       ),
     },
-    { id: 'id', header: t('footprints.col.code'), cell: r => r.footprint.id },
-    { id: 'kind', header: t('footprints.col.kind'), cell: r => r.footprint.kind },
-    { id: 'level', header: t('footprints.col.level'), cell: r => r.level },
+    { id: 'id', header: t('conception.footprints.col.code'), cell: r => r.footprint.id },
+    { id: 'kind', header: t('conception.footprints.col.kind'), cell: r => r.footprint.kind },
+    { id: 'level', header: t('conception.footprints.col.level'), cell: r => r.level },
     {
       id: 'area',
-      header: t('footprints.col.area'),
+      header: t('conception.footprints.col.area'),
       numeric: true,
       cell: r => r.area_m2.toFixed(2),
     },
-    { id: 'vertices', header: t('footprints.col.vertices'), numeric: true, cell: r => String(r.vertices) },
+    { id: 'vertices', header: t('conception.footprints.col.vertices'), numeric: true, cell: r => String(r.vertices) },
     {
       id: 'destination',
-      header: t('footprints.col.destination'),
-      cell: r => r.destination ?? t('footprints.nodestination'),
+      header: t('conception.footprints.col.destination'),
+      cell: r => r.destination ?? t('conception.footprints.nodestination'),
     },
     {
       id: 'state',
-      header: t('footprints.col.state'),
+      header: t('conception.footprints.col.state'),
       cell: r => (
         <Tag
-          label={r.findings.length === 0 ? t('footprints.state.ok') : String(r.findings.length)}
+          label={r.findings.length === 0 ? t('conception.footprints.state.ok') : String(r.findings.length)}
           severity={r.findings.length === 0 ? 'valid' : 'warning'}
         />
       ),
@@ -141,11 +141,11 @@ export function FootprintsView({ onNavigate }: FootprintsViewProps): JSX.Element
   return (
     <div>
       <ScreenHeader
-        eyebrow={t('footprints.eyebrow')}
-        title={t('footprints.title')}
-        subtitle={t('footprints.subtitle')}
+        eyebrow={t('conception.footprints.eyebrow')}
+        title={t('conception.footprints.title')}
+        subtitle={t('conception.footprints.subtitle')}
         actions={[
-          { id: 'atelier', label: t('footprints.action.atelier'), onSelect: () => { onNavigate('editor'); } },
+          { id: 'atelier', label: t('conception.footprints.action.atelier'), onSelect: () => { onNavigate('editor'); } },
         ]}
       />
 
@@ -153,7 +153,7 @@ export function FootprintsView({ onNavigate }: FootprintsViewProps): JSX.Element
 
       <div style={{ display: 'flex', gap: SPACE.md, alignItems: 'center', margin: `${String(SPACE.lg)}px 0 ${String(SPACE.sm)}px` }}>
         <label style={{ ...LABEL_STYLE, display: 'flex', alignItems: 'center', gap: SPACE.sm }}>
-          {t('footprints.filter.level')}
+          {t('conception.footprints.filter.level')}
           <select
             value={levelId}
             onChange={(e) => { setLevelId(e.target.value); }}
@@ -169,7 +169,7 @@ export function FootprintsView({ onNavigate }: FootprintsViewProps): JSX.Element
               letterSpacing: 0,
             }}
           >
-            <option value="">{t('footprints.filter.alllevels')}</option>
+            <option value="">{t('conception.footprints.filter.alllevels')}</option>
             {levels.map(level => (
               <option key={level.id} value={level.id}>{level.name}</option>
             ))}
@@ -177,35 +177,35 @@ export function FootprintsView({ onNavigate }: FootprintsViewProps): JSX.Element
         </label>
       </div>
 
-      <Panel title={t('footprints.panel.list')} note={t('footprints.panel.note')} padded={false}>
+      <Panel title={t('conception.footprints.panel.list')} note={t('conception.footprints.panel.note')} padded={false}>
         <DataTable
           columns={columns}
           rows={rows}
           rowKey={r => r.footprint.id}
           selectedKey={selected}
           onSelect={r => { setSelected(r.footprint.id); }}
-          empty={t('footprints.empty')}
+          empty={t('conception.footprints.empty')}
         />
       </Panel>
 
       <div style={{ marginTop: SPACE.lg }}>
         <PanelGrid min={300}>
-          <Panel title={t('footprints.panel.properties')}>
+          <Panel title={t('conception.footprints.panel.properties')}>
             {selectedRow === undefined ? (
               <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-muted)' }}>
-                {t('footprints.properties.none')}
+                {t('conception.footprints.properties.none')}
               </p>
             ) : (
               <VertexList row={selectedRow} />
             )}
           </Panel>
-          <Panel title={t('footprints.panel.geometry')} note={String(geometryFindings.length)}>
-            <FindingList findings={geometryFindings} empty={t('footprints.geometry.empty')} limit={10} />
+          <Panel title={t('conception.footprints.panel.geometry')} note={String(geometryFindings.length)}>
+            <FindingList findings={geometryFindings} empty={t('conception.footprints.geometry.empty')} limit={10} />
           </Panel>
         </PanelGrid>
       </div>
 
-      <Note>{t('footprints.note')}</Note>
+      <Note>{t('conception.footprints.note')}</Note>
     </div>
   );
 }
@@ -219,7 +219,7 @@ function VertexList({ row }: VertexListProps): JSX.Element {
   return (
     <div style={{ display: 'grid', gap: SPACE.sm }}>
       <div style={{ fontSize: TEXT.small, color: 'var(--text-secondary)' }}>
-        {t('footprints.properties.surface', { area: row.area_m2.toFixed(2) })}
+        {t('conception.footprints.properties.surface', { area: row.area_m2.toFixed(2) })}
       </div>
       <ol style={{
         margin: 0,
@@ -239,7 +239,7 @@ function VertexList({ row }: VertexListProps): JSX.Element {
         ))}
       </ol>
       <span style={{ fontSize: TEXT.micro, color: 'var(--text-muted)' }}>
-        {t('footprints.properties.quantified')}
+        {t('conception.footprints.properties.quantified')}
       </span>
     </div>
   );

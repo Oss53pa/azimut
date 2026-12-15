@@ -26,14 +26,14 @@ export type CalibrationShortcut = {
 };
 
 export const CALIBRATION_SHORTCUTS: readonly CalibrationShortcut[] = [
-  { action: 'zoom_fit', key: '0', labelKey: 'calib.shortcut.zoom_fit' },
-  { action: 'next_step', key: 'Enter', labelKey: 'calib.shortcut.next_step' },
-  { action: 'cancel_point', key: 'Escape', labelKey: 'calib.shortcut.cancel_point' },
+  { action: 'zoom_fit', key: '0', labelKey: 'conception.calib.shortcut.zoom_fit' },
+  { action: 'next_step', key: 'Enter', labelKey: 'conception.calib.shortcut.next_step' },
+  { action: 'cancel_point', key: 'Escape', labelKey: 'conception.calib.shortcut.cancel_point' },
 ];
 
 /** Les modes tenus, que M2 (partie M) nomme et qui ne sont pas des raccourcis discrets. */
 export const CALIBRATION_HELD_MODES = [
-  { action: 'pan', key: ' ', labelKey: 'calib.mode.pan' },
+  { action: 'pan', key: ' ', labelKey: 'conception.calib.mode.pan' },
 ] as const;
 
 /**

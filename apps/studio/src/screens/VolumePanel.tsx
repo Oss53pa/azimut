@@ -33,13 +33,13 @@ type Draft = {
 const KEYS = VOLUME_MATERIALS.map(m => m.key);
 
 const KIND_LABEL: Readonly<Record<Footprint['kind'], UiMessageKey>> = {
-  cell: 'fp.kind.cell',
-  circulation: 'fp.kind.circulation',
-  technical: 'fp.kind.technical',
-  vertical_core: 'fp.kind.vertical_core',
-  outdoor: 'fp.kind.outdoor',
-  parking_space: 'fp.kind.parking_space',
-  partition: 'fp.kind.partition',
+  cell: 'conception.fp.kind.cell',
+  circulation: 'conception.fp.kind.circulation',
+  technical: 'conception.fp.kind.technical',
+  vertical_core: 'conception.fp.kind.vertical_core',
+  outdoor: 'conception.fp.kind.outdoor',
+  parking_space: 'conception.fp.kind.parking_space',
+  partition: 'conception.fp.kind.partition',
 };
 
 export function VolumePanel({ session, levelId }: {
@@ -74,7 +74,7 @@ export function VolumePanel({ session, levelId }: {
     if (footprint === undefined) return id;
     if (footprint.unit_code !== undefined && footprint.unit_code !== '') return footprint.unit_code;
     const peers = footprints.filter(f => f.kind === footprint.kind && (f.unit_code ?? '') === '');
-    return t('volume.unnamed', { kind: t(KIND_LABEL[footprint.kind]), rank: peers.indexOf(footprint) + 1 });
+    return t('conception.volume.unnamed', { kind: t(KIND_LABEL[footprint.kind]), rank: peers.indexOf(footprint) + 1 });
   };
   const materialLabel = (key: string): string => {
     const material = VOLUME_MATERIALS.find(m => m.key === key);
@@ -120,57 +120,57 @@ export function VolumePanel({ session, levelId }: {
   }
 
   const columns: readonly Column<StoredRow>[] = [
-    { id: 'footprint', header: t('volume.col.footprint'), cell: row => labelOf(text(row.values, 'footprint_id') ?? '') },
-    { id: 'base', header: t('volume.col.base'), numeric: true, cell: row => String(numeric(row.values, 'base_elevation_m') ?? '') },
-    { id: 'height', header: t('volume.col.height'), numeric: true, cell: row => String(numeric(row.values, 'height_m') ?? '') },
-    { id: 'material', header: t('volume.col.material'), cell: row => materialLabel(text(row.values, 'material_key') ?? '') },
+    { id: 'footprint', header: t('conception.volume.col.footprint'), cell: row => labelOf(text(row.values, 'footprint_id') ?? '') },
+    { id: 'base', header: t('conception.volume.col.base'), numeric: true, cell: row => String(numeric(row.values, 'base_elevation_m') ?? '') },
+    { id: 'height', header: t('conception.volume.col.height'), numeric: true, cell: row => String(numeric(row.values, 'height_m') ?? '') },
+    { id: 'material', header: t('conception.volume.col.material'), cell: row => materialLabel(text(row.values, 'material_key') ?? '') },
   ];
 
   if (footprints.length === 0) {
     return (
-      <Panel title={t('volume.panel')} note={t('volume.note')}>
-        <StateBanner severity="info" message={t('volume.no_footprint')} />
+      <Panel title={t('conception.volume.panel')} note={t('conception.volume.note')}>
+        <StateBanner severity="info" message={t('conception.volume.no_footprint')} />
       </Panel>
     );
   }
 
   const fresh = footprintId !== '' && volumeOf(footprintId) === null;
   return (
-    <Panel title={t('volume.panel')} note={t('volume.note')}>
+    <Panel title={t('conception.volume.panel')} note={t('conception.volume.note')}>
       <div style={{ display: 'grid', gap: SPACE.md }}>
-        <DataTable columns={columns} rows={volumes} rowKey={row => row.id} empty={t('volume.none')} />
+        <DataTable columns={columns} rows={volumes} rowKey={row => row.id} empty={t('conception.volume.none')} />
         <div style={{ display: 'flex', gap: SPACE.md, alignItems: 'end', flexWrap: 'wrap' }}>
           <SelectField
-            label={t('volume.footprint')}
+            label={t('conception.volume.footprint')}
             value={footprintId}
-            placeholder={t('volume.footprint.choose')}
+            placeholder={t('conception.volume.footprint.choose')}
             options={footprints.map(f => ({ value: f.id, label: labelOf(f.id) }))}
             onChange={choose}
           />
           <NumericField
-            label={t('volume.base')} unit={t('unit.metre')} step={0.01} value={draft.base}
+            label={t('conception.volume.base')} unit={t('conception.unit.metre')} step={0.01} value={draft.base}
             disabled={footprintId === ''}
             onChange={value => { setDraft(d => ({ ...d, base: value })); }}
           />
           <NumericField
-            label={t('volume.height')} unit={t('unit.metre')} step={0.01} min={0} value={draft.height}
+            label={t('conception.volume.height')} unit={t('conception.unit.metre')} step={0.01} min={0} value={draft.height}
             disabled={footprintId === ''}
-            hint={fresh ? t(defaults?.height_m === null ? 'volume.height.hint.top' : 'volume.height.hint.next') : undefined}
+            hint={fresh ? t(defaults?.height_m === null ? 'conception.volume.height.hint.top' : 'conception.volume.height.hint.next') : undefined}
             onChange={value => { setDraft(d => ({ ...d, height: value })); }}
           />
           <SelectField
-            label={t('volume.material')}
+            label={t('conception.volume.material')}
             value={draft.material}
-            placeholder={t('volume.material.choose')}
+            placeholder={t('conception.volume.material.choose')}
             disabled={footprintId === ''}
             options={VOLUME_MATERIALS.map(m => ({ value: m.key, label: lang === 'en' ? m.name_en : m.name_fr }))}
             onChange={value => { setDraft(d => ({ ...d, material: value })); }}
           />
-          <Button rank="primary" onClick={save} disabled={footprintId === ''}>{t('volume.save')}</Button>
+          <Button rank="primary" onClick={save} disabled={footprintId === ''}>{t('conception.volume.save')}</Button>
         </div>
         <FindingList findings={findings} empty="" />
         <NoticeList notices={notices} />
-        {saved && <StateBanner severity="valid" message={t('volume.saved')} />}
+        {saved && <StateBanner severity="valid" message={t('conception.volume.saved')} />}
       </div>
     </Panel>
   );

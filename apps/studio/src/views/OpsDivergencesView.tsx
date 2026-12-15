@@ -18,17 +18,17 @@ const ALL = 'all';
 type Issue = ReconciliationLine['issue'];
 
 const ISSUE_KEYS: Readonly<Record<Issue, UiMessageKey>> = {
-  superfluous: 'opsdiv.issue.superfluous',
-  uncovered: 'opsdiv.issue.uncovered',
-  wrong_orientation: 'opsdiv.issue.orientation',
-  undersized: 'opsdiv.issue.undersized',
+  superfluous: 'exploitation.opsdiv.issue.superfluous',
+  uncovered: 'exploitation.opsdiv.issue.uncovered',
+  wrong_orientation: 'exploitation.opsdiv.issue.orientation',
+  undersized: 'exploitation.opsdiv.issue.undersized',
 };
 
 const EXPLAIN_KEYS: Readonly<Record<Issue, UiMessageKey>> = {
-  superfluous: 'opsdiv.explain.superfluous',
-  uncovered: 'opsdiv.explain.uncovered',
-  wrong_orientation: 'opsdiv.explain.orientation',
-  undersized: 'opsdiv.explain.undersized',
+  superfluous: 'exploitation.opsdiv.explain.superfluous',
+  uncovered: 'exploitation.opsdiv.explain.uncovered',
+  wrong_orientation: 'exploitation.opsdiv.explain.orientation',
+  undersized: 'exploitation.opsdiv.explain.undersized',
 };
 
 /**
@@ -57,7 +57,7 @@ export function OpsDivergencesView({ siteKey }: OpsDivergencesViewProps): JSX.El
   const supports = useMemo(() => new Map(site.supports.map(s => [s.id, s])), [site]);
 
   if (profile === undefined || report === null) {
-    return <StateBanner severity="warning" message={t('operations.divergence.unavailable')} />;
+    return <StateBanner severity="warning" message={t('exploitation.operations.divergence.unavailable')} />;
   }
 
   const lineId = (l: ReconciliationLine): string => `${l.issue}:${l.entity_id}`;
@@ -76,24 +76,24 @@ export function OpsDivergencesView({ siteKey }: OpsDivergencesViewProps): JSX.El
   const issues = [...new Set(rows.map(l => l.issue))];
 
   const filters: readonly RegisterFilter[] = [
-    { id: ALL, label: t('opsdiv.filter.all') },
+    { id: ALL, label: t('exploitation.opsdiv.filter.all') },
     ...issues.map(i => ({ id: i, label: t(ISSUE_KEYS[i]) })),
   ];
 
   const columns: readonly Column<ReconciliationLine>[] = [
-    { id: 'entity', header: t('opsdiv.col.entity'), cell: entityLabel },
-    { id: 'kind', header: t('opsdiv.col.kind'), cell: l => t(l.entity_kind === 'node' ? 'opsdiv.kind.point' : 'opsdiv.kind.support') },
-    { id: 'level', header: t('placement.col.level'), cell: levelOf },
-    { id: 'node', header: t('placement.col.node'), cell: l => labels.node(nodeOf(l)) },
+    { id: 'entity', header: t('exploitation.opsdiv.col.entity'), cell: entityLabel },
+    { id: 'kind', header: t('exploitation.opsdiv.col.kind'), cell: l => t(l.entity_kind === 'node' ? 'exploitation.opsdiv.kind.point' : 'exploitation.opsdiv.kind.support') },
+    { id: 'level', header: t('conception.placement.col.level'), cell: levelOf },
+    { id: 'node', header: t('conception.placement.col.node'), cell: l => labels.node(nodeOf(l)) },
     {
       id: 'issue',
-      header: t('opsdiv.col.issue'),
+      header: t('exploitation.opsdiv.col.issue'),
       cell: l => <Tag label={t(ISSUE_KEYS[l.issue])} severity={l.issue === 'uncovered' ? 'blocking' : 'warning'} />,
     },
   ];
 
   const inspector = selected === null
-    ? <InspectorEmpty text={t('opsdiv.inspector.empty')} />
+    ? <InspectorEmpty text={t('exploitation.opsdiv.inspector.empty')} />
     : (
       <Inspector
         title={entityLabel(selected)}
@@ -101,11 +101,11 @@ export function OpsDivergencesView({ siteKey }: OpsDivergencesViewProps): JSX.El
         sections={[
           {
             id: 'where',
-            title: t('opsdiv.section.where'),
+            title: t('exploitation.opsdiv.section.where'),
             rows: [
-              { id: 'kind', label: t('opsdiv.col.kind'), value: t(selected.entity_kind === 'node' ? 'opsdiv.kind.point' : 'opsdiv.kind.support') },
-              { id: 'level', label: t('placement.col.level'), value: levelOf(selected) },
-              { id: 'node', label: t('placement.col.node'), value: labels.node(nodeOf(selected)) },
+              { id: 'kind', label: t('exploitation.opsdiv.col.kind'), value: t(selected.entity_kind === 'node' ? 'exploitation.opsdiv.kind.point' : 'exploitation.opsdiv.kind.support') },
+              { id: 'level', label: t('conception.placement.col.level'), value: levelOf(selected) },
+              { id: 'node', label: t('conception.placement.col.node'), value: labels.node(nodeOf(selected)) },
             ],
             note: t(EXPLAIN_KEYS[selected.issue]),
           },
@@ -126,28 +126,28 @@ export function OpsDivergencesView({ siteKey }: OpsDivergencesViewProps): JSX.El
   return (
     <div>
       <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 8 }}>
-        <Button rank="secondary" onClick={exportReport} disabled={rows.length === 0}>{t('opsdiv.export')}</Button>
+        <Button rank="secondary" onClick={exportReport} disabled={rows.length === 0}>{t('exploitation.opsdiv.export')}</Button>
       </div>
       <RegisterLayout
-        title={t('opsdiv.title')}
-        summary={t('opsdiv.summary', {
+        title={t('exploitation.opsdiv.title')}
+        summary={t('exploitation.opsdiv.summary', {
           count: rows.length,
           superfluous: report.superfluous_count,
           uncovered: report.uncovered_count,
         })}
-        filtersLabel={t('register.filters')}
+        filtersLabel={t('conception.register.filters')}
         filters={filters}
         filter={filter}
         onFilter={id => { setFilter(id); setSelectedId(null); }}
-        shown={t('opsdiv.shown', { count: visible.length })}
+        shown={t('exploitation.opsdiv.shown', { count: visible.length })}
         inspector={inspector}
-        note={t('opsdiv.note')}
+        note={t('exploitation.opsdiv.note')}
       >
         <DataTable
           columns={columns}
           rows={visible}
           rowKey={lineId}
-          empty={t('opsdiv.empty')}
+          empty={t('exploitation.opsdiv.empty')}
           onSelect={l => { setSelectedId(lineId(l)); }}
           selectedKey={selected === null ? undefined : lineId(selected)}
         />

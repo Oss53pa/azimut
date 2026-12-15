@@ -68,32 +68,32 @@ export function TenantRulesView({ siteKey }: TenantRulesViewProps): JSX.Element 
   const selected = rows.find(r => r.article.code === selectedCode) ?? visible[0] ?? null;
 
   const requirement = (a: Article): string => {
-    if (a.limitMm !== null) return t('tenantrules.requirement.max', { value: formatNumber(a.limitMm, lang, 0) });
-    if (a.axis === 'forbidden_feature') return t('tenantrules.requirement.forbidden', { values: a.values.join(', ') });
-    return t('tenantrules.requirement.allowed', { values: a.values.join(', ') });
+    if (a.limitMm !== null) return t('exploitation.tenantrules.requirement.max', { value: formatNumber(a.limitMm, lang, 0) });
+    if (a.axis === 'forbidden_feature') return t('exploitation.tenantrules.requirement.forbidden', { values: a.values.join(', ') });
+    return t('exploitation.tenantrules.requirement.allowed', { values: a.values.join(', ') });
   };
 
   const filters: readonly RegisterFilter[] = [
-    { id: ALL, label: t('tenantrules.filter.all') },
-    { id: BREACHED, label: t('tenantrules.filter.breached') },
+    { id: ALL, label: t('exploitation.tenantrules.filter.all') },
+    { id: BREACHED, label: t('exploitation.tenantrules.filter.breached') },
   ];
 
   const columns: readonly Column<ArticleRow>[] = [
-    { id: 'code', header: t('tenantrules.col.article'), cell: r => r.article.code },
-    { id: 'axis', header: t('tenantrules.col.object'), cell: r => t(AXIS_KEYS[r.article.axis]) },
-    { id: 'requirement', header: t('tenantrules.col.requirement'), cell: r => requirement(r.article) },
-    { id: 'dossiers', header: t('tenantrules.col.dossiers'), numeric: true, cell: () => String(governed.length) },
+    { id: 'code', header: t('exploitation.tenantrules.col.article'), cell: r => r.article.code },
+    { id: 'axis', header: t('exploitation.tenantrules.col.object'), cell: r => t(AXIS_KEYS[r.article.axis]) },
+    { id: 'requirement', header: t('exploitation.tenantrules.col.requirement'), cell: r => requirement(r.article) },
+    { id: 'dossiers', header: t('exploitation.tenantrules.col.dossiers'), numeric: true, cell: () => String(governed.length) },
     {
       id: 'failing',
-      header: t('tenantrules.col.failing'),
+      header: t('exploitation.tenantrules.col.failing'),
       cell: r => (r.failing.length === 0
-        ? <Tag label={t('tenantrules.failing.none')} severity="valid" />
+        ? <Tag label={t('exploitation.tenantrules.failing.none')} severity="valid" />
         : <Tag label={String(r.failing.length)} severity="blocking" />),
     },
   ];
 
   const inspector = selected === null
-    ? <InspectorEmpty text={t('tenantrules.inspector.empty')} />
+    ? <InspectorEmpty text={t('exploitation.tenantrules.inspector.empty')} />
     : (
       <Inspector
         title={selected.article.code}
@@ -101,19 +101,19 @@ export function TenantRulesView({ siteKey }: TenantRulesViewProps): JSX.Element 
         sections={[
           {
             id: 'article',
-            title: t('tenantrules.section.article'),
+            title: t('exploitation.tenantrules.section.article'),
             rows: [
-              { id: 'requirement', label: t('tenantrules.col.requirement'), value: requirement(selected.article) },
-              { id: 'scope', label: t('tenantrules.field.scope'), value: t('tenantrules.field.scope.site') },
+              { id: 'requirement', label: t('exploitation.tenantrules.col.requirement'), value: requirement(selected.article) },
+              { id: 'scope', label: t('exploitation.tenantrules.field.scope'), value: t('exploitation.tenantrules.field.scope.site') },
             ],
           },
           {
             id: 'computed',
-            title: t('sitesheet.section.computed'),
+            title: t('conception.sitesheet.section.computed'),
             rows: [
-              { id: 'dossiers', label: t('tenantrules.col.dossiers'), value: String(governed.length), computed: true },
-              { id: 'failing', label: t('tenantrules.col.failing'), value: String(selected.failing.length), computed: true },
-              ...selected.failing.map(id => ({ id: `f-${id}`, label: id, value: t('tenantrules.failing.gap'), computed: true })),
+              { id: 'dossiers', label: t('exploitation.tenantrules.col.dossiers'), value: String(governed.length), computed: true },
+              { id: 'failing', label: t('exploitation.tenantrules.col.failing'), value: String(selected.failing.length), computed: true },
+              ...selected.failing.map(id => ({ id: `f-${id}`, label: id, value: t('exploitation.tenantrules.failing.gap'), computed: true })),
             ],
           },
         ]}
@@ -125,29 +125,29 @@ export function TenantRulesView({ siteKey }: TenantRulesViewProps): JSX.Element 
       <RegistryStatus state={state} />
       {regulation === null && (
         <div style={{ marginBottom: SPACE.lg }}>
-          <StateBanner severity="info" message={t('tenant.regulation.none')} hint={t('tenant.regulation.none.hint')} />
+          <StateBanner severity="info" message={t('exploitation.tenant.regulation.none')} hint={t('exploitation.tenant.regulation.none.hint')} />
         </div>
       )}
       <RegisterLayout
-        title={t('tenantrules.title')}
+        title={t('exploitation.tenantrules.title')}
         summary={regulation === null
-          ? t('tenantrules.summary', { count: 0 })
-          : `${t('tenantrules.summary', { count: rows.length })} · ${t('tenant.regulation.version', {
+          ? t('exploitation.tenantrules.summary', { count: 0 })
+          : `${t('exploitation.tenantrules.summary', { count: rows.length })} · ${t('exploitation.tenant.regulation.version', {
             date: formatDay(regulation.effective_from, lang) ?? regulation.effective_from,
           })}`}
-        filtersLabel={t('register.filters')}
+        filtersLabel={t('conception.register.filters')}
         filters={filters}
         filter={filter}
         onFilter={id => { setFilter(id); setSelectedCode(null); }}
-        shown={t('tenantrules.shown', { count: visible.length })}
+        shown={t('exploitation.tenantrules.shown', { count: visible.length })}
         inspector={inspector}
-        note={t('tenantrules.note')}
+        note={t('exploitation.tenantrules.note')}
       >
         <DataTable
           columns={columns}
           rows={visible}
           rowKey={r => r.article.code}
-          empty={t('tenantrules.empty')}
+          empty={t('exploitation.tenantrules.empty')}
           onSelect={r => { setSelectedCode(r.article.code); }}
           selectedKey={selected?.article.code}
         />

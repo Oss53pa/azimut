@@ -23,7 +23,7 @@ export function TemplateRegions({ template }: TemplateRegionsProps): JSX.Element
       viewBox={`0 0 ${String(VIEW_WIDTH)} ${String(VIEW_HEIGHT)}`}
       width="100%"
       role="img"
-      aria-label={t('templates.regions.aria', { name: template.name })}
+      aria-label={t('conception.templates.regions.aria', { name: template.name })}
       style={{
         display: 'block',
         background: 'var(--surface-canvas)',

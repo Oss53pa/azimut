@@ -44,7 +44,7 @@ export function OpsFleetView({ siteKey }: OpsFleetViewProps): JSX.Element {
     <MaintenanceBanner
       state={state}
       empty={state.registry.installed.length === 0}
-      emptyMessage={t('fleet.empty.registry')}
+      emptyMessage={t('exploitation.fleet.empty.registry')}
     />
   );
   if (state.status !== 'ready') return <div>{banner}</div>;
@@ -61,10 +61,10 @@ export function OpsFleetView({ siteKey }: OpsFleetViewProps): JSX.Element {
   const selected = rows.find(r => r.support.id === selectedId) ?? visible[0] ?? null;
 
   const filters: readonly RegisterFilter[] = [
-    { id: ALL, label: t('fleet.filter.all') },
-    { id: INSTALLED, label: t('fleet.filter.installed') },
-    { id: NOT_INSTALLED, label: t('fleet.filter.notinstalled') },
-    { id: OPEN, label: t('fleet.filter.open') },
+    { id: ALL, label: t('exploitation.fleet.filter.all') },
+    { id: INSTALLED, label: t('exploitation.fleet.filter.installed') },
+    { id: NOT_INSTALLED, label: t('exploitation.fleet.filter.notinstalled') },
+    { id: OPEN, label: t('exploitation.fleet.filter.open') },
   ];
 
   const level = (r: FleetRow): string => {
@@ -72,62 +72,62 @@ export function OpsFleetView({ siteKey }: OpsFleetViewProps): JSX.Element {
     return id === null ? EMPTY : labels.level(id);
   };
   const stateTag = (r: FleetRow): JSX.Element => {
-    if (r.openDivergences > 0) return <Tag label={t('fleet.state.open')} severity="blocking" />;
-    if (r.poses.length === 0) return <Tag label={t('fleet.state.notinstalled')} severity="warning" />;
-    return <Tag label={t('fleet.state.installed')} severity="valid" />;
+    if (r.openDivergences > 0) return <Tag label={t('exploitation.fleet.state.open')} severity="blocking" />;
+    if (r.poses.length === 0) return <Tag label={t('exploitation.fleet.state.notinstalled')} severity="warning" />;
+    return <Tag label={t('exploitation.fleet.state.installed')} severity="valid" />;
   };
 
   const columns: readonly Column<FleetRow>[] = [
-    { id: 'support', header: t('fleet.col.support'), cell: r => r.support.code ?? r.support.id },
-    { id: 'level', header: t('fleet.col.level'), cell: level },
-    { id: 'installed', header: t('fleet.col.installed'), cell: r => { const p = lastPose(r); return p === null ? EMPTY : day(p.installed_at); } },
-    { id: 'poses', header: t('fleet.col.poses'), numeric: true, cell: r => String(r.poses.length) },
-    { id: 'open', header: t('fleet.col.open'), numeric: true, cell: r => String(r.openDivergences) },
-    { id: 'state', header: t('fleet.col.state'), cell: stateTag },
+    { id: 'support', header: t('exploitation.fleet.col.support'), cell: r => r.support.code ?? r.support.id },
+    { id: 'level', header: t('exploitation.fleet.col.level'), cell: level },
+    { id: 'installed', header: t('exploitation.fleet.col.installed'), cell: r => { const p = lastPose(r); return p === null ? EMPTY : day(p.installed_at); } },
+    { id: 'poses', header: t('exploitation.fleet.col.poses'), numeric: true, cell: r => String(r.poses.length) },
+    { id: 'open', header: t('exploitation.fleet.col.open'), numeric: true, cell: r => String(r.openDivergences) },
+    { id: 'state', header: t('exploitation.fleet.col.state'), cell: stateTag },
   ];
 
   const surveyRows = (pose: InstalledSupport | null): readonly InspectorRow[] => {
-    const none = t('fleet.survey.none');
+    const none = t('exploitation.fleet.survey.none');
     return [
-      { id: 'version', label: t('fleet.field.version'), value: pose?.installed_version == null ? none : String(pose.installed_version) },
-      { id: 'condition', label: t('fleet.field.condition'), value: pose?.condition == null ? none : t(`fleet.condition.${pose.condition}`) },
-      { id: 'surveyed', label: t('fleet.field.surveyed'), value: pose?.surveyed_at == null ? none : day(pose.surveyed_at) },
+      { id: 'version', label: t('exploitation.fleet.field.version'), value: pose?.installed_version == null ? none : String(pose.installed_version) },
+      { id: 'condition', label: t('exploitation.fleet.field.condition'), value: pose?.condition == null ? none : t(`exploitation.fleet.condition.${pose.condition}`) },
+      { id: 'surveyed', label: t('exploitation.fleet.field.surveyed'), value: pose?.surveyed_at == null ? none : day(pose.surveyed_at) },
     ];
   };
 
   const inspector = selected === null
-    ? <InspectorEmpty text={t('fleet.inspector.empty')} />
+    ? <InspectorEmpty text={t('exploitation.fleet.inspector.empty')} />
     : (
       <Inspector
         title={selected.support.code ?? selected.support.id}
-        subtitle={t('fleet.inspector.subtitle', { level: level(selected), node: labels.node(selected.support.node_id) })}
+        subtitle={t('exploitation.fleet.inspector.subtitle', { level: level(selected), node: labels.node(selected.support.node_id) })}
         sections={[
           {
             id: 'poses',
-            title: t('fleet.section.poses'),
+            title: t('exploitation.fleet.section.poses'),
             rows: selected.poses.length === 0
-              ? [{ id: 'none', label: t('fleet.none'), value: '' }]
+              ? [{ id: 'none', label: t('exploitation.fleet.none'), value: '' }]
               : selected.poses.map(p => ({
                 id: p.id,
-                label: t('fleet.pose.label', { date: day(p.installed_at) }),
-                value: [p.photo_path === null ? t('fleet.pose.nophoto') : t('fleet.pose.photo'), p.installer_notes ?? '']
+                label: t('exploitation.fleet.pose.label', { date: day(p.installed_at) }),
+                value: [p.photo_path === null ? t('exploitation.fleet.pose.nophoto') : t('exploitation.fleet.pose.photo'), p.installer_notes ?? '']
                   .filter(v => v !== '').join(' · '),
               })),
           },
           {
             id: 'survey',
-            title: t('fleet.section.survey'),
+            title: t('exploitation.fleet.section.survey'),
             rows: surveyRows(lastPose(selected)),
           },
           {
             id: 'divergences',
-            title: t('fleet.section.divergences'),
+            title: t('exploitation.fleet.section.divergences'),
             rows: selected.divergences.length === 0
-              ? [{ id: 'none', label: t('fleet.none'), value: '' }]
+              ? [{ id: 'none', label: t('exploitation.fleet.none'), value: '' }]
               : selected.divergences.map(d => ({
                 id: d.id,
-                label: t('fleet.divergence.label', { kind: t(`maint.kind.${d.kind}`), date: day(d.detected_at) }),
-                value: isOpen(d) ? t('maint.divergence.open') : t('maint.divergence.resolved'),
+                label: t('exploitation.fleet.divergence.label', { kind: t(`exploitation.maint.kind.${d.kind}`), date: day(d.detected_at) }),
+                value: isOpen(d) ? t('exploitation.maint.divergence.open') : t('exploitation.maint.divergence.resolved'),
               })),
           },
         ]}
@@ -139,29 +139,29 @@ export function OpsFleetView({ siteKey }: OpsFleetViewProps): JSX.Element {
       {banner}
       {orphans > 0 && (
         <div style={{ marginBottom: SPACE.lg }}>
-          <StateBanner severity="warning" message={t('fleet.orphans', { count: orphans })} />
+          <StateBanner severity="warning" message={t('exploitation.fleet.orphans', { count: orphans })} />
         </div>
       )}
       <RegisterLayout
-        title={t('fleet.title')}
-        summary={t('fleet.summary', {
+        title={t('exploitation.fleet.title')}
+        summary={t('exploitation.fleet.summary', {
           supports: rows.length,
           installed: rows.filter(r => r.poses.length > 0).length,
           open: rows.reduce((n, r) => n + r.openDivergences, 0),
         })}
-        filtersLabel={t('register.filters')}
+        filtersLabel={t('conception.register.filters')}
         filters={filters}
         filter={filter}
         onFilter={id => { setFilter(id); setSelectedId(null); }}
-        shown={t('fleet.shown', { count: visible.length })}
+        shown={t('exploitation.fleet.shown', { count: visible.length })}
         inspector={inspector}
-        note={t('fleet.note')}
+        note={t('exploitation.fleet.note')}
       >
         <DataTable
           columns={columns}
           rows={visible}
           rowKey={r => r.support.id}
-          empty={t('fleet.empty')}
+          empty={t('exploitation.fleet.empty')}
           onSelect={r => { setSelectedId(r.support.id); }}
           selectedKey={selected?.support.id}
         />

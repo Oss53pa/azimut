@@ -38,17 +38,17 @@ export type CompareViewProps = {
 };
 
 const CHANGE_LABELS: Readonly<Record<LineChange, UiMessageKey>> = {
-  added: 'msgtable.change.added',
-  removed: 'msgtable.change.removed',
-  modified: 'msgtable.change.modified',
-  unchanged: 'msgtable.change.unchanged',
+  added: 'conception.msgtable.change.added',
+  removed: 'conception.msgtable.change.removed',
+  modified: 'conception.msgtable.change.modified',
+  unchanged: 'conception.msgtable.change.unchanged',
 };
 
 const CHANGE_SYMBOLS: Readonly<Record<LineChange, UiMessageKey>> = {
-  added: 'msgtable.change.symbol.added',
-  removed: 'msgtable.change.symbol.removed',
-  modified: 'msgtable.change.symbol.modified',
-  unchanged: 'msgtable.change.symbol.unchanged',
+  added: 'conception.msgtable.change.symbol.added',
+  removed: 'conception.msgtable.change.symbol.removed',
+  modified: 'conception.msgtable.change.symbol.modified',
+  unchanged: 'conception.msgtable.change.symbol.unchanged',
 };
 
 /**
@@ -59,28 +59,28 @@ const CHANGE_SYMBOLS: Readonly<Record<LineChange, UiMessageKey>> = {
  */
 const VALUE_LABELS: Readonly<Record<string, Readonly<Record<string, UiMessageKey>>>> = {
   direction: {
-    left: 'msgtable.direction.left',
-    right: 'msgtable.direction.right',
-    ahead: 'msgtable.direction.ahead',
-    up: 'msgtable.direction.up',
-    down: 'msgtable.direction.down',
-    back: 'msgtable.direction.back',
+    left: 'conception.msgtable.direction.left',
+    right: 'conception.msgtable.direction.right',
+    ahead: 'conception.msgtable.direction.ahead',
+    up: 'conception.msgtable.direction.up',
+    down: 'conception.msgtable.direction.down',
+    back: 'conception.msgtable.direction.back',
   },
   information_level: {
-    '1': 'msgtable.level.1',
-    '2': 'msgtable.level.2',
-    '3': 'msgtable.level.3',
-    '4': 'msgtable.level.4',
+    '1': 'conception.msgtable.level.1',
+    '2': 'conception.msgtable.level.2',
+    '3': 'conception.msgtable.level.3',
+    '4': 'conception.msgtable.level.4',
   },
 };
 
 const FIELD_LABELS: Readonly<Record<string, UiMessageKey>> = {
-  destinations: 'msgtable.field.destinations',
-  block_kind: 'msgtable.field.block_kind',
-  pictogram_id: 'msgtable.field.pictogram_id',
-  direction: 'msgtable.field.direction',
-  information_level: 'msgtable.field.information_level',
-  decision_point_id: 'msgtable.field.decision_point_id',
+  destinations: 'conception.msgtable.field.destinations',
+  block_kind: 'conception.msgtable.field.block_kind',
+  pictogram_id: 'conception.msgtable.field.pictogram_id',
+  direction: 'conception.msgtable.field.direction',
+  information_level: 'conception.msgtable.field.information_level',
+  decision_point_id: 'conception.msgtable.field.decision_point_id',
 };
 
 export function CompareView(props: CompareViewProps): JSX.Element {
@@ -92,34 +92,34 @@ export function CompareView(props: CompareViewProps): JSX.Element {
 
   return (
     <section
-      aria-label={t('msgtable.compare.title')}
+      aria-label={t('conception.msgtable.compare.title')}
       style={{ display: 'flex', flexDirection: 'column', gap: SPACE.md, minWidth: 0 }}
     >
       <div style={{ display: 'flex', gap: SPACE.lg, flexWrap: 'wrap', alignItems: 'flex-end' }}>
         <SelectField
-          label={t('msgtable.compare.reference')}
+          label={t('conception.msgtable.compare.reference')}
           value={String(props.referenceVersion)}
           options={options}
           onChange={value => { props.onReference(Number(value)); }}
         />
         <SelectField
-          label={t('msgtable.compare.compared')}
+          label={t('conception.msgtable.compare.compared')}
           value={String(props.comparedVersion)}
           options={options}
           onChange={value => { props.onCompared(Number(value)); }}
         />
         <Toggle
-          label={t('msgtable.compare.show_unchanged')}
+          label={t('conception.msgtable.compare.show_unchanged')}
           checked={props.showUnchanged}
           onChange={props.onShowUnchanged}
         />
         <Button rank="secondary" onClick={props.onClose}>
-          {t('msgtable.compare.close')}
+          {t('conception.msgtable.compare.close')}
         </Button>
       </div>
 
       {props.diff === null ? (
-        <StateBanner severity="info" message={t('msgtable.compare.same_version')} />
+        <StateBanner severity="info" message={t('conception.msgtable.compare.same_version')} />
       ) : (
         <DiffTable
           diff={props.diff}
@@ -144,27 +144,27 @@ function DiffTable({ diff, showUnchanged, supportCodes, langs }: {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: SPACE.sm, minWidth: 0 }}>
       <p role="status" style={{ margin: 0, fontSize: TEXT.micro, color: 'var(--text-secondary)' }}>
-        {t('msgtable.compare.summary', diff.counts)}
+        {t('conception.msgtable.compare.summary', diff.counts)}
       </p>
 
       {lines.length === 0 ? (
         <p style={{ margin: 0, padding: SPACE.md, fontSize: TEXT.small, color: 'var(--text-muted)' }}>
-          {t('msgtable.compare.empty')}
+          {t('conception.msgtable.compare.empty')}
         </p>
       ) : (
         <div style={{ overflowX: 'auto', minWidth: 0 }}>
           <table style={{ borderCollapse: 'collapse', width: '100%', minWidth: 'max-content' }}>
             <caption style={{ ...LABEL_STYLE, textAlign: 'left', padding: '0 12px 6px' }}>
-              {t('msgtable.compare.caption')}
+              {t('conception.msgtable.compare.caption')}
             </caption>
             <thead>
               <tr>
                 {[
-                  t('msgtable.compare.column.mark'),
-                  t('msgtable.column.stable_id'),
-                  t('msgtable.compare.column.field'),
-                  t('msgtable.compare.column.before'),
-                  t('msgtable.compare.column.after'),
+                  t('conception.msgtable.compare.column.mark'),
+                  t('conception.msgtable.column.stable_id'),
+                  t('conception.msgtable.compare.column.field'),
+                  t('conception.msgtable.compare.column.before'),
+                  t('conception.msgtable.compare.column.after'),
                 ].map(header => (
                   <th key={header} scope="col" style={headerStyle}>{header}</th>
                 ))}
@@ -274,7 +274,7 @@ function Value({ field, text }: {
   if (text === '') {
     return (
       <span style={{ color: 'var(--text-muted)', fontStyle: 'italic', fontSize: TEXT.micro }}>
-        {t('msgtable.value.none')}
+        {t('conception.msgtable.value.none')}
       </span>
     );
   }
@@ -293,7 +293,7 @@ function fieldLabel(
 ): string {
   for (const lang of langs) {
     if (field === `content.${lang}`) {
-      return t('msgtable.field.content', { lang: lang.toUpperCase() });
+      return t('conception.msgtable.field.content', { lang: lang.toUpperCase() });
     }
   }
   const key = FIELD_LABELS[field];

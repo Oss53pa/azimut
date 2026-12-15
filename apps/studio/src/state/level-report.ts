@@ -37,16 +37,16 @@ export function reportLevel(
   input: { readonly sourceLevelId: string; readonly targetLevelId: string },
   write: ReportWrite,
 ): FormOutcome<readonly EntityCommand[]> {
-  if (input.sourceLevelId === input.targetLevelId) return { ok: false, findings: [], notices: [notice('form.report.same_level')] };
+  if (input.sourceLevelId === input.targetLevelId) return { ok: false, findings: [], notices: [notice('shell.form.report.same_level')] };
   const levels = levelsOfSession(state).levels;
   const source = levels.find(l => l.id === input.sourceLevelId);
   const target = levels.find(l => l.id === input.targetLevelId);
   if (source === undefined || target === undefined) {
-    return { ok: false, findings: [], notices: [notice('form.report.target_unknown')] };
+    return { ok: false, findings: [], notices: [notice('shell.form.report.target_unknown')] };
   }
   const copied = footprintsOfLevel(state, source.id)
     .filter(f => (REPORTED_KINDS as readonly string[]).includes(f.kind));
-  if (copied.length === 0) return { ok: false, findings: [], notices: [notice('form.report.nothing')] };
+  if (copied.length === 0) return { ok: false, findings: [], notices: [notice('shell.form.report.nothing')] };
 
   const onTarget = footprintsOfLevel(state, target.id);
   const codes = onTarget.map(f => f.unit_code ?? '');

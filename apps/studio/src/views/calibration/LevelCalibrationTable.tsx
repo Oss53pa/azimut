@@ -23,25 +23,25 @@ export type LevelCalibrationState = {
  */
 export function LEVEL_COLUMNS(t: Translate): readonly Column<LevelCalibrationState>[] {
   return [
-    { id: 'level', header: t('calibration.levels.col.level'), cell: (row) => row.name },
+    { id: 'level', header: t('conception.calibration.levels.col.level'), cell: (row) => row.name },
     {
       id: 'sources',
-      header: t('calibration.levels.col.sources'),
+      header: t('conception.calibration.levels.col.sources'),
       numeric: true,
       cell: (row) => row.sourceCount,
     },
     {
       id: 'state',
-      header: t('calibration.levels.col.state'),
+      header: t('conception.calibration.levels.col.state'),
       cell: (row) => {
         if (row.calibrated) {
-          return <Tag label={t('calibration.levels.state.calibrated')} severity="valid" />;
+          return <Tag label={t('conception.calibration.levels.state.calibrated')} severity="valid" />;
         }
         return (
           <Tag
             label={row.sourceCount === 0
-              ? t('calibration.levels.state.nosource')
-              : t('calibration.levels.state.uncalibrated')}
+              ? t('conception.calibration.levels.state.nosource')
+              : t('conception.calibration.levels.state.uncalibrated')}
             severity="blocking"
           />
         );

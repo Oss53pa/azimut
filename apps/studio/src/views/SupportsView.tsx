@@ -63,33 +63,33 @@ export function SupportsView({ onNavigate }: SupportsViewProps): JSX.Element {
   const withoutTemplate = rows.filter(r => r.templates === 0).length;
 
   const metrics: readonly Metric[] = [
-    { id: 'types', label: t('supports.metric.types'), value: String(rows.length) },
+    { id: 'types', label: t('conception.supports.metric.types'), value: String(rows.length) },
     {
       id: 'faces',
-      label: t('supports.metric.faces'),
+      label: t('conception.supports.metric.faces'),
       value: String(rows.reduce((n, r) => n + r.declaredFaces, 0)),
     },
-    { id: 'templates', label: t('supports.metric.templates'), value: String(site.face_templates.length) },
+    { id: 'templates', label: t('conception.supports.metric.templates'), value: String(site.face_templates.length) },
     {
       id: 'notemplate',
-      label: t('supports.metric.notemplate'),
+      label: t('conception.supports.metric.notemplate'),
       value: String(withoutTemplate),
       severity: withoutTemplate > 0 ? 'warning' : 'valid',
     },
     {
       id: 'mismatch',
-      label: t('supports.metric.mismatch'),
+      label: t('conception.supports.metric.mismatch'),
       value: String(mismatched),
       severity: mismatched > 0 ? 'blocking' : 'valid',
     },
   ];
 
   const columns: readonly Column<TypeRow>[] = [
-    { id: 'key', header: t('supports.col.key'), cell: r => r.type.key },
-    { id: 'name', header: t('supports.col.name'), cell: r => r.type.name },
+    { id: 'key', header: t('conception.supports.col.key'), cell: r => r.type.key },
+    { id: 'name', header: t('conception.supports.col.name'), cell: r => r.type.name },
     {
       id: 'faces',
-      header: t('supports.col.faces'),
+      header: t('conception.supports.col.faces'),
       numeric: true,
       cell: r => (
         r.declaredFaces === r.type.face_count
@@ -99,14 +99,14 @@ export function SupportsView({ onNavigate }: SupportsViewProps): JSX.Element {
     },
     {
       id: 'dims',
-      header: t('supports.col.defaultdims'),
+      header: t('conception.supports.col.defaultdims'),
       cell: r => r.type.faces
         .map(f => `${f.side} ${String(f.default_width_mm)}×${String(f.default_height_mm)}`)
         .join(' · '),
     },
     {
       id: 'templates',
-      header: t('supports.col.templates'),
+      header: t('conception.supports.col.templates'),
       numeric: true,
       cell: r => (
         <Tag
@@ -122,11 +122,11 @@ export function SupportsView({ onNavigate }: SupportsViewProps): JSX.Element {
   return (
     <div>
       <ScreenHeader
-        eyebrow={t('supports.eyebrow')}
-        title={t('supports.title')}
-        subtitle={t('supports.subtitle')}
+        eyebrow={t('conception.supports.eyebrow')}
+        title={t('conception.supports.title')}
+        subtitle={t('conception.supports.subtitle')}
         actions={[
-          { id: 'signage', label: t('supports.action.signage'), onSelect: () => { onNavigate('signage'); } },
+          { id: 'signage', label: t('conception.supports.action.signage'), onSelect: () => { onNavigate('signage'); } },
         ]}
       />
 
@@ -139,24 +139,24 @@ export function SupportsView({ onNavigate }: SupportsViewProps): JSX.Element {
       </div>
 
       <div style={{ marginTop: SPACE.lg }}>
-        <Panel title={t('supports.panel.types')} note={t('supports.panel.types.note')} padded={false}>
+        <Panel title={t('conception.supports.panel.types')} note={t('conception.supports.panel.types.note')} padded={false}>
           <DataTable
             columns={columns}
             rows={rows}
             rowKey={r => r.type.key}
             selectedKey={selected}
             onSelect={r => { setSelected(r.type.key); }}
-            empty={t('supports.empty')}
+            empty={t('conception.supports.empty')}
           />
         </Panel>
       </div>
 
       <div style={{ marginTop: SPACE.lg }}>
         <PanelGrid min={300}>
-          <Panel title={t('supports.panel.faces')} note={selectedRow?.type.key ?? ''}>
+          <Panel title={t('conception.supports.panel.faces')} note={selectedRow?.type.key ?? ''}>
             {selectedRow === undefined ? (
               <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-muted)' }}>
-                {t('supports.faces.none')}
+                {t('conception.supports.faces.none')}
               </p>
             ) : (
               <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: SPACE.xs }}>
@@ -173,34 +173,34 @@ export function SupportsView({ onNavigate }: SupportsViewProps): JSX.Element {
                 ))}
               </ul>
             )}
-            <Note>{t('supports.faces.note')}</Note>
+            <Note>{t('conception.supports.faces.note')}</Note>
           </Panel>
 
-          <Panel title={t('supports.panel.quantities')} note={t('supports.panel.quantities.note')}>
+          <Panel title={t('conception.supports.panel.quantities')} note={t('conception.supports.panel.quantities.note')}>
             {quantities === null ? (
               <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-muted)' }}>
-                {t('supports.quantities.unavailable')}
+                {t('conception.supports.quantities.unavailable')}
               </p>
             ) : (
               <dl style={{ margin: 0, display: 'grid', gap: SPACE.xs, fontSize: TEXT.small }}>
-                <QuantityRow label={t('supports.quantities.supports')} value={String(quantities.total_supports)} />
-                <QuantityRow label={t('supports.quantities.faces')} value={String(quantities.total_faces)} />
+                <QuantityRow label={t('conception.supports.quantities.supports')} value={String(quantities.total_supports)} />
+                <QuantityRow label={t('conception.supports.quantities.faces')} value={String(quantities.total_faces)} />
                 <QuantityRow
-                  label={t('supports.quantities.crosscheck')}
-                  value={quantities.cross_check_ok ? t('supports.quantities.ok') : t('supports.quantities.failed')}
+                  label={t('conception.supports.quantities.crosscheck')}
+                  value={quantities.cross_check_ok ? t('conception.supports.quantities.ok') : t('conception.supports.quantities.failed')}
                 />
               </dl>
             )}
-            <Note>{t('supports.quantities.note')}</Note>
+            <Note>{t('conception.supports.quantities.note')}</Note>
           </Panel>
 
-          <Panel title={t('supports.panel.findings')} note={String(findings.length)}>
-            <FindingList findings={findings} empty={t('supports.findings.empty')} limit={10} />
+          <Panel title={t('conception.supports.panel.findings')} note={String(findings.length)}>
+            <FindingList findings={findings} empty={t('conception.supports.findings.empty')} limit={10} />
           </Panel>
         </PanelGrid>
       </div>
 
-      <Note>{t('supports.note')}</Note>
+      <Note>{t('conception.supports.note')}</Note>
     </div>
   );
 }

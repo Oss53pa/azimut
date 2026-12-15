@@ -36,8 +36,8 @@ export type FootprintInk = {
 };
 
 const SHAPE_LABEL: Readonly<Record<FootprintShape['kind'], UiMessageKey>> = {
-  rectangle: 'ink.shape.rectangle',
-  polygon: 'ink.shape.polygon',
+  rectangle: 'conception.ink.shape.rectangle',
+  polygon: 'conception.ink.shape.polygon',
 };
 
 export function useFootprintInk(
@@ -71,22 +71,22 @@ export function useFootprintInk(
       });
       if (struck.kind === 'referenced') {
         setMessage({
-          key: 'ink.strike.referenced',
+          key: 'conception.ink.strike.referenced',
           params: { code: struck.unitCode === '' ? '—' : struck.unitCode, count: struck.dependents },
         });
         return;
       }
-      if (struck.kind === 'refused') { setNotice('ink.strike.refused'); return; }
-      setNotice('ink.strike.done');
+      if (struck.kind === 'refused') { setNotice('conception.ink.strike.refused'); return; }
+      setNotice('conception.ink.strike.done');
       void session.write(struck.commands);
       return;
     }
     if (out.kind === 'not_tracing_tool') {
-      setArbitration(null); setGhost(null); setNotice('ink.not_tracing_tool');
+      setArbitration(null); setGhost(null); setNotice('conception.ink.not_tracing_tool');
       return;
     }
     if (out.kind === 'unrecognized') {
-      setArbitration(null); setGhost(out.ghost); setNotice('ink.unrecognized');
+      setArbitration(null); setGhost(out.ghost); setNotice('conception.ink.unrecognized');
       return;
     }
     setArbitration(out.arbitration);
@@ -120,8 +120,8 @@ export function useFootprintInk(
         ...(message === null ? [] : [t(message.key, message.params)]),
         ...(backgroundNotice === null ? [] : [t(backgroundNotice)]),
       ]}
-      recognized={reading === null ? null : t('ink.recognized', { shape: label(reading) })}
-      alternative={alternative === null ? null : t('ink.alternative', { shape: label(alternative) })}
+      recognized={reading === null ? null : t('conception.ink.recognized', { shape: label(reading) })}
+      alternative={alternative === null ? null : t('conception.ink.alternative', { shape: label(alternative) })}
       onAlternative={() => {
         if (arbitration === null) return;
         const next = nextReading(arbitration);
@@ -132,12 +132,12 @@ export function useFootprintInk(
       sketch={sketch.strokes}
       sketchSelected={sketch.selected}
       sketchToolbar={<>{straightening.control}{sketch.toolbar}</>}
-      onTouchRefused={() => { setNotice('ink.touch_refused'); }}
+      onTouchRefused={() => { setNotice('conception.ink.touch_refused'); }}
       onStroke={(points, pointer, pxPerMeter, detail) => {
         if (sketch.active) { sketch.onStroke(points, detail, pxPerMeter, pointer); return; }
         // J1.5 — la gomme du stylet n'efface que l'esquisse : une empreinte se
         // retire par une commande, jamais d'un frottement.
-        if (detail.eraser) { setNotice('ink.eraser_sketch_only'); return; }
+        if (detail.eraser) { setNotice('conception.ink.eraser_sketch_only'); return; }
         read(points, pointer, pxPerMeter);
       }}
     />

@@ -65,20 +65,20 @@ export function NewClientDialog({
 
   return (
     <Dialog
-      title={t('clients.create.title')}
+      title={t('steering.clients.create.title')}
       onClose={onClose}
       actions={
         <>
-          <Button rank="secondary" onClick={onClose}>{t('clients.create.cancel')}</Button>
+          <Button rank="secondary" onClick={onClose}>{t('steering.clients.create.cancel')}</Button>
           <Button rank="primary" onClick={submit} disabled={busy}>
-            {busy ? t('clients.create.submitting') : t('clients.create.submit')}
+            {busy ? t('steering.clients.create.submitting') : t('steering.clients.create.submit')}
           </Button>
         </>
       }
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: SPACE.lg }}>
         <TextField
-          label={t('clients.create.name')}
+          label={t('steering.clients.create.name')}
           value={legalName}
           onChange={setLegalName}
           autoFocus
@@ -86,38 +86,38 @@ export function NewClientDialog({
           error={messageFor('DATA.NAME_REQUIRED') ?? messageFor('DATA.NAME_DUPLICATE')}
         />
         <SelectField
-          label={t('clients.create.country')}
+          label={t('steering.clients.create.country')}
           value={country}
           options={countries}
           onChange={pickCountry}
-          placeholder={t('clients.create.country.placeholder')}
+          placeholder={t('steering.clients.create.country.placeholder')}
           disabled={busy}
           error={messageFor('DATA.COUNTRY_REQUIRED')}
         />
         <TextField
-          label={t('clients.create.currency')}
+          label={t('steering.clients.create.currency')}
           value={currency}
           onChange={value => { setCurrency(value.toUpperCase()); }}
           maxLength={3}
           disabled={busy}
-          hint={t('clients.create.currency.hint')}
-          error={noticeFor('form.currency.invalid')}
+          hint={t('steering.clients.create.currency.hint')}
+          error={noticeFor('shell.form.currency.invalid')}
         />
         <TextField
-          label={t('clients.create.registration')}
+          label={t('steering.clients.create.registration')}
           value={registration}
           onChange={setRegistration}
           disabled={busy}
-          hint={t('clients.create.optional')}
+          hint={t('steering.clients.create.optional')}
         />
         <TextField
-          label={t('clients.create.tax')}
+          label={t('steering.clients.create.tax')}
           value={tax}
           onChange={setTax}
           disabled={busy}
-          hint={t('clients.create.optional')}
+          hint={t('steering.clients.create.optional')}
         />
-        <StateBanner severity="info" message={t('clients.create.address.note')} />
+        <StateBanner severity="info" message={t('steering.clients.create.address.note')} />
       </div>
     </Dialog>
   );

@@ -38,23 +38,23 @@ export function SiteGate(
   const sites = listState.status === 'ready' ? sitesByName(listState.value, lang) : [];
 
   const columns: readonly Column<SiteSummary>[] = [
-    { id: 'name', header: t('gate.col.name'), cell: s => s.name },
-    { id: 'country', header: t('gate.col.country'), cell: s => s.country_code },
+    { id: 'name', header: t('conception.gate.col.name'), cell: s => s.name },
+    { id: 'country', header: t('conception.gate.col.country'), cell: s => s.country_code },
     {
       id: 'pack',
-      header: t('gate.col.rulespack'),
-      cell: s => rulesPackLabel(s.rules_bindings) ?? t('gate.nopack'),
+      header: t('conception.gate.col.rulespack'),
+      cell: s => rulesPackLabel(s.rules_bindings) ?? t('conception.gate.nopack'),
     },
     {
       id: 'open',
-      header: t('gate.col.action'),
+      header: t('conception.gate.col.action'),
       cell: s => (
         <button
           type="button"
           onClick={() => { onOpenSite(s.id); }}
           style={{ ...BUTTON_STYLE, padding: '2px 8px', fontSize: TEXT.micro }}
         >
-          {t('gate.action.open')}
+          {t('conception.gate.action.open')}
         </button>
       ),
     },
@@ -70,15 +70,15 @@ export function SiteGate(
     }}>
       <div style={{ width: '100%', maxWidth: 720, display: 'grid', gap: SPACE.lg, alignContent: 'start' }}>
         <div>
-          <div style={{ ...LABEL_STYLE, marginBottom: SPACE.xs }}>{t('gate.eyebrow')}</div>
+          <div style={{ ...LABEL_STYLE, marginBottom: SPACE.xs }}>{t('conception.gate.eyebrow')}</div>
           <h1 style={{ margin: 0, fontSize: TEXT.title, fontWeight: 500, color: 'var(--text-primary)' }}>
-            {t('gate.title')}
+            {t('conception.gate.title')}
           </h1>
         </div>
 
         <div style={{ display: 'flex', gap: SPACE.sm, alignItems: 'center', flexWrap: 'wrap' }}>
           <Tag
-            label={t(repository.kind === 'reference' ? 'gate.source.reference' : 'gate.source.repository')}
+            label={t(repository.kind === 'reference' ? 'conception.gate.source.reference' : 'conception.gate.source.repository')}
             severity={repository.kind === 'reference' ? 'warning' : 'valid'}
           />
           <span style={{
@@ -94,8 +94,8 @@ export function SiteGate(
         {failure !== null && (
           <StateBanner
             severity={failure.failure === 'offline' ? 'warning' : 'blocking'}
-            message={t(`repo.failure.${failure.failure}`)}
-            hint={t(`repo.failure.${failure.failure}.hint`)}
+            message={t(`conception.repo.failure.${failure.failure}`)}
+            hint={t(`conception.repo.failure.${failure.failure}.hint`)}
             // La ligne illisible, par sa table et son identifiant : ce qu'un
             // administrateur doit reprendre. Jamais son contenu.
             code={failure.failure === 'unreadable' ? failure.detail : undefined}
@@ -103,30 +103,30 @@ export function SiteGate(
         )}
 
         {loading && failure === null && (
-          <StateBanner severity="info" message={t('gate.loading')} />
+          <StateBanner severity="info" message={t('conception.gate.loading')} />
         )}
 
         {!loading && failure === null && sites.length === 0 && (
           <StateBanner
             severity="warning"
-            message={t('gate.empty.message')}
-            hint={t('gate.empty.hint')}
+            message={t('conception.gate.empty.message')}
+            hint={t('conception.gate.empty.hint')}
           />
         )}
 
         {sites.length > 0 && (
-          <Panel title={t('gate.panel.sites')} note={String(sites.length)} padded={false}>
-            <DataTable columns={columns} rows={sites} rowKey={s => s.id} empty={t('gate.empty.message')} />
+          <Panel title={t('conception.gate.panel.sites')} note={String(sites.length)} padded={false}>
+            <DataTable columns={columns} rows={sites} rowKey={s => s.id} empty={t('conception.gate.empty.message')} />
           </Panel>
         )}
 
         <div>
           <button type="button" onClick={onRetry} style={PRIMARY_BUTTON_STYLE}>
-            {t('gate.action.retry')}
+            {t('conception.gate.action.retry')}
           </button>
         </div>
 
-        <Note>{t('gate.note')}</Note>
+        <Note>{t('conception.gate.note')}</Note>
       </div>
     </div>
   );

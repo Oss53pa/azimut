@@ -26,21 +26,21 @@ export type VersionBarProps = {
 };
 
 const STATE_KEYS: Readonly<Record<ScheduleState, UiMessageKey>> = {
-  draft: 'msgtable.state.draft',
-  in_review: 'msgtable.state.in_review',
-  approved: 'msgtable.state.approved',
-  superseded: 'msgtable.state.superseded',
+  draft: 'conception.msgtable.state.draft',
+  in_review: 'conception.msgtable.state.in_review',
+  approved: 'conception.msgtable.state.approved',
+  superseded: 'conception.msgtable.state.superseded',
 };
 
 const ACTION_KEYS: Readonly<Record<ScheduleTrigger, UiMessageKey>> = {
-  generate: 'msgtable.action.generate',
-  regenerate: 'msgtable.action.regenerate',
-  submit_for_review: 'msgtable.action.submit_for_review',
-  reject: 'msgtable.action.reject',
-  approve: 'msgtable.action.approve',
+  generate: 'conception.msgtable.action.generate',
+  regenerate: 'conception.msgtable.action.regenerate',
+  submit_for_review: 'conception.msgtable.action.submit_for_review',
+  reject: 'conception.msgtable.action.reject',
+  approve: 'conception.msgtable.action.approve',
   // R12 : le remplacement est automatique. Il n'a pas de bouton, et le libellé
   // n'existe que pour que la table soit exhaustive.
-  supersede: 'msgtable.state.superseded',
+  supersede: 'conception.msgtable.state.superseded',
 };
 
 export function VersionBar(props: VersionBarProps): JSX.Element {
@@ -56,7 +56,7 @@ export function VersionBar(props: VersionBarProps): JSX.Element {
       borderBottom: '1px solid var(--border-hairline)',
     }}>
       <strong style={{ fontSize: TEXT.small, color: 'var(--text-primary)' }}>
-        {t('msgtable.version', { version: schedule.version })}
+        {t('conception.msgtable.version', { version: schedule.version })}
       </strong>
 
       <Tag
@@ -65,11 +65,11 @@ export function VersionBar(props: VersionBarProps): JSX.Element {
         muted={schedule.state === 'superseded'}
       />
 
-      <Field label={t('msgtable.generated_at')} value={schedule.generated_at} />
+      <Field label={t('conception.msgtable.generated_at')} value={schedule.generated_at} />
       <Field
-        label={t('msgtable.inputs_hash')}
+        label={t('conception.msgtable.inputs_hash')}
         value={shortHash}
-        title={t('msgtable.inputs_hash.full', { hash: schedule.inputs_hash })}
+        title={t('conception.msgtable.inputs_hash.full', { hash: schedule.inputs_hash })}
       />
 
       <div style={{ marginLeft: 'auto', display: 'flex', gap: SPACE.sm, flexWrap: 'wrap' }}>
@@ -86,12 +86,12 @@ export function VersionBar(props: VersionBarProps): JSX.Element {
           ))}
         {props.canCompare && (
           <Button rank="secondary" onClick={props.onCompare}>
-            {t('msgtable.action.compare')}
+            {t('conception.msgtable.action.compare')}
           </Button>
         )}
         {props.canExport && (
           <Button rank="secondary" onClick={props.onExport}>
-            {t('msgtable.action.export')}
+            {t('conception.msgtable.action.export')}
           </Button>
         )}
       </div>

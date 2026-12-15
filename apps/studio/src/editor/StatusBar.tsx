@@ -95,10 +95,10 @@ export function StatusBar({
   const toolMeta = TOOL_REGISTRY.find((m) => m.id === currentTool);
   const toolName = toolMeta ? t(toolMeta.labelKey) : currentTool;
   const renderModeLabel = t(
-    renderMode === 'lightweight' ? 'editor.render.lightweight' : 'editor.render.full',
+    renderMode === 'lightweight' ? 'conception.editor.render.lightweight' : 'conception.editor.render.full',
   );
   return (
-    <div style={BAR_STYLE} role="status" aria-label={t('editor.status.aria')}>
+    <div style={BAR_STYLE} role="status" aria-label={t('conception.editor.status.aria')}>
       {/* Tool name */}
       <span style={{ fontWeight: 500 }}>
         {toolName}
@@ -132,7 +132,7 @@ export function StatusBar({
 
       {/* Render mode (G2.2) — always shown, never silent */}
       <span
-        aria-label={t('editor.render.aria')}
+        aria-label={t('conception.editor.render.aria')}
         style={{
           color: renderMode === 'lightweight' ? 'var(--accent)' : 'var(--text-secondary)',
         }}
@@ -147,20 +147,20 @@ export function StatusBar({
         style={canUndo ? BUTTON_STYLE : DISABLED_BUTTON}
         disabled={!canUndo}
         onClick={onUndo}
-        title={t('editor.status.undo.title')}
-        aria-label={t('editor.shortcut.undo')}
+        title={t('conception.editor.status.undo.title')}
+        aria-label={t('conception.editor.shortcut.undo')}
       >
-        {t('editor.shortcut.undo')}
+        {t('conception.editor.shortcut.undo')}
       </button>
       <button
         type="button"
         style={canRedo ? BUTTON_STYLE : DISABLED_BUTTON}
         disabled={!canRedo}
         onClick={onRedo}
-        title={t('editor.status.redo.title')}
-        aria-label={t('editor.shortcut.redo')}
+        title={t('conception.editor.status.redo.title')}
+        aria-label={t('conception.editor.shortcut.redo')}
       >
-        {t('editor.shortcut.redo')}
+        {t('conception.editor.shortcut.redo')}
       </button>
     </div>
   );

@@ -72,7 +72,7 @@ export function FloorPlansView(): JSX.Element {
   return (
     <div>
       <h1 style={{ margin: '0 0 8px', fontSize: 22, color: 'var(--text-primary)' }}>
-        {t('floorplans.title')}
+        {t('conception.floorplans.title')}
       </h1>
       <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
         {sortedLevels.map((l) => (
@@ -106,7 +106,7 @@ export function FloorPlansView(): JSX.Element {
         {selectedLevel ? (
           <Viewport
             initialView={initialView}
-            ariaLabel={t('floorplans.viewport.aria', {
+            ariaLabel={t('conception.floorplans.viewport.aria', {
               level: sortedLevels.find((l) => l.id === selectedLevel)?.name ?? selectedLevel,
             })}
           >
@@ -126,7 +126,7 @@ export function FloorPlansView(): JSX.Element {
             color: 'var(--text-secondary)',
             fontSize: 13,
           }}>
-            {t('floorplans.empty')}
+            {t('conception.floorplans.empty')}
           </div>
         )}
       </div>
@@ -141,7 +141,7 @@ export function FloorPlansView(): JSX.Element {
           fontSize: 12,
           color: 'var(--text-secondary)',
         }}>
-          {t('floorplans.selection', { ids: selection.selectedIds.join(', ') })}
+          {t('conception.floorplans.selection', { ids: selection.selectedIds.join(', ') })}
         </div>
       )}
     </div>

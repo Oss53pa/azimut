@@ -1,6 +1,6 @@
-# T-0.15 — Table préfixe → domaine (proposition, à valider)
+# T-0.15 — Table préfixe → domaine
 
-Proposition de travail, pas une spécification. D12.1 impose des clés `domaine.écran.élément`.
+Table validée par Oss53pa et appliquée aux 2565 clés. Document de travail, pas une spécification. D12.1 impose des clés `domaine.écran.élément`.
 Aujourd'hui, le premier segment des 2565 clés du studio est un nom d'écran ; aucun ne porte de domaine.
 Le domaine proposé reprend la famille de module de `product-map.ts`. On y ajoute `shell` pour le cadre commun, qui n'appartient à aucune famille.
 

@@ -117,10 +117,10 @@ export function ProofsView({ onNavigate }: ProofsViewProps): JSX.Element {
   const versions = site.support_versions;
 
   const metrics: readonly Metric[] = [
-    { id: 'faces', label: t('proofs.metric.faces'), value: String(statuses.length) },
+    { id: 'faces', label: t('conception.proofs.metric.faces'), value: String(statuses.length) },
     {
       id: 'composable',
-      label: t('proofs.metric.composable'),
+      label: t('conception.proofs.metric.composable'),
       value: `${String(composable)} / ${String(statuses.length)}`,
       severity: composable === statuses.length ? 'valid' : 'blocking',
     },
@@ -128,15 +128,15 @@ export function ProofsView({ onNavigate }: ProofsViewProps): JSX.Element {
       const total = statuses.reduce((n, s) => n + s.warnings, 0);
       return {
         id: 'warnings',
-        label: t('proofs.metric.warnings'),
+        label: t('conception.proofs.metric.warnings'),
         value: String(total),
         ...(total > 0 ? { severity: 'warning' as const } : {}),
       };
     })(),
-    { id: 'versions', label: t('proofs.metric.versions'), value: String(versions.length) },
+    { id: 'versions', label: t('conception.proofs.metric.versions'), value: String(versions.length) },
     {
       id: 'approved',
-      label: t('proofs.metric.approved'),
+      label: t('conception.proofs.metric.approved'),
       value: String(versions.filter(v => v.state === 'approved').length),
       // Pas de vert quand il n'y a rien à approuver : zéro sur zéro n'est
       // pas une réussite.
@@ -145,33 +145,33 @@ export function ProofsView({ onNavigate }: ProofsViewProps): JSX.Element {
   ];
 
   const faceColumns: readonly Column<FaceStatus>[] = [
-    { id: 'name', header: t('proofs.col.template'), cell: s => s.template.name },
-    { id: 'type', header: t('proofs.col.typology'), cell: s => s.template.support_type_key },
-    { id: 'side', header: t('proofs.col.side'), cell: s => s.template.side },
+    { id: 'name', header: t('conception.proofs.col.template'), cell: s => s.template.name },
+    { id: 'type', header: t('conception.proofs.col.typology'), cell: s => s.template.support_type_key },
+    { id: 'side', header: t('conception.proofs.col.side'), cell: s => s.template.side },
     {
       id: 'state',
-      header: t('proofs.col.composition'),
+      header: t('conception.proofs.col.composition'),
       cell: s => (
         <Tag
-          label={s.composable ? t('proofs.composition.ok') : t('proofs.composition.failed')}
+          label={s.composable ? t('conception.proofs.composition.ok') : t('conception.proofs.composition.failed')}
           severity={s.composable ? 'valid' : 'blocking'}
         />
       ),
     },
     {
       id: 'warnings',
-      header: t('proofs.col.warnings'),
+      header: t('conception.proofs.col.warnings'),
       numeric: true,
       cell: s => String(s.warnings),
     },
   ];
 
   const versionColumns: readonly Column<SupportVersion>[] = [
-    { id: 'support', header: t('proofs.col.support'), cell: v => v.support_id },
-    { id: 'version', header: t('proofs.col.version'), numeric: true, cell: v => String(v.version) },
+    { id: 'support', header: t('conception.proofs.col.support'), cell: v => v.support_id },
+    { id: 'version', header: t('conception.proofs.col.version'), numeric: true, cell: v => String(v.version) },
     {
       id: 'state',
-      header: t('proofs.col.state'),
+      header: t('conception.proofs.col.state'),
       cell: v => (
         <Tag
           label={t(STATE_KEYS[v.state])}
@@ -180,11 +180,11 @@ export function ProofsView({ onNavigate }: ProofsViewProps): JSX.Element {
         />
       ),
     },
-    { id: 'hash', header: t('proofs.col.hash'), cell: v => v.content_hash?.slice(0, 12) ?? '—' },
-    { id: 'created', header: t('proofs.col.created'), cell: v => v.created_at },
+    { id: 'hash', header: t('conception.proofs.col.hash'), cell: v => v.content_hash?.slice(0, 12) ?? '—' },
+    { id: 'created', header: t('conception.proofs.col.created'), cell: v => v.created_at },
     {
       id: 'action',
-      header: t('proofs.col.action'),
+      header: t('conception.proofs.col.action'),
       // D9.1 — seule une version brouillon part en épreuve ; la base le
       // vérifie de nouveau (0092), l'écran ne fait que ne pas le proposer.
       cell: v => v.state !== 'draft' ? '—' : (
@@ -193,7 +193,7 @@ export function ProofsView({ onNavigate }: ProofsViewProps): JSX.Element {
           disabled={!issue.available || issuing}
           onClick={() => { issue.request(v.id); }}
         >
-          {t('proofs.issue.action')}
+          {t('conception.proofs.issue.action')}
         </Button>
       ),
     },
@@ -202,11 +202,11 @@ export function ProofsView({ onNavigate }: ProofsViewProps): JSX.Element {
   return (
     <div>
       <ScreenHeader
-        eyebrow={t('proofs.eyebrow')}
-        title={t('proofs.title')}
-        subtitle={t('proofs.subtitle')}
+        eyebrow={t('conception.proofs.eyebrow')}
+        title={t('conception.proofs.title')}
+        subtitle={t('conception.proofs.subtitle')}
         actions={[
-          { id: 'signage', label: t('proofs.action.signage'), onSelect: () => { onNavigate('signage'); } },
+          { id: 'signage', label: t('conception.proofs.action.signage'), onSelect: () => { onNavigate('signage'); } },
         ]}
       />
 
@@ -217,42 +217,42 @@ export function ProofsView({ onNavigate }: ProofsViewProps): JSX.Element {
           <StateBanner
             severity="blocking"
             code="GRAPH.PROFILE_NOT_ACCESSIBLE"
-            message={t('proofs.noprofile.message')}
+            message={t('conception.proofs.noprofile.message')}
           />
         </div>
       )}
 
       <div style={{ marginTop: SPACE.lg }}>
-        <Panel title={t('proofs.panel.faces')} note={t('proofs.panel.faces.note')} padded={false}>
+        <Panel title={t('conception.proofs.panel.faces')} note={t('conception.proofs.panel.faces.note')} padded={false}>
           <DataTable
             columns={faceColumns}
             rows={statuses}
             rowKey={s => s.template.id}
-            empty={t('proofs.faces.empty')}
+            empty={t('conception.proofs.faces.empty')}
           />
         </Panel>
       </div>
 
       <div style={{ marginTop: SPACE.lg }}>
-        <Panel title={t('proofs.panel.versions')} note={t('proofs.panel.versions.note')} padded={false}>
+        <Panel title={t('conception.proofs.panel.versions')} note={t('conception.proofs.panel.versions.note')} padded={false}>
           <DataTable
             columns={versionColumns}
             rows={[...versions].sort((a, b) => codePointCompare(a.support_id, b.support_id) || a.version - b.version)}
             rowKey={v => v.id}
-            empty={t('proofs.versions.empty')}
+            empty={t('conception.proofs.versions.empty')}
           />
         </Panel>
       </div>
 
       <div style={{ marginTop: SPACE.md }}>
-        <Panel title={t('proofs.panel.newversion')} note={t('proofs.panel.newversion.note')} padded={false}>
+        <Panel title={t('conception.proofs.panel.newversion')} note={t('conception.proofs.panel.newversion.note')} padded={false}>
           <NewVersionForm />
         </Panel>
       </div>
 
       {identity.actor === 'owner_rep' && (
         <div style={{ marginTop: SPACE.md }}>
-          <Panel title={t('proofs.panel.decision')} note={t('proofs.panel.decision.note')} padded={false}>
+          <Panel title={t('conception.proofs.panel.decision')} note={t('conception.proofs.panel.decision.note')} padded={false}>
             <DecisionForm />
           </Panel>
         </div>
@@ -262,7 +262,7 @@ export function ProofsView({ onNavigate }: ProofsViewProps): JSX.Element {
         <div style={{ marginTop: SPACE.md }}>
           <StateBanner
             severity={issue.notice === null ? 'info' : ISSUE_SEVERITY[issue.notice]}
-            message={t(issue.notice === null ? 'proofs.issue.offline' : ISSUE_KEYS[issue.notice])}
+            message={t(issue.notice === null ? 'conception.proofs.issue.offline' : ISSUE_KEYS[issue.notice])}
             {...(issue.issued === null ? {} : { hint: issue.issued.contentHash })}
           />
         </div>
@@ -270,7 +270,7 @@ export function ProofsView({ onNavigate }: ProofsViewProps): JSX.Element {
 
       <div style={{ marginTop: SPACE.lg }}>
         <PanelGrid min={300}>
-          <Panel title={t('proofs.panel.machine')} note={t('proofs.panel.machine.note')}>
+          <Panel title={t('conception.proofs.panel.machine')} note={t('conception.proofs.panel.machine.note')}>
             <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: SPACE.sm }}>
               {VERSION_STATES.map(state => {
                 const admitted = admittedFrom(state);
@@ -281,7 +281,7 @@ export function ProofsView({ onNavigate }: ProofsViewProps): JSX.Element {
                     </span>
                     <span style={{ fontSize: TEXT.micro, color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
                       {admitted.length === 0
-                        ? t('proofs.machine.terminal')
+                        ? t('conception.proofs.machine.terminal')
                         : admitted
                           .map(a => `${t(EVENT_KEYS[a.event])} → ${t(STATE_KEYS[a.to])}`)
                           .join(' · ')}
@@ -290,43 +290,43 @@ export function ProofsView({ onNavigate }: ProofsViewProps): JSX.Element {
                 );
               })}
             </ul>
-            <Note>{t('proofs.machine.note')}</Note>
-            <Note>{t('proofs.g7.note')}</Note>
+            <Note>{t('conception.proofs.machine.note')}</Note>
+            <Note>{t('conception.proofs.g7.note')}</Note>
           </Panel>
 
-          <Panel title={t('proofs.panel.blockers')} note={String(blockingFindings.length)}>
-            <FindingList findings={blockingFindings} empty={t('proofs.blockers.empty')} limit={10} />
+          <Panel title={t('conception.proofs.panel.blockers')} note={String(blockingFindings.length)}>
+            <FindingList findings={blockingFindings} empty={t('conception.proofs.blockers.empty')} limit={10} />
           </Panel>
         </PanelGrid>
       </div>
 
-      <Note>{t('proofs.note')}</Note>
+      <Note>{t('conception.proofs.note')}</Note>
     </div>
   );
 }
 
 const EVENT_KEYS = {
-  modify: 'proofs.event.modify',
-  emit_proof: 'proofs.event.emitproof',
-  reject: 'proofs.event.reject',
-  approve: 'proofs.event.approve',
-  supersede: 'proofs.event.supersede',
+  modify: 'conception.proofs.event.modify',
+  emit_proof: 'conception.proofs.event.emitproof',
+  reject: 'conception.proofs.event.reject',
+  approve: 'conception.proofs.event.approve',
+  supersede: 'conception.proofs.event.supersede',
 } as const;
 
 const STATE_KEYS = {
-  draft: 'proofs.state.draft',
-  in_review: 'proofs.state.inreview',
-  approved: 'proofs.state.approved',
-  superseded: 'proofs.state.superseded',
+  draft: 'conception.proofs.state.draft',
+  in_review: 'conception.proofs.state.inreview',
+  approved: 'conception.proofs.state.approved',
+  superseded: 'conception.proofs.state.superseded',
 } as const;
 
 const ISSUE_KEYS = {
-  queued: 'proofs.issue.queued',
-  running: 'proofs.issue.running',
-  waiting: 'proofs.issue.waiting',
-  failed: 'proofs.issue.failed',
-  unavailable: 'proofs.issue.unavailable',
-  issued: 'proofs.issue.issued',
+  queued: 'conception.proofs.issue.queued',
+  running: 'conception.proofs.issue.running',
+  waiting: 'conception.proofs.issue.waiting',
+  failed: 'conception.proofs.issue.failed',
+  unavailable: 'conception.proofs.issue.unavailable',
+  issued: 'conception.proofs.issue.issued',
 } as const satisfies Record<ProofIssueNotice, string>;
 
 const ISSUE_SEVERITY = {

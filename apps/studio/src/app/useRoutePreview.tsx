@@ -33,21 +33,21 @@ const OPTIONS: RouteAnimationOptions = {
 };
 
 const MEANS: Readonly<Record<string, UiMessageKey>> = {
-  elevator: 'route.means.elevator',
-  stair: 'route.means.stair',
-  escalator: 'route.means.escalator',
+  elevator: 'conception.route.means.elevator',
+  stair: 'conception.route.means.stair',
+  escalator: 'conception.route.means.escalator',
 };
 
 const STEP: Readonly<Record<StepInstruction['key'], UiMessageKey>> = {
-  from: 'route.step.from',
-  take_elevator: 'route.step.take_elevator',
-  take_stairs: 'route.step.take_stairs',
-  take_escalator: 'route.step.take_escalator',
-  pass_by: 'route.step.pass_by',
-  arrival: 'route.step.arrival',
-  continue_towards: 'route.step.continue_towards',
-  go_through: 'route.step.go_through',
-  continue_for: 'route.step.continue_for',
+  from: 'conception.route.step.from',
+  take_elevator: 'conception.route.step.take_elevator',
+  take_stairs: 'conception.route.step.take_stairs',
+  take_escalator: 'conception.route.step.take_escalator',
+  pass_by: 'conception.route.step.pass_by',
+  arrival: 'conception.route.step.arrival',
+  continue_towards: 'conception.route.step.continue_towards',
+  go_through: 'conception.route.step.go_through',
+  continue_for: 'conception.route.step.continue_for',
 };
 
 function prefersReducedMotion(): boolean {
@@ -89,22 +89,22 @@ export function useRoutePreview(session: TrancheSession): { readonly panel: JSX.
   const levelName = (id: string): string => planned?.levels.find(l => l.id === id)?.name ?? id;
 
   const panel = (
-    <Panel title={t('route.title')}>
+    <Panel title={t('conception.route.title')}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: SPACE.sm, padding: SPACE.md }}>
         {profiles.length === 0 ? (
-          <StateBanner severity="info" message={t('route.no_profile')} />
+          <StateBanner severity="info" message={t('conception.route.no_profile')} />
         ) : nodes.length < 2 ? (
-          <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-muted)' }}>{t('route.too_few_nodes')}</p>
+          <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-muted)' }}>{t('conception.route.too_few_nodes')}</p>
         ) : (
           <>
             <div style={{ display: 'flex', gap: SPACE.sm, flexWrap: 'wrap', alignItems: 'flex-end' }}>
-              <SelectField label={t('route.from')} value={from} onChange={setFrom}
+              <SelectField label={t('conception.route.from')} value={from} onChange={setFrom}
                 options={[{ value: '', label: '—' }, ...options]} />
-              <SelectField label={t('route.to')} value={to} onChange={setTo}
+              <SelectField label={t('conception.route.to')} value={to} onChange={setTo}
                 options={[{ value: '', label: '—' }, ...options]} />
-              <SelectField label={t('route.profile')} value={profile?.id ?? ''} onChange={setProfileId}
+              <SelectField label={t('conception.route.profile')} value={profile?.id ?? ''} onChange={setProfileId}
                 options={profiles.map(p => ({ value: p.id, label: p.name }))} />
-              <Button rank="primary" onClick={trace}>{t('route.trace')}</Button>
+              <Button rank="primary" onClick={trace}>{t('conception.route.trace')}</Button>
             </div>
             {findings.map(f => (
               <StateBanner key={`${f.code}:${f.entity?.id ?? ''}`} severity={f.severity} code={f.code}
@@ -115,28 +115,28 @@ export function useRoutePreview(session: TrancheSession): { readonly panel: JSX.
         {planned !== null && current !== null && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: SPACE.xs }}>
             <p style={{ margin: 0, fontSize: TEXT.small }} role="status">
-              {t('route.frame', {
+              {t('conception.route.frame', {
                 level: levelName(current.level_id), index: frame + 1,
                 count: planned.animation.frames.length, length: current.length_m,
               })}
               {' · '}
-              {t('route.decisions', { count: current.decision_node_ids.length })}
+              {t('conception.route.decisions', { count: current.decision_node_ids.length })}
             </p>
             <div key={`${String(replay)}:${String(frame)}:${String(still)}`} role="img" data-testid="route-frame"
               data-level={current.level_id} data-still={still ? 'true' : 'false'}
-              aria-label={t('route.frame_label', { level: levelName(current.level_id) })}
+              aria-label={t('conception.route.frame_label', { level: levelName(current.level_id) })}
               dangerouslySetInnerHTML={{ __html: still ? current.static_svg : current.svg }} />
-            <p style={{ margin: 0, fontSize: TEXT.micro, color: 'var(--text-muted)' }}>{t('route.legend')}</p>
+            <p style={{ margin: 0, fontSize: TEXT.micro, color: 'var(--text-muted)' }}>{t('conception.route.legend')}</p>
             {change !== null && (
-              <StateBanner severity="info" message={t('route.change', {
-                means: t(MEANS[planned.nodeKinds.get(change.exit_node_id) ?? ''] ?? 'route.means.other'),
+              <StateBanner severity="info" message={t('conception.route.change', {
+                means: t(MEANS[planned.nodeKinds.get(change.exit_node_id) ?? ''] ?? 'conception.route.means.other'),
                 level: levelName(change.to_level_id),
               })} />
             )}
             <h3 style={{ margin: 0, fontSize: TEXT.small }}>
-              {t('route.steps', { distance: Math.round(planned.totalDistance_m) })}
+              {t('conception.route.steps', { distance: Math.round(planned.totalDistance_m) })}
             </h3>
-            <ol aria-label={t('route.steps', { distance: Math.round(planned.totalDistance_m) })}
+            <ol aria-label={t('conception.route.steps', { distance: Math.round(planned.totalDistance_m) })}
               style={{ margin: 0, paddingLeft: SPACE.lg, fontSize: TEXT.small }}>
               {planned.steps.map((step, i) => (
                 <li key={`${step.node_id}:${String(i)}`}>
@@ -147,16 +147,16 @@ export function useRoutePreview(session: TrancheSession): { readonly panel: JSX.
               ))}
             </ol>
             <div style={{ display: 'flex', gap: SPACE.sm, flexWrap: 'wrap', alignItems: 'center' }}>
-              <Button rank="secondary" onClick={() => { setReplay(r => r + 1); }}>{t('route.replay')}</Button>
+              <Button rank="secondary" onClick={() => { setReplay(r => r + 1); }}>{t('conception.route.replay')}</Button>
               {frame > 0 && (
-                <Button rank="quiet" onClick={() => { setFrame(f => f - 1); }}>{t('route.previous_level')}</Button>
+                <Button rank="quiet" onClick={() => { setFrame(f => f - 1); }}>{t('conception.route.previous_level')}</Button>
               )}
               {frame < planned.animation.frames.length - 1 && (
-                <Button rank="secondary" onClick={() => { setFrame(f => f + 1); }}>{t('route.next_level')}</Button>
+                <Button rank="secondary" onClick={() => { setFrame(f => f + 1); }}>{t('conception.route.next_level')}</Button>
               )}
               <label style={{ display: 'inline-flex', gap: SPACE.xs, alignItems: 'center', fontSize: TEXT.small }}>
                 <input type="checkbox" checked={still} onChange={event => { setStill(event.target.checked); }} />
-                {t('route.static')}
+                {t('conception.route.static')}
               </label>
             </div>
           </div>

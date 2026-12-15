@@ -63,7 +63,7 @@ export function ChecksView(): JSX.Element {
   const actions: readonly ScreenAction[] = [
     {
       id: 'export',
-      label: t('validation.action.export'),
+      label: t('conception.validation.action.export'),
       disabled: run === null,
       onSelect: () => {
         if (run === null) return;
@@ -81,7 +81,7 @@ export function ChecksView(): JSX.Element {
     },
     {
       id: 'run',
-      label: run === null ? t('validation.action.run') : t('validation.action.rerun'),
+      label: run === null ? t('conception.validation.action.run') : t('conception.validation.action.rerun'),
       primary: true,
       onSelect: launch,
     },
@@ -91,17 +91,17 @@ export function ChecksView(): JSX.Element {
     return (
       <div>
         <ScreenHeader
-          eyebrow={t('validation.eyebrow')}
-          title={t('validation.title')}
-          subtitle={t('validation.subtitle')}
+          eyebrow={t('conception.validation.eyebrow')}
+          title={t('conception.validation.title')}
+          subtitle={t('conception.validation.subtitle')}
           actions={actions}
         />
         <StateBanner
           severity="info"
-          message={t('validation.neverrun.message')}
-          hint={t('validation.neverrun.hint')}
+          message={t('conception.validation.neverrun.message')}
+          hint={t('conception.validation.neverrun.hint')}
         />
-        <Note>{t('validation.note')}</Note>
+        <Note>{t('conception.validation.note')}</Note>
       </div>
     );
   }
@@ -113,18 +113,18 @@ export function ChecksView(): JSX.Element {
   const metrics: readonly Metric[] = [
     {
       id: 'blocking',
-      label: t('severity.blocking'),
+      label: t('shell.severity.blocking'),
       value: String(blocking.length),
       severity: blocking.length > 0 ? 'blocking' : 'valid',
     },
-    { id: 'warnings', label: t('severity.warning'), value: String(warnings.length), severity: 'warning' },
-    { id: 'info', label: t('severity.info'), value: String(info.length), severity: 'info' },
-    { id: 'run', label: t('validation.metric.run'), value: String(run.checksRun.length) },
+    { id: 'warnings', label: t('shell.severity.warning'), value: String(warnings.length), severity: 'warning' },
+    { id: 'info', label: t('shell.severity.info'), value: String(info.length), severity: 'info' },
+    { id: 'run', label: t('conception.validation.metric.run'), value: String(run.checksRun.length) },
     {
       id: 'skipped',
-      label: t('validation.metric.skipped'),
+      label: t('conception.validation.metric.skipped'),
       value: String(run.checksSkipped.length),
-      note: t('validation.metric.skipped.note'),
+      note: t('conception.validation.metric.skipped.note'),
       severity: run.checksSkipped.length > 0 ? 'warning' : 'valid',
     },
   ];
@@ -132,15 +132,15 @@ export function ChecksView(): JSX.Element {
   return (
     <div>
       <ScreenHeader
-        eyebrow={t('validation.eyebrow')}
-        title={t('validation.title')}
-        subtitle={t('validation.subtitle')}
+        eyebrow={t('conception.validation.eyebrow')}
+        title={t('conception.validation.title')}
+        subtitle={t('conception.validation.subtitle')}
         actions={actions}
       >
         <span style={{ fontSize: TEXT.small, color: 'var(--text-secondary)' }}>
-          {t('validation.ranat', {
+          {t('conception.validation.ranat', {
             site: site.site.name,
-            pack: rulesPackLabel(site.rules_bindings) ?? t('validation.nopack'),
+            pack: rulesPackLabel(site.rules_bindings) ?? t('conception.validation.nopack'),
           })}
         </span>
       </ScreenHeader>
@@ -151,11 +151,11 @@ export function ChecksView(): JSX.Element {
         <div style={{ marginTop: SPACE.lg }}>
           <StateBanner
             severity="valid"
-            message={t('validation.clean.message', { count: run.checksRun.length })}
+            message={t('conception.validation.clean.message', { count: run.checksRun.length })}
             hint={
               run.checksUndeclared.length > 0
-                ? t('validation.clean.hint.partial', { count: run.checksUndeclared.length })
-                : t('validation.clean.hint')
+                ? t('conception.validation.clean.hint.partial', { count: run.checksUndeclared.length })
+                : t('conception.validation.clean.hint')
             }
           />
         </div>
@@ -166,8 +166,8 @@ export function ChecksView(): JSX.Element {
           <StateBanner
             severity="warning"
             code="RULES.PACK_NOT_BOUND"
-            message={t('validation.skipped.message', { list: run.checksSkipped.join(', ') })}
-            hint={t('validation.skipped.hint')}
+            message={t('conception.validation.skipped.message', { list: run.checksSkipped.join(', ') })}
+            hint={t('conception.validation.skipped.hint')}
           />
         </div>
       )}
@@ -176,8 +176,8 @@ export function ChecksView(): JSX.Element {
         <div style={{ marginTop: SPACE.md }}>
           <StateBanner
             severity="info"
-            message={t('validation.vocabloading.message')}
-            hint={t('validation.vocabloading.hint')}
+            message={t('conception.validation.vocabloading.message')}
+            hint={t('conception.validation.vocabloading.hint')}
           />
         </div>
       )}
@@ -186,8 +186,8 @@ export function ChecksView(): JSX.Element {
         <div style={{ marginTop: SPACE.md }}>
           <StateBanner
             severity="blocking"
-            message={t('validation.vocabfailed.message')}
-            hint={t('validation.vocabfailed.hint')}
+            message={t('conception.validation.vocabfailed.message')}
+            hint={t('conception.validation.vocabfailed.hint')}
           />
         </div>
       )}
@@ -196,27 +196,27 @@ export function ChecksView(): JSX.Element {
         <div style={{ marginTop: SPACE.md }}>
           <StateBanner
             severity="warning"
-            message={t('validation.undeclared.message', { list: run.checksUndeclared.join(', ') })}
-            hint={t('validation.undeclared.hint')}
+            message={t('conception.validation.undeclared.message', { list: run.checksUndeclared.join(', ') })}
+            hint={t('conception.validation.undeclared.hint')}
           />
         </div>
       )}
 
       <div style={{ display: 'grid', gap: SPACE.lg, marginTop: SPACE.lg }}>
         {([
-          ['blocking', blocking, 'validation.panel.blocking'],
-          ['warning', warnings, 'validation.panel.warnings'],
-          ['info', info, 'validation.panel.info'],
+          ['blocking', blocking, 'conception.validation.panel.blocking'],
+          ['warning', warnings, 'conception.validation.panel.warnings'],
+          ['info', info, 'conception.validation.panel.info'],
         ] as const).map(([id, list, titleKey]) => (
           list.length === 0 ? null : (
             <Panel key={id} title={t(titleKey)} note={String(list.length)}>
-              <FindingList findings={list} empty={t('validation.group.empty')} />
+              <FindingList findings={list} empty={t('conception.validation.group.empty')} />
             </Panel>
           )
         ))}
       </div>
 
-      <Note>{t('validation.note')}</Note>
+      <Note>{t('conception.validation.note')}</Note>
     </div>
   );
 }

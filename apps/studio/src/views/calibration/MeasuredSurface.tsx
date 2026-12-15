@@ -44,7 +44,7 @@ export function MeasuredSurface(
       viewBox={`0 0 ${String(SURFACE_WIDTH)} ${String(SURFACE_HEIGHT)}`}
       width="100%"
       role="img"
-      aria-label={t('measured.surface.aria')}
+      aria-label={t('conception.measured.surface.aria')}
       onClick={handleClick}
       style={{
         display: 'block',

@@ -79,9 +79,9 @@ export function EvacuationView({ onNavigate }: EvacuationViewProps): JSX.Element
 
   const header = (
     <ScreenHeader
-      title={t('evacuation.title')}
-      subtitle={t('evacuation.subtitle')}
-      actions={[{ id: 'graph', label: t('evacuation.action.graph'), onSelect: () => { onNavigate('graph'); } }]}
+      title={t('conception.evacuation.title')}
+      subtitle={t('conception.evacuation.subtitle')}
+      actions={[{ id: 'graph', label: t('conception.evacuation.action.graph'), onSelect: () => { onNavigate('graph'); } }]}
     />
   );
 
@@ -91,10 +91,10 @@ export function EvacuationView({ onNavigate }: EvacuationViewProps): JSX.Element
         {header}
         <StateBanner
           severity="blocking"
-          message={t('evacuation.refused')}
-          hint={t('evacuation.refused.hint')}
+          message={t('conception.evacuation.refused')}
+          hint={t('conception.evacuation.refused.hint')}
         />
-        <Note>{t('evacuation.note')}</Note>
+        <Note>{t('conception.evacuation.note')}</Note>
       </div>
     );
   }
@@ -105,32 +105,32 @@ export function EvacuationView({ onNavigate }: EvacuationViewProps): JSX.Element
   const toFix = plans.filter(p => p.svg === null || p.findings.length > 0 || (p.stats?.exit_count ?? 0) === 0).length;
 
   const metrics: readonly Metric[] = [
-    { id: 'plans', label: t('evacuation.metric.plans'), value: String(plans.length) },
-    { id: 'tofix', label: t('evacuation.metric.tofix'), value: String(toFix), severity: toFix > 0 ? 'warning' : 'valid' },
-    { id: 'exits', label: t('evacuation.metric.exits'), value: String(exits) },
-    { id: 'length', label: t('evacuation.metric.length'), value: `${formatNumber(length, lang, 1)} m` },
+    { id: 'plans', label: t('conception.evacuation.metric.plans'), value: String(plans.length) },
+    { id: 'tofix', label: t('conception.evacuation.metric.tofix'), value: String(toFix), severity: toFix > 0 ? 'warning' : 'valid' },
+    { id: 'exits', label: t('conception.evacuation.metric.exits'), value: String(exits) },
+    { id: 'length', label: t('conception.evacuation.metric.length'), value: `${formatNumber(length, lang, 1)} m` },
     {
       id: 'uncovered',
-      label: t('evacuation.metric.uncovered'),
+      label: t('conception.evacuation.metric.uncovered'),
       value: String(uncoveredNodes.length),
       severity: uncoveredNodes.length > 0 ? 'warning' : 'valid',
     },
   ];
 
   const columns: readonly Column<LevelPlan>[] = [
-    { id: 'level', header: t('placement.col.level'), cell: p => labels.level(p.levelId) },
-    { id: 'exits', header: t('evacuation.metric.exits'), numeric: true, cell: p => String(p.stats?.exit_count ?? 0) },
-    { id: 'routes', header: t('evacuation.col.routes'), numeric: true, cell: p => String(p.stats?.route_count ?? 0) },
-    { id: 'length', header: t('evacuation.col.length'), numeric: true, cell: p => formatNumber(p.stats?.total_route_length_m ?? 0, lang, 2) },
-    { id: 'uncovered', header: t('evacuation.metric.uncovered'), numeric: true, cell: p => String(p.uncovered) },
+    { id: 'level', header: t('conception.placement.col.level'), cell: p => labels.level(p.levelId) },
+    { id: 'exits', header: t('conception.evacuation.metric.exits'), numeric: true, cell: p => String(p.stats?.exit_count ?? 0) },
+    { id: 'routes', header: t('conception.evacuation.col.routes'), numeric: true, cell: p => String(p.stats?.route_count ?? 0) },
+    { id: 'length', header: t('conception.evacuation.col.length'), numeric: true, cell: p => formatNumber(p.stats?.total_route_length_m ?? 0, lang, 2) },
+    { id: 'uncovered', header: t('conception.evacuation.metric.uncovered'), numeric: true, cell: p => String(p.uncovered) },
     {
       id: 'state',
-      header: t('sitesheet.col.state'),
+      header: t('conception.sitesheet.col.state'),
       cell: p => {
-        if (p.svg === null) return <Tag label={t('evacuation.state.failed')} severity="blocking" />;
-        if ((p.stats?.exit_count ?? 0) === 0) return <Tag label={t('evacuation.state.noexit')} severity="warning" />;
-        if (p.findings.length > 0) return <Tag label={t('evacuation.state.warnings')} severity="warning" />;
-        return <Tag label={t('evacuation.state.ok')} severity="valid" />;
+        if (p.svg === null) return <Tag label={t('conception.evacuation.state.failed')} severity="blocking" />;
+        if ((p.stats?.exit_count ?? 0) === 0) return <Tag label={t('conception.evacuation.state.noexit')} severity="warning" />;
+        if (p.findings.length > 0) return <Tag label={t('conception.evacuation.state.warnings')} severity="warning" />;
+        return <Tag label={t('conception.evacuation.state.ok')} severity="valid" />;
       },
     },
   ];
@@ -142,7 +142,7 @@ export function EvacuationView({ onNavigate }: EvacuationViewProps): JSX.Element
         <div style={{ marginBottom: SPACE.lg }}>
           <StateBanner
             severity="warning"
-            message={t('evacuation.closures', { count: evacuationClosures.length })}
+            message={t('conception.evacuation.closures', { count: evacuationClosures.length })}
           >
             <ul style={{ margin: 0, paddingLeft: SPACE.lg }}>
               {evacuationClosures.map(c => <li key={c.id}>{`${c.from_at} → ${c.to_at} · ${c.reason}`}</li>)}
@@ -152,12 +152,12 @@ export function EvacuationView({ onNavigate }: EvacuationViewProps): JSX.Element
       )}
       <MetricRow metrics={metrics} />
       <div style={{ marginTop: SPACE.lg }}>
-        <Panel title={t('evacuation.panel.levels')} note={String(plans.length)} padded={false}>
+        <Panel title={t('conception.evacuation.panel.levels')} note={String(plans.length)} padded={false}>
           <DataTable
             columns={columns}
             rows={plans}
             rowKey={p => p.levelId}
-            empty={t('evacuation.none')}
+            empty={t('conception.evacuation.none')}
             onSelect={p => { setLevelId(p.levelId); }}
             selectedKey={selected?.levelId}
           />
@@ -166,29 +166,29 @@ export function EvacuationView({ onNavigate }: EvacuationViewProps): JSX.Element
       {selected !== null && (
         <div style={{ marginTop: SPACE.lg }}>
           <PanelGrid min={360}>
-            <Panel title={t('evacuation.panel.preview', { level: labels.level(selected.levelId) })}>
+            <Panel title={t('conception.evacuation.panel.preview', { level: labels.level(selected.levelId) })}>
               {selected.svg !== null
                 ? (
                   <div
                     className="az-svg-fit"
                     role="img"
-                    aria-label={t('evacuation.preview.aria', { level: labels.level(selected.levelId) })}
+                    aria-label={t('conception.evacuation.preview.aria', { level: labels.level(selected.levelId) })}
                     style={{ border: '1px solid var(--border-hairline)', borderRadius: 4, overflow: 'hidden', maxWidth: PLAN_WIDTH }}
                     dangerouslySetInnerHTML={{ __html: selected.svg }}
                   />
                 )
-                : <FindingList findings={selected.findings} empty={t('evacuation.none')} />}
+                : <FindingList findings={selected.findings} empty={t('conception.evacuation.none')} />}
               <p style={{ margin: `${String(SPACE.sm)}px 0 0`, fontSize: TEXT.micro, color: 'var(--text-muted)' }}>
-                {t('evacuation.preview.note')}
+                {t('conception.evacuation.preview.note')}
               </p>
             </Panel>
-            <Panel title={t('evacuation.panel.findings')} note={String(selected.findings.length)}>
-              <FindingList findings={selected.findings} empty={t('evacuation.none')} limit={20} />
+            <Panel title={t('conception.evacuation.panel.findings')} note={String(selected.findings.length)}>
+              <FindingList findings={selected.findings} empty={t('conception.evacuation.none')} limit={20} />
             </Panel>
           </PanelGrid>
         </div>
       )}
-      <Note>{t('evacuation.note')}</Note>
+      <Note>{t('conception.evacuation.note')}</Note>
     </div>
   );
 }

@@ -16,18 +16,18 @@ export function DeliverablesView({ onNavigate }: DeliverablesViewProps): JSX.Ele
     <ModuleOutlineView
       moduleNumber="14"
       available={[
-        { labelKey: 'nav.item.proofs', noteKey: 'deliverables.available.proofs', view: 'proofs' },
-        { labelKey: 'module.02.name', noteKey: 'deliverables.available.messages', view: 'message-schedule' },
-        { labelKey: 'nav.item.checks', noteKey: 'deliverables.available.checks', view: 'checks' },
+        { labelKey: 'shell.nav.item.proofs', noteKey: 'deliverables.deliverables.available.proofs', view: 'proofs' },
+        { labelKey: 'shell.module.02.name', noteKey: 'deliverables.deliverables.available.messages', view: 'message-schedule' },
+        { labelKey: 'shell.nav.item.checks', noteKey: 'deliverables.deliverables.available.checks', view: 'checks' },
       ]}
       planned={[
-        'deliverables.planned.client',
-        'deliverables.planned.manufacturer',
-        'deliverables.planned.report',
-        'deliverables.planned.compose',
-        'deliverables.planned.pieces',
+        'deliverables.deliverables.planned.client',
+        'deliverables.deliverables.planned.manufacturer',
+        'deliverables.deliverables.planned.report',
+        'deliverables.deliverables.planned.compose',
+        'deliverables.deliverables.planned.pieces',
       ]}
-      noteKey="deliverables.note"
+      noteKey="deliverables.deliverables.note"
       onNavigate={onNavigate}
     />
   );

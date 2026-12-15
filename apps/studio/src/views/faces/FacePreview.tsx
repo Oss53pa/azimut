@@ -25,15 +25,15 @@ export function FacePreview({ support, faceIndex }: FacePreviewProps): JSX.Eleme
   );
 
   return (
-    <section style={{ padding: '12px 16px', display: 'grid', gap: SPACE.sm }} aria-label={t('faceblocks.preview.title')}>
-      <h3 style={{ ...LABEL_STYLE, margin: 0 }}>{t('faceblocks.preview.title')}</h3>
+    <section style={{ padding: '12px 16px', display: 'grid', gap: SPACE.sm }} aria-label={t('conception.faceblocks.preview.title')}>
+      <h3 style={{ ...LABEL_STYLE, margin: 0 }}>{t('conception.faceblocks.preview.title')}</h3>
       {preview === null
-        ? <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-muted)' }}>{t('faceblocks.preview.none')}</p>
+        ? <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-muted)' }}>{t('conception.faceblocks.preview.none')}</p>
         : (
           <div
             className="az-svg-fit"
             role="img"
-            aria-label={t('faceblocks.preview.aria', { support: support.code ?? support.id, face: faceIndex })}
+            aria-label={t('conception.faceblocks.preview.aria', { support: support.code ?? support.id, face: faceIndex })}
             style={{ border: '1px solid var(--border-hairline)', borderRadius: 4, overflow: 'hidden' }}
             dangerouslySetInnerHTML={{ __html: preview.svg }}
           />

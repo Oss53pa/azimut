@@ -63,11 +63,11 @@ export function validateFaceDraft(
   // Une valeur déjà portée par la face reste permise : les gabarits ne sont pas
   // stockés en base, et leur absence au poste ne rend pas la face fausse.
   if (key !== null && key !== current?.template_key && !site.face_templates.some(t => t.id === key)) {
-    notices.push(notice('form.face.template.unknown', 'blocking', { template_key: key }));
+    notices.push(notice('shell.form.face.template.unknown', 'blocking', { template_key: key }));
   }
   for (const lang of draft.langs) {
     if (!(site.site.active_langs as readonly string[]).includes(lang)) {
-      notices.push(notice('form.face.lang.inactive', 'blocking', { lang }));
+      notices.push(notice('shell.form.face.lang.inactive', 'blocking', { lang }));
     }
   }
   return notices;
@@ -82,13 +82,13 @@ export function declareFaceCommand(
   env: FaceEnvironment,
 ): FormOutcome<EntityCommand> {
   const support = site.supports.find(s => s.id === supportId);
-  if (support === undefined) return refusedBy([notice('form.face.support.unknown')]);
+  if (support === undefined) return refusedBy([notice('shell.form.face.support.unknown')]);
   const faces = supportFaceCount(site, supportId);
   if (!Number.isInteger(faceIndex) || faceIndex < 0 || faceIndex >= faces) {
-    return refusedBy([notice('form.face.index.out_of_range', 'blocking', { face: faceIndex, faces })]);
+    return refusedBy([notice('shell.form.face.index.out_of_range', 'blocking', { face: faceIndex, faces })]);
   }
   if (site.support_faces.some(f => f.support_id === supportId && f.face_index === faceIndex)) {
-    return refusedBy([notice('form.face.already_declared', 'blocking', { face: faceIndex })]);
+    return refusedBy([notice('shell.form.face.already_declared', 'blocking', { face: faceIndex })]);
   }
   const notices = validateFaceDraft(site, draft, undefined);
   if (notices.length > 0) return refusedBy(notices);

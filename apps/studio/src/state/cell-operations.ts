@@ -108,7 +108,7 @@ export type DivisionInput = {
 export function divideFootprint(state: SessionState, input: DivisionInput, write: CellWrite): FormOutcome<readonly EntityCommand[]> {
   const footprints = footprintsOfLevel(state, write.levelId);
   const footprint = footprints.find(f => f.id === input.footprintId);
-  if (footprint === undefined) return refused([], [notice('form.cell.unknown')]);
+  if (footprint === undefined) return refused([], [notice('shell.form.cell.unknown')]);
   const pieces = splitPolygon(footprint.geometry.vertices, input.cutA, input.cutB);
   if (pieces === null) return refused([invalid('division')]);
   const [larger, smaller] = Math.abs(signedArea(pieces[0])) >= Math.abs(signedArea(pieces[1]))
@@ -173,17 +173,17 @@ export type FusionInput = {
 };
 
 export function fuseFootprints(state: SessionState, input: FusionInput, write: CellWrite): FormOutcome<readonly EntityCommand[]> {
-  if (input.keepId === input.absorbId) return refused([], [notice('form.cell.same')]);
+  if (input.keepId === input.absorbId) return refused([], [notice('shell.form.cell.same')]);
   const footprints = footprintsOfLevel(state, write.levelId);
   const keep = footprints.find(f => f.id === input.keepId);
   const absorb = footprints.find(f => f.id === input.absorbId);
-  if (keep === undefined || absorb === undefined) return refused([], [notice('form.cell.unknown')]);
+  if (keep === undefined || absorb === undefined) return refused([], [notice('shell.form.cell.unknown')]);
 
   // Ce qui cite l'empreinte absorbée, hors son volume, refuse la fusion.
   const citing = state.rows.filter(r => r.table !== 'footprint' && r.table !== 'volume'
     && r.values['footprint_id'] === absorb.id);
   if (citing.length > 0) {
-    return refused([], [notice('form.cell.absorbed_referenced', 'blocking', { code: absorb.unit_code ?? '—', count: citing.length })]);
+    return refused([], [notice('shell.form.cell.absorbed_referenced', 'blocking', { code: absorb.unit_code ?? '—', count: citing.length })]);
   }
 
   const merged = mergePolygons(keep.geometry.vertices, absorb.geometry.vertices);
@@ -197,7 +197,7 @@ export function fuseFootprints(state: SessionState, input: FusionInput, write: C
 
   const group = `fuse:${keep.id}:${absorb.id}`;
   const absorbedRow = rowOf(state, 'footprint', absorb.id);
-  if (absorbedRow === undefined) return refused([], [notice('form.cell.unknown')]);
+  if (absorbedRow === undefined) return refused([], [notice('shell.form.cell.unknown')]);
   const out = collect([
     geometryUpdate(state, keep, accepted.value.vertices, write, group),
     ...volumesOf(state, absorb.id).map(volume => deleteRow(volume, VOLUME_COLUMNS, 'volume', write, group)),
@@ -223,7 +223,7 @@ export type PartitionInput = {
  */
 export function partitionFromAxis(state: SessionState, input: PartitionInput, write: CellWrite): FormOutcome<readonly EntityCommand[]> {
   if (input.thickness_m === null || !Number.isFinite(input.thickness_m) || input.thickness_m <= 0) {
-    return refused([], [notice('form.partition.thickness.required')]);
+    return refused([], [notice('shell.form.partition.thickness.required')]);
   }
   const context = others(footprintsOfLevel(state, write.levelId), []);
   const accepted = acceptFootprint(

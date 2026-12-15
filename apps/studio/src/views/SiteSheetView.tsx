@@ -14,9 +14,9 @@ const ALL = 'all';
 const EMPTY = '—';
 
 const PLAN_STATE: Readonly<Record<PlanState, { readonly key: UiMessageKey; readonly severity: Severity }>> = {
-  calibrated: { key: 'sitesheet.plan.calibrated', severity: 'valid' },
-  uncalibrated: { key: 'sitesheet.plan.uncalibrated', severity: 'warning' },
-  absent: { key: 'sitesheet.plan.absent', severity: 'blocking' },
+  calibrated: { key: 'conception.sitesheet.plan.calibrated', severity: 'valid' },
+  uncalibrated: { key: 'conception.sitesheet.plan.uncalibrated', severity: 'warning' },
+  absent: { key: 'conception.sitesheet.plan.absent', severity: 'blocking' },
 };
 
 /**
@@ -35,73 +35,73 @@ export function SiteSheetView(): JSX.Element {
   const selected = rows.find(r => r.id === selectedId) ?? visible[0] ?? null;
 
   const filters: readonly RegisterFilter[] = [
-    { id: ALL, label: t('sitesheet.filter.all') },
+    { id: ALL, label: t('conception.sitesheet.filter.all') },
     ...site.buildings.map(b => ({ id: b.id, label: b.name })),
   ];
 
   const columns: readonly Column<LevelRow>[] = [
-    { id: 'level', header: t('sitesheet.col.level'), cell: r => r.name },
-    { id: 'building', header: t('sitesheet.col.building'), cell: r => r.buildingName },
-    { id: 'elevation', header: t('sitesheet.col.elevation'), numeric: true, cell: r => formatNumber(r.elevationM, lang, 2) },
-    { id: 'plan', header: t('sitesheet.col.plan'), cell: r => r.planFile ?? EMPTY },
+    { id: 'level', header: t('conception.sitesheet.col.level'), cell: r => r.name },
+    { id: 'building', header: t('conception.sitesheet.col.building'), cell: r => r.buildingName },
+    { id: 'elevation', header: t('conception.sitesheet.col.elevation'), numeric: true, cell: r => formatNumber(r.elevationM, lang, 2) },
+    { id: 'plan', header: t('conception.sitesheet.col.plan'), cell: r => r.planFile ?? EMPTY },
     {
       id: 'state',
-      header: t('sitesheet.col.state'),
+      header: t('conception.sitesheet.col.state'),
       cell: r => <Tag label={t(PLAN_STATE[r.planState].key)} severity={PLAN_STATE[r.planState].severity} />,
     },
     {
       id: 'area',
-      header: t('sitesheet.col.area'),
+      header: t('conception.sitesheet.col.area'),
       numeric: true,
       cell: r => (r.footprints === 0 ? EMPTY : formatNumber(r.footprintAreaM2, lang, 2)),
     },
-    { id: 'updated', header: t('sitesheet.col.updated'), cell: r => formatDay(r.updatedAt, lang) ?? EMPTY },
+    { id: 'updated', header: t('conception.sitesheet.col.updated'), cell: r => formatDay(r.updatedAt, lang) ?? EMPTY },
   ];
 
   const inspector = selected === null
-    ? <InspectorEmpty text={t('sitesheet.inspector.empty')} />
+    ? <InspectorEmpty text={t('conception.sitesheet.inspector.empty')} />
     : (
       <Inspector
         title={selected.name}
-        subtitle={t('sitesheet.inspector.subtitle', {
+        subtitle={t('conception.sitesheet.inspector.subtitle', {
           building: selected.buildingName,
           state: t(PLAN_STATE[selected.planState].key),
         })}
         sections={[
           {
             id: 'site',
-            title: t('sitesheet.section.site'),
+            title: t('conception.sitesheet.section.site'),
             rows: [
-              { id: 'name', label: t('sitesheet.field.name'), value: site.site.name },
-              { id: 'country', label: t('sitesheet.field.country'), value: site.site.country_code },
-              { id: 'timezone', label: t('sitesheet.field.timezone'), value: site.site.timezone },
-              { id: 'langs', label: t('sitesheet.field.langs'), value: site.site.active_langs.join(' · ') },
+              { id: 'name', label: t('conception.sitesheet.field.name'), value: site.site.name },
+              { id: 'country', label: t('conception.sitesheet.field.country'), value: site.site.country_code },
+              { id: 'timezone', label: t('conception.sitesheet.field.timezone'), value: site.site.timezone },
+              { id: 'langs', label: t('conception.sitesheet.field.langs'), value: site.site.active_langs.join(' · ') },
               {
                 id: 'rules',
-                label: t('sitesheet.field.rules'),
-                value: rulesPackLabel(site.rules_bindings) ?? t('sitesheet.field.rules.none'),
+                label: t('conception.sitesheet.field.rules'),
+                value: rulesPackLabel(site.rules_bindings) ?? t('conception.sitesheet.field.rules.none'),
               },
             ],
           },
           {
             id: 'level',
-            title: t('sitesheet.section.level'),
+            title: t('conception.sitesheet.section.level'),
             rows: [
-              { id: 'elevation', label: t('sitesheet.field.elevation'), value: formatNumber(selected.elevationM, lang, 2), unit: 'm' },
-              { id: 'ordinal', label: t('sitesheet.field.ordinal'), value: String(selected.ordinal) },
-              { id: 'plan', label: t('sitesheet.field.plan'), value: selected.planFile ?? EMPTY },
+              { id: 'elevation', label: t('conception.sitesheet.field.elevation'), value: formatNumber(selected.elevationM, lang, 2), unit: 'm' },
+              { id: 'ordinal', label: t('conception.sitesheet.field.ordinal'), value: String(selected.ordinal) },
+              { id: 'plan', label: t('conception.sitesheet.field.plan'), value: selected.planFile ?? EMPTY },
             ],
           },
           {
             id: 'computed',
-            title: t('sitesheet.section.computed'),
-            note: t('sitesheet.section.computed.note'),
+            title: t('conception.sitesheet.section.computed'),
+            note: t('conception.sitesheet.section.computed.note'),
             rows: [
-              { id: 'area', label: t('sitesheet.field.area'), value: formatNumber(selected.footprintAreaM2, lang, 2), unit: 'm²', computed: true },
-              { id: 'footprints', label: t('sitesheet.field.footprints'), value: String(selected.footprints), computed: true },
-              { id: 'nodes', label: t('sitesheet.field.nodes'), value: String(selected.nodes), computed: true },
-              { id: 'supports', label: t('sitesheet.field.supports'), value: String(selected.supports), computed: true },
-              { id: 'destinations', label: t('sitesheet.field.destinations'), value: String(selected.destinations), computed: true },
+              { id: 'area', label: t('conception.sitesheet.field.area'), value: formatNumber(selected.footprintAreaM2, lang, 2), unit: 'm²', computed: true },
+              { id: 'footprints', label: t('conception.sitesheet.field.footprints'), value: String(selected.footprints), computed: true },
+              { id: 'nodes', label: t('conception.sitesheet.field.nodes'), value: String(selected.nodes), computed: true },
+              { id: 'supports', label: t('conception.sitesheet.field.supports'), value: String(selected.supports), computed: true },
+              { id: 'destinations', label: t('conception.sitesheet.field.destinations'), value: String(selected.destinations), computed: true },
             ],
           },
         ]}
@@ -110,25 +110,25 @@ export function SiteSheetView(): JSX.Element {
 
   return (
     <RegisterLayout
-      title={t('sitesheet.title')}
-      summary={t('sitesheet.summary', {
+      title={t('conception.sitesheet.title')}
+      summary={t('conception.sitesheet.summary', {
         site: site.site.name,
         buildings: site.buildings.length,
         levels: rows.length,
       })}
-      filtersLabel={t('register.filters')}
+      filtersLabel={t('conception.register.filters')}
       filters={filters}
       filter={filter}
       onFilter={id => { setFilter(id); setSelectedId(null); }}
-      shown={t('sitesheet.shown', { count: visible.length })}
+      shown={t('conception.sitesheet.shown', { count: visible.length })}
       inspector={inspector}
-      note={t('sitesheet.note')}
+      note={t('conception.sitesheet.note')}
     >
       <DataTable
         columns={columns}
         rows={visible}
         rowKey={r => r.id}
-        empty={t('sitesheet.empty')}
+        empty={t('conception.sitesheet.empty')}
         onSelect={r => { setSelectedId(r.id); }}
         selectedKey={selected?.id}
       />

@@ -67,9 +67,9 @@ export function useGraphInk(inputs: GraphInkInputs): {
       nodes: levelNodes.map(n => ({ id: n.id, at: n.position })),
     });
     const scope = { orgId: identity.orgId, levelId, timestamp: session.now() };
-    if (out.kind === 'not_graph_tool') { setNotice('ink.graph.not_tool'); return; }
+    if (out.kind === 'not_graph_tool') { setNotice('conception.ink.graph.not_tool'); return; }
     if (out.kind === 'unrecognized') {
-      setNotice(tool === 'node' ? 'ink.graph.tap_expected' : 'ink.graph.edge_expected');
+      setNotice(tool === 'node' ? 'conception.ink.graph.tap_expected' : 'conception.ink.graph.edge_expected');
       return;
     }
     setNotice(null);
@@ -99,10 +99,10 @@ export function useGraphInk(inputs: GraphInkInputs): {
   const sketch = useSketchInk(session, levelId, setNotice, read);
 
   const ink: NonNullable<GraphViewProps['ink']> = {
-    onTouchRefused: () => { setNotice('ink.touch_refused'); },
+    onTouchRefused: () => { setNotice('conception.ink.touch_refused'); },
     onStroke: (points, pointer, pxPerMeter, _origin, detail) => {
       if (sketch.active) { sketch.onStroke(points, detail, pxPerMeter, pointer); return; }
-      if (detail.eraser) { setNotice('ink.eraser_sketch_only'); return; }
+      if (detail.eraser) { setNotice('conception.ink.eraser_sketch_only'); return; }
       read(points, pointer, pxPerMeter);
     },
   };

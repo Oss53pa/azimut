@@ -30,26 +30,26 @@ export type LineTableProps = {
 };
 
 const STATE_KEYS: Readonly<Record<LineState, UiMessageKey>> = {
-  current: 'msgtable.linestate.current',
-  stale: 'msgtable.linestate.stale',
-  blocking: 'msgtable.linestate.blocking',
-  excluded: 'msgtable.linestate.excluded',
+  current: 'conception.msgtable.linestate.current',
+  stale: 'conception.msgtable.linestate.stale',
+  blocking: 'conception.msgtable.linestate.blocking',
+  excluded: 'conception.msgtable.linestate.excluded',
 };
 
 const LEVEL_KEYS: Readonly<Record<number, UiMessageKey>> = {
-  1: 'msgtable.level.1',
-  2: 'msgtable.level.2',
-  3: 'msgtable.level.3',
-  4: 'msgtable.level.4',
+  1: 'conception.msgtable.level.1',
+  2: 'conception.msgtable.level.2',
+  3: 'conception.msgtable.level.3',
+  4: 'conception.msgtable.level.4',
 };
 
 const DIRECTION_KEYS: Readonly<Record<string, UiMessageKey>> = {
-  left: 'msgtable.direction.left',
-  right: 'msgtable.direction.right',
-  ahead: 'msgtable.direction.ahead',
-  up: 'msgtable.direction.up',
-  down: 'msgtable.direction.down',
-  back: 'msgtable.direction.back',
+  left: 'conception.msgtable.direction.left',
+  right: 'conception.msgtable.direction.right',
+  ahead: 'conception.msgtable.direction.ahead',
+  up: 'conception.msgtable.direction.up',
+  down: 'conception.msgtable.direction.down',
+  back: 'conception.msgtable.direction.back',
 };
 
 export function LineTable(props: LineTableProps): JSX.Element {
@@ -77,16 +77,16 @@ export function LineTable(props: LineTableProps): JSX.Element {
     ?? null;
 
   const columns = [
-    t('msgtable.column.stable_id'),
-    t('msgtable.column.support'),
-    t('msgtable.column.face'),
-    t('msgtable.column.block'),
-    ...props.langs.map(lang => t('msgtable.column.content', { lang: lang.toUpperCase() })),
-    t('msgtable.column.pictogram'),
-    t('msgtable.column.direction'),
-    t('msgtable.column.information_level'),
-    t('msgtable.column.decision_point'),
-    t('msgtable.column.state'),
+    t('conception.msgtable.column.stable_id'),
+    t('conception.msgtable.column.support'),
+    t('conception.msgtable.column.face'),
+    t('conception.msgtable.column.block'),
+    ...props.langs.map(lang => t('conception.msgtable.column.content', { lang: lang.toUpperCase() })),
+    t('conception.msgtable.column.pictogram'),
+    t('conception.msgtable.column.direction'),
+    t('conception.msgtable.column.information_level'),
+    t('conception.msgtable.column.decision_point'),
+    t('conception.msgtable.column.state'),
   ];
 
   return (
@@ -97,7 +97,7 @@ export function LineTable(props: LineTableProps): JSX.Element {
     >
       <table style={{ borderCollapse: 'collapse', width: '100%', minWidth: 'max-content' }}>
         <caption style={{ ...LABEL_STYLE, textAlign: 'left', padding: '0 12px 6px' }}>
-          {t('msgtable.table.caption')}
+          {t('conception.msgtable.table.caption')}
         </caption>
         <thead>
           <tr>
@@ -113,7 +113,7 @@ export function LineTable(props: LineTableProps): JSX.Element {
               {/* L'en-tête coiffe le groupe de lignes qui suit, pas une
                   colonne : `rowgroup` est la portée que cette place appelle. */}
               <th scope="rowgroup" colSpan={columns.length} style={groupStyle}>
-                {`${group.heading ?? t('msgtable.group.unattached')} · ${t('msgtable.group.count', { count: group.rows.length })}`}
+                {`${group.heading ?? t('conception.msgtable.group.unattached')} · ${t('conception.msgtable.group.count', { count: group.rows.length })}`}
               </th>
             </tr>
             {group.rows.map(row => (
@@ -163,7 +163,7 @@ function Row({ row, langs, focused, tabbable, selected, onFocusRow }: {
       }}
     >
       <td style={{ ...cellStyle, ...NUMERIC_STYLE }}>
-        {row.stableId ?? <Marked label={t('msgtable.cell.no_support_code')} />}
+        {row.stableId ?? <Marked label={t('conception.msgtable.cell.no_support_code')} />}
       </td>
       <td style={cellStyle}>{row.supportCode ?? line.support_id}</td>
       <td style={{ ...cellStyle, ...NUMERIC_STYLE, textAlign: 'right' }}>{line.face_index}</td>
@@ -175,17 +175,17 @@ function Row({ row, langs, focused, tabbable, selected, onFocusRow }: {
         </td>
       ))}
 
-      <td style={cellStyle}>{line.pictogram_id ?? t('msgtable.cell.no_pictogram')}</td>
+      <td style={cellStyle}>{line.pictogram_id ?? t('conception.msgtable.cell.no_pictogram')}</td>
       <td style={cellStyle}>
         {/* R5 (partie R) : symbole et libellé, jamais le seul symbole. */}
         {line.direction === null
-          ? t('msgtable.cell.no_direction')
-          : t(DIRECTION_KEYS[line.direction] ?? 'msgtable.cell.no_direction')}
+          ? t('conception.msgtable.cell.no_direction')
+          : t(DIRECTION_KEYS[line.direction] ?? 'conception.msgtable.cell.no_direction')}
       </td>
       <td style={cellStyle}>
         {line.information_level === null
           ? ''
-          : t(LEVEL_KEYS[line.information_level] ?? 'msgtable.level.1')}
+          : t(LEVEL_KEYS[line.information_level] ?? 'conception.msgtable.level.1')}
       </td>
       <td style={{ ...cellStyle, ...NUMERIC_STYLE }}>{line.decision_point_id}</td>
       <td style={cellStyle}>
@@ -213,7 +213,7 @@ function LangCell({ row, lang }: {
     .filter(text => text !== '');
 
   if (written.length === 0) {
-    return <Marked label={t('msgtable.cell.lang_missing')} />;
+    return <Marked label={t('conception.msgtable.cell.lang_missing')} />;
   }
   // R5 (partie R) : le contenu n'est jamais tronqué sans indication ; la
   // cellule passe à la ligne et la hauteur de ligne s'adapte.

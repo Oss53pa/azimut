@@ -40,15 +40,15 @@ export function validateClosureDraft(site: SiteData, draft: ClosureDraft): reado
   const notices: FormNotice[] = [];
   const known = new Set(site.graph.edges.map(e => e.id));
   if (draft.edgeIds.length === 0) {
-    notices.push(notice('form.closure.edges.required'));
+    notices.push(notice('shell.form.closure.edges.required'));
   } else {
     const unknown = draft.edgeIds.filter(id => !known.has(id));
-    if (unknown.length > 0) notices.push(notice('form.closure.edge.unknown', 'blocking', { edge_id: unknown.join(', ') }));
+    if (unknown.length > 0) notices.push(notice('shell.form.closure.edge.unknown', 'blocking', { edge_id: unknown.join(', ') }));
   }
   if (!isLocalInstant(draft.from) || !isLocalInstant(draft.to) || draft.to < draft.from) {
-    notices.push(notice('form.closure.range.invalid', 'blocking', { from: draft.from, to: draft.to }));
+    notices.push(notice('shell.form.closure.range.invalid', 'blocking', { from: draft.from, to: draft.to }));
   }
-  if (draft.reason.trim() === '') notices.push(notice('form.closure.reason.required'));
+  if (draft.reason.trim() === '') notices.push(notice('shell.form.closure.reason.required'));
   return notices;
 }
 

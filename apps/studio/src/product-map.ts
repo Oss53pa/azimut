@@ -59,20 +59,20 @@ export const PRODUCT_MODULES: readonly ProductModule[] = [
   {
     number: '01',
     family: 'conception',
-    nameKey: 'module.01.name',
-    summaryKey: 'module.01.summary',
+    nameKey: 'shell.module.01.name',
+    summaryKey: 'shell.module.01.summary',
     entry: 'foundation',
     screens: [
-      { view: 'sites', labelKey: 'nav.item.sites' },
-      { view: 'plan-calibration', labelKey: 'nav.item.calibration' },
-      { view: 'footprints', labelKey: 'nav.item.footprints' },
-      { view: 'graph', labelKey: 'nav.item.graph' },
-      { view: 'closures', labelKey: 'nav.item.closures' },
-      { view: 'checks', labelKey: 'nav.item.checks' },
-      { view: 'site-sheet', labelKey: 'nav.item.sitesheet' },
-      { view: 'destinations', labelKey: 'nav.item.destinations' },
-      { view: 'supports', labelKey: 'nav.item.supports' },
-      { view: 'floor-plans', labelKey: 'nav.item.floorplans' },
+      { view: 'sites', labelKey: 'shell.nav.item.sites' },
+      { view: 'plan-calibration', labelKey: 'shell.nav.item.calibration' },
+      { view: 'footprints', labelKey: 'shell.nav.item.footprints' },
+      { view: 'graph', labelKey: 'shell.nav.item.graph' },
+      { view: 'closures', labelKey: 'shell.nav.item.closures' },
+      { view: 'checks', labelKey: 'shell.nav.item.checks' },
+      { view: 'site-sheet', labelKey: 'shell.nav.item.sitesheet' },
+      { view: 'destinations', labelKey: 'shell.nav.item.destinations' },
+      { view: 'supports', labelKey: 'shell.nav.item.supports' },
+      { view: 'floor-plans', labelKey: 'shell.nav.item.floorplans' },
     ],
     // Partiel : M01.S1 à M01.S4 et M01.S6 à M01.S8 tiennent, M01.S6 depuis qu'une longueur d'arête
     // se calcule au lieu d'être crue. M01.S5 ne l'est qu'à moitié — les champs de
@@ -87,16 +87,16 @@ export const PRODUCT_MODULES: readonly ProductModule[] = [
   {
     number: '02',
     family: 'conception',
-    nameKey: 'module.02.name',
-    summaryKey: 'module.02.summary',
+    nameKey: 'shell.module.02.name',
+    summaryKey: 'shell.module.02.summary',
     entry: 'message-schedule',
-    entryLabelKey: 'nav.item.messages',
+    entryLabelKey: 'shell.nav.item.messages',
     screens: [
-      { view: 'orientation-zones', labelKey: 'nav.item.zones' },
-      { view: 'information-levels', labelKey: 'nav.item.hierarchy' },
-      { view: 'staggering', labelKey: 'nav.item.staggering' },
-      { view: 'placement', labelKey: 'nav.item.placement' },
-      { view: 'coverage-audit', labelKey: 'nav.item.coverage' },
+      { view: 'orientation-zones', labelKey: 'shell.nav.item.zones' },
+      { view: 'information-levels', labelKey: 'shell.nav.item.hierarchy' },
+      { view: 'staggering', labelKey: 'shell.nav.item.staggering' },
+      { view: 'placement', labelKey: 'shell.nav.item.placement' },
+      { view: 'coverage-audit', labelKey: 'shell.nav.item.coverage' },
     ],
     // Partiel : M02.W1, M02.W3 à M02.W6, M02.W8 et M02.W10 tiennent. M02.W2 ne détecte que les
     // collisions — les règles `naming_rule` se lisent et s'affichent, mais
@@ -111,12 +111,12 @@ export const PRODUCT_MODULES: readonly ProductModule[] = [
   {
     number: '03',
     family: 'conception',
-    nameKey: 'module.03.name',
-    summaryKey: 'module.03.summary',
+    nameKey: 'shell.module.03.name',
+    summaryKey: 'shell.module.03.summary',
     entry: 'customer-flows',
-    entryLabelKey: 'nav.item.hypotheses',
+    entryLabelKey: 'shell.nav.item.hypotheses',
     screens: [
-      { view: 'travel-profiles', labelKey: 'nav.item.profiles' },
+      { view: 'travel-profiles', labelKey: 'shell.nav.item.profiles' },
     ],
     engine: 'partial',
     source: 'engine-graph/exposure',
@@ -124,17 +124,17 @@ export const PRODUCT_MODULES: readonly ProductModule[] = [
   {
     number: '04',
     family: 'conception',
-    nameKey: 'module.04.name',
-    summaryKey: 'module.04.summary',
+    nameKey: 'shell.module.04.name',
+    summaryKey: 'shell.module.04.summary',
     entry: 'signage',
     screens: [
-      { view: 'charter', labelKey: 'nav.item.charter' },
-      { view: 'templates', labelKey: 'nav.item.templates' },
-      { view: 'faces', labelKey: 'nav.item.faces' },
-      { view: 'support-faces', labelKey: 'nav.item.supportfaces' },
-      { view: 'wall-plans', labelKey: 'nav.item.wallplans' },
-      { view: 'evacuation', labelKey: 'nav.item.evacuation' },
-      { view: 'proofs', labelKey: 'nav.item.proofs' },
+      { view: 'charter', labelKey: 'shell.nav.item.charter' },
+      { view: 'templates', labelKey: 'shell.nav.item.templates' },
+      { view: 'faces', labelKey: 'shell.nav.item.faces' },
+      { view: 'support-faces', labelKey: 'shell.nav.item.supportfaces' },
+      { view: 'wall-plans', labelKey: 'shell.nav.item.wallplans' },
+      { view: 'evacuation', labelKey: 'shell.nav.item.evacuation' },
+      { view: 'proofs', labelKey: 'shell.nav.item.proofs' },
     ],
     // Partiel : M04.G1, M04.G2, M04.G4, M04.G5, M04.G6, M04.G8 et M04.G10 tiennent. M04.G3 et M04.G7 ont leur
     // moteur — le format se calcule, une version approuvée n'admet que son
@@ -148,13 +148,13 @@ export const PRODUCT_MODULES: readonly ProductModule[] = [
   {
     number: '05',
     family: 'exploitation',
-    nameKey: 'module.05.name',
-    summaryKey: 'module.05.summary',
+    nameKey: 'shell.module.05.name',
+    summaryKey: 'shell.module.05.summary',
     entry: 'advertising',
-    entryLabelKey: 'nav.item.adplanning',
+    entryLabelKey: 'shell.nav.item.adplanning',
     screens: [
-      { view: 'ad-inventory', labelKey: 'nav.item.adinventory' },
-      { view: 'ad-creatives', labelKey: 'nav.item.adcreatives' },
+      { view: 'ad-inventory', labelKey: 'shell.nav.item.adinventory' },
+      { view: 'ad-creatives', labelKey: 'shell.nav.item.adcreatives' },
     ],
     // Partiel, et non complet : M05.R3 (partie N), M05.R4, M05.R5, M05.R6 côté technique et M05.R7 tiennent,
     // mais M05.R2 (partie N) (indexation de la grille sur l'exposition du module 03), M05.R8
@@ -171,13 +171,13 @@ export const PRODUCT_MODULES: readonly ProductModule[] = [
   {
     number: '06',
     family: 'exploitation',
-    nameKey: 'module.06.name',
-    summaryKey: 'module.06.summary',
+    nameKey: 'shell.module.06.name',
+    summaryKey: 'shell.module.06.summary',
     entry: 'tenant-signs',
-    entryLabelKey: 'nav.item.tenantdossiers',
+    entryLabelKey: 'shell.nav.item.tenantdossiers',
     screens: [
-      { view: 'tenant-rules', labelKey: 'nav.item.tenantrules' },
-      { view: 'tenant-instruction', labelKey: 'nav.item.tenantinstruction' },
+      { view: 'tenant-rules', labelKey: 'shell.nav.item.tenantrules' },
+      { view: 'tenant-instruction', labelKey: 'shell.nav.item.tenantinstruction' },
     ],
     // Partiel : M06.T1 ne couvre pas les plages horaires, faute de modèle
     // temporel, et M06.T2 n'a aucun objet « avis humain » à opposer au contrôle
@@ -194,13 +194,13 @@ export const PRODUCT_MODULES: readonly ProductModule[] = [
   {
     number: '07',
     family: 'realisation',
-    nameKey: 'module.07.name',
-    summaryKey: 'module.07.summary',
+    nameKey: 'shell.module.07.name',
+    summaryKey: 'shell.module.07.summary',
     entry: 'worksite',
     screens: [
-      { view: 'worksite-lots', labelKey: 'nav.item.worksitelots' },
-      { view: 'worksite-slots', labelKey: 'nav.item.worksiteslots' },
-      { view: 'worksite-reserves', labelKey: 'nav.item.worksitereserves' },
+      { view: 'worksite-lots', labelKey: 'shell.nav.item.worksitelots' },
+      { view: 'worksite-slots', labelKey: 'shell.nav.item.worksiteslots' },
+      { view: 'worksite-reserves', labelKey: 'shell.nav.item.worksitereserves' },
     ],
     // Partiel : lots, créneaux et réserves se lisent en base (0042) ; le dépôt
     // de référence sert un jeu de démonstration, que les écrans signalent.
@@ -211,15 +211,15 @@ export const PRODUCT_MODULES: readonly ProductModule[] = [
   {
     number: '08',
     family: 'exploitation',
-    nameKey: 'module.08.name',
-    summaryKey: 'module.08.summary',
+    nameKey: 'shell.module.08.name',
+    summaryKey: 'shell.module.08.summary',
     entry: 'operations',
     screens: [
-      { view: 'ops-rounds', labelKey: 'nav.item.opsrounds' },
-      { view: 'ops-incidents', labelKey: 'nav.item.opsincidents' },
-      { view: 'ops-divergences', labelKey: 'nav.item.opsdivergences' },
-      { view: 'ops-work-orders', labelKey: 'nav.item.opsworkorders' },
-      { view: 'ops-fleet', labelKey: 'nav.item.opsfleet' },
+      { view: 'ops-rounds', labelKey: 'shell.nav.item.opsrounds' },
+      { view: 'ops-incidents', labelKey: 'shell.nav.item.opsincidents' },
+      { view: 'ops-divergences', labelKey: 'shell.nav.item.opsdivergences' },
+      { view: 'ops-work-orders', labelKey: 'shell.nav.item.opsworkorders' },
+      { view: 'ops-fleet', labelKey: 'shell.nav.item.opsfleet' },
     ],
     // Partiel, comme le tableau de la partie H le dit déjà. `reconcile` produit
     // trois des six types de divergence de A5.7 et un quatrième sous un autre
@@ -238,12 +238,12 @@ export const PRODUCT_MODULES: readonly ProductModule[] = [
   {
     number: '09',
     family: 'realisation',
-    nameKey: 'module.09.name',
-    summaryKey: 'module.09.summary',
+    nameKey: 'shell.module.09.name',
+    summaryKey: 'shell.module.09.summary',
     entry: 'budget',
     screens: [
-      { view: 'budget-references', labelKey: 'nav.item.budgetrefs' },
-      { view: 'budget-tracking', labelKey: 'nav.item.budgettrack' },
+      { view: 'budget-references', labelKey: 'shell.nav.item.budgetrefs' },
+      { view: 'budget-tracking', labelKey: 'shell.nav.item.budgettrack' },
     ],
     // Les coûts de référence et les lignes budgétaires se lisent en base
     // (0043) ; le dépôt de référence sert un jeu de démonstration. Les
@@ -254,8 +254,8 @@ export const PRODUCT_MODULES: readonly ProductModule[] = [
   {
     number: '10',
     family: 'steering',
-    nameKey: 'module.10.name',
-    summaryKey: 'module.10.summary',
+    nameKey: 'shell.module.10.name',
+    summaryKey: 'shell.module.10.summary',
     entry: 'portfolio',
     screens: [],
     engine: 'absent',
@@ -266,8 +266,8 @@ export const PRODUCT_MODULES: readonly ProductModule[] = [
   {
     number: '11',
     family: 'steering',
-    nameKey: 'module.11.name',
-    summaryKey: 'module.11.summary',
+    nameKey: 'shell.module.11.name',
+    summaryKey: 'shell.module.11.summary',
     entry: 'cross-cutting',
     screens: [],
     engine: 'partial',
@@ -276,8 +276,8 @@ export const PRODUCT_MODULES: readonly ProductModule[] = [
   {
     number: '12',
     family: 'conception',
-    nameKey: 'module.12.name',
-    summaryKey: 'module.12.summary',
+    nameKey: 'shell.module.12.name',
+    summaryKey: 'shell.module.12.summary',
     entry: 'editor',
     screens: [],
     engine: 'complete',
@@ -286,8 +286,8 @@ export const PRODUCT_MODULES: readonly ProductModule[] = [
   {
     number: '13',
     family: 'exploitation',
-    nameKey: 'module.13.name',
-    summaryKey: 'module.13.summary',
+    nameKey: 'shell.module.13.name',
+    summaryKey: 'shell.module.13.summary',
     entry: 'kiosk-app',
     screens: [],
     // Partiel : le paquet de borne se compile et se relit (engine-package),
@@ -299,8 +299,8 @@ export const PRODUCT_MODULES: readonly ProductModule[] = [
   {
     number: '14',
     family: 'deliverables',
-    nameKey: 'module.14.name',
-    summaryKey: 'module.14.summary',
+    nameKey: 'shell.module.14.name',
+    summaryKey: 'shell.module.14.summary',
     entry: 'deliverables',
     screens: [],
     // Absent : aucun moteur ne compose un dossier client ou fabricant. Les
@@ -325,15 +325,15 @@ export function modulesOfFamily(family: ModuleFamily): readonly ProductModule[] 
 }
 
 export const FAMILY_LABEL_KEYS: Readonly<Record<ModuleFamily, UiMessageKey>> = {
-  conception: 'family.conception',
-  realisation: 'family.realisation',
-  exploitation: 'family.exploitation',
-  deliverables: 'family.deliverables',
-  steering: 'family.steering',
+  conception: 'shell.family.conception',
+  realisation: 'shell.family.realisation',
+  exploitation: 'shell.family.exploitation',
+  deliverables: 'shell.family.deliverables',
+  steering: 'shell.family.steering',
 };
 
 export const ENGINE_LABEL_KEYS: Readonly<Record<EngineState, UiMessageKey>> = {
-  complete: 'module.engine.complete',
-  partial: 'module.engine.partial',
-  absent: 'module.engine.absent',
+  complete: 'shell.module.engine.complete',
+  partial: 'shell.module.engine.partial',
+  absent: 'shell.module.engine.absent',
 };

@@ -54,38 +54,38 @@ const SHIFT: ShortcutModifiers = { ctrl: false, shift: true, alt: false, meta: f
 
 export const DEFAULT_SHORTCUTS: readonly ShortcutDef[] = [
   // Edit
-  { action: 'undo',        labelKey: 'editor.shortcut.undo',        key: 'z',      modifiers: CTRL,       category: 'edit',      destructive: false },
-  { action: 'redo',        labelKey: 'editor.shortcut.redo',        key: 'z',      modifiers: CTRL_SHIFT, category: 'edit',      destructive: false },
-  { action: 'delete',      labelKey: 'editor.shortcut.delete',      key: 'Delete', modifiers: NO_MOD,     category: 'edit',      destructive: true },
-  { action: 'copy',        labelKey: 'editor.shortcut.copy',        key: 'c',      modifiers: CTRL,       category: 'edit',      destructive: false },
-  { action: 'paste',       labelKey: 'editor.shortcut.paste',       key: 'v',      modifiers: CTRL,       category: 'edit',      destructive: false },
-  { action: 'cut',         labelKey: 'editor.shortcut.cut',         key: 'x',      modifiers: CTRL,       category: 'edit',      destructive: true },
+  { action: 'undo',        labelKey: 'conception.editor.shortcut.undo',        key: 'z',      modifiers: CTRL,       category: 'edit',      destructive: false },
+  { action: 'redo',        labelKey: 'conception.editor.shortcut.redo',        key: 'z',      modifiers: CTRL_SHIFT, category: 'edit',      destructive: false },
+  { action: 'delete',      labelKey: 'conception.editor.shortcut.delete',      key: 'Delete', modifiers: NO_MOD,     category: 'edit',      destructive: true },
+  { action: 'copy',        labelKey: 'conception.editor.shortcut.copy',        key: 'c',      modifiers: CTRL,       category: 'edit',      destructive: false },
+  { action: 'paste',       labelKey: 'conception.editor.shortcut.paste',       key: 'v',      modifiers: CTRL,       category: 'edit',      destructive: false },
+  { action: 'cut',         labelKey: 'conception.editor.shortcut.cut',         key: 'x',      modifiers: CTRL,       category: 'edit',      destructive: true },
 
   // Selection
-  { action: 'select_all',  labelKey: 'editor.shortcut.select_all',  key: 'a',      modifiers: CTRL,       category: 'selection', destructive: false },
-  { action: 'deselect',    labelKey: 'editor.shortcut.deselect',    key: 'Escape', modifiers: NO_MOD,     category: 'selection', destructive: false },
-  { action: 'nav_next',    labelKey: 'editor.shortcut.nav_next',    key: 'Tab',    modifiers: NO_MOD,     category: 'selection', destructive: false },
-  { action: 'nav_prev',    labelKey: 'editor.shortcut.nav_prev',    key: 'Tab',    modifiers: SHIFT,      category: 'selection', destructive: false },
+  { action: 'select_all',  labelKey: 'conception.editor.shortcut.select_all',  key: 'a',      modifiers: CTRL,       category: 'selection', destructive: false },
+  { action: 'deselect',    labelKey: 'conception.editor.shortcut.deselect',    key: 'Escape', modifiers: NO_MOD,     category: 'selection', destructive: false },
+  { action: 'nav_next',    labelKey: 'conception.editor.shortcut.nav_next',    key: 'Tab',    modifiers: NO_MOD,     category: 'selection', destructive: false },
+  { action: 'nav_prev',    labelKey: 'conception.editor.shortcut.nav_prev',    key: 'Tab',    modifiers: SHIFT,      category: 'selection', destructive: false },
 
   // View
-  { action: 'zoom_in',     labelKey: 'editor.shortcut.zoom_in',     key: '=',      modifiers: NO_MOD,     category: 'view',      destructive: false },
-  { action: 'zoom_out',    labelKey: 'editor.shortcut.zoom_out',    key: '-',      modifiers: NO_MOD,     category: 'view',      destructive: false },
-  { action: 'zoom_fit',    labelKey: 'editor.shortcut.zoom_fit',    key: '0',      modifiers: CTRL,       category: 'view',      destructive: false },
+  { action: 'zoom_in',     labelKey: 'conception.editor.shortcut.zoom_in',     key: '=',      modifiers: NO_MOD,     category: 'view',      destructive: false },
+  { action: 'zoom_out',    labelKey: 'conception.editor.shortcut.zoom_out',    key: '-',      modifiers: NO_MOD,     category: 'view',      destructive: false },
+  { action: 'zoom_fit',    labelKey: 'conception.editor.shortcut.zoom_fit',    key: '0',      modifiers: CTRL,       category: 'view',      destructive: false },
 
   // Tool
-  { action: 'tool_select', labelKey: 'editor.shortcut.tool_select', key: 'v',      modifiers: NO_MOD,     category: 'tool',      destructive: false },
-  { action: 'tool_hand',   labelKey: 'editor.shortcut.tool_hand',   key: 'h',      modifiers: NO_MOD,     category: 'tool',      destructive: false },
-  { action: 'tool_rect',   labelKey: 'editor.shortcut.tool_rect',   key: 'r',      modifiers: NO_MOD,     category: 'tool',      destructive: false },
-  { action: 'tool_ellipse',labelKey: 'editor.shortcut.tool_ellipse',key: 'e',      modifiers: NO_MOD,     category: 'tool',      destructive: false },
-  { action: 'tool_poly',   labelKey: 'editor.shortcut.tool_poly',   key: 'p',      modifiers: NO_MOD,     category: 'tool',      destructive: false },
-  { action: 'tool_line',   labelKey: 'editor.shortcut.tool_line',   key: 'l',      modifiers: NO_MOD,     category: 'tool',      destructive: false },
-  { action: 'tool_pen',    labelKey: 'editor.shortcut.tool_pen',    key: 'b',      modifiers: NO_MOD,     category: 'tool',      destructive: false },
-  { action: 'tool_text',   labelKey: 'editor.shortcut.tool_text',   key: 't',      modifiers: NO_MOD,     category: 'tool',      destructive: false },
-  { action: 'tool_node',   labelKey: 'editor.shortcut.tool_node',   key: 'n',      modifiers: NO_MOD,     category: 'tool',      destructive: false },
-  { action: 'tool_measure',labelKey: 'editor.shortcut.tool_measure',key: 'm',      modifiers: NO_MOD,     category: 'tool',      destructive: false },
+  { action: 'tool_select', labelKey: 'conception.editor.shortcut.tool_select', key: 'v',      modifiers: NO_MOD,     category: 'tool',      destructive: false },
+  { action: 'tool_hand',   labelKey: 'conception.editor.shortcut.tool_hand',   key: 'h',      modifiers: NO_MOD,     category: 'tool',      destructive: false },
+  { action: 'tool_rect',   labelKey: 'conception.editor.shortcut.tool_rect',   key: 'r',      modifiers: NO_MOD,     category: 'tool',      destructive: false },
+  { action: 'tool_ellipse',labelKey: 'conception.editor.shortcut.tool_ellipse',key: 'e',      modifiers: NO_MOD,     category: 'tool',      destructive: false },
+  { action: 'tool_poly',   labelKey: 'conception.editor.shortcut.tool_poly',   key: 'p',      modifiers: NO_MOD,     category: 'tool',      destructive: false },
+  { action: 'tool_line',   labelKey: 'conception.editor.shortcut.tool_line',   key: 'l',      modifiers: NO_MOD,     category: 'tool',      destructive: false },
+  { action: 'tool_pen',    labelKey: 'conception.editor.shortcut.tool_pen',    key: 'b',      modifiers: NO_MOD,     category: 'tool',      destructive: false },
+  { action: 'tool_text',   labelKey: 'conception.editor.shortcut.tool_text',   key: 't',      modifiers: NO_MOD,     category: 'tool',      destructive: false },
+  { action: 'tool_node',   labelKey: 'conception.editor.shortcut.tool_node',   key: 'n',      modifiers: NO_MOD,     category: 'tool',      destructive: false },
+  { action: 'tool_measure',labelKey: 'conception.editor.shortcut.tool_measure',key: 'm',      modifiers: NO_MOD,     category: 'tool',      destructive: false },
 
   // File / help
-  { action: 'show_help',  labelKey: 'editor.shortcut.show_help',    key: '?',      modifiers: SHIFT,      category: 'file',      destructive: false },
+  { action: 'show_help',  labelKey: 'conception.editor.shortcut.show_help',    key: '?',      modifiers: SHIFT,      category: 'file',      destructive: false },
 ];
 
 // ---------------------------------------------------------------------------

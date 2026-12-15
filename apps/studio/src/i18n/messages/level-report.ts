@@ -6,21 +6,21 @@
  * ne compile pas.
  */
 export const LEVEL_REPORT_FR = {
-  'report.panel': 'Report de niveau',
-  'report.note': 'Recopie les circulations et les noyaux verticaux de ce niveau, avec leur code et leur volume. Le graphe se trace à part.',
-  'report.target': 'Niveau d’arrivée',
-  'report.choose': 'Choisir un niveau',
-  'report.run': 'Reporter vers ce niveau',
-  'report.done': 'Circulations et noyaux reportés. Ctrl+Z annule le report.',
-  'report.single': 'Ce site n’a qu’un niveau : il n’y a rien vers quoi reporter.',
+  'conception.report.panel': 'Report de niveau',
+  'conception.report.note': 'Recopie les circulations et les noyaux verticaux de ce niveau, avec leur code et leur volume. Le graphe se trace à part.',
+  'conception.report.target': 'Niveau d’arrivée',
+  'conception.report.choose': 'Choisir un niveau',
+  'conception.report.run': 'Reporter vers ce niveau',
+  'conception.report.done': 'Circulations et noyaux reportés. Ctrl+Z annule le report.',
+  'conception.report.single': 'Ce site n’a qu’un niveau : il n’y a rien vers quoi reporter.',
 } as const;
 
 export const LEVEL_REPORT_EN: Readonly<Record<keyof typeof LEVEL_REPORT_FR, string>> = {
-  'report.panel': 'Copy to another level',
-  'report.note': 'Copies this level’s circulations and vertical cores, with their code and volume. The graph is drawn separately.',
-  'report.target': 'Target level',
-  'report.choose': 'Choose a level',
-  'report.run': 'Copy to this level',
-  'report.done': 'Circulations and cores copied. Ctrl+Z undoes the copy.',
-  'report.single': 'This site has a single level: there is nowhere to copy to.',
+  'conception.report.panel': 'Copy to another level',
+  'conception.report.note': 'Copies this level’s circulations and vertical cores, with their code and volume. The graph is drawn separately.',
+  'conception.report.target': 'Target level',
+  'conception.report.choose': 'Choose a level',
+  'conception.report.run': 'Copy to this level',
+  'conception.report.done': 'Circulations and cores copied. Ctrl+Z undoes the copy.',
+  'conception.report.single': 'This site has a single level: there is nowhere to copy to.',
 };

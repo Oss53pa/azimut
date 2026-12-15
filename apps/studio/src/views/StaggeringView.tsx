@@ -58,7 +58,7 @@ export function StaggeringView(): JSX.Element {
   }, [site, profile, lang, wayfinding]);
 
   if (profile === undefined || plan === null) {
-    return <StateBanner severity="warning" message={t('staggering.noprofile')} />;
+    return <StateBanner severity="warning" message={t('conception.staggering.noprofile')} />;
   }
 
   const origins = [...new Set(plan.sequences.map(s => s.originNodeId))];
@@ -67,57 +67,57 @@ export function StaggeringView(): JSX.Element {
   const broken = plan.sequences.filter(s => s.breaks.length > 0).length;
 
   const filters: readonly RegisterFilter[] = [
-    { id: ALL, label: t('staggering.filter.all') },
-    ...origins.map(id => ({ id, label: t('staggering.filter.from', { origin: labels.node(id) }) })),
+    { id: ALL, label: t('conception.staggering.filter.all') },
+    ...origins.map(id => ({ id, label: t('conception.staggering.filter.from', { origin: labels.node(id) }) })),
   ];
 
   const columns: readonly Column<StaggeringSequence>[] = [
-    { id: 'origin', header: t('staggering.col.origin'), cell: s => labels.node(s.originNodeId) },
-    { id: 'destination', header: t('staggering.col.destination'), cell: s => labels.destination(s.destinationId) },
-    { id: 'points', header: t('staggering.col.points'), numeric: true, cell: s => String(s.steps.length - 1) },
+    { id: 'origin', header: t('conception.staggering.col.origin'), cell: s => labels.node(s.originNodeId) },
+    { id: 'destination', header: t('conception.staggering.col.destination'), cell: s => labels.destination(s.destinationId) },
+    { id: 'points', header: t('conception.staggering.col.points'), numeric: true, cell: s => String(s.steps.length - 1) },
     {
       id: 'announced',
-      header: t('staggering.col.announced'),
+      header: t('conception.staggering.col.announced'),
       numeric: true,
       cell: s => `${String(s.steps.filter(x => !x.arrival && x.announced).length)} / ${String(s.steps.length - 1)}`,
     },
-    { id: 'length', header: t('staggering.col.length'), numeric: true, cell: s => formatNumber(s.lengthM, lang, 2) },
+    { id: 'length', header: t('conception.staggering.col.length'), numeric: true, cell: s => formatNumber(s.lengthM, lang, 2) },
     {
       id: 'continuity',
-      header: t('staggering.col.continuity'),
+      header: t('conception.staggering.col.continuity'),
       cell: s => {
         const c = continuityOf(s);
-        return <Tag label={t(`staggering.continuity.${c}`)} severity={CONTINUITY_SEVERITY[c]} />;
+        return <Tag label={t(`conception.staggering.continuity.${c}`)} severity={CONTINUITY_SEVERITY[c]} />;
       },
     },
   ];
 
   const inspector = selected === null
-    ? <InspectorEmpty text={t('staggering.inspector.empty')} />
+    ? <InspectorEmpty text={t('conception.staggering.inspector.empty')} />
     : (
       <Inspector
         title={labels.destination(selected.destinationId)}
-        subtitle={t('staggering.inspector.subtitle', { origin: labels.node(selected.originNodeId), profile: profile.name })}
+        subtitle={t('conception.staggering.inspector.subtitle', { origin: labels.node(selected.originNodeId), profile: profile.name })}
         sections={[
           {
             id: 'steps',
-            title: t('staggering.section.steps'),
+            title: t('conception.staggering.section.steps'),
             rows: selected.steps.map((step, i) => ({
               id: `${step.nodeId}-${String(i)}`,
               label: labels.node(step.nodeId),
               value: step.arrival
-                ? t('staggering.step.arrival')
-                : step.announced ? t('staggering.step.announced') : t('staggering.step.silent'),
+                ? t('conception.staggering.step.arrival')
+                : step.announced ? t('conception.staggering.step.announced') : t('conception.staggering.step.silent'),
             })),
           },
           {
             id: 'computed',
-            title: t('sitesheet.section.computed'),
-            note: t('staggering.section.computed.note'),
+            title: t('conception.sitesheet.section.computed'),
+            note: t('conception.staggering.section.computed.note'),
             rows: [
-              { id: 'length', label: t('staggering.field.length'), value: formatNumber(selected.lengthM, lang, 2), unit: 'm', computed: true },
-              { id: 'points', label: t('staggering.col.points'), value: String(selected.steps.length - 1), computed: true },
-              { id: 'breaks', label: t('staggering.field.breaks'), value: String(selected.breaks.length), computed: true },
+              { id: 'length', label: t('conception.staggering.field.length'), value: formatNumber(selected.lengthM, lang, 2), unit: 'm', computed: true },
+              { id: 'points', label: t('conception.staggering.col.points'), value: String(selected.steps.length - 1), computed: true },
+              { id: 'breaks', label: t('conception.staggering.field.breaks'), value: String(selected.breaks.length), computed: true },
             ],
           },
         ]}
@@ -128,21 +128,21 @@ export function StaggeringView(): JSX.Element {
     <div>
       <UntypedSupportsBanner assumedTypeKey={site.support_types[0]?.key ?? ''} />
       <RegisterLayout
-        title={t('staggering.title')}
-        summary={t('staggering.summary', { sequences: plan.sequences.length, points: plan.decisionPoints, broken })}
-        filtersLabel={t('register.filters')}
+        title={t('conception.staggering.title')}
+        summary={t('conception.staggering.summary', { sequences: plan.sequences.length, points: plan.decisionPoints, broken })}
+        filtersLabel={t('conception.register.filters')}
         filters={filters}
         filter={filter}
         onFilter={id => { setFilter(id); setSelectedId(null); }}
-        shown={t('staggering.shown', { count: visible.length })}
+        shown={t('conception.staggering.shown', { count: visible.length })}
         inspector={inspector}
-        note={t('staggering.note')}
+        note={t('conception.staggering.note')}
       >
         <DataTable
           columns={columns}
           rows={visible}
           rowKey={s => s.id}
-          empty={t('staggering.empty')}
+          empty={t('conception.staggering.empty')}
           onSelect={s => { setSelectedId(s.id); }}
           selectedKey={selected?.id}
         />

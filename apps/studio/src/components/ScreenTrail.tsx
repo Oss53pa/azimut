@@ -25,7 +25,7 @@ export function ScreenTrail({ view, onNavigate }: ScreenTrailProps): JSX.Element
 
   return (
     <nav
-      aria-label={t('shell.trail.aria')}
+      aria-label={t('shell.shell.trail.aria')}
       style={{ display: 'flex', alignItems: 'center', gap: SPACE.md, marginBottom: SPACE.lg }}
     >
       <span aria-hidden="true" style={{

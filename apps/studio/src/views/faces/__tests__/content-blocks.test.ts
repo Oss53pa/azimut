@@ -25,14 +25,14 @@ describe('D8.3 — blocs saisis sur une face', () => {
       free_text: JSON.stringify({ fr: 'Sortie', en: 'Exit' }),
     });
     // Sans typologie, le gabarit n'est pas connu : l'emplacement n'est pas vérifié, et c'est dit.
-    expect(out.ok && out.notices.map(n => n.key)).toEqual(['form.block.template.not_at_hand']);
+    expect(out.ok && out.notices.map(n => n.key)).toEqual(['shell.form.block.template.not_at_hand']);
     expect(out.ok && out.warnings).toEqual([]);
   });
 
   it('avertit d’une langue de la face restée sans texte, sans bloquer', () => {
     const out = declareBlockCommand(SITE, FACE, 'free', { fr: 'Sortie' }, ENV);
     expect(out.ok && out.notices.map(n => [n.key, n.severity])).toEqual([
-      ['form.free_text.lang.missing', 'warning'], ['form.block.template.not_at_hand', 'warning'],
+      ['shell.form.free_text.lang.missing', 'warning'], ['shell.form.block.template.not_at_hand', 'warning'],
     ]);
     expect(out.ok && out.notices[0]?.params['lang']).toBe('en');
   });
@@ -43,10 +43,10 @@ describe('D8.3 — blocs saisis sur une face', () => {
   });
 
   it('refuse un texte vide, une langue que la face ne porte pas, sans code au catalogue', () => {
-    expect(codes(declareBlockCommand(SITE, FACE, 'free', { fr: '  ' }, ENV))).toEqual(['form.free_text.empty']);
+    expect(codes(declareBlockCommand(SITE, FACE, 'free', { fr: '  ' }, ENV))).toEqual(['shell.form.free_text.empty']);
     const frOnly = { ...FACE, langs: ['fr'] };
     expect(codes(declareBlockCommand(SITE, frOnly, 'free', { fr: 'Sortie', en: 'Exit' }, ENV)))
-      .toEqual(['form.free_text.lang.outside_face']);
+      .toEqual(['shell.form.free_text.lang.outside_face']);
   });
 
   it('réécrit un texte libre, et l’inverse le rétablit', () => {

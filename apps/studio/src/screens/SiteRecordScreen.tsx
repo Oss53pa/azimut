@@ -90,8 +90,8 @@ export function SiteRecordScreen(props: SiteRecordScreenProps): JSX.Element {
 
   const levelCount = props.buildings.reduce((n, b) => n + b.levels.length, 0);
   const status: readonly StatusItem[] = [
-    { id: 'buildings', label: t('record.status.buildings'), value: String(props.buildings.length) },
-    { id: 'levels', label: t('record.status.levels'), value: String(levelCount) },
+    { id: 'buildings', label: t('conception.record.status.buildings'), value: String(props.buildings.length) },
+    { id: 'levels', label: t('conception.record.status.levels'), value: String(levelCount) },
   ];
 
   return (
@@ -102,11 +102,11 @@ export function SiteRecordScreen(props: SiteRecordScreenProps): JSX.Element {
       // formulaire qu'il vient d'ouvrir. Même raison que pour M3 (partie M).
       emptyKeepsContent
       invitation={{
-        message: t('record.empty.message'),
-        actionLabel: t('record.action.new_building'),
+        message: t('conception.record.empty.message'),
+        actionLabel: t('conception.record.action.new_building'),
         onAction: props.onOpenBuildingForm,
       }}
-      skeleton={<StateBanner severity="info" message={t('record.loading')} />}
+      skeleton={<StateBanner severity="info" message={t('conception.record.loading')} />}
     >
       <WorkshopBody
         gap={SPACE.md}
@@ -119,7 +119,7 @@ export function SiteRecordScreen(props: SiteRecordScreenProps): JSX.Element {
             {props.siteName}
           </h1>
           <Button rank="primary" onClick={props.onOpenBuildingForm}>
-            {t('record.action.new_building')}
+            {t('conception.record.action.new_building')}
           </Button>
         </div>
 
@@ -146,24 +146,24 @@ export function SiteRecordScreen(props: SiteRecordScreenProps): JSX.Element {
             <div style={{ display: 'flex', flexDirection: 'column', gap: SPACE.sm, padding: SPACE.md }}>
               <div style={{ display: 'flex', gap: SPACE.sm, alignItems: 'flex-end', flexWrap: 'wrap' }}>
                 <RenameField
-                  label={t('record.building.name')}
+                  label={t('conception.record.building.name')}
                   value={building.name}
                   onCommit={name => { props.onRename('building', building.id, name); }}
                   lock={{ table: 'building', id: building.id }}
                 />
                 <Toggle
-                  label={t('record.building.independent_access')}
+                  label={t('conception.record.building.independent_access')}
                   checked={building.independentAccess}
                   onChange={() => { /* lecture : la bascule s'écrit au formulaire */ }}
                   disabled
                 />
                 <Button rank="secondary" onClick={() => { props.onOpenLevelForm(building.id); }}>
-                  {t('record.action.new_level')}
+                  {t('conception.record.action.new_level')}
                 </Button>
               </div>
 
               {building.levels.length === 0 && (
-                <p style={{ margin: 0, color: 'var(--text-muted)' }}>{t('record.building.no_level')}</p>
+                <p style={{ margin: 0, color: 'var(--text-muted)' }}>{t('conception.record.building.no_level')}</p>
               )}
 
               {building.levels.map(level => (
@@ -172,13 +172,13 @@ export function SiteRecordScreen(props: SiteRecordScreenProps): JSX.Element {
                   style={{ display: 'flex', gap: SPACE.sm, alignItems: 'flex-end', flexWrap: 'wrap' }}
                 >
                   <RenameField
-                    label={t('record.level.name')}
+                    label={t('conception.record.level.name')}
                     value={level.name}
                     onCommit={name => { props.onRename('level', level.id, name); }}
                     lock={{ table: 'level', id: level.id }}
                   />
                   <NumericField
-                    label={t('record.level.ordinal')}
+                    label={t('conception.record.level.ordinal')}
                     unit={DIMENSIONLESS}
                     value={level.ordinal}
                     step={1}
@@ -186,8 +186,8 @@ export function SiteRecordScreen(props: SiteRecordScreenProps): JSX.Element {
                     computed
                   />
                   <NumericField
-                    label={t('record.level.elevation')}
-                    unit={t('unit.metre')}
+                    label={t('conception.record.level.elevation')}
+                    unit={t('conception.unit.metre')}
                     value={level.elevationM}
                     step={0.001}
                     onChange={() => { /* lecture */ }}
@@ -201,11 +201,11 @@ export function SiteRecordScreen(props: SiteRecordScreenProps): JSX.Element {
                     // refuser.
                     disabled={level.footprints > 0 || level.nodes > 0}
                   >
-                    {t('record.action.delete_level')}
+                    {t('conception.record.action.delete_level')}
                   </Button>
                   {(level.footprints > 0 || level.nodes > 0) && (
                     <span style={{ fontSize: TEXT.small, color: 'var(--text-muted)' }}>
-                      {t('record.level.not_empty', {
+                      {t('conception.record.level.not_empty', {
                         footprints: String(level.footprints), nodes: String(level.nodes),
                       })}
                     </span>
@@ -230,13 +230,13 @@ export function SiteRecordScreen(props: SiteRecordScreenProps): JSX.Element {
           <div style={{ display: 'flex', gap: SPACE.sm, alignItems: 'center', flexWrap: 'wrap' }}>
             <StateBanner
               severity="warning"
-              message={t('record.delete.confirm', { level: props.pendingDeletion.name })}
+              message={t('conception.record.delete.confirm', { level: props.pendingDeletion.name })}
             />
             <Button rank="primary" onClick={props.onConfirmDeleteLevel}>
-              {t('record.delete.action')}
+              {t('conception.record.delete.action')}
             </Button>
             <Button rank="secondary" onClick={props.onCancelDeleteLevel}>
-              {t('record.delete.cancel')}
+              {t('conception.record.delete.cancel')}
             </Button>
           </div>
         )}
@@ -253,31 +253,31 @@ function BuildingFields({ form, onField, onCreate, onCancel }: {
 }): JSX.Element {
   const { t } = useI18n();
   return (
-    <Panel title={t('record.building.new')}>
+    <Panel title={t('conception.record.building.new')}>
       <div style={{ display: 'flex', gap: SPACE.sm, alignItems: 'flex-end', flexWrap: 'wrap', padding: SPACE.md }}>
         <TextField
-          label={t('record.building.name')}
+          label={t('conception.record.building.name')}
           value={form.name}
           onChange={name => { onField({ ...form, name }); }}
         />
         <Toggle
-          label={t('record.building.independent_access')}
+          label={t('conception.record.building.independent_access')}
           checked={form.independentAccess}
           onChange={independentAccess => { onField({ ...form, independentAccess }); }}
         />
         <NumericField
-          label={t('record.building.default_edge_width')}
-          unit={t('unit.metre')}
+          label={t('conception.record.building.default_edge_width')}
+          unit={t('conception.unit.metre')}
           value={form.defaultEdgeWidthM}
           step={0.01}
           min={0.01}
           onChange={defaultEdgeWidthM => { onField({ ...form, defaultEdgeWidthM }); }}
-          hint={t('record.building.default_edge_width.hint')}
+          hint={t('conception.record.building.default_edge_width.hint')}
         />
         <Button rank="primary" onClick={onCreate} disabled={form.name.trim().length === 0}>
-          {t('record.building.create')}
+          {t('conception.record.building.create')}
         </Button>
-        <Button rank="secondary" onClick={onCancel}>{t('record.cancel')}</Button>
+        <Button rank="secondary" onClick={onCancel}>{t('conception.record.cancel')}</Button>
       </div>
     </Panel>
   );
@@ -294,30 +294,30 @@ function LevelFields({ form, complete, onField, onCreate, onCancel }: {
   return (
     <div style={{ display: 'flex', gap: SPACE.sm, alignItems: 'flex-end', flexWrap: 'wrap' }}>
       <TextField
-        label={t('record.level.new_name')}
+        label={t('conception.record.level.new_name')}
         value={form.name}
         onChange={name => { onField({ ...form, name }); }}
       />
       <NumericField
-        label={t('record.level.new_ordinal')}
+        label={t('conception.record.level.new_ordinal')}
         unit={DIMENSIONLESS}
         value={form.ordinal}
         step={1}
         onChange={ordinal => { onField({ ...form, ordinal }); }}
-        hint={t('record.level.new_ordinal.hint')}
+        hint={t('conception.record.level.new_ordinal.hint')}
       />
       <NumericField
-        label={t('record.level.new_elevation')}
-        unit={t('unit.metre')}
+        label={t('conception.record.level.new_elevation')}
+        unit={t('conception.unit.metre')}
         value={form.elevationM}
         step={0.001}
         onChange={elevationM => { onField({ ...form, elevationM }); }}
-        hint={t('record.level.new_elevation.hint')}
+        hint={t('conception.record.level.new_elevation.hint')}
       />
       <Button rank="primary" onClick={onCreate} disabled={!complete}>
-        {t('record.level.create')}
+        {t('conception.record.level.create')}
       </Button>
-      <Button rank="secondary" onClick={onCancel}>{t('record.cancel')}</Button>
+      <Button rank="secondary" onClick={onCancel}>{t('conception.record.cancel')}</Button>
     </div>
   );
 }

@@ -93,30 +93,30 @@ export function SignageView({ onNavigate }: SignageViewProps): JSX.Element {
   }, [site]);
 
   const metrics: readonly Metric[] = [
-    { id: 'templates', label: t('signage.metric.templates'), value: String(templates.length) },
-    { id: 'types', label: t('signage.metric.types'), value: String(site.support_types.length) },
-    { id: 'supports', label: t('signage.metric.supports'), value: String(site.supports.length) },
-    { id: 'faces', label: t('signage.metric.faces'), value: String(facesToCompile) },
+    { id: 'templates', label: t('conception.signage.metric.templates'), value: String(templates.length) },
+    { id: 'types', label: t('conception.signage.metric.types'), value: String(site.support_types.length) },
+    { id: 'supports', label: t('conception.signage.metric.supports'), value: String(site.supports.length) },
+    { id: 'faces', label: t('conception.signage.metric.faces'), value: String(facesToCompile) },
     {
       id: 'fit',
-      label: t('signage.metric.fit'),
+      label: t('conception.signage.metric.fit'),
       value: String(fitFindings.length),
       severity: fitFindings.length > 0 ? 'warning' : 'valid',
     },
   ];
 
   const actions: readonly ScreenAction[] = [
-    { id: 'templates', label: t('signage.action.templates'), onSelect: () => { onNavigate('templates'); } },
-    { id: 'proofs', label: t('signage.action.proofs'), onSelect: () => { onNavigate('proofs'); } },
-    { id: 'faces', label: t('signage.action.faces'), primary: true, onSelect: () => { onNavigate('faces'); } },
+    { id: 'templates', label: t('conception.signage.action.templates'), onSelect: () => { onNavigate('templates'); } },
+    { id: 'proofs', label: t('conception.signage.action.proofs'), onSelect: () => { onNavigate('proofs'); } },
+    { id: 'faces', label: t('conception.signage.action.faces'), primary: true, onSelect: () => { onNavigate('faces'); } },
   ];
 
   return (
     <div>
       <ScreenHeader
-        eyebrow={t('signage.eyebrow')}
-        title={t('signage.title')}
-        subtitle={t('signage.subtitle')}
+        eyebrow={t('conception.signage.eyebrow')}
+        title={t('conception.signage.title')}
+        subtitle={t('conception.signage.subtitle')}
         actions={actions}
       />
 
@@ -129,7 +129,7 @@ export function SignageView({ onNavigate }: SignageViewProps): JSX.Element {
         gap: SPACE.sm,
         margin: `${String(SPACE.lg)}px 0 ${String(SPACE.sm)}px`,
       }}>
-        <span style={{ ...LABEL_STYLE, alignSelf: 'center' }}>{t('signage.templates.label')}</span>
+        <span style={{ ...LABEL_STYLE, alignSelf: 'center' }}>{t('conception.signage.templates.label')}</span>
         {templates.map(template => (
           <button
             key={template.id}
@@ -153,12 +153,12 @@ export function SignageView({ onNavigate }: SignageViewProps): JSX.Element {
 
       <PanelGrid min={320}>
         <Panel
-          title={t('signage.panel.preview')}
+          title={t('conception.signage.panel.preview')}
           note={preview === null ? undefined : `${String(preview.width_mm)} × ${String(preview.height_mm)} mm`}
         >
           {preview === null ? (
             <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-muted)' }}>
-              {profile === undefined ? t('signage.preview.noprofile') : t('signage.preview.none')}
+              {profile === undefined ? t('conception.signage.preview.noprofile') : t('conception.signage.preview.none')}
             </p>
           ) : (
             <>
@@ -167,16 +167,16 @@ export function SignageView({ onNavigate }: SignageViewProps): JSX.Element {
                 dangerouslySetInnerHTML={{ __html: preview.svg }}
               />
               <p style={{ margin: `${String(SPACE.sm)}px 0 0`, fontSize: TEXT.micro, color: 'var(--text-muted)' }}>
-                {t('signage.preview.node', { label: preview.node.label, kind: preview.node.kind })}
+                {t('conception.signage.preview.node', { label: preview.node.label, kind: preview.node.kind })}
               </p>
             </>
           )}
         </Panel>
 
-        <Panel title={t('signage.panel.blocks')} note={String(selected?.blocks.length ?? 0)}>
+        <Panel title={t('conception.signage.panel.blocks')} note={String(selected?.blocks.length ?? 0)}>
           {selected === undefined ? (
             <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-muted)' }}>
-              {t('signage.blocks.none')}
+              {t('conception.signage.blocks.none')}
             </p>
           ) : (
             <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: SPACE.xs }}>
@@ -197,40 +197,40 @@ export function SignageView({ onNavigate }: SignageViewProps): JSX.Element {
                 ))}
             </ul>
           )}
-          <Note>{t('signage.blocks.note')}</Note>
+          <Note>{t('conception.signage.blocks.note')}</Note>
         </Panel>
 
-        <Panel title={t('signage.panel.checks')}>
-          <FindingList findings={fitFindings} empty={t('signage.checks.empty')} limit={8} />
+        <Panel title={t('conception.signage.panel.checks')}>
+          <FindingList findings={fitFindings} empty={t('conception.signage.checks.empty')} limit={8} />
           <div style={{ marginTop: SPACE.md }}>
             <Tag
-              label={safetyGuard.ok ? t('signage.safety.breached') : t('signage.safety.intact')}
+              label={safetyGuard.ok ? t('conception.signage.safety.breached') : t('conception.signage.safety.intact')}
               severity={safetyGuard.ok ? 'blocking' : 'valid'}
             />
           </div>
-          <Note>{t('signage.safety.note')}</Note>
+          <Note>{t('conception.signage.safety.note')}</Note>
         </Panel>
 
-        <Panel title={t('signage.panel.determinism')}>
+        <Panel title={t('conception.signage.panel.determinism')}>
           <dl style={{ margin: 0, display: 'grid', gap: SPACE.xs, fontSize: TEXT.small }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: SPACE.md }}>
-              <dt style={{ color: 'var(--text-secondary)' }}>{t('signage.determinism.faces')}</dt>
+              <dt style={{ color: 'var(--text-secondary)' }}>{t('conception.signage.determinism.faces')}</dt>
               <dd style={{ margin: 0, fontFamily: 'var(--font-mono)', color: 'var(--text-primary)' }}>
                 {String(facesToCompile)}
               </dd>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: SPACE.md }}>
-              <dt style={{ color: 'var(--text-secondary)' }}>{t('signage.determinism.measure')}</dt>
+              <dt style={{ color: 'var(--text-secondary)' }}>{t('conception.signage.determinism.measure')}</dt>
               <dd style={{ margin: 0, fontFamily: 'var(--font-mono)', color: 'var(--text-primary)' }}>
                 {String(PREVIEW_GLYPH_RATIO)}
               </dd>
             </div>
           </dl>
-          <Note>{t('signage.determinism.note')}</Note>
+          <Note>{t('conception.signage.determinism.note')}</Note>
         </Panel>
       </PanelGrid>
 
-      <Note>{t('signage.note')}</Note>
+      <Note>{t('conception.signage.note')}</Note>
     </div>
   );
 }

@@ -6,15 +6,15 @@
  * ne compile pas.
  */
 export const PRESENCE_FR = {
-  'presence.label': 'Présents',
-  'presence.none': 'personne d’autre sur ce niveau',
-  'presence.changed': '{who}, modifié à {time}',
-  'presence.unchanged': '{who}, sans modification',
+  'shell.presence.label': 'Présents',
+  'shell.presence.none': 'personne d’autre sur ce niveau',
+  'shell.presence.changed': '{who}, modifié à {time}',
+  'shell.presence.unchanged': '{who}, sans modification',
 } as const;
 
 export const PRESENCE_EN: Readonly<Record<keyof typeof PRESENCE_FR, string>> = {
-  'presence.label': 'Present',
-  'presence.none': 'nobody else on this level',
-  'presence.changed': '{who}, changed at {time}',
-  'presence.unchanged': '{who}, no change',
+  'shell.presence.label': 'Present',
+  'shell.presence.none': 'nobody else on this level',
+  'shell.presence.changed': '{who}, changed at {time}',
+  'shell.presence.unchanged': '{who}, no change',
 };

@@ -55,70 +55,70 @@ export function PlacementView(): JSX.Element {
   const atPoints = rows.filter(r => r.branches !== null).length;
 
   const filters: readonly RegisterFilter[] = [
-    { id: ALL, label: t('placement.filter.all') },
+    { id: ALL, label: t('conception.placement.filter.all') },
     ...levels.map(l => ({ id: l.id, label: l.name })),
   ];
 
   const typology = (s: Support): JSX.Element | string => {
     const type = supportTypologyOf(site.support_types, s);
-    return type === null ? <Tag label={t('placement.typology.none')} severity="warning" /> : type.name;
+    return type === null ? <Tag label={t('conception.placement.typology.none')} severity="warning" /> : type.name;
   };
   const typologyName = (s: Support): string =>
-    supportTypologyOf(site.support_types, s)?.name ?? t('placement.typology.none');
+    supportTypologyOf(site.support_types, s)?.name ?? t('conception.placement.typology.none');
 
   const dims = (s: Support): string => (s.width_mm !== undefined && s.height_mm !== undefined
     ? `${formatNumber(s.width_mm, lang, 0)} × ${formatNumber(s.height_mm, lang, 0)}`
     : EMPTY);
 
   const columns: readonly Column<PlacementRow>[] = [
-    { id: 'code', header: t('placement.col.code'), cell: r => r.support.code ?? r.support.id },
-    { id: 'level', header: t('placement.col.level'), cell: r => (r.levelId === null ? EMPTY : labels.level(r.levelId)) },
-    { id: 'node', header: t('placement.col.node'), cell: r => labels.node(r.support.node_id) },
-    { id: 'typology', header: t('placement.col.typology'), cell: r => typology(r.support) },
-    { id: 'registry', header: t('placement.col.registry'), cell: r => t(`placement.registry.${r.support.registry}`) },
-    { id: 'azimuth', header: t('placement.col.azimuth'), numeric: true, cell: r => formatNumber(r.support.azimuth_deg, lang, 0) },
-    { id: 'distance', header: t('placement.col.distance'), numeric: true, cell: r => formatNumber(r.support.reading_distance_m, lang, 2) },
-    { id: 'faces', header: t('placement.col.faces'), numeric: true, cell: r => String(r.faces) },
+    { id: 'code', header: t('conception.placement.col.code'), cell: r => r.support.code ?? r.support.id },
+    { id: 'level', header: t('conception.placement.col.level'), cell: r => (r.levelId === null ? EMPTY : labels.level(r.levelId)) },
+    { id: 'node', header: t('conception.placement.col.node'), cell: r => labels.node(r.support.node_id) },
+    { id: 'typology', header: t('conception.placement.col.typology'), cell: r => typology(r.support) },
+    { id: 'registry', header: t('conception.placement.col.registry'), cell: r => t(`conception.placement.registry.${r.support.registry}`) },
+    { id: 'azimuth', header: t('conception.placement.col.azimuth'), numeric: true, cell: r => formatNumber(r.support.azimuth_deg, lang, 0) },
+    { id: 'distance', header: t('conception.placement.col.distance'), numeric: true, cell: r => formatNumber(r.support.reading_distance_m, lang, 2) },
+    { id: 'faces', header: t('conception.placement.col.faces'), numeric: true, cell: r => String(r.faces) },
     {
       id: 'point',
-      header: t('placement.col.point'),
+      header: t('conception.placement.col.point'),
       cell: r => (r.branches === null
-        ? <Tag label={t('placement.point.no')} severity="warning" />
-        : <Tag label={t('placement.point.yes')} severity="valid" />),
+        ? <Tag label={t('conception.placement.point.no')} severity="warning" />
+        : <Tag label={t('conception.placement.point.yes')} severity="valid" />),
     },
   ];
 
   const inspector = selected === null
-    ? <InspectorEmpty text={t('placement.inspector.empty')} />
+    ? <InspectorEmpty text={t('conception.placement.inspector.empty')} />
     : (
       <Inspector
         title={selected.support.code ?? selected.support.id}
-        subtitle={t('placement.inspector.subtitle', {
-          registry: t(`placement.registry.${selected.support.registry}`),
-          context: t(`placement.context.${selected.support.context}`),
+        subtitle={t('conception.placement.inspector.subtitle', {
+          registry: t(`conception.placement.registry.${selected.support.registry}`),
+          context: t(`conception.placement.context.${selected.support.context}`),
         })}
         sections={[
           {
             id: 'placement',
-            title: t('placement.section.placement'),
+            title: t('conception.placement.section.placement'),
             rows: [
-              { id: 'level', label: t('placement.col.level'), value: selected.levelId === null ? EMPTY : labels.level(selected.levelId) },
-              { id: 'node', label: t('placement.col.node'), value: labels.node(selected.support.node_id) },
-              { id: 'typology', label: t('placement.col.typology'), value: typologyName(selected.support) },
-              { id: 'azimuth', label: t('placement.field.azimuth'), value: formatNumber(selected.support.azimuth_deg, lang, 0), unit: '°' },
-              { id: 'distance', label: t('placement.field.distance'), value: formatNumber(selected.support.reading_distance_m, lang, 2), unit: 'm' },
-              { id: 'dims', label: t('placement.field.dims'), value: dims(selected.support), unit: 'mm' },
+              { id: 'level', label: t('conception.placement.col.level'), value: selected.levelId === null ? EMPTY : labels.level(selected.levelId) },
+              { id: 'node', label: t('conception.placement.col.node'), value: labels.node(selected.support.node_id) },
+              { id: 'typology', label: t('conception.placement.col.typology'), value: typologyName(selected.support) },
+              { id: 'azimuth', label: t('conception.placement.field.azimuth'), value: formatNumber(selected.support.azimuth_deg, lang, 0), unit: '°' },
+              { id: 'distance', label: t('conception.placement.field.distance'), value: formatNumber(selected.support.reading_distance_m, lang, 2), unit: 'm' },
+              { id: 'dims', label: t('conception.placement.field.dims'), value: dims(selected.support), unit: 'mm' },
             ],
           },
           {
             id: 'computed',
-            title: t('sitesheet.section.computed'),
+            title: t('conception.sitesheet.section.computed'),
             rows: [
-              { id: 'faces', label: t('placement.col.faces'), value: String(selected.faces), computed: true },
+              { id: 'faces', label: t('conception.placement.col.faces'), value: String(selected.faces), computed: true },
               {
                 id: 'branches',
-                label: t('placement.field.branches'),
-                value: selected.branches === null ? t('placement.point.no') : String(selected.branches),
+                label: t('conception.placement.field.branches'),
+                value: selected.branches === null ? t('conception.placement.point.no') : String(selected.branches),
                 computed: true,
               },
             ],
@@ -129,21 +129,21 @@ export function PlacementView(): JSX.Element {
 
   return (
     <RegisterLayout
-      title={t('placement.title')}
-      summary={t('placement.summary', { supports: rows.length, points: atPoints })}
-      filtersLabel={t('register.filters')}
+      title={t('conception.placement.title')}
+      summary={t('conception.placement.summary', { supports: rows.length, points: atPoints })}
+      filtersLabel={t('conception.register.filters')}
       filters={filters}
       filter={filter}
       onFilter={id => { setFilter(id); setSelectedId(null); }}
-      shown={t('placement.shown', { count: visible.length })}
+      shown={t('conception.placement.shown', { count: visible.length })}
       inspector={inspector}
-      note={t('placement.note')}
+      note={t('conception.placement.note')}
     >
       <DataTable
         columns={columns}
         rows={visible}
         rowKey={r => r.support.id}
-        empty={t('placement.empty')}
+        empty={t('conception.placement.empty')}
         onSelect={r => { setSelectedId(r.support.id); }}
         selectedKey={selected?.support.id}
       />

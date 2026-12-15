@@ -96,11 +96,11 @@ export function FootprintsScreen(props: FootprintsScreenProps): JSX.Element {
   }));
 
   const status: readonly StatusItem[] = [
-    { id: 'count', label: t('fp.status.count'), value: String(props.footprintCount) },
-    { id: 'vertices', label: t('fp.status.vertices'), value: String(vertices.length) },
+    { id: 'count', label: t('conception.fp.status.count'), value: String(props.footprintCount) },
+    { id: 'vertices', label: t('conception.fp.status.vertices'), value: String(vertices.length) },
     {
       id: 'anomalies',
-      label: t('fp.status.anomalies'),
+      label: t('conception.fp.status.anomalies'),
       value: String(findings.length),
     },
   ];
@@ -113,16 +113,16 @@ export function FootprintsScreen(props: FootprintsScreenProps): JSX.Element {
       // la zone de travail, il ne la remplace pas.
       emptyKeepsContent
       invitation={{
-        message: t('fp.empty.message'),
-        actionLabel: t('fp.empty.action'),
+        message: t('conception.fp.empty.message'),
+        actionLabel: t('conception.fp.empty.action'),
         onAction: () => { props.onTool('cell'); },
       }}
-      skeleton={<StateBanner severity="info" message={t('fp.loading')} />}
+      skeleton={<StateBanner severity="info" message={t('conception.fp.loading')} />}
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: SPACE.md, flex: 1, minHeight: 0 }}>
         <div style={{ display: 'flex', flex: 1, gap: SPACE.md, alignItems: 'stretch', minHeight: 0 }}>
           <Toolbar
-            label={t('fp.toolbar')}
+            label={t('conception.fp.toolbar')}
             items={tools}
             active={props.tool}
             onSelect={id => { props.onTool(id as FootprintTool); }}
@@ -135,10 +135,10 @@ export function FootprintsScreen(props: FootprintsScreenProps): JSX.Element {
 
           {/* F5.1 — le panneau défile en lui-même, la zone de travail garde sa hauteur. */}
           <div style={{ overflowY: 'auto', minHeight: 0 }}>
-            <Panel title={t('fp.properties')}>
+            <Panel title={t('conception.fp.properties')}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: SPACE.md, padding: SPACE.md, minWidth: 260 }}>
                 <TextField
-                  label={t('fp.field.code')}
+                  label={t('conception.fp.field.code')}
                   value={props.unitCode}
                   onChange={props.onUnitCode}
                   maxLength={UNIT_CODE_MAX}
@@ -146,7 +146,7 @@ export function FootprintsScreen(props: FootprintsScreenProps): JSX.Element {
                 />
 
                 <SelectField
-                  label={t('fp.field.kind')}
+                  label={t('conception.fp.field.kind')}
                   value={props.kind}
                   options={FOOTPRINT_KINDS.map(kind => ({
                     value: kind,
@@ -157,8 +157,8 @@ export function FootprintsScreen(props: FootprintsScreenProps): JSX.Element {
 
                 {/* M7.3 (partie M) : calculée, lecture seule, et dite telle. */}
                 <NumericField
-                  label={t('fp.field.area')}
-                  unit={t('unit.square_metre')}
+                  label={t('conception.fp.field.area')}
+                  unit={t('conception.unit.square_metre')}
                   value={props.areaM2}
                   onChange={() => { /* lecture seule */ }}
                   computed
@@ -187,10 +187,10 @@ export function FootprintsScreen(props: FootprintsScreenProps): JSX.Element {
 
         <div style={{ display: 'flex', gap: SPACE.sm }}>
           <Button rank="secondary" onClick={props.onAbandon} disabled={vertices.length === 0}>
-            {t('fp.action.abandon')}
+            {t('conception.fp.action.abandon')}
           </Button>
           <Button rank="primary" onClick={props.onClose} disabled={vertices.length < 3}>
-            {t('fp.action.close')}
+            {t('conception.fp.action.close')}
           </Button>
         </div>
 
@@ -221,20 +221,20 @@ function VertexTable({ vertices, onVertex }: {
   return (
     <fieldset style={{ border: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: SPACE.sm }}>
       <legend style={{ fontSize: TEXT.micro, textTransform: 'uppercase', letterSpacing: '0.04em', color: 'var(--text-secondary)' }}>
-        {t('fp.field.vertices')}
+        {t('conception.fp.field.vertices')}
       </legend>
       {vertices.map((vertex, index) => (
         <div key={index} style={{ display: 'flex', gap: SPACE.sm }}>
           <NumericField
-            label={t('fp.field.vertex_x', { n: String(index + 1) })}
-            unit={t('unit.metre')}
+            label={t('conception.fp.field.vertex_x', { n: String(index + 1) })}
+            unit={t('conception.unit.metre')}
             value={vertex.x_m}
             step={0.001}
             onChange={value => { onVertex(index, 'x_m', value); }}
           />
           <NumericField
-            label={t('fp.field.vertex_y', { n: String(index + 1) })}
-            unit={t('unit.metre')}
+            label={t('conception.fp.field.vertex_y', { n: String(index + 1) })}
+            unit={t('conception.unit.metre')}
             value={vertex.y_m}
             step={0.001}
             onChange={value => { onVertex(index, 'y_m', value); }}
@@ -265,11 +265,11 @@ function Anomalies({ findings, lang, severity }: {
 }
 
 function kindKey(kind: FootprintKind):
-'fp.kind.cell' | 'fp.kind.circulation' | 'fp.kind.technical' | 'fp.kind.vertical_core' {
-  return kind === 'cell' ? 'fp.kind.cell'
-    : kind === 'circulation' ? 'fp.kind.circulation'
-      : kind === 'technical' ? 'fp.kind.technical'
-        : 'fp.kind.vertical_core';
+'conception.fp.kind.cell' | 'conception.fp.kind.circulation' | 'conception.fp.kind.technical' | 'conception.fp.kind.vertical_core' {
+  return kind === 'cell' ? 'conception.fp.kind.cell'
+    : kind === 'circulation' ? 'conception.fp.kind.circulation'
+      : kind === 'technical' ? 'conception.fp.kind.technical'
+        : 'conception.fp.kind.vertical_core';
 }
 
 /**
@@ -289,25 +289,25 @@ function SeriesFields({ series, onSeries, reference, onDuplicate }: {
   const { t } = useI18n();
   return (
     <fieldset style={{ border: 'none', margin: 0, padding: 0 }}>
-      <legend style={{ padding: 0, marginBottom: SPACE.sm }}>{t('fp.series.title')}</legend>
+      <legend style={{ padding: 0, marginBottom: SPACE.sm }}>{t('conception.fp.series.title')}</legend>
       <div style={{ display: 'flex', flexDirection: 'column', gap: SPACE.sm }}>
         <NumericField
-          label={t('fp.series.dx')}
-          unit={t('unit.metre')}
+          label={t('conception.fp.series.dx')}
+          unit={t('conception.unit.metre')}
           value={series.dx_m}
           step={0.001}
           onChange={value => { onSeries('dx_m', value); }}
         />
         <NumericField
-          label={t('fp.series.dy')}
-          unit={t('unit.metre')}
+          label={t('conception.fp.series.dy')}
+          unit={t('conception.unit.metre')}
           value={series.dy_m}
           step={0.001}
           onChange={value => { onSeries('dy_m', value); }}
         />
         <NumericField
-          label={t('fp.series.count')}
-          unit={t('unit.copies')}
+          label={t('conception.fp.series.count')}
+          unit={t('conception.unit.copies')}
           value={series.count}
           step={1}
           min={1}
@@ -316,11 +316,11 @@ function SeriesFields({ series, onSeries, reference, onDuplicate }: {
         <StateBanner
           severity="info"
           message={reference === null
-            ? t('fp.series.none')
-            : `${t('fp.series.reference', { code: reference })} ${t('fp.series.hint')}`}
+            ? t('conception.fp.series.none')
+            : `${t('conception.fp.series.reference', { code: reference })} ${t('conception.fp.series.hint')}`}
         />
         <Button rank="secondary" onClick={onDuplicate} disabled={reference === null}>
-          {t('fp.series.action')}
+          {t('conception.fp.series.action')}
         </Button>
       </div>
     </fieldset>

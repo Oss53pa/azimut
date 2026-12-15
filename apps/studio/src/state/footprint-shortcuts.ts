@@ -32,20 +32,20 @@ export type FootprintShortcut = {
 };
 
 export const FOOTPRINT_SHORTCUTS: readonly FootprintShortcut[] = [
-  { action: 'close_polygon', key: 'Enter', ctrl: false, labelKey: 'fp.shortcut.close' },
-  { action: 'abandon_drawing', key: 'Escape', ctrl: false, labelKey: 'fp.shortcut.abandon' },
-  { action: 'remove_last_vertex', key: 'Backspace', ctrl: false, labelKey: 'fp.shortcut.remove_vertex' },
-  { action: 'undo', key: 'z', ctrl: true, labelKey: 'fp.shortcut.undo' },
-  { action: 'duplicate', key: 'd', ctrl: true, labelKey: 'fp.shortcut.duplicate' },
+  { action: 'close_polygon', key: 'Enter', ctrl: false, labelKey: 'conception.fp.shortcut.close' },
+  { action: 'abandon_drawing', key: 'Escape', ctrl: false, labelKey: 'conception.fp.shortcut.abandon' },
+  { action: 'remove_last_vertex', key: 'Backspace', ctrl: false, labelKey: 'conception.fp.shortcut.remove_vertex' },
+  { action: 'undo', key: 'z', ctrl: true, labelKey: 'conception.fp.shortcut.undo' },
+  { action: 'duplicate', key: 'd', ctrl: true, labelKey: 'conception.fp.shortcut.duplicate' },
 ];
 
 /** M3 (partie M) : les cinq outils, et leur touche. */
 export const FOOTPRINT_TOOLS = [
-  { tool: 'select', key: 'V', labelKey: 'fp.tool.select' },
-  { tool: 'cell', key: 'C', labelKey: 'fp.tool.cell' },
-  { tool: 'free_polygon', key: 'P', labelKey: 'fp.tool.free_polygon' },
-  { tool: 'rectangle', key: 'R', labelKey: 'fp.tool.rectangle' },
-  { tool: 'vertex', key: 'A', labelKey: 'fp.tool.vertex' },
+  { tool: 'select', key: 'V', labelKey: 'conception.fp.tool.select' },
+  { tool: 'cell', key: 'C', labelKey: 'conception.fp.tool.cell' },
+  { tool: 'free_polygon', key: 'P', labelKey: 'conception.fp.tool.free_polygon' },
+  { tool: 'rectangle', key: 'R', labelKey: 'conception.fp.tool.rectangle' },
+  { tool: 'vertex', key: 'A', labelKey: 'conception.fp.tool.vertex' },
 ] as const;
 
 export type FootprintTool = (typeof FOOTPRINT_TOOLS)[number]['tool'];

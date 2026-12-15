@@ -48,51 +48,51 @@ export function BudgetReferencesView({ siteKey }: BudgetReferencesViewProps): JS
   const selected = rows.find(r => r.id === selectedId) ?? visible[0] ?? null;
 
   const filters: readonly RegisterFilter[] = [
-    { id: ALL, label: t('budgetrefs.filter.all') },
-    { id: PRICED, label: t('budgetrefs.filter.priced') },
-    { id: UNPRICED, label: t('budgetrefs.filter.unpriced') },
+    { id: ALL, label: t('realisation.budgetrefs.filter.all') },
+    { id: PRICED, label: t('realisation.budgetrefs.filter.priced') },
+    { id: UNPRICED, label: t('realisation.budgetrefs.filter.unpriced') },
   ];
   const stateTag = (r: CostReference): JSX.Element => (r.unit_cost === null
-    ? <Tag label={t('budgetrefs.state.unpriced')} severity="warning" />
-    : <Tag label={t('budgetrefs.state.priced')} severity="valid" />);
+    ? <Tag label={t('realisation.budgetrefs.state.unpriced')} severity="warning" />
+    : <Tag label={t('realisation.budgetrefs.state.priced')} severity="valid" />);
 
   const columns: readonly Column<CostReference>[] = [
-    { id: 'typology', header: t('budget.col.typology'), cell: r => r.typology_key },
-    { id: 'substrate', header: t('budget.col.substrate'), cell: r => r.substrate_key },
-    { id: 'manufacturer', header: t('budget.col.manufacturer'), cell: r => r.manufacturer_name ?? '—' },
-    { id: 'state', header: t('budgetrefs.col.state'), cell: stateTag },
-    { id: 'cost', header: t('budget.col.unitcost'), numeric: true, cell: r => formatMoney(r.unit_cost, lang, t('budget.unpriced')) },
-    { id: 'since', header: t('budget.col.since'), cell: r => r.since ?? '—' },
+    { id: 'typology', header: t('steering.budget.col.typology'), cell: r => r.typology_key },
+    { id: 'substrate', header: t('steering.budget.col.substrate'), cell: r => r.substrate_key },
+    { id: 'manufacturer', header: t('steering.budget.col.manufacturer'), cell: r => r.manufacturer_name ?? '—' },
+    { id: 'state', header: t('realisation.budgetrefs.col.state'), cell: stateTag },
+    { id: 'cost', header: t('steering.budget.col.unitcost'), numeric: true, cell: r => formatMoney(r.unit_cost, lang, t('steering.budget.unpriced')) },
+    { id: 'since', header: t('steering.budget.col.since'), cell: r => r.since ?? '—' },
   ];
 
   const inspector = selected === null
-    ? <InspectorEmpty text={t('budgetrefs.inspector.empty')} />
+    ? <InspectorEmpty text={t('realisation.budgetrefs.inspector.empty')} />
     : (
       <Inspector
         title={selected.typology_key}
-        subtitle={t('budgetrefs.inspector.subtitle', {
+        subtitle={t('realisation.budgetrefs.inspector.subtitle', {
           substrate: selected.substrate_key,
-          state: selected.unit_cost === null ? t('budgetrefs.state.unpriced') : t('budgetrefs.state.priced'),
+          state: selected.unit_cost === null ? t('realisation.budgetrefs.state.unpriced') : t('realisation.budgetrefs.state.priced'),
         })}
         sections={[
           {
             id: 'reference',
-            title: t('budgetrefs.section.reference'),
+            title: t('realisation.budgetrefs.section.reference'),
             rows: [
-              { id: 'manufacturer', label: t('budget.col.manufacturer'), value: selected.manufacturer_name ?? '—' },
-              { id: 'since', label: t('budget.col.since'), value: selected.since ?? '—' },
-              { id: 'currency', label: t('budgetrefs.field.currency'), value: selected.unit_cost?.currency ?? '—' },
+              { id: 'manufacturer', label: t('steering.budget.col.manufacturer'), value: selected.manufacturer_name ?? '—' },
+              { id: 'since', label: t('steering.budget.col.since'), value: selected.since ?? '—' },
+              { id: 'currency', label: t('realisation.budgetrefs.field.currency'), value: selected.unit_cost?.currency ?? '—' },
             ],
           },
           {
             id: 'computed',
-            title: t('sitesheet.section.computed'),
+            title: t('conception.sitesheet.section.computed'),
             rows: [
-              { id: 'cost', label: t('budget.col.unitcost'), value: formatMoney(selected.unit_cost, lang, t('budget.unpriced')), computed: true },
+              { id: 'cost', label: t('steering.budget.col.unitcost'), value: formatMoney(selected.unit_cost, lang, t('steering.budget.unpriced')), computed: true },
               {
                 id: 'cited',
-                label: t('budgetrefs.field.cited'),
-                value: cited.has(selected.typology_key) ? t('placement.point.yes') : t('placement.point.no'),
+                label: t('realisation.budgetrefs.field.cited'),
+                value: cited.has(selected.typology_key) ? t('conception.placement.point.yes') : t('conception.placement.point.no'),
                 computed: true,
               },
             ],
@@ -102,7 +102,7 @@ export function BudgetReferencesView({ siteKey }: BudgetReferencesViewProps): JS
         <section style={{ padding: '12px 16px' }}>
           <FindingList
             findings={findings.filter(f => f.entity?.id === selected.typology_key)}
-            empty={t('budget.audit.empty')}
+            empty={t('steering.budget.audit.empty')}
           />
         </section>
       </Inspector>
@@ -112,21 +112,21 @@ export function BudgetReferencesView({ siteKey }: BudgetReferencesViewProps): JS
     <div>
       <RegistryStatus state={state} />
       <RegisterLayout
-        title={t('budget.panel.references')}
-        summary={t('budgetrefs.summary', { count: rows.length, missing: findings.length })}
-        filtersLabel={t('register.filters')}
+        title={t('steering.budget.panel.references')}
+        summary={t('realisation.budgetrefs.summary', { count: rows.length, missing: findings.length })}
+        filtersLabel={t('conception.register.filters')}
         filters={filters}
         filter={filter}
         onFilter={id => { setFilter(id); setSelectedId(null); }}
-        shown={t('budgetrefs.shown', { count: visible.length })}
+        shown={t('realisation.budgetrefs.shown', { count: visible.length })}
         inspector={inspector}
-        note={t('budget.audit.note')}
+        note={t('steering.budget.audit.note')}
       >
         <DataTable
           columns={columns}
           rows={visible}
           rowKey={r => r.id}
-          empty={t('budget.references.empty')}
+          empty={t('steering.budget.references.empty')}
           onSelect={r => { setSelectedId(r.id); }}
           selectedKey={selected?.id}
         />

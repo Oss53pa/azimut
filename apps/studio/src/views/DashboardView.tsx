@@ -30,8 +30,8 @@ function findingsOf(result: { ok: boolean; warnings?: Finding[]; findings?: Find
 type QueueEntry = {
   readonly id: string;
   readonly findings: readonly Finding[];
-  readonly labelKey: 'dashboard.queue.foundation' | 'dashboard.queue.ads'
-  | 'dashboard.queue.worksite' | 'dashboard.queue.operations';
+  readonly labelKey: 'steering.dashboard.queue.foundation' | 'steering.dashboard.queue.ads'
+  | 'steering.dashboard.queue.worksite' | 'steering.dashboard.queue.operations';
   readonly view: ViewId;
 };
 
@@ -72,15 +72,15 @@ export function DashboardView({ onNavigate, siteKey }: DashboardViewProps): JSX.
     const options = auditOptionExpiry(adOptions, today);
 
     return [
-      { id: 'foundation', findings: siteFindings, labelKey: 'dashboard.queue.foundation', view: 'foundation' },
+      { id: 'foundation', findings: siteFindings, labelKey: 'steering.dashboard.queue.foundation', view: 'foundation' },
       {
         id: 'ads',
         findings: [...findingsOf(bookings), ...findingsOf(options)],
-        labelKey: 'dashboard.queue.ads',
+        labelKey: 'steering.dashboard.queue.ads',
         view: 'advertising',
       },
-      { id: 'worksite', findings: openReserveFindings(worksiteReserves), labelKey: 'dashboard.queue.worksite', view: 'worksite' },
-      { id: 'operations', findings: syncFindings(rounds), labelKey: 'dashboard.queue.operations', view: 'operations' },
+      { id: 'worksite', findings: openReserveFindings(worksiteReserves), labelKey: 'steering.dashboard.queue.worksite', view: 'worksite' },
+      { id: 'operations', findings: syncFindings(rounds), labelKey: 'steering.dashboard.queue.operations', view: 'operations' },
     ];
   }, [siteFindings, today, worksiteReserves, rounds, adBookings, adOptions]);
 
@@ -101,31 +101,31 @@ export function DashboardView({ onNavigate, siteKey }: DashboardViewProps): JSX.
   const metrics: readonly Metric[] = [
     {
       id: 'blocking',
-      label: t('dashboard.metric.blocking'),
+      label: t('steering.dashboard.metric.blocking'),
       value: String(blocking.length),
-      note: t('dashboard.metric.blocking.note'),
+      note: t('steering.dashboard.metric.blocking.note'),
       severity: blocking.length > 0 ? 'blocking' : 'valid',
     },
-    { id: 'warnings', label: t('dashboard.metric.warnings'), value: String(warnings.length), severity: 'warning' },
-    { id: 'info', label: t('dashboard.metric.info'), value: String(info.length), severity: 'info' },
+    { id: 'warnings', label: t('steering.dashboard.metric.warnings'), value: String(warnings.length), severity: 'warning' },
+    { id: 'info', label: t('steering.dashboard.metric.info'), value: String(info.length), severity: 'info' },
     {
       id: 'publishable',
-      label: t('dashboard.metric.publishable'),
-      value: publishable ? t('dashboard.publishable.yes') : t('dashboard.publishable.no'),
+      label: t('steering.dashboard.metric.publishable'),
+      value: publishable ? t('steering.dashboard.publishable.yes') : t('steering.dashboard.publishable.no'),
       ...(publishable
         ? {}
         : {
             note: vocabReady
-              ? t('dashboard.publishable.note', { count: blocking.length })
-              : t('dashboard.publishable.vocab', { status: gate.vocabularyRefusal }),
+              ? t('steering.dashboard.publishable.note', { count: blocking.length })
+              : t('steering.dashboard.publishable.vocab', { status: gate.vocabularyRefusal }),
           }),
       severity: publishable ? 'valid' : 'blocking',
     },
     {
       id: 'modules',
-      label: t('dashboard.metric.modules'),
+      label: t('steering.dashboard.metric.modules'),
       value: String(PRODUCT_MODULES.filter(m => m.engine !== 'absent').length),
-      note: t('dashboard.metric.modules.note', { total: PRODUCT_MODULES.length }),
+      note: t('steering.dashboard.metric.modules.note', { total: PRODUCT_MODULES.length }),
     },
   ];
 
@@ -137,23 +137,23 @@ export function DashboardView({ onNavigate, siteKey }: DashboardViewProps): JSX.
       }}>
         <div style={{ minWidth: 0 }}>
           <div style={{ fontSize: TEXT.small, color: 'var(--text-muted)' }}>
-            {t('home.greeting', { date: longDate })}
+            {t('shell.home.greeting', { date: longDate })}
           </div>
           <h1 style={{ margin: `${String(SPACE.xs)}px 0`, fontSize: TEXT.title, fontWeight: 500 }}>
             {site.site.name}
           </h1>
           <div style={{ fontSize: TEXT.body, color: 'var(--text-secondary)' }}>
-            {t('home.subtitle', {
-              building: site.buildings[0]?.name ?? t('header.building.fallback'),
+            {t('shell.home.subtitle', {
+              building: site.buildings[0]?.name ?? t('shell.header.building.fallback'),
               organization: site.organization.name,
             })}
           </div>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: SPACE.sm }}>
-          <Button onClick={() => { onNavigate('editor'); }}>{t('home.action.plan')}</Button>
-          <Button onClick={() => { onNavigate('faces'); }}>{t('home.action.signage')}</Button>
+          <Button onClick={() => { onNavigate('editor'); }}>{t('shell.home.action.plan')}</Button>
+          <Button onClick={() => { onNavigate('faces'); }}>{t('shell.home.action.signage')}</Button>
           <Button rank="primary" onClick={() => { onNavigate('deliverables'); }}>
-            {t('home.action.deliverables')}
+            {t('shell.home.action.deliverables')}
           </Button>
         </div>
       </div>
@@ -170,7 +170,7 @@ export function DashboardView({ onNavigate, siteKey }: DashboardViewProps): JSX.
             >
               <FindingList
                 findings={[...queue.findings].sort(bySeverity)}
-                empty={t('dashboard.queue.empty')}
+                empty={t('steering.dashboard.queue.empty')}
                 limit={5}
               />
               <button
@@ -188,7 +188,7 @@ export function DashboardView({ onNavigate, siteKey }: DashboardViewProps): JSX.
                   cursor: 'pointer',
                 }}
               >
-                {t('dashboard.queue.open')}
+                {t('steering.dashboard.queue.open')}
               </button>
             </Panel>
           ))}
@@ -196,11 +196,11 @@ export function DashboardView({ onNavigate, siteKey }: DashboardViewProps): JSX.
       </div>
 
       <div style={{ marginTop: SPACE.lg }}>
-        <Panel title={t('dashboard.panel.severity')} note={String(all.length)}>
+        <Panel title={t('steering.dashboard.panel.severity')} note={String(all.length)}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: SPACE.sm }}>
-            <Tag label={t('dashboard.tag.blocking', { count: blocking.length })} severity="blocking" />
-            <Tag label={t('dashboard.tag.warning', { count: warnings.length })} severity="warning" />
-            <Tag label={t('dashboard.tag.info', { count: info.length })} severity="info" />
+            <Tag label={t('steering.dashboard.tag.blocking', { count: blocking.length })} severity="blocking" />
+            <Tag label={t('steering.dashboard.tag.warning', { count: warnings.length })} severity="warning" />
+            <Tag label={t('steering.dashboard.tag.info', { count: info.length })} severity="info" />
           </div>
           <div style={{
             marginTop: SPACE.md,
@@ -224,11 +224,11 @@ export function DashboardView({ onNavigate, siteKey }: DashboardViewProps): JSX.
               />
             ))}
           </div>
-          <Note>{t('dashboard.panel.severity.note')}</Note>
+          <Note>{t('steering.dashboard.panel.severity.note')}</Note>
         </Panel>
       </div>
 
-      <Note>{t('dashboard.note')}</Note>
+      <Note>{t('steering.dashboard.note')}</Note>
     </div>
   );
 }

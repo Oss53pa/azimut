@@ -44,11 +44,11 @@ export function SitesView({ currentKey, onOpenSite, onCreate }: SitesViewProps):
   const countries = new Set(sites.map(site => site.country_code));
 
   const metrics: readonly Metric[] = [
-    { id: 'sites', label: t('sites.metric.sites'), value: String(sites.length) },
-    { id: 'countries', label: t('sites.metric.countries'), value: String(countries.size) },
+    { id: 'sites', label: t('conception.sites.metric.sites'), value: String(sites.length) },
+    { id: 'countries', label: t('conception.sites.metric.countries'), value: String(countries.size) },
     {
       id: 'bound',
-      label: t('sites.metric.bound'),
+      label: t('conception.sites.metric.bound'),
       value: `${String(bound)} / ${String(sites.length)}`,
       severity: bound === sites.length && sites.length > 0 ? 'valid' : 'warning',
     },
@@ -57,29 +57,29 @@ export function SitesView({ currentKey, onOpenSite, onCreate }: SitesViewProps):
   const actions: readonly ScreenAction[] = [
     ...(onCreate === undefined
       ? []
-      : [{ id: 'create', label: t('sites.create.open'), onSelect: onCreate }]),
-    { id: 'reload', label: t('sites.action.reload'), onSelect: reload },
+      : [{ id: 'create', label: t('conception.sites.create.open'), onSelect: onCreate }]),
+    { id: 'reload', label: t('conception.sites.action.reload'), onSelect: reload },
   ];
 
   const columns: readonly Column<SiteSummary>[] = [
     {
       id: 'name',
-      header: t('sites.col.name'),
+      header: t('conception.sites.col.name'),
       cell: site => (
         <span style={{ fontWeight: site.id === currentKey ? 500 : 400 }}>{site.name}</span>
       ),
     },
-    { id: 'country', header: t('sites.col.country'), cell: site => site.country_code },
+    { id: 'country', header: t('conception.sites.col.country'), cell: site => site.country_code },
     {
       id: 'pack',
-      header: t('sites.col.rulespack'),
+      header: t('conception.sites.col.rulespack'),
       cell: site => rulesPackLabel(site.rules_bindings)
-        ?? <Tag label={t('sites.pack.none')} severity="warning" />,
+        ?? <Tag label={t('conception.sites.pack.none')} severity="warning" />,
     },
-    { id: 'org', header: t('sites.col.organization'), cell: site => site.org_id },
+    { id: 'org', header: t('conception.sites.col.organization'), cell: site => site.org_id },
     {
       id: 'open',
-      header: t('sites.col.action'),
+      header: t('conception.sites.col.action'),
       cell: site => (
         <button
           type="button"
@@ -95,7 +95,7 @@ export function SitesView({ currentKey, onOpenSite, onCreate }: SitesViewProps):
             cursor: 'pointer',
           }}
         >
-          {site.id === currentKey ? t('sites.action.current') : t('sites.action.open')}
+          {site.id === currentKey ? t('conception.sites.action.current') : t('conception.sites.action.open')}
         </button>
       ),
     },
@@ -106,26 +106,26 @@ export function SitesView({ currentKey, onOpenSite, onCreate }: SitesViewProps):
   return (
     <div>
       <ScreenHeader
-        eyebrow={t('sites.eyebrow')}
-        title={t('sites.title')}
-        subtitle={t('sites.subtitle')}
+        eyebrow={t('conception.sites.eyebrow')}
+        title={t('conception.sites.title')}
+        subtitle={t('conception.sites.subtitle')}
         actions={actions}
       />
 
       <div style={{ display: 'grid', gap: SPACE.sm, marginBottom: SPACE.md }}>
         <StateBanner
           severity={isReference ? 'warning' : 'info'}
-          message={t(isReference ? 'sites.source.reference' : 'sites.source.repository')}
-          hint={t(isReference ? 'sites.source.reference.hint' : 'sites.source.repository.hint')}
+          message={t(isReference ? 'conception.sites.source.reference' : 'conception.sites.source.repository')}
+          hint={t(isReference ? 'conception.sites.source.reference.hint' : 'conception.sites.source.repository.hint')}
         />
         {state.status === 'loading' && (
-          <StateBanner severity="info" message={t('sites.state.loading')} />
+          <StateBanner severity="info" message={t('conception.sites.state.loading')} />
         )}
         {state.status === 'failed' && (
           <StateBanner
             severity={state.error.failure === 'offline' ? 'warning' : 'blocking'}
-            message={t(`repo.failure.${state.error.failure}`)}
-            hint={t(`repo.failure.${state.error.failure}.hint`)}
+            message={t(`conception.repo.failure.${state.error.failure}`)}
+            hint={t(`conception.repo.failure.${state.error.failure}.hint`)}
           />
         )}
       </div>
@@ -137,8 +137,8 @@ export function SitesView({ currentKey, onOpenSite, onCreate }: SitesViewProps):
           type="search"
           value={query}
           onChange={(e) => { setQuery(e.target.value); }}
-          aria-label={t('sites.search.label')}
-          placeholder={t('sites.search.label')}
+          aria-label={t('conception.sites.search.label')}
+          placeholder={t('conception.sites.search.label')}
           style={{
             border: '1px solid var(--border-interactive)',
             background: 'var(--surface-panel)',
@@ -153,8 +153,8 @@ export function SitesView({ currentKey, onOpenSite, onCreate }: SitesViewProps):
       </div>
 
       <Panel
-        title={t('sites.panel.list')}
-        note={t('sites.panel.note', { count: filtered.length })}
+        title={t('conception.sites.panel.list')}
+        note={t('conception.sites.panel.note', { count: filtered.length })}
         padded={false}
       >
         <DataTable
@@ -162,7 +162,7 @@ export function SitesView({ currentKey, onOpenSite, onCreate }: SitesViewProps):
           rows={filtered}
           rowKey={site => site.id}
           selectedKey={currentKey}
-          empty={state.status === 'ready' ? t('sites.empty') : t('sites.state.loading')}
+          empty={state.status === 'ready' ? t('conception.sites.empty') : t('conception.sites.state.loading')}
         />
       </Panel>
 
@@ -174,7 +174,7 @@ export function SitesView({ currentKey, onOpenSite, onCreate }: SitesViewProps):
         flexWrap: 'wrap',
       }}>
         <span style={{ fontSize: TEXT.micro, color: 'var(--text-secondary)' }}>
-          {t('sites.source.origin')}
+          {t('conception.sites.source.origin')}
         </span>
         <span style={{
           fontFamily: 'var(--font-mono)',
@@ -186,7 +186,7 @@ export function SitesView({ currentKey, onOpenSite, onCreate }: SitesViewProps):
         </span>
       </div>
 
-      <Note>{t('sites.note')}</Note>
+      <Note>{t('conception.sites.note')}</Note>
     </div>
   );
 }

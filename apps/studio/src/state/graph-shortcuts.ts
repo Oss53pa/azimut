@@ -14,10 +14,10 @@
 import type { UiMessageKey } from '../i18n/messages.js';
 
 export const GRAPH_TOOLS = [
-  { tool: 'node', key: 'N', labelKey: 'graph.tool.node' },
-  { tool: 'edge', key: 'E', labelKey: 'graph.tool.edge' },
-  { tool: 'axis', key: 'X', labelKey: 'graph.tool.axis' },
-  { tool: 'vertical_link', key: 'L', labelKey: 'graph.tool.vertical_link' },
+  { tool: 'node', key: 'N', labelKey: 'conception.graph.tool.node' },
+  { tool: 'edge', key: 'E', labelKey: 'conception.graph.tool.edge' },
+  { tool: 'axis', key: 'X', labelKey: 'conception.graph.tool.axis' },
+  { tool: 'vertical_link', key: 'L', labelKey: 'conception.graph.tool.vertical_link' },
 ] as const satisfies readonly { tool: string; key: string; labelKey: UiMessageKey }[];
 
 export type GraphTool = (typeof GRAPH_TOOLS)[number]['tool'];

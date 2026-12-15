@@ -37,15 +37,15 @@ export function CharterView({ siteKey }: CharterViewProps): JSX.Element {
   const charter: SiteCharter | null = charters.find(c => c.id === charterId) ?? charters[0] ?? null;
   const elements = useMemo(() => (charter === null ? [] : charterElements(charter)), [charter]);
 
-  if (state.status === 'loading') return <StateBanner severity="info" message={t('charter.loading')} />;
+  if (state.status === 'loading') return <StateBanner severity="info" message={t('conception.charter.loading')} />;
   if (state.status === 'failed') {
-    return <StateBanner severity="blocking" message={t('charter.failed')} hint={t('charter.failed.hint')} />;
+    return <StateBanner severity="blocking" message={t('conception.charter.failed')} hint={t('conception.charter.failed.hint')} />;
   }
   if (charter === null) {
     return (
       <div>
-        <StateBanner severity="info" message={t('charter.none')} hint={t('charter.none.hint')} />
-        <Note>{t('charter.note')}</Note>
+        <StateBanner severity="info" message={t('conception.charter.none')} hint={t('conception.charter.none.hint')} />
+        <Note>{t('conception.charter.note')}</Note>
       </div>
     );
   }
@@ -54,31 +54,31 @@ export function CharterView({ siteKey }: CharterViewProps): JSX.Element {
   const selected = elements.find(e => e.id === selectedId) ?? visible[0] ?? null;
 
   const filters: readonly RegisterFilter[] = [
-    { id: ALL, label: t('charter.filter.all') },
-    ...CHARTER_ELEMENT_KINDS.map(kind => ({ id: kind, label: t(`charter.filter.${kind}`) })),
+    { id: ALL, label: t('conception.charter.filter.all') },
+    ...CHARTER_ELEMENT_KINDS.map(kind => ({ id: kind, label: t(`conception.charter.filter.${kind}`) })),
   ];
 
   const stateTag = (e: CharterElement): JSX.Element => {
     if (e.kind === 'term') {
       return (
         <Tag
-          label={t(`charter.state.${e.source.severity}`)}
+          label={t(`conception.charter.state.${e.source.severity}`)}
           severity={e.source.severity === 'forbidden' ? 'blocking' : 'warning'}
         />
       );
     }
     return e.valid
-      ? <Tag label={t('charter.state.ok')} severity="valid" />
-      : <Tag label={t('charter.state.invalid')} severity="blocking" />;
+      ? <Tag label={t('conception.charter.state.ok')} severity="valid" />
+      : <Tag label={t('conception.charter.state.invalid')} severity="blocking" />;
   };
 
-  const label = (e: CharterElement): string => (e.kind === 'rule' ? t(`charter.rule.${e.source.kind}`) : e.label);
+  const label = (e: CharterElement): string => (e.kind === 'rule' ? t(`conception.charter.rule.${e.source.kind}`) : e.label);
 
   const columns: readonly Column<CharterElement>[] = [
-    { id: 'element', header: t('charter.col.element'), cell: label },
-    { id: 'type', header: t('charter.col.type'), cell: e => t(`charter.type.${e.kind}`) },
-    { id: 'value', header: t('charter.col.value'), cell: e => e.value },
-    { id: 'state', header: t('charter.col.state'), cell: stateTag },
+    { id: 'element', header: t('conception.charter.col.element'), cell: label },
+    { id: 'type', header: t('conception.charter.col.type'), cell: e => t(`conception.charter.type.${e.kind}`) },
+    { id: 'value', header: t('conception.charter.col.value'), cell: e => e.value },
+    { id: 'state', header: t('conception.charter.col.state'), cell: stateTag },
   ];
 
   const sectionsOf = (e: CharterElement): readonly InspectorSection[] => {
@@ -87,20 +87,20 @@ export function CharterView({ siteKey }: CharterViewProps): JSX.Element {
         const contrasts = colorContrasts(e.source, charter);
         return [
           {
-            id: 'color', title: t('charter.type.color'),
+            id: 'color', title: t('conception.charter.type.color'),
             rows: [
-              { id: 'value', label: t('charter.field.value'), value: e.source.hex },
-              { id: 'usage', label: t('charter.field.usage'), value: e.source.usage },
+              { id: 'value', label: t('conception.charter.field.value'), value: e.source.hex },
+              { id: 'usage', label: t('conception.charter.field.usage'), value: e.source.usage },
             ],
           },
           {
-            id: 'contrast', title: t('charter.section.contrast'), note: t('charter.section.contrast.note'),
+            id: 'contrast', title: t('conception.charter.section.contrast'), note: t('conception.charter.section.contrast.note'),
             rows: contrasts.length === 0
-              ? [{ id: 'none', label: t('charter.contrast.none'), value: '' }]
+              ? [{ id: 'none', label: t('conception.charter.contrast.none'), value: '' }]
               : contrasts.map(c => ({
                 id: c.key,
                 label: c.key,
-                value: c.ratio === null ? t('charter.contrast.unreadable') : `${formatNumber(c.ratio, lang, 2)} : 1`,
+                value: c.ratio === null ? t('conception.charter.contrast.unreadable') : `${formatNumber(c.ratio, lang, 2)} : 1`,
                 computed: c.ratio !== null,
               })),
           },
@@ -108,38 +108,38 @@ export function CharterView({ siteKey }: CharterViewProps): JSX.Element {
       }
       case 'typeface':
         return [{
-          id: 'typeface', title: t('charter.type.typeface'),
+          id: 'typeface', title: t('conception.charter.type.typeface'),
           rows: [
-            { id: 'family', label: t('charter.field.family'), value: e.source.family },
-            { id: 'weight', label: t('charter.field.weight'), value: String(e.source.weight) },
-            { id: 'min', label: t('charter.field.minsize'), value: formatNumber(e.source.min_size_mm, lang, 1), unit: 'mm' },
+            { id: 'family', label: t('conception.charter.field.family'), value: e.source.family },
+            { id: 'weight', label: t('conception.charter.field.weight'), value: String(e.source.weight) },
+            { id: 'min', label: t('conception.charter.field.minsize'), value: formatNumber(e.source.min_size_mm, lang, 1), unit: 'mm' },
           ],
         }];
       case 'rule':
         return [{
-          id: 'rule', title: t('charter.type.rule'), note: t('charter.rule.note'),
+          id: 'rule', title: t('conception.charter.type.rule'), note: t('conception.charter.rule.note'),
           rows: [
-            { id: 'kind', label: t('charter.field.kind'), value: t(`charter.rule.${e.source.kind}`) },
-            { id: 'params', label: t('charter.field.params'), value: e.value },
+            { id: 'kind', label: t('conception.charter.field.kind'), value: t(`conception.charter.rule.${e.source.kind}`) },
+            { id: 'params', label: t('conception.charter.field.params'), value: e.value },
           ],
         }];
       case 'term':
         return [{
-          id: 'term', title: t('charter.type.term'),
+          id: 'term', title: t('conception.charter.type.term'),
           rows: [
-            { id: 'lang', label: t('charter.field.lang'), value: e.source.lang },
-            { id: 'severity', label: t('charter.field.severity'), value: t(`charter.state.${e.source.severity}`) },
+            { id: 'lang', label: t('conception.charter.field.lang'), value: e.source.lang },
+            { id: 'severity', label: t('conception.charter.field.severity'), value: t(`conception.charter.state.${e.source.severity}`) },
           ],
         }];
     }
   };
 
   const inspector = selected === null
-    ? <InspectorEmpty text={t('charter.inspector.empty')} />
+    ? <InspectorEmpty text={t('conception.charter.inspector.empty')} />
     : (
       <Inspector
         title={label(selected)}
-        subtitle={t('charter.inspector.subtitle', { type: t(`charter.type.${selected.kind}`), charter: charter.name })}
+        subtitle={t('conception.charter.inspector.subtitle', { type: t(`conception.charter.type.${selected.kind}`), charter: charter.name })}
         sections={sectionsOf(selected)}
       />
     );
@@ -149,33 +149,33 @@ export function CharterView({ siteKey }: CharterViewProps): JSX.Element {
       {charters.length > 1 && (
         <div style={{ width: 320, marginBottom: SPACE.lg }}>
           <SelectField
-            label={t('charter.select')}
+            label={t('conception.charter.select')}
             value={charter.id}
-            options={charters.map(c => ({ value: c.id, label: t('charter.option', { name: c.name, version: c.version }) }))}
+            options={charters.map(c => ({ value: c.id, label: t('conception.charter.option', { name: c.name, version: c.version }) }))}
             onChange={id => { setCharterId(id); setSelectedId(null); }}
           />
         </div>
       )}
       <RegisterLayout
-        title={t('charter.title')}
-        summary={t('charter.summary', {
+        title={t('conception.charter.title')}
+        summary={t('conception.charter.summary', {
           name: charter.name,
           version: charter.version,
           date: formatDay(charter.created_at.slice(0, 10), lang) ?? charter.created_at,
         })}
-        filtersLabel={t('register.filters')}
+        filtersLabel={t('conception.register.filters')}
         filters={filters}
         filter={filter}
         onFilter={id => { setFilter(id); setSelectedId(null); }}
-        shown={t('charter.shown', { count: visible.length, total: elements.length })}
+        shown={t('conception.charter.shown', { count: visible.length, total: elements.length })}
         inspector={inspector}
-        note={t('charter.note')}
+        note={t('conception.charter.note')}
       >
         <DataTable
           columns={columns}
           rows={visible}
           rowKey={e => e.id}
-          empty={t('charter.empty')}
+          empty={t('conception.charter.empty')}
           onSelect={e => { setSelectedId(e.id); }}
           selectedKey={selected?.id}
         />

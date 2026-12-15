@@ -100,10 +100,10 @@ export function PlanCalibrationScreen(props: PlanCalibrationScreenProps): JSX.El
   }
 
   const status: readonly StatusItem[] = [
-    { id: 'step', label: t('calib.status.step'), value: t(stepKey(step)) },
+    { id: 'step', label: t('conception.calib.status.step'), value: t(stepKey(step)) },
     {
       id: 'points',
-      label: t('calib.status.points'),
+      label: t('conception.calib.status.points'),
       value: `${String(countPoints(draft))}/2`,
     },
   ];
@@ -112,11 +112,11 @@ export function PlanCalibrationScreen(props: PlanCalibrationScreenProps): JSX.El
     <ScreenStates
       state={props.state}
       invitation={{
-        message: t('calib.empty.message'),
-        actionLabel: t('calib.empty.action'),
+        message: t('conception.calib.empty.message'),
+        actionLabel: t('conception.calib.empty.action'),
         onAction: () => { /* le sélecteur de fichier s'ouvre à l'action */ },
       }}
-      skeleton={<StateBanner severity="info" message={t('calib.loading')} />}
+      skeleton={<StateBanner severity="info" message={t('conception.calib.loading')} />}
     >
       <WorkshopBody
         gap={SPACE.lg}
@@ -146,17 +146,17 @@ export function PlanCalibrationScreen(props: PlanCalibrationScreenProps): JSX.El
         )}
 
         {/* Étape 1 — le fond. */}
-        <Panel title={t('calib.step.plan')}>
+        <Panel title={t('conception.calib.step.plan')}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: SPACE.sm, padding: SPACE.md }}>
             <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-secondary)' }}>
-              {t('calib.plan.accepted', {
+              {t('conception.calib.plan.accepted', {
                 formats: ACCEPTED_PLAN_FORMATS.map(f => f.key.toUpperCase()).join(', '),
                 megabytes: String(Math.round(MAX_PLAN_BYTES / (1024 * 1024))),
               })}
             </p>
             <input
               type="file"
-              aria-label={t('calib.plan.field')}
+              aria-label={t('conception.calib.plan.field')}
               disabled={busy}
               onChange={event => {
                 const file = event.target.files?.[0];
@@ -166,7 +166,7 @@ export function PlanCalibrationScreen(props: PlanCalibrationScreenProps): JSX.El
             />
             {draft.plan !== null && (
               <>
-                <Tag label={t('calib.plan.loaded', { format: draft.plan.format.toUpperCase() })} severity="valid" />
+                <Tag label={t('conception.calib.plan.loaded', { format: draft.plan.format.toUpperCase() })} severity="valid" />
                 {/*
                   M2 (partie M), troisième action : « Remplacer le fond |
                   Conserve le calage si les dimensions concordent, sinon
@@ -176,7 +176,7 @@ export function PlanCalibrationScreen(props: PlanCalibrationScreenProps): JSX.El
                 */}
                 <input
                   type="file"
-                  aria-label={t('calib.plan.replace')}
+                  aria-label={t('conception.calib.plan.replace')}
                   disabled={busy}
                   onChange={event => {
                     const file = event.target.files?.[0];
@@ -188,14 +188,14 @@ export function PlanCalibrationScreen(props: PlanCalibrationScreenProps): JSX.El
             )}
             {props.pageCount !== null && props.pageCount > 1 && (
               <NumericField
-                label={t('calib.plan.page')}
+                label={t('conception.calib.plan.page')}
                 unit={DIMENSIONLESS}
                 value={props.page}
                 onChange={props.onPage}
                 step={1}
                 min={1}
                 max={props.pageCount}
-                hint={t('calib.plan.pages', { pages: String(props.pageCount) })}
+                hint={t('conception.calib.plan.pages', { pages: String(props.pageCount) })}
                 error={messageFor('IMPORT.PAGE_REQUIRED')}
                 disabled={busy}
               />
@@ -205,10 +205,10 @@ export function PlanCalibrationScreen(props: PlanCalibrationScreenProps): JSX.El
         </Panel>
 
         {/* Étape 2 — l'échelle. */}
-        <Panel title={t('calib.step.scale')}>
+        <Panel title={t('conception.calib.step.scale')}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: SPACE.md, padding: SPACE.md }}>
             <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-secondary)' }}>
-              {t('calib.scale.hint')}
+              {t('conception.calib.scale.hint')}
             </p>
             {/*
               M7.2 (partie M) : « Toute valeur saisissable au pointeur l'est
@@ -221,42 +221,42 @@ export function PlanCalibrationScreen(props: PlanCalibrationScreenProps): JSX.El
             */}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: SPACE.sm }}>
               <NumericField
-                label={t('calib.scale.point_a_x')}
-                unit={t('unit.pixel')}
+                label={t('conception.calib.scale.point_a_x')}
+                unit={t('conception.unit.pixel')}
                 value={props.pointA.x_px}
                 onChange={value => { props.onPointA('x_px', value); }}
                 step={1}
                 disabled={busy || draft.plan === null}
               />
               <NumericField
-                label={t('calib.scale.point_a_y')}
-                unit={t('unit.pixel')}
+                label={t('conception.calib.scale.point_a_y')}
+                unit={t('conception.unit.pixel')}
                 value={props.pointA.y_px}
                 onChange={value => { props.onPointA('y_px', value); }}
                 step={1}
                 disabled={busy || draft.plan === null}
               />
               <NumericField
-                label={t('calib.scale.point_b_x')}
-                unit={t('unit.pixel')}
+                label={t('conception.calib.scale.point_b_x')}
+                unit={t('conception.unit.pixel')}
                 value={props.pointB.x_px}
                 onChange={value => { props.onPointB('x_px', value); }}
                 step={1}
                 disabled={busy || draft.plan === null}
               />
               <NumericField
-                label={t('calib.scale.point_b_y')}
-                unit={t('unit.pixel')}
+                label={t('conception.calib.scale.point_b_y')}
+                unit={t('conception.unit.pixel')}
                 value={props.pointB.y_px}
                 onChange={value => { props.onPointB('y_px', value); }}
                 step={1}
                 disabled={busy || draft.plan === null}
-                hint={t('calib.scale.points.hint')}
+                hint={t('conception.calib.scale.points.hint')}
               />
             </div>
             <NumericField
-              label={t('calib.scale.distance')}
-              unit={t('unit.metre')}
+              label={t('conception.calib.scale.distance')}
+              unit={t('conception.unit.metre')}
               value={draft.realDistanceM === 0 ? null : draft.realDistanceM}
               onChange={props.onDistance}
               step={0.001}
@@ -269,14 +269,14 @@ export function PlanCalibrationScreen(props: PlanCalibrationScreenProps): JSX.El
         </Panel>
 
         {/* Étape 3 — l'orientation. */}
-        <Panel title={t('calib.step.orientation')}>
+        <Panel title={t('conception.calib.step.orientation')}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: SPACE.md, padding: SPACE.md }}>
             <AngleField
-              label={t('calib.orientation.azimuth')}
+              label={t('conception.calib.orientation.azimuth')}
               value={draft.northAzimuthDeg}
               onChange={props.onAzimuth}
               disabled={busy || draft.plan === null}
-              hint={t('calib.orientation.hint')}
+              hint={t('conception.calib.orientation.hint')}
               error={messageFor('CALIB.AZIMUTH_INVALID')}
             />
           </div>
@@ -291,27 +291,27 @@ export function PlanCalibrationScreen(props: PlanCalibrationScreenProps): JSX.El
         ))}
 
         {calibrated && (
-          <StateBanner severity="valid" message={t('calib.done')} />
+          <StateBanner severity="valid" message={t('conception.calib.done')} />
         )}
 
         <div style={{ display: 'flex', gap: SPACE.sm }}>
           <Button rank="secondary" onClick={props.onRecalibrate} disabled={busy || draft.plan === null}>
-            {t('calib.action.recalibrate')}
+            {t('conception.calib.action.recalibrate')}
           </Button>
           <Button rank="primary" onClick={props.onValidate} disabled={busy || draft.plan === null}>
-            {busy ? t('calib.action.validating') : t('calib.action.validate')}
+            {busy ? t('conception.calib.action.validating') : t('conception.calib.action.validate')}
           </Button>
         </div>
 
         {/* M7.9 (partie M) : la confirmation nomme la conséquence. */}
         {props.pendingReplacement !== undefined && (
           <ConsequenceDialog
-            title={t('calib.replace.title')}
+            title={t('conception.calib.replace.title')}
             consequence={props.pendingReplacement.consequence === 'calibration_kept'
-              ? t('calib.replace.kept')
-              : t('calib.replace.lost')}
-            confirmLabel={t('calib.replace.confirm')}
-            cancelLabel={t('calib.replace.cancel')}
+              ? t('conception.calib.replace.kept')
+              : t('conception.calib.replace.lost')}
+            confirmLabel={t('conception.calib.replace.confirm')}
+            cancelLabel={t('conception.calib.replace.cancel')}
             onConfirm={() => { props.onConfirmReplacement?.(); }}
             onCancel={() => { props.onCancelReplacement?.(); }}
           />
@@ -327,7 +327,7 @@ function StepTrail({ current }: { readonly current: CalibrationStep }): JSX.Elem
   const index = CALIBRATION_STEPS.indexOf(current);
   return (
     <ol
-      aria-label={t('calib.trail')}
+      aria-label={t('conception.calib.trail')}
       style={{
         display: 'flex', gap: SPACE.md, listStyle: 'none', margin: 0, padding: 0,
         fontSize: TEXT.small,
@@ -342,7 +342,7 @@ function StepTrail({ current }: { readonly current: CalibrationStep }): JSX.Elem
             {t(stepKey(step))}
           </span>
           {/* L'étape courante se dit, elle ne se devine pas à la teinte (M7.7, partie M). */}
-          {i === index && <Tag label={t('calib.trail.current')} muted />}
+          {i === index && <Tag label={t('conception.calib.trail.current')} muted />}
         </li>
       ))}
     </ol>
@@ -357,16 +357,16 @@ function Anomaly({ message }: { readonly message: string | undefined }): JSX.Ele
 
 function blockedKey(
   step: CalibrationStep,
-): 'calib.blocked.plan' | 'calib.blocked.scale' | 'calib.blocked.orientation' {
-  return step === 'plan' ? 'calib.blocked.plan'
-    : step === 'scale' ? 'calib.blocked.scale'
-      : 'calib.blocked.orientation';
+): 'conception.calib.blocked.plan' | 'conception.calib.blocked.scale' | 'conception.calib.blocked.orientation' {
+  return step === 'plan' ? 'conception.calib.blocked.plan'
+    : step === 'scale' ? 'conception.calib.blocked.scale'
+      : 'conception.calib.blocked.orientation';
 }
 
-function stepKey(step: CalibrationStep): 'calib.step.plan' | 'calib.step.scale' | 'calib.step.orientation' {
-  return step === 'plan' ? 'calib.step.plan'
-    : step === 'scale' ? 'calib.step.scale'
-      : 'calib.step.orientation';
+function stepKey(step: CalibrationStep): 'conception.calib.step.plan' | 'conception.calib.step.scale' | 'conception.calib.step.orientation' {
+  return step === 'plan' ? 'conception.calib.step.plan'
+    : step === 'scale' ? 'conception.calib.step.scale'
+      : 'conception.calib.step.orientation';
 }
 
 function countPoints(draft: CalibrationDraft): number {

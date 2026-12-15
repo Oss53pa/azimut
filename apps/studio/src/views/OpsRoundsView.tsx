@@ -42,50 +42,50 @@ export function OpsRoundsView({ siteKey }: OpsRoundsViewProps): JSX.Element {
   const selected = rows.find(r => r.id === selectedId) ?? visible[0] ?? null;
 
   const filters: readonly RegisterFilter[] = [
-    { id: ALL, label: t('opsrounds.filter.all') },
-    { id: 'synced', label: t('operations.sync.synced') },
-    { id: 'pending', label: t('operations.sync.pending') },
+    { id: ALL, label: t('exploitation.opsrounds.filter.all') },
+    { id: 'synced', label: t('exploitation.operations.sync.synced') },
+    { id: 'pending', label: t('exploitation.operations.sync.pending') },
   ];
   const syncTag = (r: InspectionRound): JSX.Element => (
     <Tag
-      label={r.sync_state === 'synced' ? t('operations.sync.synced') : t('operations.sync.pending')}
+      label={r.sync_state === 'synced' ? t('exploitation.operations.sync.synced') : t('exploitation.operations.sync.pending')}
       severity={r.sync_state === 'synced' ? 'valid' : 'warning'}
     />
   );
 
   const columns: readonly Column<InspectionRound>[] = [
-    { id: 'id', header: t('operations.col.round'), cell: r => r.id },
-    { id: 'zone', header: t('operations.col.zone'), cell: r => r.zone_label },
-    { id: 'surveyor', header: t('operations.col.surveyor'), cell: r => r.surveyor_id ?? '—' },
-    { id: 'count', header: t('operations.col.observations'), numeric: true, cell: r => String(counts.get(r.id) ?? 0) },
-    { id: 'sync', header: t('operations.col.sync'), cell: syncTag },
-    { id: 'date', header: t('operations.col.surveyed'), cell: r => formatDay(r.surveyed_on ?? undefined, lang) ?? t('operations.round.planned') },
+    { id: 'id', header: t('exploitation.operations.col.round'), cell: r => r.id },
+    { id: 'zone', header: t('exploitation.operations.col.zone'), cell: r => r.zone_label },
+    { id: 'surveyor', header: t('exploitation.operations.col.surveyor'), cell: r => r.surveyor_id ?? '—' },
+    { id: 'count', header: t('exploitation.operations.col.observations'), numeric: true, cell: r => String(counts.get(r.id) ?? 0) },
+    { id: 'sync', header: t('exploitation.operations.col.sync'), cell: syncTag },
+    { id: 'date', header: t('exploitation.operations.col.surveyed'), cell: r => formatDay(r.surveyed_on ?? undefined, lang) ?? t('exploitation.operations.round.planned') },
   ];
 
   const observations = selected === null ? [] : observationsAll.filter(o => o.round_id === selected.id);
   const inspector = selected === null
-    ? <InspectorEmpty text={t('opsrounds.inspector.empty')} />
+    ? <InspectorEmpty text={t('exploitation.opsrounds.inspector.empty')} />
     : (
       <Inspector
         title={selected.id}
-        subtitle={t('opsrounds.inspector.subtitle', {
+        subtitle={t('exploitation.opsrounds.inspector.subtitle', {
           zone: selected.zone_label,
-          sync: selected.sync_state === 'synced' ? t('operations.sync.synced') : t('operations.sync.pending'),
+          sync: selected.sync_state === 'synced' ? t('exploitation.operations.sync.synced') : t('exploitation.operations.sync.pending'),
         })}
         sections={[
           {
             id: 'round',
-            title: t('opsrounds.section.round'),
+            title: t('exploitation.opsrounds.section.round'),
             rows: [
-              { id: 'surveyor', label: t('operations.col.surveyor'), value: selected.surveyor_id ?? '—' },
-              { id: 'date', label: t('operations.col.surveyed'), value: formatDay(selected.surveyed_on ?? undefined, lang) ?? t('operations.round.planned') },
-              { id: 'count', label: t('operations.col.observations'), value: String(counts.get(selected.id) ?? 0) },
+              { id: 'surveyor', label: t('exploitation.operations.col.surveyor'), value: selected.surveyor_id ?? '—' },
+              { id: 'date', label: t('exploitation.operations.col.surveyed'), value: formatDay(selected.surveyed_on ?? undefined, lang) ?? t('exploitation.operations.round.planned') },
+              { id: 'count', label: t('exploitation.operations.col.observations'), value: String(counts.get(selected.id) ?? 0) },
             ],
           },
           {
             id: 'observations',
-            title: t('opsrounds.section.observations'),
-            note: t('opsrounds.section.observations.note'),
+            title: t('exploitation.opsrounds.section.observations'),
+            note: t('exploitation.opsrounds.section.observations.note'),
             rows: observations.map(o => ({ id: o.id, label: o.support_id, value: nature(o.nature_key) })),
           },
         ]}
@@ -93,7 +93,7 @@ export function OpsRoundsView({ siteKey }: OpsRoundsViewProps): JSX.Element {
         <section style={{ padding: '12px 16px' }}>
           <FindingList
             findings={findings.filter(f => f.entity?.id === selected.id)}
-            empty={t('operations.sync.empty')}
+            empty={t('exploitation.operations.sync.empty')}
           />
         </section>
       </Inspector>
@@ -103,21 +103,21 @@ export function OpsRoundsView({ siteKey }: OpsRoundsViewProps): JSX.Element {
     <div>
       <RegistryStatus state={state} />
       <RegisterLayout
-        title={t('operations.panel.rounds')}
-        summary={t('opsrounds.summary', { count: rows.length, pending: findings.length })}
-        filtersLabel={t('register.filters')}
+        title={t('exploitation.operations.panel.rounds')}
+        summary={t('exploitation.opsrounds.summary', { count: rows.length, pending: findings.length })}
+        filtersLabel={t('conception.register.filters')}
         filters={filters}
         filter={filter}
         onFilter={id => { setFilter(id); setSelectedId(null); }}
-        shown={t('opsrounds.shown', { count: visible.length })}
+        shown={t('exploitation.opsrounds.shown', { count: visible.length })}
         inspector={inspector}
-        note={t('operations.note')}
+        note={t('exploitation.operations.note')}
       >
         <DataTable
           columns={columns}
           rows={visible}
           rowKey={r => r.id}
-          empty={t('operations.rounds.empty')}
+          empty={t('exploitation.operations.rounds.empty')}
           onSelect={r => { setSelectedId(r.id); }}
           selectedKey={selected?.id}
         />

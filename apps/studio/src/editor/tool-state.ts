@@ -369,16 +369,16 @@ export type ToolMeta = {
 };
 
 export const TOOL_REGISTRY: readonly ToolMeta[] = [
-  { id: 'select',          labelKey: 'editor.tool.select',          shortcutKey: 'v', group: 'selection' },
-  { id: 'direct_select',   labelKey: 'editor.tool.direct_select',   shortcutKey: 'a', group: 'selection' },
-  { id: 'hand',            labelKey: 'editor.tool.hand',            shortcutKey: 'h', group: 'navigation' },
-  { id: 'zoom_tool',       labelKey: 'editor.tool.zoom_tool',       shortcutKey: 'z', group: 'navigation' },
-  { id: 'rectangle',       labelKey: 'editor.tool.rectangle',       shortcutKey: 'r', group: 'shape' },
-  { id: 'ellipse',         labelKey: 'editor.tool.ellipse',         shortcutKey: 'e', group: 'shape' },
-  { id: 'regular_polygon', labelKey: 'editor.tool.regular_polygon', shortcutKey: null, group: 'shape' },
-  { id: 'polyline',        labelKey: 'editor.tool.polyline',        shortcutKey: 'p', group: 'path' },
-  { id: 'bezier',          labelKey: 'editor.tool.bezier',          shortcutKey: null, group: 'path' },
-  { id: 'text',            labelKey: 'editor.tool.text',            shortcutKey: 't', group: 'annotation' },
-  { id: 'dimension',       labelKey: 'editor.tool.dimension',       shortcutKey: null, group: 'annotation' },
-  { id: 'measure',         labelKey: 'editor.tool.measure',         shortcutKey: null, group: 'annotation' },
+  { id: 'select',          labelKey: 'conception.editor.tool.select',          shortcutKey: 'v', group: 'selection' },
+  { id: 'direct_select',   labelKey: 'conception.editor.tool.direct_select',   shortcutKey: 'a', group: 'selection' },
+  { id: 'hand',            labelKey: 'conception.editor.tool.hand',            shortcutKey: 'h', group: 'navigation' },
+  { id: 'zoom_tool',       labelKey: 'conception.editor.tool.zoom_tool',       shortcutKey: 'z', group: 'navigation' },
+  { id: 'rectangle',       labelKey: 'conception.editor.tool.rectangle',       shortcutKey: 'r', group: 'shape' },
+  { id: 'ellipse',         labelKey: 'conception.editor.tool.ellipse',         shortcutKey: 'e', group: 'shape' },
+  { id: 'regular_polygon', labelKey: 'conception.editor.tool.regular_polygon', shortcutKey: null, group: 'shape' },
+  { id: 'polyline',        labelKey: 'conception.editor.tool.polyline',        shortcutKey: 'p', group: 'path' },
+  { id: 'bezier',          labelKey: 'conception.editor.tool.bezier',          shortcutKey: null, group: 'path' },
+  { id: 'text',            labelKey: 'conception.editor.tool.text',            shortcutKey: 't', group: 'annotation' },
+  { id: 'dimension',       labelKey: 'conception.editor.tool.dimension',       shortcutKey: null, group: 'annotation' },
+  { id: 'measure',         labelKey: 'conception.editor.tool.measure',         shortcutKey: null, group: 'annotation' },
 ];

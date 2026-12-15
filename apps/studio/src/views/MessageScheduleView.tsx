@@ -60,11 +60,11 @@ export function MessageScheduleView(): JSX.Element {
   if (profile === undefined || model === null) {
     return (
       <div>
-        <ScreenHeader eyebrow={t('schedule.eyebrow')} title={t('schedule.title')} subtitle={t('schedule.subtitle')} />
+        <ScreenHeader eyebrow={t('conception.schedule.eyebrow')} title={t('conception.schedule.title')} subtitle={t('conception.schedule.subtitle')} />
         <StateBanner
           severity="blocking"
           code="GRAPH.PROFILE_NOT_ACCESSIBLE"
-          message={t('schedule.noprofile')}
+          message={t('conception.schedule.noprofile')}
         />
       </div>
     );
@@ -79,23 +79,23 @@ export function MessageScheduleView(): JSX.Element {
   });
 
   const metrics: readonly Metric[] = [
-    { id: 'version', label: t('schedule.metric.version'), value: schedule === null ? '—' : `v${String(schedule.version)}` },
-    { id: 'state', label: t('schedule.metric.state'), value: schedule?.state ?? '—' },
-    { id: 'hash', label: t('schedule.metric.hash'), value: model.inputsHash.slice(0, 8) },
-    { id: 'lines', label: t('schedule.metric.lines'), value: String(schedule?.lines.length ?? 0) },
+    { id: 'version', label: t('conception.schedule.metric.version'), value: schedule === null ? '—' : `v${String(schedule.version)}` },
+    { id: 'state', label: t('conception.schedule.metric.state'), value: schedule?.state ?? '—' },
+    { id: 'hash', label: t('conception.schedule.metric.hash'), value: model.inputsHash.slice(0, 8) },
+    { id: 'lines', label: t('conception.schedule.metric.lines'), value: String(schedule?.lines.length ?? 0) },
     {
       id: 'stale',
-      label: t('schedule.metric.stale'),
+      label: t('conception.schedule.metric.stale'),
       value: String(model.staleCount),
       severity: model.staleCount > 0 ? 'warning' : 'valid',
     },
-    { id: 'supports', label: t('schedule.metric.supports'), value: String(model.supports.length) },
+    { id: 'supports', label: t('conception.schedule.metric.supports'), value: String(model.supports.length) },
   ];
 
   const actions: readonly ScreenAction[] = [
     {
       id: 'csv',
-      label: t('schedule.action.csv'),
+      label: t('conception.schedule.action.csv'),
       disabled: schedule === null,
       onSelect: () => {
         if (schedule === null) return;
@@ -108,7 +108,7 @@ export function MessageScheduleView(): JSX.Element {
     },
     {
       id: 'markdown',
-      label: t('schedule.action.document'),
+      label: t('conception.schedule.action.document'),
       disabled: schedule === null,
       onSelect: () => {
         if (schedule === null) return;
@@ -124,9 +124,9 @@ export function MessageScheduleView(): JSX.Element {
   return (
     <div>
       <ScreenHeader
-        eyebrow={t('schedule.eyebrow')}
-        title={t('schedule.title')}
-        subtitle={t('schedule.subtitle')}
+        eyebrow={t('conception.schedule.eyebrow')}
+        title={t('conception.schedule.title')}
+        subtitle={t('conception.schedule.subtitle')}
         actions={actions}
       />
 
@@ -137,15 +137,15 @@ export function MessageScheduleView(): JSX.Element {
         {model.source === 'trial' && (
           <StateBanner
             severity="info"
-            message={t('schedule.trial.message', { count: model.supports.length })}
-            hint={t('schedule.trial.hint')}
+            message={t('conception.schedule.trial.message', { count: model.supports.length })}
+            hint={t('conception.schedule.trial.hint')}
           />
         )}
         {model.staleCount > 0 && (
           <StateBanner
             severity="warning"
             code="WAYFIND.SCHEDULE_STALE"
-            message={t('schedule.stale.message', { count: model.staleCount })}
+            message={t('conception.schedule.stale.message', { count: model.staleCount })}
           />
         )}
       </div>
@@ -158,7 +158,7 @@ export function MessageScheduleView(): JSX.Element {
         margin: `${String(SPACE.lg)}px 0 ${String(SPACE.sm)}px`,
       }}>
         <label style={{ ...LABEL_STYLE, display: 'flex', alignItems: 'center', gap: SPACE.sm }}>
-          {t('schedule.filter.typology')}
+          {t('conception.schedule.filter.typology')}
           <select
             value={supportTypeKey}
             onChange={(e) => { setSupportTypeKey(e.target.value); }}
@@ -170,7 +170,7 @@ export function MessageScheduleView(): JSX.Element {
           </select>
         </label>
         <label style={{ ...LABEL_STYLE, display: 'flex', alignItems: 'center', gap: SPACE.sm }}>
-          {t('schedule.filter.level')}
+          {t('conception.schedule.filter.level')}
           <select
             value={String(levelFilter)}
             onChange={(e) => { setLevelFilter(Number(e.target.value)); }}
@@ -178,7 +178,7 @@ export function MessageScheduleView(): JSX.Element {
           >
             {LEVEL_FILTERS.map(level => (
               <option key={level} value={String(level)}>
-                {level === 0 ? t('schedule.filter.level.all') : String(level)}
+                {level === 0 ? t('conception.schedule.filter.level.all') : String(level)}
               </option>
             ))}
           </select>
@@ -189,32 +189,32 @@ export function MessageScheduleView(): JSX.Element {
             checked={staleOnly}
             onChange={(e) => { setStaleOnly(e.target.checked); }}
           />
-          {t('schedule.filter.staleonly')}
+          {t('conception.schedule.filter.staleonly')}
         </label>
         <div style={{ flex: 1 }} />
         <span style={{ fontSize: TEXT.micro, color: 'var(--text-muted)' }}>
-          {t('schedule.filter.shown', { shown: visibleLines.length, total: schedule?.lines.length ?? 0 })}
+          {t('conception.schedule.filter.shown', { shown: visibleLines.length, total: schedule?.lines.length ?? 0 })}
         </span>
       </div>
 
-      <Panel title={t('schedule.panel.lines')} note={t('schedule.panel.lines.note')} padded={false}>
+      <Panel title={t('conception.schedule.panel.lines')} note={t('conception.schedule.panel.lines.note')} padded={false}>
         <ScheduleTable lines={visibleLines} />
       </Panel>
 
       <div style={{ marginTop: SPACE.lg }}>
         <PanelGrid min={300}>
-          <Panel title={t('schedule.panel.generation')}>
-            <FindingList findings={model.findings} empty={t('schedule.panel.generation.empty')} limit={12} />
+          <Panel title={t('conception.schedule.panel.generation')}>
+            <FindingList findings={model.findings} empty={t('conception.schedule.panel.generation.empty')} limit={12} />
           </Panel>
-          <Panel title={t('schedule.panel.continuity')}>
-            <FindingList findings={model.continuity} empty={t('schedule.panel.continuity.empty')} limit={8} />
+          <Panel title={t('conception.schedule.panel.continuity')}>
+            <FindingList findings={model.continuity} empty={t('conception.schedule.panel.continuity.empty')} limit={8} />
           </Panel>
-          <Panel title={t('schedule.panel.naming')}>
-            <FindingList findings={model.naming} empty={t('schedule.panel.naming.empty')} limit={8} />
+          <Panel title={t('conception.schedule.panel.naming')}>
+            <FindingList findings={model.naming} empty={t('conception.schedule.panel.naming.empty')} limit={8} />
           </Panel>
-          <Panel title={t('schedule.panel.rules')}>
+          <Panel title={t('conception.schedule.panel.rules')}>
             <label style={{ display: 'flex', alignItems: 'center', gap: SPACE.sm, fontSize: TEXT.small }}>
-              {t('schedule.rules.maxdestinations')}
+              {t('conception.schedule.rules.maxdestinations')}
               <input
                 type="number"
                 min={1}
@@ -228,12 +228,12 @@ export function MessageScheduleView(): JSX.Element {
             </label>
             <div style={{ marginTop: SPACE.sm }}>
               <Tag
-                label={maxDestinations === null ? t('schedule.rules.unchecked') : t('schedule.rules.checked')}
+                label={maxDestinations === null ? t('conception.schedule.rules.unchecked') : t('conception.schedule.rules.checked')}
                 muted={maxDestinations === null}
                 severity={maxDestinations === null ? undefined : 'valid'}
               />
             </div>
-            <Note>{t('schedule.rules.note')}</Note>
+            <Note>{t('conception.schedule.rules.note')}</Note>
           </Panel>
         </PanelGrid>
       </div>
@@ -245,7 +245,7 @@ export function MessageScheduleView(): JSX.Element {
         />
       </div>
 
-      <Note>{t('schedule.note')}</Note>
+      <Note>{t('conception.schedule.note')}</Note>
     </div>
   );
 }

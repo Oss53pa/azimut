@@ -57,35 +57,35 @@ export function CarnetImportPanel(): JSX.Element {
       orgId: site.organization.id, siteId: site.site.id, timestamp: new Date().toISOString(),
       groupKey: `carnet-${crypto.randomUUID()}`, newId: () => crypto.randomUUID(),
     });
-    void write.send({ ...commands, notices: [] }, 'carnet.done')
+    void write.send({ ...commands, notices: [] }, 'conception.carnet.done')
       .then(ok => { if (ok) setText(null); });
   };
 
   const columns: readonly Column<CarnetLine>[] = [
-    { id: 'row', header: t('carnet.col.row'), numeric: true, cell: l => String(l.row) },
-    { id: 'reference', header: t('carnet.col.reference'), cell: l => l.reference },
+    { id: 'row', header: t('conception.carnet.col.row'), numeric: true, cell: l => String(l.row) },
+    { id: 'reference', header: t('conception.carnet.col.reference'), cell: l => l.reference },
     {
-      id: 'status', header: t('carnet.col.status'),
-      cell: l => <Tag label={t(`carnet.status.${l.status}`)} severity={l.status === 'ready' ? 'valid' : l.status === 'pending' ? 'warning' : 'blocking'} />,
+      id: 'status', header: t('conception.carnet.col.status'),
+      cell: l => <Tag label={t(`conception.carnet.status.${l.status}`)} severity={l.status === 'ready' ? 'valid' : l.status === 'pending' ? 'warning' : 'blocking'} />,
     },
-    { id: 'detail', header: t('carnet.col.detail'), cell: detailOf },
+    { id: 'detail', header: t('conception.carnet.col.detail'), cell: detailOf },
   ];
 
   return (
-    <Panel title={t('carnet.panel')} note={t('carnet.note')}>
+    <Panel title={t('conception.carnet.panel')} note={t('conception.carnet.note')}>
       <div style={{ display: 'grid', gap: SPACE.md }}>
-        {write.readonly && <StateBanner severity="info" message={t('carnet.readonly')} />}
+        {write.readonly && <StateBanner severity="info" message={t('conception.carnet.readonly')} />}
         <div style={{ display: 'flex', gap: SPACE.md, alignItems: 'end', flexWrap: 'wrap' }}>
           <input
             type="file"
             accept=".csv,text/csv"
-            aria-label={t('carnet.file')}
+            aria-label={t('conception.carnet.file')}
             onChange={event => { void onFile(event.target.files?.[0]); }}
           />
           <SelectField
-            label={t('carnet.decimal')}
+            label={t('conception.carnet.decimal')}
             value={decimal}
-            options={[{ value: 'point', label: t('carnet.decimal.point') }, { value: 'comma', label: t('carnet.decimal.comma') }]}
+            options={[{ value: 'point', label: t('conception.carnet.decimal.point') }, { value: 'comma', label: t('conception.carnet.decimal.comma') }]}
             onChange={v => { setDecimal(v === 'comma' ? 'comma' : 'point'); }}
           />
         </div>
@@ -95,13 +95,13 @@ export function CarnetImportPanel(): JSX.Element {
           <>
             <StateBanner
               severity={count('rejected') + count('pending') === 0 ? 'valid' : 'warning'}
-              message={t('carnet.summary', { total: lines.length, ready, pending: count('pending'), rejected: count('rejected') })}
-              hint={t('carnet.kept')}
+              message={t('conception.carnet.summary', { total: lines.length, ready, pending: count('pending'), rejected: count('rejected') })}
+              hint={t('conception.carnet.kept')}
             />
             <DataTable columns={columns} rows={lines} rowKey={l => String(l.row)} empty="" />
             <div>
               <Button rank="primary" onClick={importReady} disabled={ready === 0 || write.readonly || write.busy}>
-                {t('carnet.import', { count: ready })}
+                {t('conception.carnet.import', { count: ready })}
               </Button>
             </div>
           </>

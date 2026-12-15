@@ -120,7 +120,7 @@ export function EditorCanvas({
   onInkNotice,
 }: EditorCanvasProps): JSX.Element {
   const { t } = useI18n();
-  const svgLabel = ariaLabel ?? t('editor.canvas.default');
+  const svgLabel = ariaLabel ?? t('conception.editor.canvas.default');
   // ---- View state ----
   const [view, dispatchView] = useReducer(viewReducer, initialView ?? DEFAULT_VIEW);
   const viewRef = useRef(view);

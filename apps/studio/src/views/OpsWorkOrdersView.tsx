@@ -43,13 +43,13 @@ export function OpsWorkOrdersView({ siteKey }: OpsWorkOrdersViewProps): JSX.Elem
 
   const orders = state.registry.work_orders;
   const banner = (
-    <MaintenanceBanner state={state} empty={orders.length === 0} emptyMessage={t('workorders.empty.registry')} />
+    <MaintenanceBanner state={state} empty={orders.length === 0} emptyMessage={t('exploitation.workorders.empty.registry')} />
   );
   if (state.status !== 'ready') return <div>{banner}</div>;
 
   const day = (iso: string | null): string => (iso === null ? EMPTY : formatDay(iso.slice(0, 10), lang) ?? iso);
-  const cost = (o: WorkOrder): string => formatMoney(o.estimated_cost, lang, t('workorders.cost.none'));
-  const stateLabel = (s: WorkOrderState): string => t(`workorders.state.${s}`);
+  const cost = (o: WorkOrder): string => formatMoney(o.estimated_cost, lang, t('exploitation.workorders.cost.none'));
+  const stateLabel = (s: WorkOrderState): string => t(`exploitation.workorders.state.${s}`);
   const ref = (o: WorkOrder): string => o.id.slice(0, REF_LENGTH);
 
   const visible = filter === ALL ? orders : orders.filter(o => o.state === filter);
@@ -57,43 +57,43 @@ export function OpsWorkOrdersView({ siteKey }: OpsWorkOrdersViewProps): JSX.Elem
   const present = WORK_ORDER_STATES.filter(s => orders.some(o => o.state === s));
 
   const filters: readonly RegisterFilter[] = [
-    { id: ALL, label: t('workorders.filter.all') },
+    { id: ALL, label: t('exploitation.workorders.filter.all') },
     ...present.map(s => ({ id: s, label: stateLabel(s) })),
   ];
 
   const columns: readonly Column<WorkOrder>[] = [
-    { id: 'ref', header: t('workorders.col.ref'), cell: ref },
-    { id: 'state', header: t('workorders.col.state'), cell: o => <Tag label={stateLabel(o.state)} severity={STATE_SEVERITY[o.state]} /> },
-    { id: 'created', header: t('workorders.col.created'), cell: o => day(o.created_at) },
-    { id: 'closed', header: t('workorders.col.closed'), cell: o => day(o.closed_at) },
-    { id: 'cost', header: t('workorders.col.cost'), numeric: true, cell: cost },
-    { id: 'scope', header: t('workorders.col.scope'), cell: o => jsonText(o.scope) || EMPTY },
+    { id: 'ref', header: t('exploitation.workorders.col.ref'), cell: ref },
+    { id: 'state', header: t('exploitation.workorders.col.state'), cell: o => <Tag label={stateLabel(o.state)} severity={STATE_SEVERITY[o.state]} /> },
+    { id: 'created', header: t('exploitation.workorders.col.created'), cell: o => day(o.created_at) },
+    { id: 'closed', header: t('exploitation.workorders.col.closed'), cell: o => day(o.closed_at) },
+    { id: 'cost', header: t('exploitation.workorders.col.cost'), numeric: true, cell: cost },
+    { id: 'scope', header: t('exploitation.workorders.col.scope'), cell: o => jsonText(o.scope) || EMPTY },
   ];
 
   const inspector = selected === null
-    ? <InspectorEmpty text={t('workorders.inspector.empty')} />
+    ? <InspectorEmpty text={t('exploitation.workorders.inspector.empty')} />
     : (
       <Inspector
         title={ref(selected)}
-        subtitle={t('workorders.inspector.subtitle', { state: stateLabel(selected.state), date: day(selected.created_at) })}
+        subtitle={t('exploitation.workorders.inspector.subtitle', { state: stateLabel(selected.state), date: day(selected.created_at) })}
         sections={[
           {
             id: 'order',
-            title: t('workorders.section.order'),
+            title: t('exploitation.workorders.section.order'),
             rows: [
-              { id: 'state', label: t('workorders.col.state'), value: stateLabel(selected.state) },
-              { id: 'created', label: t('workorders.col.created'), value: day(selected.created_at) },
-              { id: 'closed', label: t('workorders.col.closed'), value: day(selected.closed_at) },
-              { id: 'scope', label: t('workorders.col.scope'), value: jsonText(selected.scope) || EMPTY },
+              { id: 'state', label: t('exploitation.workorders.col.state'), value: stateLabel(selected.state) },
+              { id: 'created', label: t('exploitation.workorders.col.created'), value: day(selected.created_at) },
+              { id: 'closed', label: t('exploitation.workorders.col.closed'), value: day(selected.closed_at) },
+              { id: 'scope', label: t('exploitation.workorders.col.scope'), value: jsonText(selected.scope) || EMPTY },
             ],
           },
           {
             id: 'cost',
-            title: t('workorders.col.cost'),
-            note: t('workorders.section.cost.note'),
+            title: t('exploitation.workorders.col.cost'),
+            note: t('exploitation.workorders.section.cost.note'),
             rows: [
-              { id: 'cost', label: t('workorders.col.cost'), value: cost(selected) },
-              { id: 'currency', label: t('workorders.field.currency'), value: selected.estimated_cost?.currency ?? '—' },
+              { id: 'cost', label: t('exploitation.workorders.col.cost'), value: cost(selected) },
+              { id: 'currency', label: t('exploitation.workorders.field.currency'), value: selected.estimated_cost?.currency ?? '—' },
             ],
           },
         ]}
@@ -104,24 +104,24 @@ export function OpsWorkOrdersView({ siteKey }: OpsWorkOrdersViewProps): JSX.Elem
     <div>
       {banner}
       <RegisterLayout
-        title={t('workorders.title')}
-        summary={t('workorders.summary', {
+        title={t('exploitation.workorders.title')}
+        summary={t('exploitation.workorders.summary', {
           count: orders.length,
           active: orders.filter(o => o.state === 'issued' || o.state === 'in_progress').length,
         })}
-        filtersLabel={t('register.filters')}
+        filtersLabel={t('conception.register.filters')}
         filters={filters}
         filter={filter}
         onFilter={id => { setFilter(id); setSelectedId(null); }}
-        shown={t('workorders.shown', { count: visible.length })}
+        shown={t('exploitation.workorders.shown', { count: visible.length })}
         inspector={inspector}
-        note={t('workorders.note')}
+        note={t('exploitation.workorders.note')}
       >
         <DataTable
           columns={columns}
           rows={visible}
           rowKey={o => o.id}
-          empty={t('workorders.empty')}
+          empty={t('exploitation.workorders.empty')}
           onSelect={o => { setSelectedId(o.id); }}
           selectedKey={selected?.id}
         />

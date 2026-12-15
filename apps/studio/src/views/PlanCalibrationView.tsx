@@ -96,8 +96,8 @@ export function PlanCalibrationView(): JSX.Element {
   }
 
   function announcePlacement(point: PlanPoint): void {
-    setAnnouncement(t('calibration.announce.placed', {
-      point: t(`calibration.points.${nextPoint}`),
+    setAnnouncement(t('conception.calibration.announce.placed', {
+      point: t(`conception.calibration.points.${nextPoint}`),
       x: Math.round(point.x_px),
       y: Math.round(point.y_px),
     }));
@@ -128,7 +128,7 @@ export function PlanCalibrationView(): JSX.Element {
     setPointB(null);
     setEntryX('');
     setEntryY('');
-    setAnnouncement(t('calibration.announce.reset'));
+    setAnnouncement(t('conception.calibration.announce.reset'));
   }
 
   const parsedDistance = Number(distance.replace(',', '.'));
@@ -154,24 +154,24 @@ export function PlanCalibrationView(): JSX.Element {
   const metrics: readonly Metric[] = [
     {
       id: 'pixels',
-      label: t('calibration.metric.pixels'),
+      label: t('conception.calibration.metric.pixels'),
       value: calibration === null ? '—' : calibration.pixel_distance.toFixed(1),
-      note: t('calibration.unit.px'),
+      note: t('conception.calibration.unit.px'),
     },
     {
       id: 'resolution',
-      label: t('calibration.metric.resolution'),
+      label: t('conception.calibration.metric.resolution'),
       value: calibration === null ? '—' : calibration.resolution_px_per_m.toFixed(3),
-      note: t('calibration.unit.pxperm'),
+      note: t('conception.calibration.unit.pxperm'),
     },
     {
       id: 'scale',
-      label: t('calibration.metric.scale'),
+      label: t('conception.calibration.metric.scale'),
       value: calibration === null ? '—' : `1:${String(calibration.scale_denominator)}`,
     },
     {
       id: 'north',
-      label: t('calibration.metric.north'),
+      label: t('conception.calibration.metric.north'),
       value: calibration === null ? '—' : `${calibration.north_azimuth_deg.toFixed(1)}°`,
       severity: parsedAzimuth === null ? 'blocking' : 'valid',
     },
@@ -180,17 +180,17 @@ export function PlanCalibrationView(): JSX.Element {
   return (
     <div>
       <ScreenHeader
-        eyebrow={t('calibration.eyebrow')}
-        title={t('calibration.title')}
-        subtitle={t('calibration.subtitle')}
-        actions={[{ id: 'reset', label: t('calibration.action.reset'), onSelect: reset }]}
+        eyebrow={t('conception.calibration.eyebrow')}
+        title={t('conception.calibration.title')}
+        subtitle={t('conception.calibration.subtitle')}
+        actions={[{ id: 'reset', label: t('conception.calibration.action.reset'), onSelect: reset }]}
       />
 
       <div style={{ marginBottom: SPACE.md }}>
         <StateBanner
           severity="info"
-          message={t('calibration.synthetic.message')}
-          hint={t('calibration.synthetic.hint')}
+          message={t('conception.calibration.synthetic.message')}
+          hint={t('conception.calibration.synthetic.hint')}
         />
       </div>
 
@@ -198,10 +198,10 @@ export function PlanCalibrationView(): JSX.Element {
 
       <div style={{ marginTop: SPACE.lg }}>
         <PanelGrid min={340}>
-          <Panel title={t('calibration.panel.surface')} note={t(`calibration.step.${currentStep}`)} padded={false}>
+          <Panel title={t('conception.calibration.panel.surface')} note={t(`conception.calibration.step.${currentStep}`)} padded={false}>
             <div style={{ padding: SPACE.sm, borderBottom: '1px solid var(--border-hairline)' }}>
               <label style={{ ...LABEL_STYLE, display: 'flex', alignItems: 'center', gap: SPACE.sm }}>
-                {t('calibration.field.level')}
+                {t('conception.calibration.field.level')}
                 <select
                   value={levelId}
                   onChange={(e) => { setLevelId(e.target.value); reset(); }}
@@ -226,123 +226,123 @@ export function PlanCalibrationView(): JSX.Element {
               fontSize: TEXT.micro,
               color: 'var(--text-muted)',
             }}>
-              {t('calibration.surface.hint', { width: SURFACE_WIDTH, height: SURFACE_HEIGHT })}
+              {t('conception.calibration.surface.hint', { width: SURFACE_WIDTH, height: SURFACE_HEIGHT })}
             </p>
           </Panel>
 
-          <Panel title={t('calibration.panel.measure')}>
+          <Panel title={t('conception.calibration.panel.measure')}>
             <div style={{ display: 'grid', gap: SPACE.md }}>
               <Field
-                label={t('calibration.field.distance')}
-                hint={t('calibration.field.distance.hint')}
+                label={t('conception.calibration.field.distance')}
+                hint={t('conception.calibration.field.distance.hint')}
                 value={distance}
                 onChange={setDistance}
                 inputMode="decimal"
               />
               <Field
-                label={t('calibration.field.azimuth')}
-                hint={t('calibration.field.azimuth.hint')}
+                label={t('conception.calibration.field.azimuth')}
+                hint={t('conception.calibration.field.azimuth.hint')}
                 value={azimuth}
                 onChange={setAzimuth}
                 inputMode="decimal"
               />
               <div style={{ display: 'grid', gap: SPACE.xs }}>
-                <span style={LABEL_STYLE}>{t('calibration.points.title')}</span>
-                <PointReadout label={t('calibration.points.a')} point={pointA} empty={t('calibration.points.empty')} />
-                <PointReadout label={t('calibration.points.b')} point={pointB} empty={t('calibration.points.empty')} />
+                <span style={LABEL_STYLE}>{t('conception.calibration.points.title')}</span>
+                <PointReadout label={t('conception.calibration.points.a')} point={pointA} empty={t('conception.calibration.points.empty')} />
+                <PointReadout label={t('conception.calibration.points.b')} point={pointB} empty={t('conception.calibration.points.empty')} />
               </div>
               <div style={{ display: 'grid', gap: SPACE.md }}>
                 <Field
-                  label={t('calibration.field.x')}
-                  hint={t('calibration.field.px')}
+                  label={t('conception.calibration.field.x')}
+                  hint={t('conception.calibration.field.px')}
                   value={entryX}
                   onChange={setEntryX}
                   inputMode="decimal"
                 />
                 <Field
-                  label={t('calibration.field.y')}
-                  hint={t('calibration.field.px')}
+                  label={t('conception.calibration.field.y')}
+                  hint={t('conception.calibration.field.px')}
                   value={entryY}
                   onChange={setEntryY}
                   inputMode="decimal"
                 />
                 <button type="button" style={BUTTON_STYLE} onClick={placeFromEntry}>
-                  {t('calibration.action.place', { point: t(`calibration.points.${nextPoint}`) })}
+                  {t('conception.calibration.action.place', { point: t(`conception.calibration.points.${nextPoint}`) })}
                 </button>
                 <span style={{ fontSize: TEXT.micro, color: 'var(--text-muted)' }}>
-                  {t('calibration.entry.note')}
+                  {t('conception.calibration.entry.note')}
                 </span>
               </div>
             </div>
-            <Note>{t('calibration.plausible.note', {
+            <Note>{t('conception.calibration.plausible.note', {
               min: DEFAULT_PLAUSIBLE_RESOLUTION.min_px_per_m,
               max: DEFAULT_PLAUSIBLE_RESOLUTION.max_px_per_m,
               separation: MIN_POINT_SEPARATION_PX,
             })}</Note>
           </Panel>
 
-          <Panel title={t('calibration.panel.levels')} padded={false}>
+          <Panel title={t('conception.calibration.panel.levels')} padded={false}>
             <div style={{ padding: SPACE.sm }}>
               <StateBanner
                 severity={uncalibratedCount === 0 ? 'valid' : 'blocking'}
                 message={uncalibratedCount === 0
-                  ? t('calibration.levels.clean')
-                  : t('calibration.levels.blocking', { count: uncalibratedCount })}
+                  ? t('conception.calibration.levels.clean')
+                  : t('conception.calibration.levels.blocking', { count: uncalibratedCount })}
               />
             </div>
             <DataTable
               columns={LEVEL_COLUMNS(t)}
               rows={levelStates}
               rowKey={(row) => row.id}
-              empty={t('calibration.levels.empty')}
+              empty={t('conception.calibration.levels.empty')}
             />
             <div style={{ padding: `0 ${String(SPACE.md)}px` }}>
-              <Note>{t('calibration.levels.note')}</Note>
+              <Note>{t('conception.calibration.levels.note')}</Note>
             </div>
           </Panel>
 
-          <Panel title={t('calibration.panel.frame')}>
+          <Panel title={t('conception.calibration.panel.frame')}>
             <div style={{ display: 'grid', gap: SPACE.sm }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: SPACE.md }}>
-                <span style={LABEL_STYLE}>{t('calibration.frame.origin')}</span>
+                <span style={LABEL_STYLE}>{t('conception.calibration.frame.origin')}</span>
                 <span style={{ fontFamily: 'var(--font-mono)', fontSize: TEXT.small }}>
                   {origin === null
-                    ? t('calibration.frame.unposed')
+                    ? t('conception.calibration.frame.unposed')
                     : `${origin.x_m.toFixed(3)} · ${origin.y_m.toFixed(3)} m`}
                 </span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: SPACE.md }}>
-                <span style={LABEL_STYLE}>{t('calibration.frame.first')}</span>
+                <span style={LABEL_STYLE}>{t('conception.calibration.frame.first')}</span>
                 <span style={{ fontFamily: 'var(--font-mono)', fontSize: TEXT.small }}>
                   {first === null
-                    ? t('calibration.frame.first.unknown')
-                    : (first.calibrated_at ?? t('calibration.frame.first.unknown'))}
+                    ? t('conception.calibration.frame.first.unknown')
+                    : (first.calibrated_at ?? t('conception.calibration.frame.first.unknown'))}
                 </span>
               </div>
               <StateBanner
                 severity={origin === null ? 'info' : 'valid'}
                 message={origin === null
-                  ? t('calibration.frame.message.unposed')
-                  : t('calibration.frame.message.locked')}
+                  ? t('conception.calibration.frame.message.unposed')
+                  : t('conception.calibration.frame.message.locked')}
               />
               {originGuard !== null && !originGuard.ok && (
                 <FindingList
                   findings={originGuard.findings}
-                  empty={t('calibration.findings.empty')}
+                  empty={t('conception.calibration.findings.empty')}
                 />
               )}
             </div>
-            <Note>{t('calibration.frame.note')}</Note>
+            <Note>{t('conception.calibration.frame.note')}</Note>
           </Panel>
 
-          <Panel title={t('calibration.panel.findings')}>
-            <FindingList findings={findings} empty={t('calibration.findings.empty')} />
-            <Note>{t('calibration.findings.note')}</Note>
+          <Panel title={t('conception.calibration.panel.findings')}>
+            <FindingList findings={findings} empty={t('conception.calibration.findings.empty')} />
+            <Note>{t('conception.calibration.findings.note')}</Note>
           </Panel>
         </PanelGrid>
       </div>
 
-      <Note>{t('calibration.note')}</Note>
+      <Note>{t('conception.calibration.note')}</Note>
 
       <p
         role="status"
@@ -353,7 +353,7 @@ export function PlanCalibrationView(): JSX.Element {
       </p>
 
       <h2 style={{ ...LABEL_STYLE, margin: `${String(SPACE.xl)}px 0 0` }}>
-        {t('measured.section')}
+        {t('conception.measured.section')}
       </h2>
       <MeasuredCalibrationPanel key={levelId} site={site} levelId={levelId} />
     </div>

@@ -46,7 +46,7 @@ export function ModuleOutlineView(
   return (
     <div>
       <ScreenHeader
-        eyebrow={t('outline.eyebrow', { number: module.number })}
+        eyebrow={t('shell.outline.eyebrow', { number: module.number })}
         title={t(module.nameKey)}
       >
         <Tag label={t(ENGINE_LABEL_KEYS[module.engine])} severity={engineSeverity(module.engine)} />
@@ -55,9 +55,9 @@ export function ModuleOutlineView(
         {t(module.summaryKey)}
       </p>
       <PanelGrid min={320}>
-        <Panel title={t('outline.available')} note={String(available.length)}>
+        <Panel title={t('shell.outline.available')} note={String(available.length)}>
           {available.length === 0
-            ? <p style={{ fontSize: TEXT.small, color: 'var(--text-muted)' }}>{t('outline.available.none')}</p>
+            ? <p style={{ fontSize: TEXT.small, color: 'var(--text-muted)' }}>{t('shell.outline.available.none')}</p>
             : (
               <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: SPACE.md }}>
                 {available.map(link => (
@@ -68,18 +68,18 @@ export function ModuleOutlineView(
                         {t(link.noteKey)}
                       </span>
                     </span>
-                    <Button onClick={() => { onNavigate(link.view); }}>{t('outline.open')}</Button>
+                    <Button onClick={() => { onNavigate(link.view); }}>{t('shell.outline.open')}</Button>
                   </li>
                 ))}
               </ul>
             )}
         </Panel>
-        <Panel title={t('outline.planned')} note={String(planned.length)}>
+        <Panel title={t('shell.outline.planned')} note={String(planned.length)}>
           <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: SPACE.sm }}>
             {planned.map(key => (
               <li key={key} style={{ display: 'flex', alignItems: 'center', gap: SPACE.md }}>
                 <span style={{ flex: 1, fontSize: TEXT.body }}>{t(key)}</span>
-                <span style={{ fontSize: TEXT.micro, color: 'var(--text-muted)' }}>{t('outline.planned.state')}</span>
+                <span style={{ fontSize: TEXT.micro, color: 'var(--text-muted)' }}>{t('shell.outline.planned.state')}</span>
               </li>
             ))}
           </ul>

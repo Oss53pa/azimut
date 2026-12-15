@@ -32,7 +32,7 @@ export function WorksiteView({ siteKey }: WorksiteViewProps): JSX.Element {
   const lotCodes = useMemo(() => new Map(lots.map(l => [l.id, l.code])), [lots]);
 
   const header = (
-    <ScreenHeader eyebrow={t('worksite.eyebrow')} title={t('worksite.title')} subtitle={t('worksite.subtitle')} />
+    <ScreenHeader eyebrow={t('realisation.worksite.eyebrow')} title={t('realisation.worksite.title')} subtitle={t('realisation.worksite.subtitle')} />
   );
   if (state.status !== 'ready') return <div>{header}<RegistryStatus state={state} /></div>;
 
@@ -44,30 +44,30 @@ export function WorksiteView({ siteKey }: WorksiteViewProps): JSX.Element {
   const unplanned = count(slots.filter(slot => slot.planned_on === null));
 
   const metrics: readonly Metric[] = [
-    { id: 'ordered', label: t('worksite.metric.ordered'), value: String(totalSupports) },
-    { id: 'delivered', label: t('worksite.metric.delivered'), value: String(delivered) },
-    { id: 'planned', label: t('worksite.metric.planned'), value: String(planned) },
+    { id: 'ordered', label: t('realisation.worksite.metric.ordered'), value: String(totalSupports) },
+    { id: 'delivered', label: t('realisation.worksite.metric.delivered'), value: String(delivered) },
+    { id: 'planned', label: t('realisation.worksite.metric.planned'), value: String(planned) },
     {
       id: 'unplanned',
-      label: t('worksite.metric.unplanned'),
+      label: t('realisation.worksite.metric.unplanned'),
       value: String(unplanned),
       severity: unplanned > 0 ? 'warning' : 'valid',
     },
     {
       id: 'reserves',
-      label: t('worksite.metric.reserves'),
+      label: t('realisation.worksite.metric.reserves'),
       value: String(openReserves.length),
       severity: openReserves.length > 0 ? 'warning' : 'valid',
     },
   ];
 
   const lotColumns: readonly Column<FabricationLot>[] = [
-    { id: 'id', header: t('worksite.col.lot'), cell: l => l.code },
-    { id: 'manufacturer', header: t('worksite.col.manufacturer'), cell: l => l.manufacturer_name },
-    { id: 'count', header: t('worksite.col.supports'), numeric: true, cell: l => String(l.support_ids.length) },
+    { id: 'id', header: t('realisation.worksite.col.lot'), cell: l => l.code },
+    { id: 'manufacturer', header: t('realisation.worksite.col.manufacturer'), cell: l => l.manufacturer_name },
+    { id: 'count', header: t('realisation.worksite.col.supports'), numeric: true, cell: l => String(l.support_ids.length) },
     {
       id: 'state',
-      header: t('worksite.col.state'),
+      header: t('realisation.worksite.col.state'),
       cell: l => (
         <Tag
           label={t(LOT_STATE_KEYS[l.state])}
@@ -79,21 +79,21 @@ export function WorksiteView({ siteKey }: WorksiteViewProps): JSX.Element {
   ];
 
   const reserveColumns: readonly Column<RecordedReserve>[] = [
-    { id: 'id', header: t('worksite.col.reserve'), cell: r => r.id },
-    { id: 'support', header: t('worksite.col.support'), cell: r => r.support_id },
-    { id: 'lot', header: t('worksite.col.lot'), cell: r => lotCodes.get(r.lot_id) ?? r.lot_id },
+    { id: 'id', header: t('realisation.worksite.col.reserve'), cell: r => r.id },
+    { id: 'support', header: t('realisation.worksite.col.support'), cell: r => r.support_id },
+    { id: 'lot', header: t('realisation.worksite.col.lot'), cell: r => lotCodes.get(r.lot_id) ?? r.lot_id },
     {
       id: 'observation',
-      header: t('worksite.col.observation'),
+      header: t('realisation.worksite.col.observation'),
       cell: r => { const key = observationKey(r.observation_key); return key === null ? r.observation_key : t(key); },
     },
-    { id: 'by', header: t('worksite.col.observedby'), cell: r => r.observed_by },
+    { id: 'by', header: t('realisation.worksite.col.observedby'), cell: r => r.observed_by },
     {
       id: 'lifted',
-      header: t('worksite.col.lifted'),
+      header: t('realisation.worksite.col.lifted'),
       cell: r => (
         <Tag
-          label={r.lifted_at !== null ? r.lifted_at.slice(0, 10) : t('worksite.reserve.open')}
+          label={r.lifted_at !== null ? r.lifted_at.slice(0, 10) : t('realisation.worksite.reserve.open')}
           severity={r.lifted_at !== null ? 'valid' : 'warning'}
         />
       ),
@@ -101,15 +101,15 @@ export function WorksiteView({ siteKey }: WorksiteViewProps): JSX.Element {
   ];
 
   const slotColumns: readonly Column<InstallSlot>[] = [
-    { id: 'date', header: t('worksite.col.date'), cell: s => s.planned_on ?? t('worksite.slot.unplanned') },
-    { id: 'zone', header: t('worksite.col.zone'), cell: s => s.zone_label },
-    { id: 'count', header: t('worksite.col.supports'), numeric: true, cell: s => String(s.support_ids.length) },
+    { id: 'date', header: t('realisation.worksite.col.date'), cell: s => s.planned_on ?? t('realisation.worksite.slot.unplanned') },
+    { id: 'zone', header: t('realisation.worksite.col.zone'), cell: s => s.zone_label },
+    { id: 'count', header: t('realisation.worksite.col.supports'), numeric: true, cell: s => String(s.support_ids.length) },
     {
       id: 'shift',
-      header: t('worksite.col.shift'),
+      header: t('realisation.worksite.col.shift'),
       cell: s => (
         <Tag
-          label={s.night_work ? t('worksite.shift.night') : t('worksite.shift.day')}
+          label={s.night_work ? t('realisation.worksite.shift.night') : t('realisation.worksite.shift.day')}
           muted={!s.night_work}
         />
       ),
@@ -125,34 +125,34 @@ export function WorksiteView({ siteKey }: WorksiteViewProps): JSX.Element {
 
       <div style={{ marginTop: SPACE.lg }}>
         <PanelGrid min={320}>
-          <Panel title={t('worksite.panel.lots')} padded={false}>
-            <DataTable columns={lotColumns} rows={lots} rowKey={l => l.id} empty={t('worksite.lots.empty')} />
+          <Panel title={t('realisation.worksite.panel.lots')} padded={false}>
+            <DataTable columns={lotColumns} rows={lots} rowKey={l => l.id} empty={t('realisation.worksite.lots.empty')} />
           </Panel>
-          <Panel title={t('worksite.panel.slots')} note={t('worksite.panel.slots.note')} padded={false}>
-            <DataTable columns={slotColumns} rows={slots} rowKey={s => s.id} empty={t('worksite.slots.empty')} />
+          <Panel title={t('realisation.worksite.panel.slots')} note={t('realisation.worksite.panel.slots.note')} padded={false}>
+            <DataTable columns={slotColumns} rows={slots} rowKey={s => s.id} empty={t('realisation.worksite.slots.empty')} />
           </Panel>
         </PanelGrid>
       </div>
 
       <div style={{ marginTop: SPACE.lg }}>
-        <Panel title={t('worksite.panel.reserves')} note={t('worksite.panel.reserves.note')} padded={false}>
+        <Panel title={t('realisation.worksite.panel.reserves')} note={t('realisation.worksite.panel.reserves.note')} padded={false}>
           <DataTable
             columns={reserveColumns}
             rows={reserves}
             rowKey={r => r.id}
-            empty={t('worksite.reserves.empty')}
+            empty={t('realisation.worksite.reserves.empty')}
           />
         </Panel>
       </div>
 
       <div style={{ marginTop: SPACE.lg }}>
-        <Panel title={t('worksite.panel.findings')} note={String(openReserves.length)}>
-          <FindingList findings={openReserves} empty={t('worksite.findings.empty')} />
-          <Note>{t('worksite.findings.note')}</Note>
+        <Panel title={t('realisation.worksite.panel.findings')} note={String(openReserves.length)}>
+          <FindingList findings={openReserves} empty={t('realisation.worksite.findings.empty')} />
+          <Note>{t('realisation.worksite.findings.note')}</Note>
         </Panel>
       </div>
 
-      <Note>{t('worksite.note')}</Note>
+      <Note>{t('realisation.worksite.note')}</Note>
     </div>
   );
 }

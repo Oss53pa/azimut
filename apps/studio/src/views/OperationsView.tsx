@@ -41,7 +41,7 @@ export function OperationsView({ siteKey }: OperationsViewProps): JSX.Element {
   );
 
   const header = (
-    <ScreenHeader eyebrow={t('operations.eyebrow')} title={t('operations.title')} subtitle={t('operations.subtitle')} />
+    <ScreenHeader eyebrow={t('exploitation.operations.eyebrow')} title={t('exploitation.operations.title')} subtitle={t('exploitation.operations.subtitle')} />
   );
   if (state.status !== 'ready') return <div>{header}<RegistryStatus state={state} /></div>;
 
@@ -50,35 +50,35 @@ export function OperationsView({ siteKey }: OperationsViewProps): JSX.Element {
   const blockingObservations = observations.filter(o => o.severity === 'blocking');
 
   const metrics: readonly Metric[] = [
-    { id: 'tracked', label: t('operations.metric.tracked'), value: String(site.supports.length) },
-    { id: 'rounds', label: t('operations.metric.rounds'), value: String(rounds.length) },
+    { id: 'tracked', label: t('exploitation.operations.metric.tracked'), value: String(site.supports.length) },
+    { id: 'rounds', label: t('exploitation.operations.metric.rounds'), value: String(rounds.length) },
     {
       id: 'pending',
-      label: t('operations.metric.pending'),
+      label: t('exploitation.operations.metric.pending'),
       value: String(pendingRounds.length),
       severity: pendingRounds.length > 0 ? 'warning' : 'valid',
     },
-    { id: 'observations', label: t('operations.metric.observations'), value: String(observations.length) },
+    { id: 'observations', label: t('exploitation.operations.metric.observations'), value: String(observations.length) },
     {
       id: 'blocking',
-      label: t('operations.metric.blocking'),
+      label: t('exploitation.operations.metric.blocking'),
       value: String(blockingObservations.length),
       severity: blockingObservations.length > 0 ? 'blocking' : 'valid',
     },
   ];
 
   const roundColumns: readonly Column<InspectionRound>[] = [
-    { id: 'id', header: t('operations.col.round'), cell: r => r.id },
-    { id: 'zone', header: t('operations.col.zone'), cell: r => r.zone_label },
-    { id: 'date', header: t('operations.col.surveyed'), cell: r => r.surveyed_on ?? t('operations.round.planned') },
-    { id: 'surveyor', header: t('operations.col.surveyor'), cell: r => r.surveyor_id ?? '—' },
-    { id: 'count', header: t('operations.col.observations'), numeric: true, cell: r => String(counts.get(r.id) ?? 0) },
+    { id: 'id', header: t('exploitation.operations.col.round'), cell: r => r.id },
+    { id: 'zone', header: t('exploitation.operations.col.zone'), cell: r => r.zone_label },
+    { id: 'date', header: t('exploitation.operations.col.surveyed'), cell: r => r.surveyed_on ?? t('exploitation.operations.round.planned') },
+    { id: 'surveyor', header: t('exploitation.operations.col.surveyor'), cell: r => r.surveyor_id ?? '—' },
+    { id: 'count', header: t('exploitation.operations.col.observations'), numeric: true, cell: r => String(counts.get(r.id) ?? 0) },
     {
       id: 'sync',
-      header: t('operations.col.sync'),
+      header: t('exploitation.operations.col.sync'),
       cell: r => (
         <Tag
-          label={r.sync_state === 'synced' ? t('operations.sync.synced') : t('operations.sync.pending')}
+          label={r.sync_state === 'synced' ? t('exploitation.operations.sync.synced') : t('exploitation.operations.sync.pending')}
           severity={r.sync_state === 'synced' ? 'valid' : 'warning'}
         />
       ),
@@ -86,16 +86,16 @@ export function OperationsView({ siteKey }: OperationsViewProps): JSX.Element {
   ];
 
   const observationColumns: readonly Column<InspectionFinding>[] = [
-    { id: 'id', header: t('operations.col.observation'), cell: o => o.id },
-    { id: 'support', header: t('operations.col.support'), cell: o => o.support_id },
-    { id: 'nature', header: t('operations.col.nature'), cell: o => nature(o.nature_key) },
-    { id: 'round', header: t('operations.col.round'), cell: o => o.round_id },
+    { id: 'id', header: t('exploitation.operations.col.observation'), cell: o => o.id },
+    { id: 'support', header: t('exploitation.operations.col.support'), cell: o => o.support_id },
+    { id: 'nature', header: t('exploitation.operations.col.nature'), cell: o => nature(o.nature_key) },
+    { id: 'round', header: t('exploitation.operations.col.round'), cell: o => o.round_id },
     {
       id: 'severity',
-      header: t('operations.col.severity'),
+      header: t('exploitation.operations.col.severity'),
       cell: o => (
         <Tag
-          label={o.severity === 'blocking' ? t('severity.blocking') : t('severity.warning')}
+          label={o.severity === 'blocking' ? t('shell.severity.blocking') : t('shell.severity.warning')}
           severity={o.severity}
         />
       ),
@@ -111,7 +111,7 @@ export function OperationsView({ siteKey }: OperationsViewProps): JSX.Element {
           <StateBanner
             severity="warning"
             code="SURVEY.SYNC_PENDING"
-            message={t('operations.pending.message', { count: pendingRounds.length })}
+            message={t('exploitation.operations.pending.message', { count: pendingRounds.length })}
           />
         )}
       </div>
@@ -119,47 +119,47 @@ export function OperationsView({ siteKey }: OperationsViewProps): JSX.Element {
       <MetricRow metrics={metrics} />
 
       <div style={{ marginTop: SPACE.lg }}>
-        <Panel title={t('operations.panel.rounds')} padded={false}>
-          <DataTable columns={roundColumns} rows={rounds} rowKey={r => r.id} empty={t('operations.rounds.empty')} />
+        <Panel title={t('exploitation.operations.panel.rounds')} padded={false}>
+          <DataTable columns={roundColumns} rows={rounds} rowKey={r => r.id} empty={t('exploitation.operations.rounds.empty')} />
         </Panel>
       </div>
 
       <div style={{ marginTop: SPACE.lg }}>
-        <Panel title={t('operations.panel.observations')} padded={false}>
+        <Panel title={t('exploitation.operations.panel.observations')} padded={false}>
           <DataTable
             columns={observationColumns}
             rows={observations}
             rowKey={o => o.id}
-            empty={t('operations.observations.empty')}
+            empty={t('exploitation.operations.observations.empty')}
           />
         </Panel>
       </div>
 
       <div style={{ marginTop: SPACE.lg }}>
         <PanelGrid min={300}>
-          <Panel title={t('operations.panel.divergence')} note={t('operations.panel.divergence.note')}>
+          <Panel title={t('exploitation.operations.panel.divergence')} note={t('exploitation.operations.panel.divergence.note')}>
             {divergence === null ? (
               <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-muted)' }}>
-                {t('operations.divergence.unavailable')}
+                {t('exploitation.operations.divergence.unavailable')}
               </p>
             ) : (
               <dl style={{ margin: 0, display: 'grid', gap: SPACE.xs, fontSize: TEXT.small }}>
-                <DivergenceRow label={t('operations.divergence.superfluous')} value={String(divergence.superfluous_count)} />
-                <DivergenceRow label={t('operations.divergence.uncovered')} value={String(divergence.uncovered_count)} />
-                <DivergenceRow label={t('operations.divergence.orientation')} value={String(divergence.orientation_count)} />
-                <DivergenceRow label={t('operations.divergence.undersized')} value={String(divergence.undersized_count)} />
+                <DivergenceRow label={t('exploitation.operations.divergence.superfluous')} value={String(divergence.superfluous_count)} />
+                <DivergenceRow label={t('exploitation.operations.divergence.uncovered')} value={String(divergence.uncovered_count)} />
+                <DivergenceRow label={t('exploitation.operations.divergence.orientation')} value={String(divergence.orientation_count)} />
+                <DivergenceRow label={t('exploitation.operations.divergence.undersized')} value={String(divergence.undersized_count)} />
               </dl>
             )}
-            <Note>{t('operations.divergence.explain')}</Note>
+            <Note>{t('exploitation.operations.divergence.explain')}</Note>
           </Panel>
 
-          <Panel title={t('operations.panel.sync')}>
-            <FindingList findings={pendingFindings} empty={t('operations.sync.empty')} />
+          <Panel title={t('exploitation.operations.panel.sync')}>
+            <FindingList findings={pendingFindings} empty={t('exploitation.operations.sync.empty')} />
           </Panel>
         </PanelGrid>
       </div>
 
-      <Note>{t('operations.note')}</Note>
+      <Note>{t('exploitation.operations.note')}</Note>
     </div>
   );
 }

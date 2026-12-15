@@ -94,44 +94,44 @@ export function PortfolioView({ currentKey, onOpenSite }: PortfolioViewProps): J
   );
 
   const metrics: readonly Metric[] = [
-    { id: 'sites', label: t('portfolio.metric.sites'), value: String(lines.length) },
-    { id: 'levels', label: t('portfolio.metric.levels'), value: String(totals.levels) },
-    { id: 'supports', label: t('portfolio.metric.supports'), value: String(totals.supports) },
-    { id: 'destinations', label: t('portfolio.metric.destinations'), value: String(totals.destinations) },
+    { id: 'sites', label: t('steering.portfolio.metric.sites'), value: String(lines.length) },
+    { id: 'levels', label: t('steering.portfolio.metric.levels'), value: String(totals.levels) },
+    { id: 'supports', label: t('steering.portfolio.metric.supports'), value: String(totals.supports) },
+    { id: 'destinations', label: t('steering.portfolio.metric.destinations'), value: String(totals.destinations) },
     {
       id: 'blocking',
-      label: t('portfolio.metric.blocking'),
+      label: t('steering.portfolio.metric.blocking'),
       value: String(totals.blocking),
       severity: totals.blocking > 0 ? 'blocking' : 'valid',
     },
   ];
 
   const columns: readonly Column<SiteLine>[] = [
-    { id: 'name', header: t('portfolio.col.site'), cell: l => l.name },
-    { id: 'org', header: t('portfolio.col.organization'), cell: l => l.organization },
-    { id: 'country', header: t('portfolio.col.country'), cell: l => l.country },
-    { id: 'levels', header: t('portfolio.col.levels'), numeric: true, cell: l => String(l.levels) },
-    { id: 'supports', header: t('portfolio.col.supports'), numeric: true, cell: l => String(l.supports) },
+    { id: 'name', header: t('steering.portfolio.col.site'), cell: l => l.name },
+    { id: 'org', header: t('steering.portfolio.col.organization'), cell: l => l.organization },
+    { id: 'country', header: t('steering.portfolio.col.country'), cell: l => l.country },
+    { id: 'levels', header: t('steering.portfolio.col.levels'), numeric: true, cell: l => String(l.levels) },
+    { id: 'supports', header: t('steering.portfolio.col.supports'), numeric: true, cell: l => String(l.supports) },
     {
       id: 'conformity',
-      header: t('portfolio.col.conformity'),
+      header: t('steering.portfolio.col.conformity'),
       numeric: true,
       cell: l => `${String(l.conformity)} %`,
     },
     {
       id: 'blocking',
-      header: t('portfolio.col.blocking'),
+      header: t('steering.portfolio.col.blocking'),
       numeric: true,
       cell: l => <Tag label={String(l.blocking)} severity={l.blocking > 0 ? 'blocking' : 'valid'} />,
     },
     {
       id: 'pack',
-      header: t('portfolio.col.rulespack'),
-      cell: l => l.rulesPack ?? t('portfolio.nopack'),
+      header: t('steering.portfolio.col.rulespack'),
+      cell: l => l.rulesPack ?? t('steering.portfolio.nopack'),
     },
     {
       id: 'open',
-      header: t('portfolio.col.action'),
+      header: t('steering.portfolio.col.action'),
       cell: l => (
         <button
           type="button"
@@ -147,7 +147,7 @@ export function PortfolioView({ currentKey, onOpenSite }: PortfolioViewProps): J
             cursor: 'pointer',
           }}
         >
-          {l.key === currentKey ? t('portfolio.action.current') : t('portfolio.action.open')}
+          {l.key === currentKey ? t('steering.portfolio.action.current') : t('steering.portfolio.action.open')}
         </button>
       ),
     },
@@ -156,28 +156,28 @@ export function PortfolioView({ currentKey, onOpenSite }: PortfolioViewProps): J
   return (
     <div>
       <ScreenHeader
-        eyebrow={t('portfolio.eyebrow')}
-        title={t('portfolio.title')}
-        subtitle={t('portfolio.subtitle')}
+        eyebrow={t('steering.portfolio.eyebrow')}
+        title={t('steering.portfolio.title')}
+        subtitle={t('steering.portfolio.subtitle')}
       />
 
       <div style={{ display: 'grid', gap: SPACE.sm, marginBottom: SPACE.md }}>
         <StateBanner
           severity="warning"
-          message={t('portfolio.noengine.message')}
-          hint={t('portfolio.noengine.hint')}
+          message={t('steering.portfolio.noengine.message')}
+          hint={t('steering.portfolio.noengine.hint')}
         />
         {state.status === 'loading' && (
           <StateBanner
             severity="info"
-            message={t('portfolio.loading', { loaded, total })}
+            message={t('steering.portfolio.loading', { loaded, total })}
           />
         )}
         {state.status === 'failed' && (
           <StateBanner
             severity={state.error.failure === 'offline' ? 'warning' : 'blocking'}
-            message={t(`repo.failure.${state.error.failure}`)}
-            hint={t(`repo.failure.${state.error.failure}.hint`)}
+            message={t(`conception.repo.failure.${state.error.failure}`)}
+            hint={t(`conception.repo.failure.${state.error.failure}.hint`)}
           />
         )}
       </div>
@@ -185,30 +185,30 @@ export function PortfolioView({ currentKey, onOpenSite }: PortfolioViewProps): J
       <MetricRow metrics={metrics} />
 
       <div style={{ marginTop: SPACE.lg }}>
-        <Panel title={t('portfolio.panel.sites')} note={t('portfolio.panel.sites.note')} padded={false}>
+        <Panel title={t('steering.portfolio.panel.sites')} note={t('steering.portfolio.panel.sites.note')} padded={false}>
           <DataTable
             columns={columns}
             rows={lines}
             rowKey={l => l.key}
             selectedKey={currentKey}
-            empty={t('portfolio.empty')}
+            empty={t('steering.portfolio.empty')}
           />
         </Panel>
       </div>
 
       <div style={{ marginTop: SPACE.lg }}>
-        <Panel title={t('portfolio.panel.tobuild')}>
+        <Panel title={t('steering.portfolio.panel.tobuild')}>
           <ul style={{ margin: 0, paddingLeft: 20, display: 'grid', gap: SPACE.xs, fontSize: 12, color: 'var(--text-secondary)' }}>
-            <li>{t('portfolio.tobuild.charters')}</li>
-            <li>{t('portfolio.tobuild.libraries')}</li>
-            <li>{t('portfolio.tobuild.consolidation')}</li>
-            <li>{t('portfolio.tobuild.comparison')}</li>
+            <li>{t('steering.portfolio.tobuild.charters')}</li>
+            <li>{t('steering.portfolio.tobuild.libraries')}</li>
+            <li>{t('steering.portfolio.tobuild.consolidation')}</li>
+            <li>{t('steering.portfolio.tobuild.comparison')}</li>
           </ul>
-          <Note>{t('portfolio.tobuild.note')}</Note>
+          <Note>{t('steering.portfolio.tobuild.note')}</Note>
         </Panel>
       </div>
 
-      <Note>{t('portfolio.note')}</Note>
+      <Note>{t('steering.portfolio.note')}</Note>
     </div>
   );
 }

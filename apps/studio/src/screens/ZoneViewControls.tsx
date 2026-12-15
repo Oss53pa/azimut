@@ -14,10 +14,10 @@ export function ZoneViewControls(props: {
 }): JSX.Element {
   const { t } = useI18n();
   return (
-    <div role="group" aria-label={t('ink.view.controls')} style={{ display: 'flex', gap: SPACE.sm, flexWrap: 'wrap' }}>
-      <Button rank="secondary" onClick={props.onZoomIn}>{t('ink.view.zoom_in')}</Button>
-      <Button rank="secondary" onClick={props.onZoomOut}>{t('ink.view.zoom_out')}</Button>
-      <Button rank="secondary" onClick={props.onRefit}>{t('ink.view.refit')}</Button>
+    <div role="group" aria-label={t('conception.ink.view.controls')} style={{ display: 'flex', gap: SPACE.sm, flexWrap: 'wrap' }}>
+      <Button rank="secondary" onClick={props.onZoomIn}>{t('conception.ink.view.zoom_in')}</Button>
+      <Button rank="secondary" onClick={props.onZoomOut}>{t('conception.ink.view.zoom_out')}</Button>
+      <Button rank="secondary" onClick={props.onRefit}>{t('conception.ink.view.refit')}</Button>
     </div>
   );
 }

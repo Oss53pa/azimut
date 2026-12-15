@@ -15,10 +15,10 @@ import {
 import { FindingList } from './message-schedule/FindingList.js';
 
 const DOSSIER_STATE_KEYS = {
-  submitted: 'tenant.state.submitted',
-  instructing: 'tenant.state.instructing',
-  approved: 'tenant.state.approved',
-  refused: 'tenant.state.refused',
+  submitted: 'exploitation.tenant.state.submitted',
+  instructing: 'exploitation.tenant.state.instructing',
+  approved: 'exploitation.tenant.state.approved',
+  refused: 'exploitation.tenant.state.refused',
 } as const;
 
 /**
@@ -52,7 +52,7 @@ export function TenantSignsView({ siteKey }: TenantSignsViewProps): JSX.Element 
     return map;
   }, [dossiers]);
 
-  const header = <ScreenHeader eyebrow={t('tenant.eyebrow')} title={t('tenant.title')} subtitle={t('tenant.subtitle')} />;
+  const header = <ScreenHeader eyebrow={t('exploitation.tenant.eyebrow')} title={t('exploitation.tenant.title')} subtitle={t('exploitation.tenant.subtitle')} />;
   if (state.status !== 'ready') return <div>{header}<RegistryStatus state={state} /></div>;
 
   const totalViolations = [...violationsByDossier.values()].reduce((n, f) => n + f.length, 0);
@@ -61,39 +61,39 @@ export function TenantSignsView({ siteKey }: TenantSignsViewProps): JSX.Element 
   );
 
   const metrics: readonly Metric[] = [
-    { id: 'dossiers', label: t('tenant.metric.dossiers'), value: String(dossiers.length) },
+    { id: 'dossiers', label: t('exploitation.tenant.metric.dossiers'), value: String(dossiers.length) },
     {
       id: 'violations',
-      label: t('tenant.metric.violations'),
+      label: t('exploitation.tenant.metric.violations'),
       value: String(totalViolations),
       severity: totalViolations > 0 ? 'blocking' : 'valid',
     },
     {
       id: 'parts',
-      label: t('tenant.metric.missingparts'),
+      label: t('exploitation.tenant.metric.missingparts'),
       value: String(missingParts),
       severity: missingParts > 0 ? 'warning' : 'valid',
     },
     {
       id: 'pending',
-      label: t('tenant.metric.pending'),
+      label: t('exploitation.tenant.metric.pending'),
       value: String(dossiers.filter(d => d.state !== 'approved').length),
     },
   ];
 
   const columns: readonly Column<SignDossier>[] = [
-    { id: 'id', header: t('tenant.col.dossier'), cell: d => d.id },
-    { id: 'cell', header: t('tenant.col.cell'), cell: d => d.cell_code ?? '—' },
-    { id: 'tenant', header: t('tenant.col.tenant'), cell: d => d.tenant ?? t('tenant.destination.missing') },
-    { id: 'submitted', header: t('tenant.col.submitted'), cell: d => d.submitted_on },
+    { id: 'id', header: t('exploitation.tenant.col.dossier'), cell: d => d.id },
+    { id: 'cell', header: t('exploitation.tenant.col.cell'), cell: d => d.cell_code ?? '—' },
+    { id: 'tenant', header: t('exploitation.tenant.col.tenant'), cell: d => d.tenant ?? t('exploitation.tenant.destination.missing') },
+    { id: 'submitted', header: t('exploitation.tenant.col.submitted'), cell: d => d.submitted_on },
     {
       id: 'state',
-      header: t('tenant.col.state'),
+      header: t('exploitation.tenant.col.state'),
       cell: d => <Tag label={t(DOSSIER_STATE_KEYS[d.state])} severity={d.state === 'approved' ? 'valid' : 'warning'} />,
     },
     {
       id: 'violations',
-      header: t('tenant.col.violations'),
+      header: t('exploitation.tenant.col.violations'),
       numeric: true,
       cell: d => {
         const count = (violationsByDossier.get(d.id) ?? []).length;
@@ -117,72 +117,72 @@ export function TenantSignsView({ siteKey }: TenantSignsViewProps): JSX.Element 
       <MetricRow metrics={metrics} />
 
       <div style={{ marginTop: SPACE.lg }}>
-        <Panel title={t('tenant.panel.dossiers')} padded={false}>
+        <Panel title={t('exploitation.tenant.panel.dossiers')} padded={false}>
           <DataTable
             columns={columns}
             rows={dossiers}
             rowKey={d => d.id}
             selectedKey={selected}
             onSelect={d => { setSelected(d.id); }}
-            empty={t('tenant.empty')}
+            empty={t('exploitation.tenant.empty')}
           />
         </Panel>
       </div>
 
       <div style={{ marginTop: SPACE.lg }}>
         <PanelGrid min={300}>
-          <Panel title={t('tenant.panel.regulation')} note={t('tenant.panel.regulation.note')}>
+          <Panel title={t('exploitation.tenant.panel.regulation')} note={t('exploitation.tenant.panel.regulation.note')}>
             {regulation === null ? (
-              <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-muted)' }}>{t('tenant.regulation.none')}</p>
+              <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-muted)' }}>{t('exploitation.tenant.regulation.none')}</p>
             ) : (
               <dl style={{ margin: 0, display: 'grid', gap: SPACE.xs, fontSize: TEXT.small }}>
                 <RuleRow
-                  label={t('tenant.axis.height')}
+                  label={t('exploitation.tenant.axis.height')}
                   value={regulation.max_height_mm === null
-                    ? t('tenant.axis.unrestricted')
+                    ? t('exploitation.tenant.axis.unrestricted')
                     : `${String(regulation.max_height_mm)} mm`}
                   project={dossier === undefined ? null : `${String(dossier.project.height_mm)} mm`}
                 />
                 <RuleRow
-                  label={t('tenant.axis.overhang')}
+                  label={t('exploitation.tenant.axis.overhang')}
                   value={regulation.max_overhang_mm === null
-                    ? t('tenant.axis.unrestricted')
+                    ? t('exploitation.tenant.axis.unrestricted')
                     : `${String(regulation.max_overhang_mm)} mm`}
                   project={dossier === undefined ? null : `${String(dossier.project.overhang_mm)} mm`}
                 />
                 <RuleRow
-                  label={t('tenant.axis.material')}
+                  label={t('exploitation.tenant.axis.material')}
                   value={regulation.allowed_materials.join(', ')}
                   project={dossier?.project.material ?? null}
                 />
                 <RuleRow
-                  label={t('tenant.axis.lighting')}
+                  label={t('exploitation.tenant.axis.lighting')}
                   value={regulation.allowed_lighting.join(', ')}
                   project={dossier?.project.lighting ?? null}
                 />
                 <RuleRow
-                  label={t('tenant.axis.forbidden')}
+                  label={t('exploitation.tenant.axis.forbidden')}
                   value={regulation.forbidden_features.join(', ')}
                   project={dossier === undefined
                     ? null
-                    : (dossier.project.features.length === 0 ? t('tenant.axis.none') : dossier.project.features.join(', '))}
+                    : (dossier.project.features.length === 0 ? t('exploitation.tenant.axis.none') : dossier.project.features.join(', '))}
                 />
               </dl>
             )}
-            <Note>{t('tenant.regulation.note')}</Note>
+            <Note>{t('exploitation.tenant.regulation.note')}</Note>
           </Panel>
 
-          <Panel title={t('tenant.panel.violations')} note={dossier?.id ?? ''}>
+          <Panel title={t('exploitation.tenant.panel.violations')} note={dossier?.id ?? ''}>
             <FindingList
               findings={dossier === undefined ? [] : (violationsByDossier.get(dossier.id) ?? [])}
-              empty={t('tenant.violations.empty')}
+              empty={t('exploitation.tenant.violations.empty')}
             />
           </Panel>
 
-          <Panel title={t('tenant.panel.parts')}>
+          <Panel title={t('exploitation.tenant.panel.parts')}>
             {dossier === undefined ? (
               <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-muted)' }}>
-                {t('tenant.parts.none')}
+                {t('exploitation.tenant.parts.none')}
               </p>
             ) : (
               <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: SPACE.xs }}>
@@ -193,7 +193,7 @@ export function TenantSignsView({ siteKey }: TenantSignsViewProps): JSX.Element 
                   >
                     <span style={{ color: 'var(--text-secondary)' }}>{partLabel(part.key)}</span>
                     <Tag
-                      label={part.provided ? t('tenant.part.provided') : t('tenant.part.missing')}
+                      label={part.provided ? t('exploitation.tenant.part.provided') : t('exploitation.tenant.part.missing')}
                       severity={part.provided ? 'valid' : 'warning'}
                     />
                   </li>
@@ -204,7 +204,7 @@ export function TenantSignsView({ siteKey }: TenantSignsViewProps): JSX.Element 
         </PanelGrid>
       </div>
 
-      <Note>{t('tenant.note')}</Note>
+      <Note>{t('exploitation.tenant.note')}</Note>
     </div>
   );
 }

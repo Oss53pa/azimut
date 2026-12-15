@@ -40,15 +40,15 @@ export function TenantInstructionView({ siteKey }: TenantInstructionViewProps): 
   if (state.status !== 'ready') return <RegistryStatus state={state} />;
   const banner = <RegistryStatus state={state} />;
   if (dossier === undefined) {
-    return <div>{banner}<Note>{t('tenant.empty')}</Note></div>;
+    return <div>{banner}<Note>{t('exploitation.tenant.empty')}</Note></div>;
   }
-  const tenant = dossier.tenant ?? t('tenant.destination.missing');
+  const tenant = dossier.tenant ?? t('exploitation.tenant.destination.missing');
   const cell = dossier.cell_code ?? '—';
   if (instruction === null) {
     return (
       <div>
         {banner}
-        <StateBanner severity="warning" message={t('tenant.regulation.none')} hint={t('tenant.regulation.none.hint')} />
+        <StateBanner severity="warning" message={t('exploitation.tenant.regulation.none')} hint={t('exploitation.tenant.regulation.none.hint')} />
       </div>
     );
   }
@@ -61,55 +61,55 @@ export function TenantInstructionView({ siteKey }: TenantInstructionViewProps): 
   const mm = (v: number): string => `${formatNumber(v, lang, 0)} mm`;
   const requirement = (c: ArticleCheck): string => {
     const a = c.article;
-    if (a.limitMm !== null) return t('tenantrules.requirement.max', { value: formatNumber(a.limitMm, lang, 0) });
-    if (a.axis === 'forbidden_feature') return t('tenantrules.requirement.forbidden', { values: a.values.join(', ') });
-    return t('tenantrules.requirement.allowed', { values: a.values.join(', ') });
+    if (a.limitMm !== null) return t('exploitation.tenantrules.requirement.max', { value: formatNumber(a.limitMm, lang, 0) });
+    if (a.axis === 'forbidden_feature') return t('exploitation.tenantrules.requirement.forbidden', { values: a.values.join(', ') });
+    return t('exploitation.tenantrules.requirement.allowed', { values: a.values.join(', ') });
   };
   const asked = (c: ArticleCheck): string => {
     const r = requested(dossier.project, c.article.axis);
     if (r.mm !== null) return mm(r.mm);
-    return r.values.length === 0 ? t('tenant.axis.none') : r.values.join(', ');
+    return r.values.length === 0 ? t('exploitation.tenant.axis.none') : r.values.join(', ');
   };
 
   const metrics: readonly Metric[] = [
-    { id: 'articles', label: t('instruction.metric.articles'), value: String(instruction.checks.length) },
-    { id: 'conform', label: t('instruction.metric.conform'), value: String(instruction.checks.length - gaps.length), severity: 'valid' },
-    { id: 'gaps', label: t('instruction.metric.gaps'), value: String(gaps.length), severity: gaps.length > 0 ? 'blocking' : 'valid' },
+    { id: 'articles', label: t('exploitation.instruction.metric.articles'), value: String(instruction.checks.length) },
+    { id: 'conform', label: t('exploitation.instruction.metric.conform'), value: String(instruction.checks.length - gaps.length), severity: 'valid' },
+    { id: 'gaps', label: t('exploitation.instruction.metric.gaps'), value: String(gaps.length), severity: gaps.length > 0 ? 'blocking' : 'valid' },
     {
-      id: 'parts', label: t('tenant.metric.missingparts'), value: String(instruction.missingParts.length),
+      id: 'parts', label: t('exploitation.tenant.metric.missingparts'), value: String(instruction.missingParts.length),
       severity: instruction.missingParts.length > 0 ? 'warning' : 'valid',
     },
   ];
 
   const columns: readonly Column<ArticleCheck>[] = [
-    { id: 'code', header: t('tenantrules.col.article'), cell: c => c.article.code },
-    { id: 'axis', header: t('tenantrules.col.object'), cell: c => t(AXIS_KEYS[c.article.axis]) },
-    { id: 'requirement', header: t('tenantrules.col.requirement'), cell: requirement },
-    { id: 'asked', header: t('instruction.col.asked'), cell: asked },
+    { id: 'code', header: t('exploitation.tenantrules.col.article'), cell: c => c.article.code },
+    { id: 'axis', header: t('exploitation.tenantrules.col.object'), cell: c => t(AXIS_KEYS[c.article.axis]) },
+    { id: 'requirement', header: t('exploitation.tenantrules.col.requirement'), cell: requirement },
+    { id: 'asked', header: t('exploitation.instruction.col.asked'), cell: asked },
     {
       id: 'result',
-      header: t('instruction.col.result'),
+      header: t('exploitation.instruction.col.result'),
       cell: c => (c.findings.length === 0
-        ? <Tag label={t('instruction.result.ok')} severity="valid" />
-        : <Tag label={t('instruction.result.gap')} severity="blocking" />),
+        ? <Tag label={t('exploitation.instruction.result.ok')} severity="valid" />
+        : <Tag label={t('exploitation.instruction.result.gap')} severity="blocking" />),
     },
   ];
 
   const reading = instruction.missingParts.length > 0
-    ? t('instruction.reading.parts', { count: instruction.missingParts.length })
+    ? t('exploitation.instruction.reading.parts', { count: instruction.missingParts.length })
     : gaps.length > 0
-      ? t('instruction.reading.gaps', { count: gaps.length, articles: gaps.map(g => g.article.code).join(', ') })
-      : t('instruction.reading.clear');
+      ? t('exploitation.instruction.reading.gaps', { count: gaps.length, articles: gaps.map(g => g.article.code).join(', ') })
+      : t('exploitation.instruction.reading.clear');
 
   return (
     <div>
       {banner}
-      <ScreenHeader title={t('instruction.title', { dossier: dossier.id })} subtitle={t('instruction.subtitle', { tenant, cell })}>
+      <ScreenHeader title={t('exploitation.instruction.title', { dossier: dossier.id })} subtitle={t('exploitation.instruction.subtitle', { tenant, cell })}>
         <div style={{ width: 280 }}>
           <SelectField
-            label={t('instruction.dossier')}
+            label={t('exploitation.instruction.dossier')}
             value={dossier.id}
-            options={dossiers.map(d => ({ value: d.id, label: `${d.id} · ${d.tenant ?? t('tenant.destination.missing')}` }))}
+            options={dossiers.map(d => ({ value: d.id, label: `${d.id} · ${d.tenant ?? t('exploitation.tenant.destination.missing')}` }))}
             onChange={setDossierId}
           />
         </div>
@@ -117,17 +117,17 @@ export function TenantInstructionView({ siteKey }: TenantInstructionViewProps): 
       <MetricRow metrics={metrics} />
       <div style={{ marginTop: SPACE.lg }}>
         <PanelGrid min={320}>
-          <Panel title={t('instruction.panel.request')}>
+          <Panel title={t('exploitation.instruction.panel.request')}>
             <dl style={{ margin: 0, display: 'grid', gap: SPACE.xs, fontSize: TEXT.small }}>
               {([
-                [t('tenant.col.tenant'), tenant],
-                [t('tenant.col.cell'), cell],
-                [t('tenant.col.state'), t(`tenant.state.${dossier.state}`)],
-                [t('tenant.col.submitted'), formatDay(dossier.submitted_on, lang) ?? dossier.submitted_on],
-                [t('tenant.axis.height'), mm(dossier.project.height_mm)],
-                [t('tenant.axis.overhang'), mm(dossier.project.overhang_mm)],
-                [t('tenant.axis.material'), dossier.project.material],
-                [t('tenant.axis.lighting'), dossier.project.lighting],
+                [t('exploitation.tenant.col.tenant'), tenant],
+                [t('exploitation.tenant.col.cell'), cell],
+                [t('exploitation.tenant.col.state'), t(`exploitation.tenant.state.${dossier.state}`)],
+                [t('exploitation.tenant.col.submitted'), formatDay(dossier.submitted_on, lang) ?? dossier.submitted_on],
+                [t('exploitation.tenant.axis.height'), mm(dossier.project.height_mm)],
+                [t('exploitation.tenant.axis.overhang'), mm(dossier.project.overhang_mm)],
+                [t('exploitation.tenant.axis.material'), dossier.project.material],
+                [t('exploitation.tenant.axis.lighting'), dossier.project.lighting],
               ] as const).map(([label, value]) => (
                 <div key={label} style={{ display: 'flex', gap: SPACE.md }}>
                   <dt style={{ flex: 1, color: 'var(--text-secondary)' }}>{label}</dt>
@@ -136,13 +136,13 @@ export function TenantInstructionView({ siteKey }: TenantInstructionViewProps): 
               ))}
             </dl>
           </Panel>
-          <Panel title={t('tenant.panel.parts')} note={String(dossier.parts.length)}>
+          <Panel title={t('exploitation.tenant.panel.parts')} note={String(dossier.parts.length)}>
             <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: SPACE.xs }}>
               {dossier.parts.map(p => (
                 <li key={p.key} style={{ display: 'flex', alignItems: 'center', gap: SPACE.md, fontSize: TEXT.small }}>
                   <span style={{ flex: 1 }}>{partLabel(p.key)}</span>
                   <Tag
-                    label={p.provided ? t('tenant.part.provided') : t('tenant.part.missing')}
+                    label={p.provided ? t('exploitation.tenant.part.provided') : t('exploitation.tenant.part.missing')}
                     severity={p.provided ? 'valid' : 'warning'}
                   />
                 </li>
@@ -152,16 +152,16 @@ export function TenantInstructionView({ siteKey }: TenantInstructionViewProps): 
         </PanelGrid>
       </div>
       <div style={{ marginTop: SPACE.lg }}>
-        <Panel title={t('instruction.panel.articles')} note={String(instruction.checks.length)} padded={false}>
-          <DataTable columns={columns} rows={instruction.checks} rowKey={c => c.article.code} empty={t('tenant.empty')} />
+        <Panel title={t('exploitation.instruction.panel.articles')} note={String(instruction.checks.length)} padded={false}>
+          <DataTable columns={columns} rows={instruction.checks} rowKey={c => c.article.code} empty={t('exploitation.tenant.empty')} />
         </Panel>
       </div>
       <div style={{ marginTop: SPACE.lg }}>
-        <Panel title={t('instruction.panel.reading')}>
+        <Panel title={t('exploitation.instruction.panel.reading')}>
           <p style={{ margin: 0, fontSize: TEXT.body }}>{reading}</p>
         </Panel>
       </div>
-      <Note>{t('instruction.note')}</Note>
+      <Note>{t('exploitation.instruction.note')}</Note>
     </div>
   );
 }

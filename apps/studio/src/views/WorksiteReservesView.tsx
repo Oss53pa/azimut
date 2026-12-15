@@ -49,9 +49,9 @@ export function WorksiteReservesView({ siteKey }: WorksiteReservesViewProps): JS
   const open = rows.filter(r => r.finding !== null).length;
 
   const filters: readonly RegisterFilter[] = [
-    { id: ALL, label: t('worksitereserves.filter.all') },
-    { id: OPEN, label: t('worksitereserves.filter.open') },
-    { id: LIFTED, label: t('worksitereserves.filter.lifted') },
+    { id: ALL, label: t('realisation.worksitereserves.filter.all') },
+    { id: OPEN, label: t('realisation.worksitereserves.filter.open') },
+    { id: LIFTED, label: t('realisation.worksitereserves.filter.lifted') },
   ];
   const observation = (r: ReserveRow): string => {
     const key = observationKey(r.reserve.observation_key);
@@ -63,38 +63,38 @@ export function WorksiteReservesView({ siteKey }: WorksiteReservesViewProps): JS
     (r.reserve.lifted_at === null ? '—' : formatDay(r.reserve.lifted_at.slice(0, 10), lang) ?? r.reserve.lifted_at);
 
   const columns: readonly Column<ReserveRow>[] = [
-    { id: 'reserve', header: t('worksite.col.reserve'), cell: r => r.reserve.id },
-    { id: 'support', header: t('worksite.col.support'), cell: support },
-    { id: 'lot', header: t('worksite.col.lot'), cell: lot },
-    { id: 'observation', header: t('worksite.col.observation'), cell: observation },
+    { id: 'reserve', header: t('realisation.worksite.col.reserve'), cell: r => r.reserve.id },
+    { id: 'support', header: t('realisation.worksite.col.support'), cell: support },
+    { id: 'lot', header: t('realisation.worksite.col.lot'), cell: lot },
+    { id: 'observation', header: t('realisation.worksite.col.observation'), cell: observation },
     {
       id: 'state',
-      header: t('worksite.col.state'),
+      header: t('realisation.worksite.col.state'),
       cell: r => (r.finding === null
-        ? <Tag label={t('worksite.reserve.lifted')} severity="valid" />
-        : <Tag label={t('worksite.reserve.open')} severity="warning" />),
+        ? <Tag label={t('realisation.worksite.reserve.lifted')} severity="valid" />
+        : <Tag label={t('realisation.worksite.reserve.open')} severity="warning" />),
     },
-    { id: 'lifted', header: t('worksite.col.lifted'), cell: lifted },
+    { id: 'lifted', header: t('realisation.worksite.col.lifted'), cell: lifted },
   ];
 
   const inspector = selected === null
-    ? <InspectorEmpty text={t('worksitereserves.inspector.empty')} />
+    ? <InspectorEmpty text={t('realisation.worksitereserves.inspector.empty')} />
     : (
       <Inspector
         title={selected.reserve.id}
-        subtitle={t('worksitereserves.inspector.subtitle', {
+        subtitle={t('realisation.worksitereserves.inspector.subtitle', {
           support: support(selected),
-          state: selected.finding === null ? t('worksite.reserve.lifted') : t('worksite.reserve.open'),
+          state: selected.finding === null ? t('realisation.worksite.reserve.lifted') : t('realisation.worksite.reserve.open'),
         })}
         sections={[
           {
             id: 'reserve',
-            title: t('worksitereserves.section.reserve'),
+            title: t('realisation.worksitereserves.section.reserve'),
             rows: [
-              { id: 'lot', label: t('worksite.col.lot'), value: lot(selected) },
-              { id: 'observation', label: t('worksite.col.observation'), value: observation(selected) },
-              { id: 'by', label: t('worksite.col.observedby'), value: selected.reserve.observed_by },
-              { id: 'lifted', label: t('worksite.col.lifted'), value: lifted(selected) },
+              { id: 'lot', label: t('realisation.worksite.col.lot'), value: lot(selected) },
+              { id: 'observation', label: t('realisation.worksite.col.observation'), value: observation(selected) },
+              { id: 'by', label: t('realisation.worksite.col.observedby'), value: selected.reserve.observed_by },
+              { id: 'lifted', label: t('realisation.worksite.col.lifted'), value: lifted(selected) },
             ],
           },
         ]}
@@ -102,7 +102,7 @@ export function WorksiteReservesView({ siteKey }: WorksiteReservesViewProps): JS
         <section style={{ padding: '12px 16px' }}>
           <FindingList
             findings={selected.finding === null ? [] : [selected.finding]}
-            empty={t('worksite.findings.empty')}
+            empty={t('realisation.worksite.findings.empty')}
           />
         </section>
       </Inspector>
@@ -112,21 +112,21 @@ export function WorksiteReservesView({ siteKey }: WorksiteReservesViewProps): JS
     <div>
       <RegistryStatus state={state} />
       <RegisterLayout
-        title={t('worksite.panel.reserves')}
-        summary={t('worksitereserves.summary', { count: rows.length, open })}
-        filtersLabel={t('register.filters')}
+        title={t('realisation.worksite.panel.reserves')}
+        summary={t('realisation.worksitereserves.summary', { count: rows.length, open })}
+        filtersLabel={t('conception.register.filters')}
         filters={filters}
         filter={filter}
         onFilter={id => { setFilter(id); setSelectedId(null); }}
-        shown={t('worksitereserves.shown', { count: visible.length })}
+        shown={t('realisation.worksitereserves.shown', { count: visible.length })}
         inspector={inspector}
-        note={t('worksite.note')}
+        note={t('realisation.worksite.note')}
       >
         <DataTable
           columns={columns}
           rows={visible}
           rowKey={r => r.reserve.id}
-          empty={t('worksite.reserves.empty')}
+          empty={t('realisation.worksite.reserves.empty')}
           onSelect={r => { setSelectedId(r.reserve.id); }}
           selectedKey={selected?.reserve.id}
         />
