@@ -112,7 +112,7 @@ describe('A6.2 — auditor : lecture seule intégrale, aucune écriture', () => 
 
 describe('A6.2 — bon à tirer : owner_rep seul, en son propre nom', () => {
   const decide = (tx: Tx, reviewer: string) => () => tx`
-    insert into azimut.approval(org_id, proof_id, decision, reviewer_id)
+    insert into azimut.approval(org_id, proof_id, decision, user_id)
     values (${ORG}, ${NO_PROOF}, 'approved', ${reviewer})`;
 
   it('designer : refusé par la politique (« pas de validation »)', async () => {
@@ -132,7 +132,9 @@ describe('A6.2 — bon à tirer : owner_rep seul, en son propre nom', () => {
   it('owner_rep : la politique laisse passer, seule l’épreuve absente arrête', async () => {
     await inRolledBack(async (tx, as) => {
       await as(OWNER_REP);
-      expect(await refusal(tx, decide(tx, OWNER_REP))).toMatch(/foreign key/);
+      // 0095 : sans épreuve, rien à signer ; la signature reste vide et la
+      // contrainte arrête l'insertion avant même la clé étrangère.
+      expect(await refusal(tx, decide(tx, OWNER_REP))).toMatch(/null value in column "signature_hash"/);
     });
   });
 

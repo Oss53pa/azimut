@@ -29,6 +29,8 @@ const ORG = uuid(refMultilevel.organization.id);
 const SUPPORT = uuid('sup-001');
 const COMMITTED_VERSION = uuid('sv-committed');
 const DESIGNER = 'a2140000-0000-0000-0000-0000000000d1';
+/** L'empreinte figée que pose l'émission, et que la décision recopie (0095). */
+const SIGNED = `sha256:${'5'.repeat(64)}`;
 const OWNER_REP = 'a2140000-0000-0000-0000-0000000000e1';
 
 type Row = Readonly<Record<string, unknown>>;
@@ -81,14 +83,14 @@ async function draft(s: Scene): Promise<string> {
 async function issue(s: Scene, versionId: string): Promise<string> {
   const rows = await s.run(`insert into azimut.proof(org_id, support_version_id, storage_path)
     values ($1, $2, $3) returning id`, [ORG, versionId, `proofs/${versionId}.pdf`]);
-  await s.run(`update azimut.support_version set state = 'in_review', content_hash = 'sha256:fige'
-    where id = $1`, [versionId]);
+  await s.run(`update azimut.support_version set state = 'in_review', content_hash = $2
+    where id = $1`, [versionId, SIGNED]);
   return String(rows[0]?.['id']);
 }
 
 async function decide(s: Scene, proofId: string, decision: 'approved' | 'rejected', comment = ''): Promise<void> {
   await s.as(OWNER_REP);
-  await s.run(`insert into azimut.approval(org_id, proof_id, decision, reviewer_id, comment)
+  await s.run(`insert into azimut.approval(org_id, proof_id, decision, user_id, comment)
     values ($1, $2, $3, $4, $5)`, [ORG, proofId, decision, OWNER_REP, comment]);
   await s.as(DESIGNER);
 }
@@ -259,6 +261,27 @@ describe('T-2.14 — les transitions non listées lèvent une erreur', () => {
       await decide(s, await issue(s, version), 'approved');
       await s.run(`update azimut.support_version set state = 'superseded' where id = $1`, [version]);
     })).toMatch(/plus récente approuvée/);
+  });
+});
+
+describe('T-2.14 — la décision signe le contenu en revue (0095)', () => {
+  it('la signature est l\'empreinte figée de la version, quelle que soit celle proposée', async () => {
+    expect(await scene(client, async s => {
+      const proof = await issue(s, await draft(s));
+      await s.as(OWNER_REP);
+      const rows = await s.run(`insert into azimut.approval(org_id, proof_id, decision, signature_hash)
+        values ($1, $2, 'approved', $3) returning user_id, signature_hash`, [ORG, proof, `sha256:${'f'.repeat(64)}`]);
+      expect(rows[0]).toEqual({ user_id: OWNER_REP, signature_hash: SIGNED });
+    })).toBe('accepté');
+  });
+
+  it('une décision sur un brouillon est refusée', async () => {
+    expect(await scene(client, async s => {
+      const version = await draft(s);
+      const rows = await s.run(`insert into azimut.proof(org_id, support_version_id, storage_path)
+        values ($1, $2, 'proofs/x') returning id`, [ORG, version]);
+      await decide(s, String(rows[0]?.['id']), 'approved');
+    })).toMatch(/version en revue, dont l'empreinte est figée/);
   });
 });
 

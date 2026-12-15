@@ -157,9 +157,12 @@ export const approval = azimut.table('approval', {
   org_id: uuid('org_id').notNull().references(() => organization.id, { onDelete: 'restrict' }),
   proof_id: uuid('proof_id').notNull().references(() => proof.id, { onDelete: 'restrict' }),
   decision: text('decision').notNull(),
-  reviewer_id: uuid('reviewer_id').notNull(),
+  // 0095 — par défaut l'utilisateur de la session ; la politique l'exige.
+  user_id: uuid('user_id').notNull(),
   comment: text('comment').notNull().default(''),
   decided_at: timestamp('decided_at', { withTimezone: true }).notNull().defaultNow(),
+  // 0095 — recopiée par la base depuis la version en revue.
+  signature_hash: text('signature_hash').notNull(),
 }, (t) => [
   index('idx_approval_org').on(t.org_id),
   index('idx_approval_proof').on(t.proof_id),

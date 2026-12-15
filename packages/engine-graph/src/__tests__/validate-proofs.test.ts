@@ -24,7 +24,7 @@ function proof(overrides?: Partial<Proof>): Proof {
 function approval(overrides?: Partial<Approval>): Approval {
   return {
     id: 'ap-1', org_id: 'org-1', proof_id: 'pr-1', decision: 'approved',
-    reviewer_id: 'user-1', comment: '', decided_at: '2026-12-03T00:00:00Z', ...overrides,
+    user_id: 'user-1', comment: '', decided_at: '2026-12-03T00:00:00Z', signature_hash: `sha256:${'0'.repeat(64)}`, ...overrides,
   };
 }
 

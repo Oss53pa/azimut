@@ -206,7 +206,9 @@ export type Approval = {
   readonly org_id: string;
   readonly proof_id: string;
   readonly decision: ApprovalDecision;
-  readonly reviewer_id: string;
+  readonly user_id: string;
   readonly comment: string;
   readonly decided_at: string;
+  /** 0095 — l'empreinte du contenu signé : celle, figée, de la version en revue. */
+  readonly signature_hash: string;
 };

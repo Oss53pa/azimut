@@ -14,6 +14,8 @@ import {
 import { FindingList } from './message-schedule/FindingList.js';
 import { useProofIssue, type ProofIssueNotice } from '../app/useProofIssue.js';
 import { NewVersionForm } from './proofs/NewVersionForm.js';
+import { DecisionForm } from './proofs/DecisionForm.js';
+import { useSessionIdentity } from '../auth/identity.js';
 
 type ProofsViewProps = {
   readonly onNavigate: (view: ViewId) => void;
@@ -108,6 +110,7 @@ export function ProofsView({ onNavigate }: ProofsViewProps): JSX.Element {
   }, [site, profile, statuses]);
 
   const issue = useProofIssue(site.site.id, profile?.key ?? null);
+  const identity = useSessionIdentity();
   const issuing = issue.notice === 'queued' || issue.notice === 'running';
 
   const composable = statuses.filter(s => s.composable).length;
@@ -246,6 +249,14 @@ export function ProofsView({ onNavigate }: ProofsViewProps): JSX.Element {
           <NewVersionForm />
         </Panel>
       </div>
+
+      {identity.actor === 'owner_rep' && (
+        <div style={{ marginTop: SPACE.md }}>
+          <Panel title={t('proofs.panel.decision')} note={t('proofs.panel.decision.note')} padded={false}>
+            <DecisionForm />
+          </Panel>
+        </div>
+      )}
 
       {(issue.notice !== null || (!issue.available && versions.some(v => v.state === 'draft'))) && (
         <div style={{ marginTop: SPACE.md }}>
