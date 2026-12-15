@@ -158,15 +158,16 @@ describe('auditCoverage — anomalies nommées (N2.4)', () => {
     );
 
     // Comptes figés : sans eux, deux zéros feraient passer le test à vide.
-    expect(byCode('GRAPH.DECISION_POINT_UNCOVERED')).toBe(5);
+    // T-1.11 (décision d'Oss53pa, le demi-tour n'est pas un choix) : les deux
+    // points de ref-multilevel sont les halls ; le hall du RDC est couvert,
+    // celui du R+1 non. Les paliers d'escalier et d'ascenseur, nœuds de
+    // passage, ne sont plus des points de décision.
+    expect(result.value.uncovered_points).toEqual(['n-ml-hall-r1']);
+    expect(byCode('GRAPH.DECISION_POINT_UNCOVERED')).toBe(1);
     expect(byCode('GRAPH.SUPPORT_UNUSED')).toBe(1);
 
     // Les points non couverts précèdent les supports inutilisés.
     expect(result.value.findings.map(f => f.code)).toEqual([
-      'GRAPH.DECISION_POINT_UNCOVERED',
-      'GRAPH.DECISION_POINT_UNCOVERED',
-      'GRAPH.DECISION_POINT_UNCOVERED',
-      'GRAPH.DECISION_POINT_UNCOVERED',
       'GRAPH.DECISION_POINT_UNCOVERED',
       'GRAPH.SUPPORT_UNUSED',
     ]);

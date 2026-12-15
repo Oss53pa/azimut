@@ -33,7 +33,9 @@ describe('deriveDecisionPoints', () => {
       const junction = result.value.find(
         (dp) => dp.node_id === 'n-junction',
       );
-      expect(junction?.branch_count).toBe(5);
+      // Cinq arêtes ; arrivé par l'une, quatre issues : le demi-tour n'est
+      // pas un choix (T-1.11, décision d'Oss53pa du 15 décembre 2026).
+      expect(junction?.branch_count).toBe(4);
     }
   });
 
@@ -74,7 +76,8 @@ describe('deriveDecisionPoints', () => {
     if (result.ok) {
       const b = result.value.find((dp) => dp.node_id === 'n-adv-b');
       expect(b).toBeDefined();
-      expect(b?.branch_count).toBe(3);
+      // Trois arêtes, deux issues une fois arrivé : le demi-tour ne compte pas.
+      expect(b?.branch_count).toBe(2);
     }
   });
 
@@ -146,7 +149,8 @@ describe('deriveDecisionPoints', () => {
       const junction = result.value.find(
         (dp) => dp.node_id === 'n-junction',
       );
-      expect(junction?.branch_count).toBe(4);
+      // Quatre arêtes praticables, trois issues une fois arrivé.
+      expect(junction?.branch_count).toBe(3);
     }
   });
 
@@ -223,8 +227,9 @@ describe('deriveDecisionPoints', () => {
     expect(dp).toBeDefined();
   });
 
-  it('degree exactly 2 qualifies as decision point', () => {
-    // Build a Y-graph: 3 nodes, center has degree 2
+  it('T-1.11 : un nœud de couloir traversé (deux arêtes) n’est pas un point de décision', () => {
+    // Une chaîne 1-2-3 : arrivé en 2 par l'une, il ne reste qu'une issue.
+    // « Un nœud à une seule issue n'est jamais un point de décision. »
     const ySite: SiteData = {
       ...refMinimal,
       destinations: [],
@@ -245,9 +250,47 @@ describe('deriveDecisionPoints', () => {
     const result = deriveDecisionPoints(ySite, stdProfile, []);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
-    const dp = result.value.find((p) => p.node_id === 'n-2');
-    expect(dp).toBeDefined();
-    expect(dp?.branch_count).toBe(2);
+    expect(result.value.map(p => p.node_id)).toEqual([]);
+  });
+
+  it('T-1.11 : une entrée à deux issues est un point de décision, on y part sans être arrivé', () => {
+    const node = (id: string, kind: 'entrance' | 'junction') =>
+      ({ id, org_id: 'org-test-001', level_id: 'lvl-gf', kind, position: { x_m: 0, y_m: 0 }, label: id });
+    const edge = (id: string, from: string, to: string) =>
+      ({ id, org_id: 'org-test-001', from_node_id: from, to_node_id: to, direction: 'both' as const, accessible: true, evacuation_route: false, length_m: 1, width_m: 1.5, slope_pct: 0 });
+    const site: SiteData = {
+      ...refMinimal,
+      destinations: [],
+      graph: {
+        nodes: [node('n-e', 'entrance'), node('n-a', 'junction'), node('n-b', 'junction')],
+        edges: [edge('e-ea', 'n-e', 'n-a'), edge('e-eb', 'n-e', 'n-b')],
+        vertical_links: [],
+        building_links: [],
+      },
+    };
+    const result = deriveDecisionPoints(site, stdProfile, []);
+    expect(result.ok && result.value).toEqual([{ node_id: 'n-e', branch_count: 2 }]);
+  });
+
+  it('T-1.11 : une arête à sens unique compte ses issues dans le sens de la marche', () => {
+    const node = (id: string) =>
+      ({ id, org_id: 'org-test-001', level_id: 'lvl-gf', kind: 'junction' as const, position: { x_m: 0, y_m: 0 }, label: id });
+    const edge = (id: string, from: string, to: string, direction: 'both' | 'forward') =>
+      ({ id, org_id: 'org-test-001', from_node_id: from, to_node_id: to, direction, accessible: true, evacuation_route: false, length_m: 1, width_m: 1.5, slope_pct: 0 });
+    // Un carrefour en T dont une branche est à sens unique vers le carrefour :
+    // arrivé par elle, deux issues ; arrivé par une autre, une seule.
+    const site: SiteData = {
+      ...refMinimal,
+      destinations: [],
+      graph: {
+        nodes: [node('n-c'), node('n-1'), node('n-2'), node('n-3')],
+        edges: [edge('e-1', 'n-1', 'n-c', 'forward'), edge('e-2', 'n-c', 'n-2', 'both'), edge('e-3', 'n-c', 'n-3', 'both')],
+        vertical_links: [],
+        building_links: [],
+      },
+    };
+    const result = deriveDecisionPoints(site, stdProfile, []);
+    expect(result.ok && result.value.find(p => p.node_id === 'n-c')).toEqual({ node_id: 'n-c', branch_count: 2 });
   });
 
   it('dead-end junction (degree 1) is not a decision point', () => {

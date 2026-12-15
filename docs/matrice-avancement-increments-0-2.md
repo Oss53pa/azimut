@@ -25,15 +25,15 @@ Les suites n'ont pas été rejouées pour cette matrice ; elles passent en CI (r
 | Incrément | Tâches | Tenues | Partielles | Absentes | Avancement prouvé | Critère de sortie |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0. Fondations | 16 | 6 | 10 | 0 | ≈ 65 % | chaîne et étanchéité en place |
-| 1. Audit de signalétique | 19 | 16 | 3 | 0 | ≈ 92 % | hors dépôt, non atteint |
+| 1. Audit de signalétique | 19 | 17 | 2 | 0 | ≈ 95 % | hors dépôt, non atteint |
 | 2. Production des supports | 20 | 10 | 8 | 2 | ≈ 60 % | hors dépôt, non atteint |
-| **0 à 2** | **55** | **32** | **21** | **2** | **≈ 73 %** | |
+| **0 à 2** | **55** | **33** | **20** | **2** | **≈ 74 %** | |
 
 Pondération : chaque tâche reçoit la part de ses critères prouvés, puis la moyenne est
 pondérée par le nombre de tâches. Les chiffres retenus restent sous le barème simple
-(tenue 1, partielle 0,5 : 69 %, 92 %, 68 %) parce que plusieurs partielles sont
+(tenue 1, partielle 0,5 : 69 %, 95 %, 68 %) parce que plusieurs partielles sont
 presque vides. Révisés le 28 novembre 2026 après les lots T-1.13, T-1.14, T-1.15,
-T-2.7, T-2.10 et T-2.13, puis après T-1.3, T-0.10, T-2.1, T-1.2c, T-1.10 et T-1.9 ; au premier relevé : 60 %, 75 %, 50 à 55 %, total 62 %.
+T-2.7, T-2.10 et T-2.13, puis après T-1.3, T-0.10, T-2.1, T-1.2c, T-1.10, T-1.9 et T-1.11 ; au premier relevé : 60 %, 75 %, 50 à 55 %, total 62 %.
 
 ---
 
@@ -75,7 +75,7 @@ T-2.7, T-2.10 et T-2.13, puis après T-1.3, T-0.10, T-2.1, T-1.2c, T-1.10 et T-1
 | T-1.8 Bibliothèques | partielle | moteur : `library-safety-guards`, `inv3-…` ; base : `a5-contraintes-insertion.db` (modification et suppression refusées, import refusé) | jeux sectoriels préchargés absents |
 | T-1.9 Profils | tenue | `c1-sites-sante-transport-campus.test.ts` : les deux propriétés sur chacun des sept sites de référence valides, de chaque entrée à chaque destination ; chaque site valide porte les deux profils, et l'essai échoue si l'un manque au lieu de se sauter | — |
 | T-1.10 Moteur de parcours | tenue | `compute-route` (chemin constant, coûts égaux, graphe non connexe, inatteignable), `edge-closures` (arête fermée à l'heure demandée), `route-cache` : une arête modifiée recalcule les parcours de son site et laisse ceux d'un autre en cache, lecture et recalcul distingués par l'identité de l'objet | — (le premier relevé lisait « le cache concerné » comme une région du graphe ; D7.1 fixe l'empreinte sur le site entier et le profil) |
-| T-1.11 Points de décision | partielle | `decision-points` (`toContain`) | listes attendues exactes par site ; un nœud de passage sur une chaîne y est consacré point de décision — à confronter à la règle « une seule issue » |
+| T-1.11 Points de décision | tenue | `t-1-11-points-de-decision` : la liste exacte sur chacun des huit sites, relue contre le graphe ; `decision-points` : couloir traversé, entrée à deux issues, sens unique ; règle du demi-tour (décision d'Oss53pa du 15 décembre 2026) | — |
 | T-1.12 Audits | tenue | `audit.test.ts`, `audit-accessibility-evacuation` | — |
 | T-1.13 Reprise de carnet | partielle | `import-supports`, `carnet-import`, `carnet-file`, `t-1-13-carnet.db`, `t-1-13-reprise-carnet.spec` : rapport ligne à ligne, lignes valides écrites, azimut absent en attente, encodage non UTF-8 refusé (`docs/decoupage-reprise-carnet.md`) | la photographie, lot à part (QI4) |
 | T-1.14 Rapprochement | tenue | `reconciliation` ; export : `reconciliation-export.test.ts` (identifiant sur chaque ligne, reproductible, aucune formule de tableur), `t-1-14-export-rapprochement.spec` (téléchargement depuis l'écran) | — |
@@ -122,7 +122,8 @@ dépôt, et non atteignable en l'état (braille, PDF validé, composition, actif
 3. Codes distincts par nature de tentative sur le registre de sécurité, absents du
    catalogue — T-2.6.
 4. Bibliothèque de symboles d'habillage, sans table en E9.3 — T-2.18.
-5. Règle du degré 2 des points de décision — T-1.11.
+5. ~~Règle du degré 2 des points de décision.~~ Tranchée le 15 décembre 2026 : le
+   demi-tour n'est pas un choix ; un nœud de passage n'est pas un point de décision.
 6. ~~Essais qui lèvent `FORCE ROW LEVEL SECURITY` pour poser leur décor.~~ Tranchée
    le 28 novembre 2026 : rôle de décor du banc, `azimut_fixture`, créé hors migrations
    par `scripts/role-decor.sh` ; les 23 fichiers concernés basculent vers lui par

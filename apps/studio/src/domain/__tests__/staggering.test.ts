@@ -39,8 +39,10 @@ describe('H2.4 — plan de jalonnement parcours par parcours', () => {
     if (profile === undefined) throw new Error('profil manquant');
     const plan = staggeringPlan(refMultilevel, profile, null);
     const sequence = plan.sequences.find(s => s.id === ID);
+    // T-1.11 (décision d'Oss53pa) : les paliers d'ascenseur sont des nœuds de
+    // passage, pas des points de décision ; la marche va de hall en hall.
     expect(sequence?.steps.map(s => s.nodeId)).toEqual([
-      'n-ml-hall', 'n-ml-elevator-rdc', 'n-ml-elevator-r1', 'n-ml-hall-r1', 'n-ml-dest-r1',
+      'n-ml-hall', 'n-ml-hall-r1', 'n-ml-dest-r1',
     ]);
     expect(sequence?.steps.at(-1)?.arrival).toBe(true);
     expect(sequence?.lengthM).toBeGreaterThan(0);
@@ -54,15 +56,13 @@ describe('H2.4 — plan de jalonnement parcours par parcours', () => {
 
   it('relève la rupture là où l’annonce s’interrompt', () => {
     if (profile === undefined) throw new Error('profil manquant');
-    const gap = schedule([
-      line('n-ml-hall', TARGET),
-      line('n-ml-elevator-r1', TARGET),
-      line('n-ml-hall-r1', TARGET),
-    ]);
+    // Annoncée au hall du RDC, la destination ne l'est plus au hall du R+1,
+    // point de décision suivant : l'annonce s'y interrompt.
+    const gap = schedule([line('n-ml-hall', TARGET)]);
     const sequence = staggeringPlan(refMultilevel, profile, gap).sequences.find(s => s.id === ID);
     expect(sequence?.breaks).toHaveLength(1);
     expect(sequence?.breaks[0]?.code).toBe('WAYFIND.CONTINUITY_BROKEN');
-    expect(sequence?.breaks[0]?.params['break_point']).toBe('n-ml-elevator-rdc');
+    expect(sequence?.breaks[0]?.params['break_point']).toBe('n-ml-hall-r1');
   });
 
   it('ignore les autres destinations du même panneau', () => {
