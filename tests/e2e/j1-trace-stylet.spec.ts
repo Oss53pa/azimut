@@ -237,9 +237,16 @@ test.describe('E3.3 (partie E) — zoom et déplacement dans la zone de travail'
    * Le contour une fois la zone posée. La zone part d'une largeur provisoire
    * et se recadre quand elle connaît la sienne : sous charge, une mesure prise
    * avant ce recadrage s'ajoutait au geste mesuré (112 px pour 60, chain53).
-   * On attend donc deux mesures égales avant de partir.
+   * On attend donc que la zone ait pris la largeur de son conteneur (la
+   * provisoire peut tenir deux mesures de suite sous charge), puis deux
+   * mesures égales avant de partir.
    */
   async function settledDraftBox(page: Page): Promise<{ x: number; y: number; width: number; height: number }> {
+    const zone = page.getByRole('img', { name: ZONE });
+    await expect.poll(async () => zone.evaluate(svg => {
+      const host = svg.parentElement;
+      return host !== null && svg.getAttribute('width') === String(Math.round(host.getBoundingClientRect().width));
+    })).toBe(true);
     let previous = await draftBox(page);
     await expect.poll(async () => {
       const now = await draftBox(page);
