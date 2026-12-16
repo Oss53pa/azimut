@@ -1,3 +1,4 @@
+import type { ProductionCharter } from './site-charter.js';
 import type { ParkingSpace } from './parking.js';
 import type { Polygon, Point } from './geometry.js';
 import type { PlanSource, PlanCalibration } from './plan.js';
@@ -396,4 +397,9 @@ export type SiteData = {
    * jeux d'essai qui n'en portent pas : absent vaut aucune fermeture.
    */
   readonly temporary_closures?: readonly TemporaryClosure[];
+  /**
+   * Q3 et T-0.16 — la charte du site, au plus une, avec sa version tenue par
+   * la base et les polices qu'elle désigne. Absente : le site n'en a pas.
+   */
+  readonly charter?: ProductionCharter | null;
 };

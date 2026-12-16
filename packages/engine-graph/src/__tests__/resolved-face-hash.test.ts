@@ -97,3 +97,28 @@ describe('T-2.14 — empreinte d’une face composée', () => {
     expect(out.findings[0]?.code).toBe('RULES.PACK_NOT_BOUND');
   });
 });
+
+describe('T-0.16 — la charte du site entre par la version que la base tient', () => {
+  const charter = (version: number, label = 'printemps') => ({
+    id: 'charte-1', name: 'Charte', label, version, typefaces: [], font_assets: [],
+  });
+
+  it('une version de charte nouvelle change l’empreinte : la face devient périmée', () => {
+    const v1 = hash({ ...refMultilevel, charter: charter(1) });
+    expect(v1).not.toBe(hash());
+    expect(hash({ ...refMultilevel, charter: charter(2) })).not.toBe(v1);
+  });
+
+  it('l’étiquette saisie n’y entre pas', () => {
+    expect(hash({ ...refMultilevel, charter: charter(1, 'automne') }))
+      .toBe(hash({ ...refMultilevel, charter: charter(1) }));
+  });
+
+  it('sans charte, l’empreinte est celle d’avant', () => {
+    expect(hash({ ...refMultilevel, charter: null })).toBe(hash());
+  });
+
+  it('une version qui n’en est pas une est refusée, sans exception', () => {
+    expect(() => hash({ ...refMultilevel, charter: charter(0) })).toThrow('DATA.HASH_INPUT_INVALID');
+  });
+});

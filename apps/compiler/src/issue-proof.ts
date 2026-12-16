@@ -1,5 +1,5 @@
-import type { FaceTemplate, SiteData, SupportVersion } from '@azimut/core-model';
-import { computeSupportContentHash, sortedSides, typologyFaceTemplate } from '@azimut/core-model';
+import type { FaceTemplate, Finding, SiteData, SupportVersion } from '@azimut/core-model';
+import { computeSupportContentHash, guardCharterFonts, sortedSides, typologyFaceTemplate } from '@azimut/core-model';
 import { boundRulesPackIdentities, resolvedFaceHash } from '@azimut/engine-graph';
 import type { FaceTheme, RulesPackIndex, TextMeasure } from '@azimut/engine-graph';
 import type { PdfTarget } from '@azimut/engine-artwork';
@@ -89,6 +89,10 @@ function draftVersion(site: SiteData, versionId: string): SupportVersion {
   return version;
 }
 
+function findingList(findings: readonly Finding[]): string {
+  return findings.map(f => `${f.code}:${f.entity?.kind ?? ''}:${f.entity?.id ?? ''}`).join(', ');
+}
+
 export function createIssueProofHandler(
   context: IssueProofContext,
 ): (job: Job) => Promise<Record<string, unknown>> {
@@ -102,6 +106,10 @@ export function createIssueProofHandler(
     const loaded = await context.loadSite(job.org_id, siteId, job.requested_by);
     const faceTemplates = await context.loadFaceTemplates(job.org_id, job.requested_by, loaded);
     const site: SiteData = { ...loaded, face_templates: faceTemplates };
+    // G5.2 — une police de la charte sans licence d'incorporation refuse
+    // l'épreuve entière, avant toute composition : rien n'est écrit.
+    const fonts = guardCharterFonts(site.charter, 'distributed');
+    if (!fonts.ok) throw new Error(`Proof refused: charter font not embeddable (G5.2): ${findingList(fonts.findings)}`);
 
     const version = draftVersion(site, versionId);
     const support = site.supports.find(s => s.id === version.support_id);

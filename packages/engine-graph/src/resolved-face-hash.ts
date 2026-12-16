@@ -1,5 +1,5 @@
 import type { BoundRulesPacks, FaceTemplate, Outcome, SiteData } from '@azimut/core-model';
-import { faceTemplateVersion } from '@azimut/core-model';
+import { charterHashIdentity, faceTemplateVersion } from '@azimut/core-model';
 import { resolvedFaceContentHash } from './compute-staleness.js';
 import { faceIndexForSide } from './compose-face.js';
 import type { ResolvedFace } from './resolve-face.js';
@@ -14,8 +14,10 @@ import type { ResolvedFace } from './resolve-face.js';
  *   · les langues actives sont celles de la face du support quand elle en
  *     déclare (A5.6 `support_face.langs`), sinon celles du site (N1.2) ;
  *   · les pictogrammes sont ceux que les blocs résolus référencent ;
- *   · la charte n'y entre pas : le modèle du site n'en porte encore aucune,
- *     et la fonction d'empreinte omet la paire absente (§4.3).
+ *   · la charte du site, quand il en a une, entre avec la version que la base
+ *     tient (`charter_version`, O16) : une police dont les métriques changent
+ *     fait passer la charte à la suivante, et la face devient périmée (G5.1,
+ *     point 4). Sans charte, la fonction d'empreinte omet la paire (§4.3).
  */
 export type ResolvedFaceHashSources = {
   readonly site: SiteData;
@@ -53,8 +55,12 @@ export function resolvedFaceHash(
     }
   }
 
+  const charter = sources.site.charter === null || sources.site.charter === undefined
+    ? null : charterHashIdentity(sources.site.charter);
+  if (charter !== null && !charter.ok) return charter;
   return resolvedFaceContentHash(resolved, template, {
     template_version: version.value,
+    ...(charter === null ? {} : { charter: charter.value }),
     rules_packs: sources.rules_packs,
     active_langs: langs,
     dimensions: { width_mm: sources.width_mm, height_mm: sources.height_mm },

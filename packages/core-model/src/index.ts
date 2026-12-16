@@ -38,11 +38,9 @@ export {
 } from './opening-hours.js';
 export type { Weekday, OpeningRange, OpeningHours } from './opening-hours.js';
 export { guardFontEmbedding } from './font-embedding.js';
-export type {
-  FontAsset,
-  FontLicenceKind,
-  EmbeddingTarget,
-} from './font-embedding.js';
+export type { FontAsset, FontLicenceKind, EmbeddingTarget } from './font-embedding.js';
+export { charterHashIdentity, guardCharterFonts } from './site-charter.js';
+export type { ProductionCharter, ProductionTypeface } from './site-charter.js';
 export { guardFontMetrics, auditFontLicences } from './font-registry.js';
 export type { FontMetricsRecord } from './font-registry.js';
 export { colorDelta, auditColorReferences } from './color-chain.js';

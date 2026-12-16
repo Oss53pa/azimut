@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import type { FaceTemplate, SiteData } from '@azimut/core-model';
+import type { FaceTemplate, ProductionCharter, SiteData } from '@azimut/core-model';
 import type { FaceTheme } from '@azimut/engine-graph';
 import { buildRulesPackIndex } from '@azimut/rules/loader';
 import { refMultilevel } from '@azimut/testkit';
@@ -76,6 +76,15 @@ function harness(loaded: SiteData, templates: readonly FaceTemplate[] = [backTem
   return { sink, recorded, run: () => createIssueProofHandler(context)({ ...job, kind: 'issue_proof' }) };
 }
 
+const charterFont = (licence: 'open' | 'unknown', ref: string | null): ProductionCharter => ({
+  id: 'charter-essai', name: 'Charte d’essai', label: 'v1', version: 2,
+  typefaces: [{ id: 'tf-1', key: 'body', family: 'Essai Sans', weight: 400, font_asset_id: 'font-1' }],
+  font_assets: [{
+    id: 'font-1', family: 'Essai Sans', style: 'normal', weight: 400,
+    embeddable: true, licence_kind: licence, licence_ref: ref,
+  }],
+});
+
 async function refusal(run: () => Promise<unknown>): Promise<string> {
   try { await run(); } catch (e: unknown) { return e instanceof Error ? e.message : String(e); }
   return 'accepté';
@@ -106,6 +115,15 @@ describe('T-2.14 — issue_proof émet l’épreuve d’une version en brouillon
     expect(await first.sink.read(path)).toEqual(await second.sink.read(path));
   });
 
+  it('la version de la charte entre dans l’empreinte, une police ouverte est admise (G5.2, O16)', async () => {
+    const v2 = harness(site({ charter: charterFont('open', null) }));
+    const v3 = harness(site({ charter: { ...charterFont('open', null), version: 3 } }));
+    await v2.run();
+    await v3.run();
+    expect(v2.recorded).toHaveLength(1);
+    expect(v3.recorded[0]?.proof.content_hash).not.toBe(v2.recorded[0]?.proof.content_hash);
+  });
+
   it('l’empreinte change quand le gabarit change', async () => {
     const before = harness(site());
     const after = harness(site(), [backTemplate, { ...frontTemplate(), name: 'Directionnel modifié' }]);
@@ -126,6 +144,18 @@ describe('T-2.14 — issue_proof refuse, et n’écrit rien', () => {
     expect(await refusal(run)).toMatch(/^Proof refused: blocking anomalies \(M04\.G8\): back:.*,front:/);
     expect(await sink.list('')).toEqual([]);
     expect(recorded).toHaveLength(0);
+  });
+
+  it('G5.2 : une police de la charte sans licence connue', async () => {
+    const { sink, recorded, run } = harness(site({ charter: charterFont('unknown', null) }));
+    expect(await refusal(run)).toBe('Proof refused: charter font not embeddable (G5.2): FONT.NOT_EMBEDDABLE:font:font-1');
+    expect(await sink.list('')).toEqual([]);
+    expect(recorded).toHaveLength(0);
+  });
+
+  it('G5.2 : une police de la charte que rien ne désigne', async () => {
+    const orphan = { ...charterFont('open', null), font_assets: [] };
+    expect(await refusal(harness(site({ charter: orphan })).run)).toMatch(/FONT\.NOT_EMBEDDABLE:charter_typeface:tf-1/);
   });
 
   it('un site sans paquet de règles rattaché', async () => {

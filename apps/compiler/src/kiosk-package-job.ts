@@ -1,4 +1,5 @@
 import type { SiteData } from '@azimut/core-model';
+import { guardCharterFonts } from '@azimut/core-model';
 import { loadSiteDataAs } from '@azimut/db';
 import type { PostgresJsDatabase } from '@azimut/db';
 import { createBuildKioskPackageHandler } from './build-kiosk-package.js';
@@ -88,6 +89,13 @@ export function createKioskPackageJobHandler(
       throw new Error('build_kiosk_package job has no requester (requested_by)');
     }
     const site = await deps.loadSite(job.org_id, siteId, job.requested_by);
+    // G5.2 — le paquet de borne embarque les polices : une police de la
+    // charte sans licence d'incorporation refuse le paquet entier.
+    const fonts = guardCharterFonts(site.charter, 'kiosk_package');
+    if (!fonts.ok) {
+      const list = fonts.findings.map(f => `${f.code}:${f.entity?.kind ?? ''}:${f.entity?.id ?? ''}`).join(', ');
+      throw new Error(`Kiosk package refused: charter font not embeddable (G5.2): ${list}`);
+    }
 
     const context: BuildKioskPackageContext = {
       site,

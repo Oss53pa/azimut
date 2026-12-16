@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { refMultilevel } from '@azimut/testkit';
-import type { SiteData } from '@azimut/core-model';
+import type { ProductionCharter, SiteData } from '@azimut/core-model';
 import {
   createKioskPackageJobHandler,
   siteActiveLangs,
@@ -8,6 +8,15 @@ import {
 import { memoryAssetStore } from '../asset-store.js';
 import type { KioskPackageRecord } from '../persist-kiosk-package.js';
 import type { Job } from '../job.js';
+
+const charterFont = (licence: 'open' | 'unknown', ref: string | null): ProductionCharter => ({
+  id: 'charter-essai', name: 'Charte d’essai', label: 'v1', version: 2,
+  typefaces: [{ id: 'tf-1', key: 'body', family: 'Essai Sans', weight: 400, font_asset_id: 'font-1' }],
+  font_assets: [{
+    id: 'font-1', family: 'Essai Sans', style: 'normal', weight: 400,
+    embeddable: true, licence_kind: licence, licence_ref: ref,
+  }],
+});
 
 const enc = new TextEncoder();
 
@@ -117,6 +126,19 @@ describe('createKioskPackageJobHandler (D10 — job-driven)', () => {
     });
     await expect(handler(makeJob({ site_id: 's', version: 1 }, null))).rejects.toThrow(/requester/);
     expect(reads).toBe(0);
+  });
+
+  it('G5.2 — refuse une police de charte sans référence de licence, et n’écrit rien', async () => {
+    const sink = memoryAssetStore();
+    const deps = (charter: ProductionCharter) => ({
+      loadSite: async () => ({ ...refMultilevel, charter }),
+      bundleStore: bundleStore(), packageSink: sink, storagePathFor: () => 'p', minRuntime: '1.0.0',
+    });
+    await expect(createKioskPackageJobHandler(deps(charterFont('open', null)))(makeJob({ site_id: 's', version: 1 })))
+      .rejects.toThrow('Kiosk package refused: charter font not embeddable (G5.2): FONT.NOT_EMBEDDABLE:font:font-1');
+    expect(await sink.list('')).toEqual([]);
+    await createKioskPackageJobHandler(deps(charterFont('open', 'OFL-1.1')))(makeJob({ site_id: 's', version: 1 }));
+    expect(await sink.list('p/')).toContain('p/manifest.json');
   });
 
   it('rejects a payload without site_id', async () => {

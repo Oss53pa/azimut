@@ -18,6 +18,7 @@ import {
 } from './schema/signage.js';
 import { assembleSiteData } from './mapping/index.js';
 import { setSessionIdentity } from './write-path.js';
+import { loadSiteCharter } from './load-site-charter.js';
 
 /** Ce que la lecture d'un site demande d'une base : sélectionner. */
 type SiteReader<TSchema extends Record<string, unknown>> = Pick<PostgresJsDatabase<TSchema>, 'select'>;
@@ -161,7 +162,10 @@ export async function loadSiteData<TSchema extends Record<string, unknown> = Rec
     db.select().from(temporaryClosure).where(eq(temporaryClosure.site_id, siteId)),
   ]);
 
-  return assembleSiteData({
+  // T-0.16 — la charte du site, sa version tenue par la base et ses polices.
+  const siteCharter = await loadSiteCharter(db, siteId);
+
+  const assembled = assembleSiteData({
     organization: orgRow,
     site: siteRow,
     rules_bindings: bindingRows,
@@ -190,6 +194,7 @@ export async function loadSiteData<TSchema extends Record<string, unknown> = Rec
     parking_spaces: parkingSpaceRows,
     temporary_closures: closureRows,
   });
+  return siteCharter === null ? assembled : { ...assembled, charter: siteCharter };
 }
 
 /**
