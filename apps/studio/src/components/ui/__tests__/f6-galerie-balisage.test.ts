@@ -17,13 +17,32 @@ function render(lang: 'fr' | 'en'): string {
   return renderToStaticMarkup(createElement(I18nProvider, { defaultLang: lang, children: createElement(Gallery) }));
 }
 
+/**
+ * Les identifiants que React engendre dépendent de la place de la cellule
+ * dans l'arbre : ajouter une ligne les décalerait tous. On les renumérote
+ * dans chaque cellule, par ordre d'apparition.
+ */
+function stableIds(cell: string): string {
+  const seen = new Map<string, string>();
+  return cell.replace(/:R[0-9a-zA-Z]+:/g, id => {
+    const known = seen.get(id);
+    if (known !== undefined) return known;
+    const next = `:id${String(seen.size)}:`;
+    seen.set(id, next);
+    return next;
+  });
+}
+
 /** Le balisage d'une cellule, isolé : un écart se lit à l'entrée et à l'état près. */
 function cells(markup: string): Record<string, string> {
   const out: Record<string, string> = {};
   const parts = markup.split('data-f6-cell="').slice(1);
   for (const part of parts) {
     const end = part.indexOf('"');
-    out[part.slice(0, end)] = part.slice(end + 1);
+    // Une cellule s'arrête où commence la suivante, ou la ligne suivante.
+    const stops = ['<div role="cell"', '<div role="row"'].map(stop => part.indexOf(stop)).filter(at => at >= 0);
+    const last = stops.length > 0 ? Math.min(...stops) : part.length;
+    out[part.slice(0, end)] = stableIds(part.slice(end + 1, last));
   }
   return out;
 }
@@ -37,7 +56,7 @@ describe('T-0.13 — galerie de F6, balisage', () => {
       expect(Object.keys(byCell)).toHaveLength(built.length * F6_STATES.length);
       for (const key of built) {
         for (const state of F6_STATES) {
-          expect(byCell[`${key}:${state}`], `${lang} ${key}:${state}`).toMatchSnapshot();
+          expect(byCell[`${key}:${state}`]).toMatchSnapshot(`${key}:${state}`);
         }
       }
     });

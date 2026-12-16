@@ -17,8 +17,9 @@ import { F6_CATALOGUE, type F6Key } from './f6.js';
  *   --f6-fill    le fond d'un contrôle neutre ;
  *   --f6-strong  le fond d'un contrôle principal.
  *
- * La galerie force ces trois états par un ancêtre `data-f6-force`, pour les
- * montrer et les comparer sans geste.
+ * La galerie force ces trois états par `data-f6-forced`, posé sur le seul
+ * premier élément manipulable de la cellule, pour les montrer et les comparer
+ * sans geste.
  */
 export type F6StateProps = {
   readonly disabled?: boolean | undefined;

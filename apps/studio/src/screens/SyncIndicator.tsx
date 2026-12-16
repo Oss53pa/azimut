@@ -2,7 +2,7 @@ import { type JSX, useContext } from 'react';
 import { SyncStatusContext } from '../context/sync-status.js';
 import type { SyncStatus } from '../state/sync-status.js';
 import { useI18n } from '../i18n/useI18n.js';
-import { SPACE, severityColor, type Severity } from '../components/ui/index.js';
+import { SyncIndicator as SyncIndicatorView, type Severity } from '../components/ui/index.js';
 
 /**
  * F5.2 — l'état de synchronisation, en permanence dans la barre d'état de
@@ -24,9 +24,8 @@ export function SyncIndicator(): JSX.Element {
     ? t('shell.sync.pending', { count: status.count })
     : t(`shell.sync.${status.kind}`);
   return (
-    <span role="status" aria-live="polite" style={{ display: 'inline-flex', gap: SPACE.xs, marginLeft: 'auto' }}>
-      <span style={{ color: 'var(--text-muted)' }}>{t('shell.sync.label')}</span>
-      <span style={{ color: severityColor(SEVERITY[status.kind]) }}>{value}</span>
+    <span style={{ marginLeft: 'auto' }}>
+      <SyncIndicatorView label={t('shell.sync.label')} value={value} severity={SEVERITY[status.kind]} />
     </span>
   );
 }

@@ -10,7 +10,9 @@ import { GALLERY_ENTRIES } from './gallery-entries.js';
  *
  * Chaque cellule porte `data-f6-cell="<entrée>:<état>"`, que la
  * non-régression visuelle lit. Survol, focus et actif sont forcés par
- * `data-f6-force`, que `states.css` traduit comme le geste réel ; un
+ * `data-f6-force` sur la cellule, reporté par `markForced` sur un seul
+ * élément — un geste réel n'atteint qu'un onglet, une entrée de menu, un
+ * nœud — et que `states.css` traduit comme ce geste ; un
  * composant qui ne se manipule pas ne les force pas, il les montre identiques
  * au repos (ses parties, comme les boutons d'une boîte, ont leur propre ligne).
  *
@@ -20,6 +22,27 @@ import { GALLERY_ENTRIES } from './gallery-entries.js';
 const FORCED: ReadonlySet<F6State> = new Set(['hover', 'focus', 'active']);
 const CELL_WIDTH = 280;
 const OVERLAY_HEIGHT = 240;
+/** La hauteur réservée aux entrées qui flottent hors du flux : la cellule est leur repère. */
+const FLOATING_HEIGHT: Partial<Record<string, number>> = { 'context-menu': 130, tooltip: 64 };
+
+/**
+ * Le geste que la galerie montre vise le premier élément manipulable de la
+ * cellule qui n'est pas déjà sélectionné : survoler l'outil actif ou
+ * l'onglet courant ne changerait rien de visible. Cet élément est marqué dans
+ * chaque cellule de la ligne (`data-f6-target`), pour que le geste réel et
+ * l'état forcé se comparent sur le même ; l'état forcé n'est posé que là.
+ */
+const TARGET = '[data-f6][data-f6-interactive]';
+const UNSELECTED = ':not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-checked="true"]):not([aria-current])';
+
+function markForced(cell: HTMLDivElement | null): void {
+  if (cell === null || cell.dataset.f6Manipulable !== 'true') return;
+  const target = cell.querySelector(`${TARGET}${UNSELECTED}`) ?? cell.querySelector(TARGET);
+  if (target === null) return;
+  target.setAttribute('data-f6-target', '');
+  const state = cell.dataset.f6Force;
+  if (state !== undefined) target.setAttribute('data-f6-forced', state);
+}
 
 export function Gallery(): JSX.Element {
   const { t } = useI18n();
@@ -56,6 +79,7 @@ export function Gallery(): JSX.Element {
                 <div
                   key={state}
                   role="cell"
+                  ref={markForced}
                   data-f6-cell={`${entry.key}:${state}`}
                   data-f6-manipulable={entry.interactive ? 'true' : 'false'}
                   data-f6-force={entry.interactive && FORCED.has(state) ? state : undefined}
@@ -63,6 +87,7 @@ export function Gallery(): JSX.Element {
                     minWidth: 0,
                     padding: SPACE.sm,
                     ...(overlay ? { position: 'relative', height: OVERLAY_HEIGHT, transform: 'translateZ(0)', overflow: 'hidden' } : {}),
+                    ...(FLOATING_HEIGHT[entry.key] !== undefined ? { position: 'relative', height: FLOATING_HEIGHT[entry.key] } : {}),
                   }}
                 >
                   {render({ state, t })}

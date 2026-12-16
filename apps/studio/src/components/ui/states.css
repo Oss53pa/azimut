@@ -4,6 +4,7 @@
  * Chaque élément rattaché à F6 remet les trois variables à zéro : un état ne
  * se transmet pas d'un composant à ceux qu'il contient. Le survol et l'appui
  * ne s'appliquent ni à un élément désactivé ni à un élément en chargement.
+ * La galerie force un état par `data-f6-forced`, posé sur un seul élément.
  * Aucune teinte n'est écrite ici : des jetons seulement (F15).
  */
 [data-f6] {
@@ -17,21 +18,21 @@
 }
 
 [data-f6][data-f6-interactive]:hover:not(:disabled):not([aria-disabled='true']):not([aria-busy='true']),
-[data-f6-force='hover'] [data-f6][data-f6-interactive]:not(:disabled):not([aria-disabled='true']):not([aria-busy='true']) {
+[data-f6][data-f6-interactive][data-f6-forced='hover']:not(:disabled):not([aria-disabled='true']):not([aria-busy='true']) {
   --f6-line: var(--text-secondary);
   --f6-fill: var(--surface-canvas);
   --f6-strong: var(--text-secondary);
 }
 
 [data-f6][data-f6-interactive]:active:not(:disabled):not([aria-disabled='true']):not([aria-busy='true']),
-[data-f6-force='active'] [data-f6][data-f6-interactive]:not(:disabled):not([aria-disabled='true']):not([aria-busy='true']) {
+[data-f6][data-f6-interactive][data-f6-forced='active']:not(:disabled):not([aria-disabled='true']):not([aria-busy='true']) {
   --f6-line: var(--text-primary);
   --f6-fill: var(--surface-sunken);
   --f6-strong: var(--text-muted);
 }
 
 /* Le focus forcé reprend exactement l'indicateur de `theme.css`. */
-[data-f6-force='focus'] [data-f6][data-f6-interactive] {
+[data-f6][data-f6-interactive][data-f6-forced='focus'] {
   outline: 2px solid var(--border-interactive);
   outline-offset: 2px;
 }

@@ -6,6 +6,7 @@ import {
   StateBanner, StatusBar, Tag, TextField, Toggle, Toolbar,
 } from '../../components/ui/index.js';
 import type { Column } from '../../components/ui/index.js';
+import { GALLERY_ENTRIES_2 } from './gallery-entries-2.js';
 
 /**
  * T-0.13 — ce que la galerie pose dans chaque composant, pour chaque état.
@@ -105,4 +106,5 @@ export const GALLERY_ENTRIES: Partial<Record<F6Key, Renderer>> = {
       {s.t('shell.gallery.sample.dialog.body')}
     </Dialog>
   ),
+  ...GALLERY_ENTRIES_2,
 };

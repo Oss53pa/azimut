@@ -116,8 +116,8 @@ test('T-0.13 — chaque état se distingue du repos, sauf ceux qu’un composant
 test('T-0.13 — le survol, l’appui et le focus forcés sont ceux du geste réel', async ({ page }) => {
   const built = await open(page, 'fr');
   for (const entry of built.filter(e => e.interactive)) {
-    const target = page.locator(`[data-f6-cell="${entry.key}:rest"] [data-f6-interactive]`).first();
-    const forced = (state: string) => page.locator(`[data-f6-cell="${entry.key}:${state}"] [data-f6-interactive]`).first();
+    const target = page.locator(`[data-f6-cell="${entry.key}:rest"] [data-f6-target]`);
+    const forced = (state: string) => page.locator(`[data-f6-cell="${entry.key}:${state}"] [data-f6-target]`);
     const tones = (locator: typeof target) => locator.evaluate(el => {
       const s = getComputedStyle(el);
       return [s.backgroundColor, s.borderTopColor].join(' | ');
