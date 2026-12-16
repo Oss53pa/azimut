@@ -91,7 +91,7 @@ export function ProjectSwitcher({ sites, currentId, onOpenSite, onNavigate }: Pr
             {t('shell.shell.project.meta', { building: buildingName, organization: site.organization.name })}
           </span>
         </span>
-        <span style={{ color: 'var(--text-muted)' }}><Icon name="chevD" size={16} /></span>
+        <span style={{ color: 'var(--text-muted)' }}><Icon name="chevD" label={t('shell.shell.project.menu')} /></span>
       </button>
       {open && (
         <div role="menu" style={{
@@ -119,11 +119,11 @@ export function ProjectSwitcher({ sites, currentId, onOpenSite, onNavigate }: Pr
           ))}
           <div style={{ height: 1, margin: '4px 0', background: 'var(--border-hairline)' }} />
           <button type="button" role="menuitem" style={MENU_ITEM} onClick={() => { go(() => { onNavigate('portfolio'); }); }}>
-            <Icon name="grid" size={18} />
+            <Icon name="grid" label={t('shell.shell.project.portfolio')} />
             <span>{t('shell.shell.project.portfolio')}</span>
           </button>
           <button type="button" role="menuitem" style={MENU_ITEM} onClick={() => { go(() => { onNavigate('sites'); }); }}>
-            <Icon name="layers" size={18} />
+            <Icon name="layers" label={t('shell.shell.project.all')} />
             <span>{t('shell.shell.project.all')}</span>
           </button>
         </div>

@@ -24,10 +24,10 @@ Les suites n'ont pas été rejouées pour cette matrice ; elles passent en CI (r
 
 | Incrément | Tâches | Tenues | Partielles | Absentes | Avancement prouvé | Critère de sortie |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0. Fondations | 16 | 6 | 10 | 0 | ≈ 65 % | chaîne et étanchéité en place |
+| 0. Fondations | 16 | 7 | 9 | 0 | ≈ 65 % | chaîne et étanchéité en place |
 | 1. Audit de signalétique | 19 | 17 | 2 | 0 | ≈ 95 % | hors dépôt, non atteint |
 | 2. Production des supports | 20 | 11 | 7 | 2 | ≈ 63 % | hors dépôt, non atteint |
-| **0 à 2** | **55** | **34** | **19** | **2** | **≈ 75 %** | |
+| **0 à 2** | **55** | **35** | **18** | **2** | **≈ 75 %** | |
 
 Pondération : chaque tâche reçoit la part de ses critères prouvés, puis la moyenne est
 pondérée par le nombre de tâches. Les chiffres retenus restent sous le barème simple
@@ -54,7 +54,7 @@ T-2.7, T-2.10 et T-2.13, puis après T-1.3, T-0.10, T-2.1, T-1.2c, T-1.10, T-1.9
 | T-0.11 Service de compilation | tenue | `db-queue.db.test.ts`, `worker.test.ts` | ni conteneur (A3.1) ni déploiement — prérequis de toute fusion |
 | T-0.12 Auto-hébergement | partielle, faible | base nue, PostgREST et service d'authentification en CI | aucun passage quotidien ; e2e non joués sur l'instance ; ni Storage ni fonctions |
 | T-0.13 Composants et états | partielle, faible | focus visible seulement | liste fermée de F6, sept états, non-régression visuelle : à faire |
-| T-0.14 Icônes | partielle, faible | `no-emoji-icons` | contrôle aplat et forme pleine absent ; aucun texte de remplacement ; taille de base 18 px au lieu de 16 |
+| T-0.14 Icônes | tenue | `no-emoji-icons`, `icon-set` : tracé seul sans remplissage ni couleur propre, grille de 16 au demi-pixel, taille unique, texte de remplacement à chaque appel, jeu incorporé | — |
 | T-0.15 Bilinguisme | tenue | `i18n-errors`, `no-hardcoded-strings`, `a11y-axe` (fr, en), `messages` (trois segments, domaine = famille ou `shell`) | — |
 | T-0.16 Métriques de police | partielle | `font-embedding`, `font-registry` | extraction, mesure de référence, invalidation, registre en base, branchement du contrôle d'incorporation |
 

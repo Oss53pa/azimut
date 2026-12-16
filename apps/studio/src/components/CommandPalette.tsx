@@ -84,7 +84,7 @@ export function CommandPalette({ onNavigate, onClose }: CommandPaletteProps): JS
           padding: '12px 16px', borderBottom: '1px solid var(--border-hairline)',
           color: 'var(--text-muted)',
         }}>
-          <Icon name="search" size={18} />
+          <Icon name="search" label={t('shell.shell.search.aria')} />
           <input
             ref={input}
             value={query}
@@ -119,7 +119,7 @@ export function CommandPalette({ onNavigate, onClose }: CommandPaletteProps): JS
               }}
             >
               <span style={{ color: 'var(--text-secondary)' }}>
-                <Icon name={entry.moduleNumber === null ? 'home' : (MODULE_ICONS[entry.moduleNumber] ?? 'file')} size={18} />
+                <Icon name={entry.moduleNumber === null ? 'home' : (MODULE_ICONS[entry.moduleNumber] ?? 'file')} label={t(entry.labelKey)} />
               </span>
               <span style={{ flex: 1, minWidth: 0 }}>
                 <span style={{ display: 'block', fontSize: TEXT.body }}>{t(entry.labelKey)}</span>

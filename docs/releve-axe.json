@@ -109,7 +109,6 @@
       "regle": "color-contrast",
       "aide": "Elements must meet minimum color contrast ratio thresholds",
       "elements": [
-        "section[aria-label=\"Réalisation\"] > ul > li:nth-child(2) > div > button:nth-child(1) > span:nth-child(2)",
         "section[aria-label=\"Exploitation\"] > div",
         "section[aria-label=\"Exploitation\"] > ul > li:nth-child(1) > div > button:nth-child(1) > span:nth-child(2)",
         "section[aria-label=\"Exploitation\"] > ul > li:nth-child(2) > div > button:nth-child(1) > span:nth-child(2)",
@@ -126,7 +125,6 @@
       "regle": "color-contrast",
       "aide": "Elements must meet minimum color contrast ratio thresholds",
       "elements": [
-        "section[aria-label=\"Réalisation\"] > ul > li:nth-child(2) > div > button:nth-child(1) > span:nth-child(2)",
         "section[aria-label=\"Exploitation\"] > div",
         "section[aria-label=\"Exploitation\"] > ul > li:nth-child(1) > div > button:nth-child(1) > span:nth-child(2)",
         "section[aria-label=\"Exploitation\"] > ul > li:nth-child(2) > div > button:nth-child(1) > span:nth-child(2)",
@@ -143,19 +141,8 @@
       "regle": "color-contrast",
       "aide": "Elements must meet minimum color contrast ratio thresholds",
       "elements": [
-        "section[aria-label=\"Exploitation\"] > ul > li:nth-child(3) > div > button:nth-child(1) > span:nth-child(2)",
         "section[aria-label=\"Exploitation\"] > ul > li:nth-child(4) > div > button > span:nth-child(2)",
         "section[aria-label=\"Livrables\"] > div",
-        "section[aria-label=\"Livrables\"] > ul > li > div > button > span:nth-child(2)"
-      ]
-    },
-    {
-      "ecran": "T-1.15 Profils",
-      "etat": "nominal",
-      "langue": "fr",
-      "regle": "color-contrast",
-      "aide": "Elements must meet minimum color contrast ratio thresholds",
-      "elements": [
         "section[aria-label=\"Livrables\"] > ul > li > div > button > span:nth-child(2)"
       ]
     },
@@ -182,7 +169,6 @@
       "regle": "color-contrast",
       "aide": "Elements must meet minimum color contrast ratio thresholds",
       "elements": [
-        "section[aria-label=\"Delivery\"] > ul > li:nth-child(2) > div > button:nth-child(1) > span:nth-child(2)",
         "section[aria-label=\"Operations\"] > div",
         "section[aria-label=\"Operations\"] > ul > li:nth-child(1) > div > button:nth-child(1) > span:nth-child(2)",
         "section[aria-label=\"Operations\"] > ul > li:nth-child(2) > div > button:nth-child(1) > span:nth-child(2)",
@@ -199,7 +185,6 @@
       "regle": "color-contrast",
       "aide": "Elements must meet minimum color contrast ratio thresholds",
       "elements": [
-        "section[aria-label=\"Delivery\"] > ul > li:nth-child(2) > div > button:nth-child(1) > span:nth-child(2)",
         "section[aria-label=\"Operations\"] > div",
         "section[aria-label=\"Operations\"] > ul > li:nth-child(1) > div > button:nth-child(1) > span:nth-child(2)",
         "section[aria-label=\"Operations\"] > ul > li:nth-child(2) > div > button:nth-child(1) > span:nth-child(2)",
@@ -216,19 +201,8 @@
       "regle": "color-contrast",
       "aide": "Elements must meet minimum color contrast ratio thresholds",
       "elements": [
-        "section[aria-label=\"Operations\"] > ul > li:nth-child(3) > div > button:nth-child(1) > span:nth-child(2)",
         "section[aria-label=\"Operations\"] > ul > li:nth-child(4) > div > button > span:nth-child(2)",
         "section[aria-label=\"Deliverables\"] > div",
-        "section[aria-label=\"Deliverables\"] > ul > li > div > button > span:nth-child(2)"
-      ]
-    },
-    {
-      "ecran": "T-1.15 Profils",
-      "etat": "nominal",
-      "langue": "en",
-      "regle": "color-contrast",
-      "aide": "Elements must meet minimum color contrast ratio thresholds",
-      "elements": [
         "section[aria-label=\"Deliverables\"] > ul > li > div > button > span:nth-child(2)"
       ]
     },

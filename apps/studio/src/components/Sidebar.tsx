@@ -104,7 +104,7 @@ export function Sidebar(
       >
         {icon !== null && (
           <span style={{ color: active ? 'var(--text-primary)' : 'var(--text-secondary)' }}>
-            <Icon name={icon} size={20} />
+            <Icon name={icon} label={label} />
           </span>
         )}
         {collapsed
@@ -130,7 +130,7 @@ export function Sidebar(
               aria-label={t('shell.shell.nav.screens', { module: t(module.nameKey) })}
               onClick={() => { toggle(module.number); }}
             >
-              <Icon name={expanded ? 'chevD' : 'chev'} size={16} />
+              <Icon name={expanded ? 'chevD' : 'chev'} label={t('shell.shell.nav.screens', { module: t(module.nameKey) })} />
             </button>
           )}
         </div>
@@ -184,7 +184,7 @@ export function Sidebar(
             color: 'var(--text-secondary)',
           }}
         >
-          <Icon name={collapsed ? 'expand' : 'collapse'} size={18} />
+          <Icon name={collapsed ? 'expand' : 'collapse'} label={t(collapsed ? 'shell.shell.nav.expand' : 'shell.shell.nav.collapse')} />
           {collapsed
             ? <span className="az-visually-hidden">{t('shell.shell.nav.expand')}</span>
             : <span>{t('shell.shell.nav.collapse')}</span>}

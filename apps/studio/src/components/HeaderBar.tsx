@@ -90,7 +90,7 @@ export function HeaderBar({ onNavigate, onOpenSearch, sites, currentSiteId, onOp
           font: 'inherit', fontSize: TEXT.body, cursor: 'text',
         }}
       >
-        <Icon name="search" size={16} />
+        <Icon name="search" label={t('shell.shell.search.aria')} />
         <span style={{ flex: 1, textAlign: 'left' }}>{t('shell.shell.search.placeholder')}</span>
         <kbd style={{
           fontSize: TEXT.micro, padding: '2px 6px', borderRadius: 4,
