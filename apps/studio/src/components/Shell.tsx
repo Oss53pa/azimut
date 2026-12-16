@@ -127,8 +127,12 @@ export function Shell({ routeView }: { readonly routeView?: 'members' | undefine
 
   const sites = list.state.status === 'ready' ? list.state.value : [];
 
-  /** Le cadre : en-tête, barre latérale, zone principale, recherche. */
-  function frame(main: ReactNode, trail = true): JSX.Element {
+  /**
+   * Le cadre : en-tête, barre latérale, zone principale, recherche.
+   * `navView` est l'entrée que la barre latérale marque active ; elle diffère
+   * de l'écran retenu quand le choix du site occupe la zone principale.
+   */
+  function frame(main: ReactNode, trail = true, navView: ViewId | null = currentView): JSX.Element {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
         <HeaderBar
@@ -141,7 +145,7 @@ export function Shell({ routeView }: { readonly routeView?: 'members' | undefine
         <PropagationBanner findings={propagation} />
         <div style={{ display: 'flex', flex: 1, minHeight: 0 }}>
           <Sidebar
-            currentView={currentView}
+            currentView={navView}
             onNavigate={navigate}
             collapsed={collapsed}
             onToggleCollapsed={toggleCollapsed}
@@ -176,8 +180,10 @@ export function Shell({ routeView }: { readonly routeView?: 'members' | undefine
     // Aucun site chargé : le cadre reste, pour que la barre latérale soit le
     // seul chemin vers chaque écran, celui des membres compris (AUTH.7). Ce
     // dernier ne porte sur aucun site ; tout autre écran cède la place au
-    // choix du site, sans fil d'Ariane, puisqu'il n'est pas encore ouvert.
-    const main = currentView === 'members'
+    // choix du site, sans fil d'Ariane ni entrée active, puisque ce qui est à
+    // l'écran n'est aucune entrée de la barre.
+    const onMembers = currentView === 'members';
+    const main = onMembers
       ? <ViewRouter view="members" siteKey={siteId} onNavigate={navigate} onOpenSite={openSite} />
       : (
         <SiteGate
@@ -188,7 +194,7 @@ export function Shell({ routeView }: { readonly routeView?: 'members' | undefine
           onRetry={retry}
         />
       );
-    return <I18nProvider>{frame(main, currentView === 'members')}</I18nProvider>;
+    return <I18nProvider>{frame(main, onMembers, onMembers ? 'members' : null)}</I18nProvider>;
   }
 
   return (

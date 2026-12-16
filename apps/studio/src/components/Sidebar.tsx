@@ -13,7 +13,12 @@ import { Icon, MODULE_ICONS, type IconName } from './Icon.js';
 import { SPACE, TEXT, LABEL_STYLE } from './ui/index.js';
 
 type SidebarProps = {
-  readonly currentView: ViewId;
+  /**
+   * L'écran affiché, ou `null` quand aucune entrée ne le désigne : sans site
+   * ouvert, le choix du site remplace tout écran du produit, et marquer
+   * « Accueil » (ou un module) comme actif mentirait sur ce qui est à l'écran.
+   */
+  readonly currentView: ViewId | null;
   readonly onNavigate: (view: ViewId) => void;
   readonly collapsed: boolean;
   readonly onToggleCollapsed: () => void;
@@ -83,7 +88,7 @@ export function Sidebar(
 ): JSX.Element {
   const { t } = useI18n();
   const [opened, setOpened] = useState<ReadonlySet<string>>(new Set());
-  const activeModule = moduleOfView(currentView);
+  const activeModule = currentView === null ? undefined : moduleOfView(currentView);
 
   function toggle(number: string): void {
     setOpened(prev => {
