@@ -17,7 +17,7 @@ export const INPUT_COLUMNS_01: Readonly<Record<string, TableColumns>> = {
   charter: { id: 'uuid', org_id: 'uuid', site_id: 'uuid', name: 'text', version: 'text', created_at: 'ts' },
   charter_color: { id: 'uuid', org_id: 'uuid', charter_id: 'uuid', key: 'text', hex: 'text', usage: 'text' },
   charter_rule: { id: 'uuid', org_id: 'uuid', charter_id: 'uuid', kind: '=adjacency_forbidden|min_logo_width|background_allowed|proportion|signature_usage|forbidden_character|max_sentence_words', params: 'json' },
-  charter_typeface: { id: 'uuid', org_id: 'uuid', charter_id: 'uuid', key: 'text', family: 'text', weight: 'int', min_size_mm: 'num' },
+  charter_typeface: { id: 'uuid', org_id: 'uuid', charter_id: 'uuid', key: 'text', family: 'text', weight: 'int', min_size_mm: 'num', font_asset_id: '?uuid' },
   command_journal: { id: 'uuid', org_id: 'uuid', site_id: 'uuid', level_id: '?uuid', seq: 'int', author_id: 'uuid', command: 'json', recorded_at: 'ts' },
   command_table: { table_name: 'text', modules: 'text[]', can_create: 'bool', can_update: 'bool', can_delete: 'bool' },
   cost_reference: { id: 'uuid', org_id: 'uuid', typology_key: 'text', substrate_key: 'text', manufacturer_name: '?text', unit_cost_minor: '?int', currency: '?char', since: '?date', created_at: 'ts' },

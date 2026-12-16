@@ -195,3 +195,41 @@ describe.runIf(apiDsn !== '' || required)('0103 — depuis l’API', () => {
     });
   });
 });
+
+describe('0104 — la charte désigne le fichier de sa police', () => {
+  const SITE = randomUUID();
+  const CHARTER = randomUUID();
+
+  async function withCharter(tx: Tx): Promise<void> {
+    await tx`insert into azimut.site(id,org_id,name,country_code,timezone)
+             values (${SITE},${ORG},'Site 0104','FR','Europe/Paris')`;
+    await tx`insert into azimut.charter(id,org_id,site_id,name,version) values (${CHARTER},${ORG},${SITE},'Charte','1')`;
+  }
+
+  const typeface = (tx: Tx, fontId: string | null) => tx`
+    insert into azimut.charter_typeface(org_id, charter_id, key, family, weight, min_size_mm, font_asset_id)
+    values (${ORG}, ${CHARTER}, 'texte', 'Essai Sans', 400, 10, ${fontId})`;
+
+  it('une police de charte pointe vers une police du registre de son organisation, ou vers aucune', async () => {
+    await rolledBack(owner, ADMIN, async tx => {
+      await withCharter(tx);
+      const [font] = await declare(tx);
+      expect(await outcome(tx, () => typeface(tx, font?.id ?? ''))).toBe('accepté');
+      expect(await outcome(tx, () => typeface(tx, null))).toBe('accepté');
+    });
+  });
+
+  it('refuse la police d’une autre organisation, et la suppression d’une police référencée', async () => {
+    await rolledBack(owner, OUTSIDER, async tx => {
+      const [foreign] = await tx<{ id: string }[]>`
+        insert into azimut.font_asset(org_id, family, style, weight)
+        values (${OTHER_ORG}, 'Étrangère', 'normal', 400) returning id`;
+      await actAs(tx, ADMIN);
+      await withCharter(tx);
+      expect(await outcome(tx, () => typeface(tx, foreign?.id ?? ''))).toBe('23503');
+      const [own] = await declare(tx);
+      await typeface(tx, own?.id ?? '');
+      expect(await outcome(tx, () => tx`delete from azimut.font_asset where id = ${own?.id ?? ''}`)).toBe('23503');
+    });
+  });
+});

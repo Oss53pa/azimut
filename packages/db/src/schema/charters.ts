@@ -33,8 +33,11 @@ export const charterTypeface = azimut.table('charter_typeface', {
   family: text('family').notNull(),
   weight: integer('weight').notNull(),
   min_size_mm: numeric('min_size_mm').notNull(),
+  // 0104 : le fichier de la police au registre (G5.2), par clé composite.
+  font_asset_id: uuid('font_asset_id'),
 }, (t) => [
   index('idx_charter_typeface_org').on(t.org_id),
+  index('idx_charter_typeface_font_asset').on(t.font_asset_id),
 ]);
 
 export const charterRule = azimut.table('charter_rule', {
