@@ -15,7 +15,7 @@ import { readFontTables } from '../font-metrics/container.js';
  * `design-tokens/src/fonts`). La concordance avec un rendu de référence est
  * éprouvée à part, dans un navigateur : `tests/e2e/g5-1-mesure-reference`.
  */
-const FONTS = resolve(dirname(fileURLToPath(import.meta.url)), '../../../design-tokens/src/fonts');
+const FONTS = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../tests/fixtures/fonts');
 const decompress = (x: Uint8Array): Uint8Array => new Uint8Array(brotliDecompressSync(x));
 const font = (name: string): Uint8Array => new Uint8Array(readFileSync(resolve(FONTS, `${name}.woff2`)));
 

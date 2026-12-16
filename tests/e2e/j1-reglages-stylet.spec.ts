@@ -137,10 +137,14 @@ test.describe('J1.2 (partie J) — le trait barrant une empreinte', () => {
 
     const target = await page.getByTestId('ink-footprint').boundingBox();
     if (target === null) throw new Error('empreinte introuvable');
+    // Le trait part et finit dans la zone, de part et d'autre de l'empreinte :
+    // la marge que laisse le recadrage dépend de la largeur de la zone, donc
+    // de la police de l'interface, et un départ hors zone n'est pas capté.
+    const zone = await zoneBox(page);
     const y = target.y + target.height / 2;
-    await page.mouse.move(target.x - 30, y);
+    await page.mouse.move((zone.x + target.x) / 2, y);
     await page.mouse.down();
-    await page.mouse.move(target.x + target.width + 30, y + 4, { steps: 15 });
+    await page.mouse.move((target.x + target.width + zone.x + zone.width) / 2, y + 4, { steps: 15 });
     await page.mouse.up();
 
     await expect(page.getByTestId('ink-footprint')).toHaveCount(0);

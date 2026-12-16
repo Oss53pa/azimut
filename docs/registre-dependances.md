@@ -73,30 +73,30 @@ d'authentification de la distribution Supabase autonome, le même que la CI
 rien pour ce paquet. Il relève une vulnérabilité élevée sur `zod` 4.5.4,
 antérieure à cet ajout et sans lien avec lui.
 
-### Polices de l'interface : Dosis et Grand Hotel
+### Polices de l'interface : Geist et Geist Mono
 
 | | |
 | --- | --- |
-| **Version** | Fichiers WOFF2 figés dans le dépôt, sous-ensembles latin et latin étendu, `packages/design-tokens/src/fonts/` |
+| **Version** | Geist 1.10.0 (Vercel, avec basement.studio), fichiers WOFF2 variables (graisses 100 à 900) figés dans le dépôt, `packages/design-tokens/src/fonts/`, tirés du paquet npm `geist` sans qu'il devienne une dépendance |
 | **Portée** | Interface du studio seulement, déclarées dans `studio-theme.css` |
-| **Licence** | SIL Open Font License 1.1, texte joint à côté de chaque fichier (`OFL-dosis.txt`, `OFL-grand-hotel.txt`) |
+| **Licence** | SIL Open Font License 1.1, texte joint (`OFL-geist.txt`). Aucune restriction d'incorporation (`fsType` 0) |
 | **Distribuée** | Oui, avec l'interface. L'OFL l'autorise tant que la licence et la mention de droits accompagnent les fichiers |
-| **Autorisée le** | 25 septembre 2026, par le porteur du projet, avec l'adoption de la maquette « Azimut, logiciel autonome v2 » |
-| **Emploi** | Dosis pour tout le texte de l'interface (`--font-sans`), Grand Hotel pour le logotype seul (`--font-brand`) |
+| **Autorisée le** | 16 décembre 2026, par le porteur du projet : Geist pour tout le texte et le logotype, Geist Mono pour les chiffres et les codes. Écart à F3.1, qui nomme IBM Plex Sans et IBM Plex Mono |
+| **Emploi** | `--font-sans` (texte), `--font-brand` (logotype, alias de `--font-sans`), `--font-mono` (chiffres et codes, F3.3) |
 
 **Ce qui n'est pas une dépendance.** Aucun paquet n'est ajouté et aucune
 requête ne part vers un service de polices : les fichiers sont servis par
-l'application elle-même, ce qui tient A3.4 en installation autonome. Ces
-polices ne concernent pas le rendu des panneaux, dont les polices relèvent des
-paquets de règles et de la charte.
+l'application elle-même, ce qui tient A3.4 en installation autonome et la
+politique `font-src 'self'` (D-9). Ces polices ne concernent pas le rendu des
+panneaux, dont les polices relèvent des paquets de règles et de la charte.
 
-### Police de l'interface : IBM Plex Mono
+**Couverture.** Accents du français, guillemets, euro et signe moins sont
+présents. L'espace fine insécable (U+202F), que le format des nombres en
+français emploie comme séparateur de milliers, ne l'est pas : le navigateur la
+prend dans la police de repli, ce qui ne se voit pas.
 
-| | |
-| --- | --- |
-| **Version** | Fichiers WOFF2 figés dans le dépôt, graisses 400 et 500, sous-ensembles latin et latin étendu, `packages/design-tokens/src/fonts/` |
-| **Portée** | Interface du studio seulement, déclarée dans `studio-theme.css` |
-| **Licence** | SIL Open Font License 1.1, texte joint (`OFL-ibm-plex.txt`, mention de droits IBM Corp.) |
-| **Distribuée** | Oui, avec l'interface, aux mêmes conditions que Dosis et Grand Hotel |
-| **Autorisée le** | 23 octobre 2026, par la décision D-9 de l'audit de sécurité : héberger les polices dans le dépôt |
-| **Emploi** | Chiffres et codes de l'interface (`--font-mono`). Elle était chargée depuis un service de polices tiers, ce qu'une politique de sécurité du contenu stricte (`font-src 'self'`) refuse |
+**Polices remplacées.** Dosis et Grand Hotel (autorisées le 25 septembre 2026)
+et IBM Plex Mono (D-9, 23 octobre 2026) ne servent plus l'interface. Leurs
+fichiers et leurs licences restent dans le dépôt sous `tests/fixtures/fonts/`,
+comme fichiers d'essai de la mesure des polices (G5.1) : une police statique,
+une police décorative, une police variable que l'extracteur doit refuser.

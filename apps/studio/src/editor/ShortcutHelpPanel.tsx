@@ -103,7 +103,7 @@ const KEY_STYLE: React.CSSProperties = {
   borderRadius: 4,
   border: '1px solid var(--border-hairline)',
   background: 'var(--surface-sunken)',
-  fontFamily: 'system-ui, monospace',
+  fontFamily: 'inherit',
   fontSize: 11,
   color: 'var(--text-secondary)',
   minWidth: 20,

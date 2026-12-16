@@ -22,7 +22,7 @@ import { extractFontMetrics, fontMeasurer, measureText } from '@azimut/core-mode
  * de mise en page du moteur (1/64 de pixel) cumulé sur une ligne. Une chasse
  * ou une paire mal lue s'écarte de plusieurs pixels.
  */
-const FONTS = resolve(dirname(fileURLToPath(import.meta.url)), '../../packages/design-tokens/src/fonts');
+const FONTS = resolve(dirname(fileURLToPath(import.meta.url)), '../fixtures/fonts');
 const SIZE_PX = 200;
 const TOLERANCE_PX = 0.1;
 
