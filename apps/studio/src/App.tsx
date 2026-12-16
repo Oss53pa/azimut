@@ -1,5 +1,6 @@
 import { type JSX, useEffect, useMemo, useState } from 'react';
 import { TrancheRouter } from './app/TrancheRouter.js';
+import { WidthGate } from './app/WidthGate.js';
 import { AuthGate } from './auth/AuthGate.js';
 import { appAuthClient } from './auth/auth-config.js';
 import { I18nProvider } from './i18n/index.js';
@@ -44,7 +45,10 @@ export function App(): JSX.Element {
       <div style={{ display: 'flex', flexDirection: 'column', height: '100dvh', overflow: 'auto' }}>
         {entry === null ? (
           <AuthGate client={auth}>
-            <TrancheRouter />
+            {/* F12 — après la connexion, l'application de conception seule. */}
+            <WidthGate>
+              <TrancheRouter />
+            </WidthGate>
           </AuthGate>
         ) : <PublicEntryScreen entry={entry} client={auth} />}
       </div>
