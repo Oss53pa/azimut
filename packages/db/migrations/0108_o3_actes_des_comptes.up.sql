@@ -176,7 +176,11 @@ $$;
 -- jeton, à la connexion comme au rafraîchissement. Un compte dont tous les
 -- rattachements sont désactivés est refusé ; un compte sans rattachement,
 -- celui qui vient d'accepter une invitation, ne l'est pas : il ne voit rien
--- (T-0.5). Le message ne dit rien de plus que le refus.
+-- (T-0.5). Un compte désactivé partout qu'un administrateur réinvite ne l'est
+-- pas non plus tant que l'invitation vaut : sans jeton, il ne pourrait pas
+-- l'accepter, et la réinvitation est la seule voie de réactivation. Ce jeton
+-- ne lui ouvre rien d'autre, aucun rattachement n'étant actif. Le message ne
+-- dit rien de plus que le refus.
 CREATE FUNCTION azimut.access_token_hook(event jsonb)
 RETURNS jsonb
 LANGUAGE plpgsql STABLE SECURITY DEFINER
@@ -184,9 +188,12 @@ SET search_path = ''
 AS $$
 DECLARE
   v_user uuid := nullif(event ->> 'user_id', '')::uuid;
+  v_email text := lower(event -> 'claims' ->> 'email');
 BEGIN
   IF EXISTS (SELECT 1 FROM azimut.membership m WHERE m.user_id = v_user)
-     AND NOT EXISTS (SELECT 1 FROM azimut.membership m WHERE m.user_id = v_user AND m.deactivated_at IS NULL) THEN
+     AND NOT EXISTS (SELECT 1 FROM azimut.membership m WHERE m.user_id = v_user AND m.deactivated_at IS NULL)
+     AND NOT EXISTS (SELECT 1 FROM azimut.user_invitation i
+                     WHERE i.email = v_email AND i.accepted_at IS NULL AND i.expires_at > now()) THEN
     RETURN jsonb_build_object('error',
       jsonb_build_object('http_code', 403, 'message', 'ACCOUNT.DEACTIVATED'));
   END IF;

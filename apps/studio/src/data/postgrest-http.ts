@@ -132,3 +132,59 @@ export async function queryIn<Row>(
   return query<Row>(config, table, inList(column, ids));
 }
 
+
+/** Un refus de la base, avec son message s'il est l'un des codes que l'appelant sait dire. */
+export class RpcRefusal extends Error {
+  constructor(readonly status: number, readonly code: string | null) {
+    super(`rpc: ${String(status)}${code === null ? '' : ` ${code}`}`);
+    this.name = 'RpcRefusal';
+  }
+}
+
+/**
+ * AUTH.7 — l'appel d'une fonction exposée (`rpc/<nom>`), en POST.
+ *
+ * Le jeton présenté est celui de la session, ou la clé publiable sans
+ * session ; `bearer` le remplace quand l'appelant tient un jeton que la
+ * session du poste ne porte pas encore. Le refus rend le message de la base
+ * seulement s'il est un code de la forme `DOMAINE.MOTIF` : rien d'autre de la
+ * réponse n'atteint l'écran. Le corps rendu est à valider par l'appelant.
+ */
+export async function rpc(
+  config: PostgrestConfig,
+  name: string,
+  args: Readonly<Record<string, string>>,
+  bearer?: string,
+): Promise<unknown> {
+  if (!/^[a-z_]+$/.test(name)) throw new RepositoryError('request_failed', 'rpc: nom de fonction mal formé');
+  let response: Response;
+  try {
+    response = await fetch(`${config.url}/rpc/${name}`, {
+      method: 'POST',
+      headers: {
+        apikey: config.apiKey,
+        Authorization: `Bearer ${bearer ?? bearerToken(config.apiKey)}`,
+        'Content-Profile': config.schema,
+        'Accept-Profile': config.schema,
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(args),
+    });
+  } catch (cause) {
+    throw transportError(`rpc/${name}: ${String(cause)}`);
+  }
+  let body: unknown = null;
+  try {
+    const text = await response.text();
+    body = text === '' ? null : JSON.parse(text) as unknown;
+  } catch {
+    body = null;
+  }
+  if (!response.ok) {
+    const message = typeof body === 'object' && body !== null ? (body as Record<string, unknown>)['message'] : null;
+    const code = typeof message === 'string' && /^[A-Z]+\.[A-Z_]+$/.test(message) ? message : null;
+    throw new RpcRefusal(response.status, code);
+  }
+  return body;
+}

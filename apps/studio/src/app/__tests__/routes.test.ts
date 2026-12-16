@@ -47,6 +47,13 @@ describe('routes de la tranche M (partie M)', () => {
     expect(parseRoute('/sites/s1/validation').screen).toBe('validation');
   });
 
+  it('AUTH.7 : les membres de l’organisation, à leur chemin, aller et retour', () => {
+    expect(parseRoute('/organisation/membres')).toEqual({ screen: 'members' });
+    expect(buildPath({ screen: 'members' })).toBe('/organisation/membres');
+    expect(parseRoute('/organisation').screen).toBe('legacy');
+    expect(parseRoute('/organisation/membres/x').screen).toBe('legacy');
+  });
+
   it('renvoie à l’atelier existant pour tout autre chemin', () => {
     expect(parseRoute('/')).toEqual({ screen: 'legacy', path: '/' });
     expect(parseRoute('/sites/s1/levels/l1/inconnu').screen).toBe('legacy');

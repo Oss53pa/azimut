@@ -28,6 +28,7 @@ import { useLevelPresence } from './useLevelPresence.js';
 import { PropagationBanner } from '../components/PropagationBanner.js';
 import { UndoConflictBanner } from '../components/UndoConflictBanner.js';
 import { ObjectLockContext } from '../context/object-lock.js';
+import { MembersScreen } from '../screens/members/MembersScreen.js';
 
 /**
  * F15 — `app/`, la composition des écrans.
@@ -42,6 +43,8 @@ export function TrancheRouter(): JSX.Element {
   const route = useCurrentRoute();
   if (route.screen === 'legacy') return <Shell />;
   if (route.screen === 'sites') return <SitesAdapter />;
+  // AUTH.7 : l'organisation, non un site.
+  if (route.screen === 'members') return <MembersScreen />;
   // Partie R : l'écran du tableau des messages est de la famille Registre et
   // porte sur le site, non sur un niveau. Il n'entre donc pas dans l'atelier,
   // dont les quatre écrans partagent une session par niveau.
@@ -160,7 +163,7 @@ function TrancheWorkspace({ route }: {
 
 type WorkshopRoute = Exclude<
   Route,
-  { screen: 'legacy' } | { screen: 'sites' } | { screen: 'messages' }
+  { screen: 'legacy' } | { screen: 'sites' } | { screen: 'messages' } | { screen: 'members' }
 >;
 
 function screenOf(

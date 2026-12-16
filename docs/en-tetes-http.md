@@ -7,9 +7,10 @@ vérifie qu'il la suit ; `AZIMUT_WRITE_HEADERS_DOC=1 pnpm test` le réécrit.
 ## Ce que la construction produit
 
 - `dist/_headers` : tous les en-têtes, avec une politique de sécurité du
-  contenu dont `connect-src` ne nomme que l'API et le service
-  d'authentification déclarés à la construction (`VITE_AZIMUT_API_URL`,
-  `VITE_AZIMUT_AUTH_URL`). Cloudflare et de nombreux serveurs statiques le
+  contenu dont `connect-src` ne nomme que l'API, le service
+  d'authentification et les fonctions serveur déclarés à la construction
+  (`VITE_AZIMUT_API_URL`, `VITE_AZIMUT_AUTH_URL`,
+  `VITE_AZIMUT_FUNCTIONS_URL`). Cloudflare et de nombreux serveurs statiques le
   lisent tel quel.
 - Une balise meta `Content-Security-Policy` en tête de `index.html`, en
   secours. Une balise ne peut porter ni `frame-ancestors` ni la sécurité de

@@ -17,6 +17,8 @@ import type { Membership } from './identity.js';
 import { loadMemberships } from './load-memberships.js';
 import { readChosenOrg, writeChosenOrg } from './chosen-org.js';
 import { MfaGate } from './MfaGate.js';
+import { navigateTo } from '../app/useCurrentRoute.js';
+import { MEMBERS_ROUTE } from '../app/routes.js';
 import type { GoTrueClient } from '@supabase/auth-js';
 
 type Load =
@@ -24,8 +26,10 @@ type Load =
   | { readonly status: 'failed' }
   | { readonly status: 'ready'; readonly memberships: readonly Membership[] };
 
-export function IdentityGate({ client, config, userId, children }: {
+export function IdentityGate({ client, config, userId, sessionBar, children }: {
   readonly client: GoTrueClient;
+  /** La barre de session, avec ce que l'identité y ajoute. */
+  readonly sessionBar: (extra: ReactNode) => JSX.Element;
   readonly config: PostgrestConfig;
   readonly userId: string;
   readonly children: ReactNode;
@@ -58,18 +62,19 @@ export function IdentityGate({ client, config, userId, children }: {
     [current, userId],
   );
 
+  const bare = (content: ReactNode): JSX.Element => <>{sessionBar(null)}{content}</>;
   if (load.status === 'loading') {
-    return <p role="status" style={{ padding: SPACE.lg, fontSize: TEXT.small }}>{t('shell.auth.identity.loading')}</p>;
+    return bare(<p role="status" style={{ padding: SPACE.lg, fontSize: TEXT.small }}>{t('shell.auth.identity.loading')}</p>);
   }
   if (load.status === 'failed') {
-    return <div style={{ padding: SPACE.lg }}><StateBanner severity="blocking" message={t('shell.auth.identity.failed')} /></div>;
+    return bare(<div style={{ padding: SPACE.lg }}><StateBanner severity="blocking" message={t('shell.auth.identity.failed')} /></div>);
   }
   if (memberships.length === 0) {
-    return <div style={{ padding: SPACE.lg }}><StateBanner severity="warning" message={t('shell.auth.identity.none')} /></div>;
+    return bare(<div style={{ padding: SPACE.lg }}><StateBanner severity="warning" message={t('shell.auth.identity.none')} /></div>);
   }
 
   if (identity === null) {
-    return (
+    return bare(
       <section aria-label={t('shell.auth.identity.choose')} style={{ display: 'grid', gap: SPACE.sm, padding: SPACE.lg, maxWidth: 480 }}>
         <h1 style={{ ...LABEL_STYLE, margin: 0 }}>{t('shell.auth.identity.choose')}</h1>
         {memberships.map(m => (
@@ -80,12 +85,16 @@ export function IdentityGate({ client, config, userId, children }: {
             })}
           </Button>
         ))}
-      </section>
+      </section>,
     );
   }
 
   return (
     <SessionIdentityContext.Provider value={identity}>
+      {sessionBar(identity.actor === 'admin' ? (
+        // AUTH.7 — l'entrée des membres, visible même sans aucun site.
+        <Button rank="secondary" onClick={() => { navigateTo(MEMBERS_ROUTE.pattern); }}>{t('shell.members.nav')}</Button>
+      ) : null)}
       {memberships.length > 1 && (
         <div style={{ display: 'flex', justifyContent: 'flex-end', padding: `0 ${String(SPACE.md)}px` }}>
           <Button rank="secondary" onClick={() => { setChosen(null); }}>{t('shell.auth.identity.switch')}</Button>

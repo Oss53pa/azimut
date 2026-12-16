@@ -33,6 +33,12 @@ export const R_ROUTE = {
   pattern: '/sites/:siteId/wayfinding/messages',
 } as const;
 
+/**
+ * AUTH.7 (O3) — les membres et invitations de l'organisation. Comme le
+ * tableau des messages, hors de la chaîne que M8 (partie M) chronomètre.
+ */
+export const MEMBERS_ROUTE = { screen: 'members', pattern: '/organisation/membres' } as const;
+
 export type Route =
   | { readonly screen: 'sites' }
   /** M1bis (partie M) : fiche de site, bâtiments et niveaux. */
@@ -43,6 +49,8 @@ export type Route =
   | { readonly screen: 'validation'; readonly siteId: string }
   /** Partie R, section R2. */
   | { readonly screen: 'messages'; readonly siteId: string }
+  /** AUTH.7 (O3). */
+  | { readonly screen: 'members' }
   /** Tout le reste : l'atelier existant, qui navigue par vue et non par chemin. */
   | { readonly screen: 'legacy'; readonly path: string };
 
@@ -62,6 +70,10 @@ export function parseRoute(pathname: string): Route {
 
   // M1bis (partie M) : `/sites/:siteId`. Deux segments, ce qui la sépare de la
   // liste comme des écrans d'atelier sans ambiguïté.
+  if (segments.length === 2 && segments[0] === 'organisation' && segments[1] === 'membres') {
+    return { screen: 'members' };
+  }
+
   if (segments.length === 2 && segments[0] === 'sites') {
     return { screen: 'record', siteId: decode(segments[1]) };
   }
@@ -102,6 +114,8 @@ export function buildPath(route: Route): string {
     case 'footprints':
     case 'graph':
       return `/sites/${encode(route.siteId)}/levels/${encode(route.levelId)}/${route.screen}`;
+    case 'members':
+      return MEMBERS_ROUTE.pattern;
     case 'legacy':
       return route.path;
   }

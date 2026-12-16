@@ -53,7 +53,7 @@ réinitialisation et le départ. [Probable] Avec O3, l'ensemble est XL et doit
 | AUTH.4 | Identité, organisation et rôle lus de la session, à la place de `session-identity.ts` | M | AUTH.3 | Fait |
 | AUTH.5 | Double authentification exigée **en base** pour `admin` et `owner_rep` | M | AUTH.2 | Fait ; depuis la fusion, migration 0080 de la chaîne de sécurité |
 | AUTH.6 | Enrôlement et vérification de la double authentification au poste | M | AUTH.3, AUTH.5 | Fait |
-| AUTH.7 | Invitation, activation, réinitialisation, désactivation (O3) | L | AUTH.4 | Base et fonction serveur faites (0107, 0108) ; écrans à faire |
+| AUTH.7 | Invitation, activation, réinitialisation, désactivation (O3) | L | AUTH.4 | Fait : base et fonction serveur (0107, 0108), écrans (16 décembre 2026) |
 
 Les lots AUTH.0 à AUTH.6 suffisent à débloquer S6.4, S6.6b et S6.7. AUTH.7
 peut suivre, comme le cahier le place à l'incrément 4 avec L4.1.
@@ -275,9 +275,51 @@ Ce qui s'éprouve : `o3-cycle-de-vie-des-comptes.db` (base),
 `o3-connexion-desactivee.db` (vrai service, contre-épreuve faite sans le
 hook), `o3-fonction-comptes.db` (Deno, vrai service, vrai PostgREST).
 
-**Non fait.** Les écrans (membres, invitation, page d'acceptation, saisie
-d'un nouveau mot de passe après un lien de réinitialisation). « Ses tâches
+**Non fait** à cette date : les écrans, faits depuis (section suivante). « Ses tâches
 sont réaffectées avant désactivation, ou signalées » : A5 ne porte aucune
 entité de tâche assignée à un membre ; rien n'est réaffecté. `remove_member`
 supprime encore un rattachement (0075) : le transformer en désactivation
 ferait écrire au journal les décors d'essai qui le committent (QA5).
+
+## AUTH.7, écrans, 16 décembre 2026
+
+Trois écrans, bâtis sur les gabarits du studio (en-tête d'écran, cartes de
+mesure, registre et inspecteur, dialogue) :
+
+- `/organisation/membres`, pour l'`admin` de l'organisation courante, atteint
+  par le bouton « Membres » de la barre de session, présent même quand
+  l'organisation n'a encore aucun site. Quatre mesures (actifs, désactivés,
+  invitations en attente, expirées) ; le registre des membres, filtrable, dont
+  la ligne choisie ouvre l'inspecteur où se font les actes : désactiver,
+  réinitialiser la phrase de passe ou le second facteur, chacun confirmé, le
+  lien de réinitialisation montré une fois. Le rattachement de
+  l'administrateur lui-même ne porte aucun acte, un membre désactivé non
+  plus : seule une nouvelle invitation le réactive. Les invitations en
+  attente, révocables, sous le registre ; inviter (adresse et rôle) se fait
+  dans un dialogue, le lien n'étant montré qu'une fois.
+- `/invitation#<jeton>`, carte centrée comme la connexion : ce que vaut le lien, puis la phrase de passe du
+  compte à créer ; si un compte existe pour l'adresse, la connexion puis
+  l'acceptation sous ce compte.
+- Le retour d'un lien de réinitialisation, à toute adresse dont le fragment
+  porte `type=recovery` : la nouvelle phrase de passe.
+
+Les deux pages publiques passent avant la porte de connexion. Le jeton voyage
+dans le fragment, qu'aucun serveur ne reçoit, et le fragment est effacé de la
+barre d'adresse sitôt lu. La racine des fonctions serveur entre au studio par
+`VITE_AZIMUT_FUNCTIONS_URL`, et dans `connect-src`. Un rattachement désactivé
+n'est plus proposé au choix de l'organisation.
+
+Correctif de 0108 trouvé en construisant l'écran : un compte désactivé dans
+toutes ses organisations puis réinvité ne pouvait pas accepter, le hook lui
+refusant tout jeton. Le hook lui en rend un tant qu'une invitation vaut pour
+son adresse ; ce jeton ne lui ouvre rien d'autre (`o3-connexion-desactivee.db`,
+contre-épreuve faite avec l'ancien corps).
+
+Ce qui s'éprouve : `auth-7-comptes-poste.db` (le code des écrans contre le vrai
+service, le vrai PostgREST et la fonction sous Deno : inviter, accepter avec un
+compte neuf ou existant, suivre le lien de réinitialisation jusqu'au bout,
+désactiver), `auth/__tests__/accounts.test.ts` (entrées publiques, saisie,
+réponses relues, codes d'échec). Le parcours complet a été conduit une fois
+dans un navigateur contre ces services, sans erreur de console ni violation de
+la politique de sécurité ; ce parcours n'est pas une suite de la chaîne.
+

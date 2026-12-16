@@ -111,6 +111,8 @@ describe('lot 1 : le contrôle reconnaît chaque forme de secret', () => {
 describe('lot 1 : les variables d’environnement', () => {
   const STUDIO_ALLOWED = new Set([
     'VITE_AZIMUT_API_URL', 'VITE_AZIMUT_API_KEY', 'VITE_AZIMUT_AUTH_URL', 'VITE_AZIMUT_DB_SCHEMA',
+    // AUTH.7 : une adresse, comme les deux premières ; aucun secret.
+    'VITE_AZIMUT_FUNCTIONS_URL',
   ]);
   const NAME = /\b((?:VITE|AZIMUT)_[A-Z0-9_]+|DATABASE_URL|CHROMIUM_PATH)\b/g;
   const code = files.filter(f => /^(apps|packages|scripts)\/.*\.(ts|tsx|js|mjs)$/.test(f.path)

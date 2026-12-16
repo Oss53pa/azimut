@@ -498,8 +498,10 @@ reprendre.
 
 **Le hook de jeton du service d'authentification.** Un compte dont tous les
 rattachements sont désactivés ne reçoit plus de jeton, ni à la connexion ni
-au rafraîchissement. C'est `azimut.access_token_hook` qui le décide ; le
-service doit l'appeler :
+au rafraîchissement, sauf s'il est réinvité : tant qu'une invitation vaut pour
+son adresse, il en reçoit un, pour pouvoir l'accepter, qui ne lui ouvre rien
+d'autre. C'est `azimut.access_token_hook` qui le décide ; le service doit
+l'appeler :
 
 ```
 GOTRUE_HOOK_CUSTOM_ACCESS_TOKEN_ENABLED=true

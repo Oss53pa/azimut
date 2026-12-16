@@ -65,6 +65,16 @@ async function deactivate(org: string, userId: string): Promise<void> {
   });
 }
 
+/** Un acte de l'admin du décor, par une fonction de 0108 ; rend la colonne `t`. */
+async function asAdmin(act: (tx: postgres.TransactionSql) => Promise<readonly Record<string, unknown>[]>): Promise<string> {
+  return client.begin(async tx => {
+    await tx`set local role authenticated`;
+    await tx`select set_config('azimut.current_user_id', ${ADMIN}, true)`;
+    const [row] = await act(tx);
+    return String(row?.['t'] ?? '');
+  });
+}
+
 describe.runIf(runnable)('AUTH.7 — un compte désactivé ne se connecte plus', () => {
   beforeAll(async () => {
     client = postgres(dsn, { onnotice: () => undefined });
@@ -114,6 +124,31 @@ describe.runIf(runnable)('AUTH.7 — un compte désactivé ne se connecte plus',
     ]);
     await deactivate(ORG, userId);
     expect((await token({ email, password: PASSWORD }, 'password')).status).toBe(200);
+  });
+  it('rouvre la connexion de qui est réinvité, le temps que l’invitation vaut', async () => {
+    const email = `o3-retour-${Date.now().toString(36)}@example.invalid`;
+    const userId = await signUp(email);
+    await enrolFixtureMembers(text => client.unsafe(text), [{ orgId: ORG, userId, role: 'designer' }]);
+    await deactivate(ORG, userId);
+    expect((await token({ email, password: PASSWORD }, 'password')).status).toBe(403);
+
+    const invitationToken = await asAdmin(tx => tx`select azimut.create_invitation(${ORG}, ${email}, 'designer') as t`);
+    const back = await token({ email, password: PASSWORD }, 'password');
+    expect(back.status).toBe(200);
+
+    // Le jeton ainsi rendu ne lit rien tant que l'invitation n'est pas acceptée.
+    const visible = await client.begin(async tx => {
+      await tx`set local role authenticated`;
+      await tx`select set_config('request.jwt.claims', ${JSON.stringify({ sub: userId, email, aal: 'aal1', role: 'authenticated' })}, true)`;
+      return tx`select id from azimut.organization where id = ${ORG}`;
+    });
+    expect(visible).toHaveLength(0);
+
+    // Révoquée, l'invitation ne rouvre plus rien.
+    await asAdmin(tx => tx`select azimut.revoke_invitation((select id from azimut.user_invitation
+      where email = ${email} and accepted_at is null)) as t`);
+    expect((await token({ email, password: PASSWORD }, 'password')).status).toBe(403);
+    expect(invitationToken).toMatch(/^[0-9a-f]{64}$/);
   });
 });
 

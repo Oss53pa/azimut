@@ -4,6 +4,9 @@
  * La base ne laisse lire à chacun que ses propres rattachements (0075) ; le
  * filtre sur l'utilisateur n'est donc pas une protection, il rend la requête
  * explicite. L'identifiant est vérifié avant d'entrer dans la requête.
+ *
+ * AUTH.7 : un rattachement désactivé n'est pas proposé. La base ne lui ouvre
+ * déjà plus rien (0107) ; le proposer ferait choisir une organisation vide.
  */
 import { query, queryIn } from '../data/postgrest-http.js';
 import type { PostgrestConfig } from '../data/postgrest-http.js';
@@ -19,7 +22,7 @@ export async function loadMemberships(
 ): Promise<readonly Membership[] | null> {
   if (!UUID.test(userId)) return null;
   try {
-    const rows = await query<unknown>(config, 'membership', `select=org_id,role&user_id=eq.${userId}`);
+    const rows = await query<unknown>(config, 'membership', `select=org_id,role&user_id=eq.${userId}&deactivated_at=is.null`);
     const ids = rows.flatMap(row => {
       const id = typeof row === 'object' && row !== null ? (row as Record<string, unknown>)['org_id'] : null;
       return typeof id === 'string' && UUID.test(id) ? [id] : [];

@@ -6,7 +6,8 @@
  * corrigée.
  */
 import { type FormEvent, type JSX, useState } from 'react';
-import { Button, StateBanner, TextField, SPACE, TEXT, LABEL_STYLE } from '../components/ui/index.js';
+import { Button, StateBanner, TextField, SPACE } from '../components/ui/index.js';
+import { PublicPage } from './PublicPage.js';
 import { useI18n } from '../i18n/useI18n.js';
 import type { UiMessageKey } from '../i18n/messages.js';
 import { MAX_EMAIL_LENGTH, MAX_PASSWORD_LENGTH, signInInput } from './sign-in-input.js';
@@ -36,14 +37,12 @@ export function LoginScreen({ onSignIn }: {
   }
 
   return (
-    <main style={{ display: 'grid', placeItems: 'center', minHeight: '100vh', background: 'var(--surface-page)' }}>
+    <PublicPage title={t('shell.auth.title')} intro={t('shell.auth.intro')}>
       <form
         aria-label={t('shell.auth.title')}
         onSubmit={e => { void submit(e); }}
-        style={{ display: 'grid', gap: SPACE.md, width: 'min(360px, 100%)', padding: SPACE.lg }}
+        style={{ display: 'grid', gap: SPACE.lg }}
       >
-        <h1 style={{ ...LABEL_STYLE, margin: 0 }}>{t('shell.auth.title')}</h1>
-        <p style={{ margin: 0, fontSize: TEXT.small, color: 'var(--text-muted)' }}>{t('shell.auth.intro')}</p>
         {message !== null && <StateBanner severity="blocking" message={t(message)} />}
         <TextField
           label={t('shell.auth.email')} value={email} onChange={setEmail}
@@ -55,10 +54,10 @@ export function LoginScreen({ onSignIn }: {
           inputType="password" autoComplete="current-password" maxLength={MAX_PASSWORD_LENGTH}
           disabled={busy}
         />
-        <Button type="submit" onClick={() => undefined} disabled={busy}>
+        <Button rank="primary" type="submit" onClick={() => undefined} disabled={busy}>
           {busy ? t('shell.auth.submitting') : t('shell.auth.submit')}
         </Button>
       </form>
-    </main>
+    </PublicPage>
   );
 }

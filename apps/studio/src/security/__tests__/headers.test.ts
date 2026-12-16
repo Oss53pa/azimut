@@ -31,6 +31,10 @@ describe('lot 7 : la politique de sécurité du contenu', () => {
       VITE_AZIMUT_API_URL: 'https://abc.example.test/rest/v1',
       VITE_AZIMUT_AUTH_URL: 'https://abc.example.test/auth/v1',
     })).toEqual(['https://abc.example.test']);
+    expect(connectOrigins({
+      VITE_AZIMUT_API_URL: 'https://abc.example.test/rest/v1',
+      VITE_AZIMUT_FUNCTIONS_URL: 'https://fn.example.test/functions/v1',
+    })).toEqual(['https://abc.example.test', 'https://fn.example.test']);
     expect(connectOrigins({ VITE_AZIMUT_API_URL: 'http://abc.example.test/rest/v1' })).toEqual([]);
     expect(connectOrigins({ VITE_AZIMUT_API_URL: 'pas une adresse' })).toEqual([]);
     expect(directive(csp, 'connect-src')).toBe("connect-src 'self' https://abc.example.test");

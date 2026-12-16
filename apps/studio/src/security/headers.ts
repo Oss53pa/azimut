@@ -29,11 +29,15 @@ function originOf(value: string | undefined): string | null {
 export type BuildEnv = {
   readonly VITE_AZIMUT_API_URL?: string | undefined;
   readonly VITE_AZIMUT_AUTH_URL?: string | undefined;
+  readonly VITE_AZIMUT_FUNCTIONS_URL?: string | undefined;
 };
 
-/** Les origines que le studio joint : l'API et le service d'authentification, et elles seules. */
+/**
+ * Les origines que le studio joint : l'API, le service d'authentification et
+ * les fonctions serveur (AUTH.7), et elles seules.
+ */
 export function connectOrigins(env: BuildEnv): readonly string[] {
-  const origins = [env.VITE_AZIMUT_API_URL, env.VITE_AZIMUT_AUTH_URL]
+  const origins = [env.VITE_AZIMUT_API_URL, env.VITE_AZIMUT_AUTH_URL, env.VITE_AZIMUT_FUNCTIONS_URL]
     .map(originOf)
     .filter((o): o is string => o !== null);
   return [...new Set(origins)].sort();

@@ -61,15 +61,21 @@ function SignedInOnly({ client, children }: {
   }
   if (state.status === 'signed-out') return <LoginScreen onSignIn={session.signIn} />;
 
-  return (
-    <>
-      <div style={bar}>
-        <span>{t('shell.auth.signed_in_as', { email: state.email })}</span>
-        <Button rank="secondary" onClick={() => { void session.signOut(); }}>{t('shell.auth.sign_out')}</Button>
-      </div>
-      {config === null
-        ? <StateBanner severity="blocking" message={t('shell.auth.identity.failed')} />
-        : <IdentityGate client={client} config={config} userId={state.userId}>{children}</IdentityGate>}
-    </>
+  // La barre de session est posée par la porte d'identité : elle seule sait
+  // si l'utilisateur administre l'organisation choisie (AUTH.7).
+  const sessionBar = (extra: ReactNode): JSX.Element => (
+    <div style={bar}>
+      <span>{t('shell.auth.signed_in_as', { email: state.email })}</span>
+      {extra}
+      <Button rank="secondary" onClick={() => { void session.signOut(); }}>{t('shell.auth.sign_out')}</Button>
+    </div>
   );
+
+  return config === null
+    ? <>{sessionBar(null)}<StateBanner severity="blocking" message={t('shell.auth.identity.failed')} /></>
+    : (
+      <IdentityGate client={client} config={config} userId={state.userId} sessionBar={sessionBar}>
+        {children}
+      </IdentityGate>
+    );
 }
