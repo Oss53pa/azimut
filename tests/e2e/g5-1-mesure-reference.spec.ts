@@ -12,7 +12,10 @@ import { extractFontMetrics, fontMeasurer, measureText } from '@azimut/core-mode
  *
  * Le rendu de référence est celui d'un moteur de mise en forme complet, le
  * navigateur de la chaîne d'essai, réglé comme la mesure : approche de paires
- * appliquée, ligatures et substitutions contextuelles coupées. La mesure, elle,
+ * appliquée, ligatures et substitutions contextuelles coupées, géométrie
+ * exacte (`geometricPrecision`). Sans ce dernier réglage, le poste de la CI
+ * arrondit chaque chasse au pixel (« Toilettes » : 506 au lieu de 506,54),
+ * selon les réglages de rendu du système, que la mesure n'a pas à suivre. La mesure, elle,
  * ne lit que la table. Le navigateur sert ici de témoin, jamais de mesure.
  *
  * Tolérance : un dixième de pixel sur un corps de 200 pixels, soit l'arrondi
@@ -38,6 +41,7 @@ for (const name of ['ibm-plex-mono-latin-400', 'grand-hotel-latin']) {
     await page.setContent(
       `<style>@font-face{font-family:Reference;src:url(data:font/woff2;base64,${bytes.toString('base64')}) format('woff2')}` +
       `span{font-family:Reference;font-size:${String(SIZE_PX)}px;white-space:pre;font-kerning:normal;` +
+      'text-rendering:geometricPrecision;' +
       'font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0,"calt" 0}</style><div id="host"></div>',
     );
     for (const text of TEXTS) {
