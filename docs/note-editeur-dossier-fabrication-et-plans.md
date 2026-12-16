@@ -7,7 +7,7 @@ répertoires et des plans « Vous êtes ici ». Ces documents ne sont pas dans l
 dépôt et n'y entreront pas (données client réelles, CLAUDE.md) ; la note n'en
 reprend que la structure.
 
-Les décisions ci-dessous sont celles de l'utilisatrice, le 16/12/2026. Elles
+Les décisions ci-dessous sont celles de l'utilisatrice, le 16/12/2026, toutes deux séries tranchées. Elles
 n'ont pas valeur de cahier tant que l'éditeur ne les y a pas reportées. Aucun
 code n'en dépend encore.
 
@@ -54,14 +54,47 @@ bloc : plans d'implantation, catalogue des types, puis une fiche par support
 (situation, repérage, support coté, faces, fabrication, réserves, cartouche).
 Mise en page par la composition de page (T-2.19). Nommage selon D11.
 
-## Série B — plans d'information et répertoires (à trancher)
+## Série B — plans d'information et répertoires (tranchée)
 
-B7 placement des noms sur le plan simplifié et anomalie de chevauchement ;
-B8 nom court des destinations ; B9 destination la plus proche d'une catégorie ;
-B10 entrée la plus proche tracée sur le plan ; B11 couleurs des catégories.
+**B7. Placement des noms sur le plan simplifié.** Cascade déterministe, dans
+cet ordre : horizontal dans la cellule, tourné de 90°, nom court (B8), numéro
+seul renvoyant au répertoire. Un chevauchement qui subsiste est une anomalie
+bloquante : il empêche le bon à tirer. Aucune retouche à la main (INV-1) ;
+seule une indication facultative d'orientation ou d'ancrage, stockée comme
+donnée sur la cellule, oriente la cascade. Le code d'anomalie et la règle de
+chevauchement (marge, mesure par les métriques de police de G5.1) sont à
+définir.
+
+**B8. Nom court.** Un champ facultatif `short_name` sur chaque destination de
+l'annuaire, saisi, de longueur maximale à fixer, employé seulement quand le
+nom complet ne tient pas. Aucune abréviation automatique.
+
+**B9. Destination la plus proche d'une catégorie.** Une ligne de message peut
+désigner une catégorie au lieu d'une destination. À la compilation, le calcul
+de parcours retient pour chaque support la destination de cette catégorie la
+plus proche, pour le profil en vigueur, et en tire la flèche. Égalité de coût
+départagée par identifiant (INV-4). Touche la génération du tableau des
+messages (partie H, M02.W6 de la partie N) et la question du profil de
+référence déjà ouverte dans `note-editeur-points-ouverts-stylet-tableau.md`.
+
+**B10. Entrée la plus proche.** Même mécanisme que B9, avec la catégorie
+« entrée » ; le parcours retenu est tracé sur le plan « Vous êtes ici », dans
+le style d'un jeton de thème, et recalculé quand une entrée change.
+
+**B11. Catégories et couleurs.** Deux niveaux. Les catégories fines de
+l'annuaire organisent le répertoire ; chacune est rattachée à un grand groupe
+qui porte la couleur du plan. La couleur vient de la charte du client, jamais
+du registre de sécurité (INV-3). Un seul classement par destination : aucune
+liste propre aux plans.
 
 ## Ce que l'éditeur doit trancher
 
 Le report de A1 à A6 dans les parties A5 (modèle), N4 (module 04), D11
 (nommage) et F (écrans), et la place de ces données dans la propriété scindée
 de la partie L (implantation au module 02, fabrication au module 04).
+
+Le report de B7 à B11 dans les parties D (plan simplifié, orientation D6), H
+(tableau des messages), A5 (annuaire : `short_name`, groupe de catégorie) et
+dans le dictionnaire des anomalies (chevauchement de noms). Les valeurs
+laissées ouvertes : longueur maximale du nom court, marge de chevauchement,
+liste de départ des fixations (A2).
