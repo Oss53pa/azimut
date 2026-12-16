@@ -72,13 +72,14 @@ export function Dialog({
       style={{
         position: 'fixed',
         inset: 0,
-        // Aucun voile, par décision d'Oss53pa du 16 décembre 2026 : F4.2
-        // n'accorde aux éléments flottants qu'« une élévation minimale », que
-        // porte l'ombre `--shadow-dialog` du panneau. Le jeton `--overlay-scrim`
-        // existe (palette de commandes, aide des raccourcis) mais n'est pas
-        // employé ici. Le conteneur reste transparent et intercepte les
-        // clics ; `aria-modal` fait le reste pour les technologies
-        // d'assistance.
+        // Le voile `--overlay-scrim`, comme la palette de commandes et l'aide
+        // des raccourcis, par décision d'Oss53pa du 16 décembre 2026 ; le
+        // panneau garde en plus l'élévation minimale de F4.2. La galerie de
+        // F6, qui pose ses boîtes côte à côte sans geste (`takeFocus` faux),
+        // n'en reçoit pas : le voile couvrirait ses voisines. Le conteneur
+        // intercepte les clics ; `aria-modal` fait le reste pour les
+        // technologies d'assistance.
+        background: takeFocus ? 'var(--overlay-scrim)' : undefined,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
