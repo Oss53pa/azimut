@@ -44,6 +44,12 @@ export type SnapTarget = {
   readonly screenY: number;
   /** Owning object id, for deterministic tiebreaking. */
   readonly sourceId: string;
+  /**
+   * E8.1 — pour une cible d'alignement sur un objet voisin, la droite du
+   * repère métier qui la porte : verticale (`x`, abscisse fixe) ou
+   * horizontale (`y`). Elle s'affiche comme guide pendant le geste.
+   */
+  readonly guide?: { readonly axis: 'x' | 'y'; readonly at_m: number } | undefined;
 };
 
 export type SnapResult = {

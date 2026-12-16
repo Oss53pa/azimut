@@ -91,6 +91,35 @@ export function extractSegments(
   return segments;
 }
 
+/**
+ * E8.1 — les alignements sur les objets voisins (décision du 16/12/2026 :
+ * les guides de l'éditeur sont calculés, jamais posés ni mémorisés). Chaque
+ * sommet propose deux cibles : le point du curseur ramené sur sa verticale,
+ * et sur son horizontale. La distance se mesure à l'écran comme pour toute
+ * cible (E8.2) ; la droite qui porte la cible s'affiche en guide.
+ */
+export function generateAlignmentTargets(
+  objects: readonly SceneObject[],
+  cursorMeter: Point,
+  view: ViewState,
+  viewport: ViewportSize,
+): readonly SnapTarget[] {
+  const targets: SnapTarget[] = [];
+  for (const obj of objects) {
+    obj.vertices.forEach((v, i) => {
+      const onX = { x_m: v.x_m, y_m: cursorMeter.y_m };
+      const onY = { x_m: cursorMeter.x_m, y_m: v.y_m };
+      const sx = toScreenPx(onX, view, viewport);
+      const sy = toScreenPx(onY, view, viewport);
+      targets.push(
+        { kind: 'guide', point: onX, screenX: sx.x, screenY: sx.y, sourceId: `${obj.id}-ax${String(i)}`, guide: { axis: 'x', at_m: v.x_m } },
+        { kind: 'guide', point: onY, screenX: sy.x, screenY: sy.y, sourceId: `${obj.id}-ay${String(i)}`, guide: { axis: 'y', at_m: v.y_m } },
+      );
+    });
+  }
+  return targets;
+}
+
 // ---------------------------------------------------------------------------
 // Full snap pipeline
 // ---------------------------------------------------------------------------
@@ -101,6 +130,7 @@ export type SnapConfig = {
   readonly snapToVertices: boolean;
   readonly snapToMidpoints: boolean;
   readonly snapToGrid: boolean;
+  readonly snapToGuides: boolean;
   readonly gridSpacing_m: number;
 };
 
@@ -110,6 +140,7 @@ export const DEFAULT_SNAP_CONFIG: SnapConfig = {
   snapToVertices: true,
   snapToMidpoints: true,
   snapToGrid: true,
+  snapToGuides: true,
   gridSpacing_m: 1,
 };
 
@@ -152,7 +183,12 @@ export function runSnapPipeline(
     targets.push(...generateMidpointTargets(segments, toScreen));
   }
 
-  // 3. Grid targets
+  // 3. Alignment targets (E8.1), shown as guides
+  if (config.snapToGuides) {
+    targets.push(...generateAlignmentTargets(objects, cursorMeter, view, viewport));
+  }
+
+  // 4. Grid targets
   if (config.snapToGrid && config.gridSpacing_m > 0) {
     const visible = visibleBounds(view, viewport);
     const toScreen = (p: Point) => toScreenPx(p, view, viewport);
@@ -166,7 +202,7 @@ export function runSnapPipeline(
     );
   }
 
-  // 4. Find best target
+  // 5. Find best target
   return findSnapTarget(
     cursorScreen.x, cursorScreen.y,
     cursorMeter,

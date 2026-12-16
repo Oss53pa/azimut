@@ -153,9 +153,10 @@ describe('runSnapPipeline', () => {
     const objects: SceneObject[] = [
       { id: 'obj', vertices: [vertexPoint] },
     ];
-    // Cursor 20px away — beyond 8px tolerance
-    const cursorScreen = { x: vertexScreen.x + 20, y: vertexScreen.y };
-    const cursorMeter: Point = { x_m: 1.2, y_m: 0 };
+    // Cursor 20px away on both axes — beyond 8px tolerance, and aligned
+    // with nothing (an aligned cursor would rightly catch a guide, E8.1).
+    const cursorScreen = { x: vertexScreen.x + 20, y: vertexScreen.y + 20 };
+    const cursorMeter: Point = { x_m: 1.2, y_m: -0.2 };
 
     const result = runSnapPipeline(
       cursorScreen, cursorMeter, objects, VIEW, VIEWPORT,
@@ -188,6 +189,7 @@ describe('runSnapPipeline', () => {
       snapToVertices: false,
       snapToMidpoints: false,
       snapToGrid: true,
+      snapToGuides: false,
       gridSpacing_m: 1,
     };
     // Grid point at (1, 0) maps to a specific screen pixel
@@ -227,6 +229,7 @@ describe('runSnapPipeline', () => {
       snapToVertices: false,
       snapToMidpoints: true,
       snapToGrid: false,
+      snapToGuides: false,
       gridSpacing_m: 1,
     };
     // Two vertices; the midpoint is at (2.5, 0)
@@ -255,9 +258,9 @@ describe('runSnapPipeline', () => {
     const objects: SceneObject[] = [
       { id: 'obj', vertices: [p] },
     ];
-    // 5px away — beyond 2px tolerance
-    const cursorScreen = { x: pScreen.x + 5, y: pScreen.y };
-    const cursorMeter: Point = { x_m: 1.05, y_m: 0 };
+    // 5px away on both axes — beyond 2px tolerance, aligned with nothing
+    const cursorScreen = { x: pScreen.x + 5, y: pScreen.y + 5 };
+    const cursorMeter: Point = { x_m: 1.05, y_m: -0.05 };
 
     const result = runSnapPipeline(
       cursorScreen, cursorMeter, objects, VIEW, VIEWPORT, config,
@@ -296,5 +299,52 @@ describe('runSnapPipeline', () => {
     // At (400, 300) = viewport center = (0, 0) in meters
     // Grid point (0, 0) is right there, so it should snap to grid
     expect(result.target === null || result.target.kind === 'grid').toBe(true);
+  });
+
+  describe('E8.1 — alignements sur les objets voisins, affichés en guides', () => {
+    const objects: SceneObject[] = [{ id: 'obj', vertices: [{ x_m: 1, y_m: 2 }] }];
+
+    it('ramène le curseur sur la verticale d\'un sommet et nomme la droite', () => {
+      const near = meterToPixel({ x_m: 1, y_m: -1 }, VIEW, VIEWPORT);
+      const result = runSnapPipeline(
+        { x: near.x + 3, y: near.y }, { x_m: 1.03, y_m: -1 }, objects, VIEW, VIEWPORT,
+        { ...DEFAULT_SNAP_CONFIG, snapToGrid: false },
+      );
+      expect(result.target?.kind).toBe('guide');
+      expect(result.target?.guide).toEqual({ axis: 'x', at_m: 1 });
+      expect(result.point).toEqual({ x_m: 1, y_m: -1 });
+    });
+
+    it('ramène le curseur sur l\'horizontale d\'un sommet', () => {
+      const near = meterToPixel({ x_m: -3, y_m: 2 }, VIEW, VIEWPORT);
+      const result = runSnapPipeline(
+        { x: near.x, y: near.y + 4 }, { x_m: -3, y_m: 1.96 }, objects, VIEW, VIEWPORT,
+        { ...DEFAULT_SNAP_CONFIG, snapToGrid: false },
+      );
+      expect(result.target?.guide).toEqual({ axis: 'y', at_m: 2 });
+      expect(result.point).toEqual({ x_m: -3, y_m: 2 });
+    });
+
+    it('passe après le sommet et avant la grille (E8.2)', () => {
+      const near = meterToPixel({ x_m: 1, y_m: 0 }, VIEW, VIEWPORT);
+      const onGrid = runSnapPipeline(
+        { x: near.x + 2, y: near.y }, { x_m: 1.02, y_m: 0 }, objects, VIEW, VIEWPORT,
+      );
+      expect(onGrid.target?.kind).toBe('guide');
+      const onVertex = meterToPixel({ x_m: 1, y_m: 2 }, VIEW, VIEWPORT);
+      const vertex = runSnapPipeline(
+        { x: onVertex.x + 2, y: onVertex.y }, { x_m: 1.02, y_m: 2 }, objects, VIEW, VIEWPORT,
+      );
+      expect(vertex.target?.kind).toBe('vertex');
+    });
+
+    it('se désactive par la configuration', () => {
+      const near = meterToPixel({ x_m: 1, y_m: -1 }, VIEW, VIEWPORT);
+      const result = runSnapPipeline(
+        { x: near.x + 3, y: near.y }, { x_m: 1.03, y_m: -1 }, objects, VIEW, VIEWPORT,
+        { ...DEFAULT_SNAP_CONFIG, snapToGrid: false, snapToGuides: false },
+      );
+      expect(result.target).toBeNull();
+    });
   });
 });

@@ -31,6 +31,8 @@ import {
 import { buildClipboardPayload, shapesFromClipboard } from './document-clipboard.js';
 import { geometryFromCommandData, kindForGeometry, shapeBounds } from './shape-geometry.js';
 import type { EditorDocumentApi } from './use-editor-document.js';
+import type { HandleId } from '../viewport/workspace/index.js';
+import { habillageBounds, resizeBounds, resizeShapesCommand } from './resize.js';
 
 // ---------------------------------------------------------------------------
 // Options
@@ -60,6 +62,12 @@ export type EditorOperations = {
   readonly buildPayload: (ids: readonly string[]) => ClipboardPayload | null;
   readonly paste: (result: PasteResult & { ok: true }) => void;
   readonly cut: (ids: readonly string[]) => void;
+  /**
+   * Étire la sélection d'habillage par une poignée, du déplacement donné en
+   * mètres. `groupKey` réunit un geste continu en une seule annulation (E5.2).
+   * Rend `false` si l'opération est refusée.
+   */
+  readonly resize: (handle: HandleId, dx_m: number, dy_m: number, groupKey?: string) => boolean;
 };
 
 // ---------------------------------------------------------------------------
@@ -206,7 +214,22 @@ export function useEditorOperations(
     announce(t('conception.editor.announce.cut', { count: command.before.slots.length }));
   }, [document, execute, now, announce, t]);
 
+  const resize = useCallback((handle: HandleId, dx_m: number, dy_m: number, groupKey?: string): boolean => {
+    const from = habillageBounds(document, selectedIds);
+    const to = from === null ? null : resizeBounds(from, handle, dx_m, dy_m);
+    if (from === null || to === null) {
+      announce(t('conception.editor.resize.refused'));
+      return false;
+    }
+    const command = resizeShapesCommand(document, selectedIds, from, to, now(), groupKey);
+    if (command === null) return false;
+    execute(command);
+    announce(t('conception.editor.announce.resized'));
+    return true;
+  }, [document, execute, selectedIds, now, announce, t]);
+
   return {
+    resize,
     commitShape,
     deleteSelected,
     align,

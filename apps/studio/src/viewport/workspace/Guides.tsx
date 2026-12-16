@@ -1,7 +1,7 @@
 import { type JSX } from 'react';
 import { f6, type F6StateProps } from '../../components/ui/states.js';
 import { SPACE, TEXT } from '../../components/ui/tokens.js';
-import { toView } from '../view-transform.js';
+import { toView, visibleBounds } from '../view-transform.js';
 import { strokeFor, DISABLED_OPACITY, LOADING_DASH, type ViewFrame } from './geometry.js';
 
 /** Un guide : une droite du repère métier, verticale (`x`, à abscisse fixe) ou horizontale (`y`). */
@@ -31,13 +31,15 @@ export function Guides({
       strokeDasharray={loading ? LOADING_DASH : undefined}
     >
       {guides.map(guide => {
-        const at = toView(
-          guide.axis === 'x' ? { x_m: guide.at_m, y_m: view.centerY_m } : { x_m: view.centerX_m, y_m: guide.at_m },
-          view, viewport,
-        );
-        return guide.axis === 'x'
-          ? <line key={guide.id} x1={at.x_px} x2={at.x_px} y1={0} y2={viewport.height_px}  />
-          : <line key={guide.id} x1={0} x2={viewport.width_px} y1={at.y_px} y2={at.y_px}  />;
+        // La droite traverse toute l'emprise visible ; ses deux bouts passent
+        // par la transformation, si bien qu'une vue tournée la tourne aussi.
+        const { min, max } = visibleBounds(view, viewport);
+        const [a, b] = guide.axis === 'x'
+          ? [{ x_m: guide.at_m, y_m: max.y_m }, { x_m: guide.at_m, y_m: min.y_m }]
+          : [{ x_m: min.x_m, y_m: guide.at_m }, { x_m: max.x_m, y_m: guide.at_m }];
+        const p = toView(a, view, viewport);
+        const q = toView(b, view, viewport);
+        return <line key={guide.id} x1={p.x_px} y1={p.y_px} x2={q.x_px} y2={q.y_px} />;
       })}
       {error !== undefined && (
         <text x={SPACE.sm} y={viewport.height_px - SPACE.sm} fontSize={TEXT.micro} fill="var(--state-blocking)" stroke="none">

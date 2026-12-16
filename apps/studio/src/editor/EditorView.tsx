@@ -48,6 +48,7 @@ import {
   shapesOfLevel,
 } from './editor-document.js';
 import { levelInitialView } from './level-view.js';
+import { habillageBounds, selectionBounds } from './resize.js';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -144,6 +145,16 @@ export function EditorView(): JSX.Element {
       .map(f => ({ id: f.id, vertices: f.geometry.vertices }));
     return [...footprints, ...levelSceneObjects(document, selectedLevel)];
   }, [site, document, selectedLevel]);
+
+  // ---- Cadre de sélection et poignées (T-0.13) ----
+  const frame = useMemo(
+    () => selectionBounds(document, site.footprints, selection.selectedIds),
+    [document, site.footprints, selection.selectedIds],
+  );
+  const resizable = useMemo(
+    () => habillageBounds(document, selection.selectedIds) !== null,
+    [document, selection.selectedIds],
+  );
 
   // ---- Canvas API ----
   const canvasApiRef = useRef<EditorCanvasApi | null>(null);
@@ -258,6 +269,8 @@ export function EditorView(): JSX.Element {
             onGestureCommit={operations.commitShape}
             onInkNotice={notice => { setAnnouncement(t(`conception.editor.ink.${notice}`)); }}
             onPointerSnap={setSnap}
+            selectionBounds={frame}
+            onResize={resizable ? (handle, dx, dy) => { operations.resize(handle, dx, dy); } : undefined}
             ariaLabel={t('conception.editor.canvas.aria', { level: levelName })}
           >
             <FloorPlanScene

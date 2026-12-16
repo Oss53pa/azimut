@@ -41,6 +41,12 @@ import type { ShapeCommandData } from './command-integration.js';
 import { previewToData } from './command-integration.js';
 import { useI18n } from '../i18n/useI18n.js';
 import { useEditorInk } from './use-editor-ink.js';
+import { useHandleDrag } from './use-handle-drag.js';
+import { useCanvasZoom } from './use-canvas-zoom.js';
+import { nudgeStep } from './resize.js';
+import { SelectionOverlay } from './scene/SelectionOverlay.js';
+import type { Bounds } from './shape-geometry.js';
+import type { HandleId } from '../viewport/workspace/index.js';
 import type { EditorInkNotice } from './use-editor-ink.js';
 
 // ---------------------------------------------------------------------------
@@ -83,6 +89,10 @@ type EditorCanvasProps = {
   readonly ariaLabel?: string | undefined;
   /** J1 — what a stylus stroke produced, to be announced (E6.3). */
   readonly onInkNotice?: ((notice: EditorInkNotice) => void) | undefined;
+  /** T-0.13 — le rectangle de la sélection, en mètres ; `null` sans sélection. */
+  readonly selectionBounds?: Bounds | null | undefined;
+  /** T-0.13 — l'étirement par une poignée, en mètres ; absent, pas de poignées. */
+  readonly onResize?: ((handle: HandleId, dx_m: number, dy_m: number) => void) | undefined;
 };
 
 // ---------------------------------------------------------------------------
@@ -118,6 +128,8 @@ export function EditorCanvas({
   onPointerSnap,
   ariaLabel,
   onInkNotice,
+  selectionBounds = null,
+  onResize,
 }: EditorCanvasProps): JSX.Element {
   const { t } = useI18n();
   const svgLabel = ariaLabel ?? t('conception.editor.canvas.default');
@@ -158,45 +170,7 @@ export function EditorCanvas({
   }, []);
 
   // ---- Zoom API (exposed via onReady) ----
-  const zoomIn = useCallback(() => {
-    const vp = getViewport();
-    dispatchView({
-      type: 'zoom', steps: 1,
-      pivot: { x: vp.width_px / 2, y: vp.height_px / 2 },
-      viewport: vp,
-    });
-  }, [getViewport]);
-
-  const zoomOut = useCallback(() => {
-    const vp = getViewport();
-    dispatchView({
-      type: 'zoom', steps: -1,
-      pivot: { x: vp.width_px / 2, y: vp.height_px / 2 },
-      viewport: vp,
-    });
-  }, [getViewport]);
-
-  const zoomFit = useCallback(() => {
-    const vp = getViewport();
-    const objs = sceneObjectsRef.current;
-    if (objs.length === 0) return;
-    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-    for (const obj of objs) {
-      for (const v of obj.vertices) {
-        if (v.x_m < minX) minX = v.x_m;
-        if (v.y_m < minY) minY = v.y_m;
-        if (v.x_m > maxX) maxX = v.x_m;
-        if (v.y_m > maxY) maxY = v.y_m;
-      }
-    }
-    if (minX === Infinity) return;
-    dispatchView({
-      type: 'fit',
-      bounds: { minX, minY, maxX, maxY },
-      viewport: vp,
-      padding_px: 40,
-    });
-  }, [getViewport]);
+  const { zoomIn, zoomOut, zoomFit } = useCanvasZoom(getViewport, dispatchView, sceneObjectsRef);
 
   useEffect(() => {
     onReady?.({ zoomIn, zoomOut, zoomFit });
@@ -249,6 +223,17 @@ export function EditorCanvas({
     onNotice: notice => { onInkNotice?.(notice); },
   });
 
+  // ---- Poignées de transformation (T-0.13) ----
+  const handleDrag = useHandleDrag({
+    svgRef, view, viewport, bounds: selectionBounds,
+    onResize: (handle, dx, dy) => { onResize?.(handle, dx, dy); },
+  });
+  const nudge = useCallback((handle: HandleId, dx: -1 | 0 | 1, dy: -1 | 0 | 1, large: boolean) => {
+    const step = nudgeStep(large);
+    onResize?.(handle, dx * step, dy * step);
+  }, [onResize]);
+  const guide = snapResult.target?.guide;
+
   // ---- Snap reporting (E8) ----
   useEffect(() => { onPointerSnap?.(snapResult); }, [snapResult, onPointerSnap]);
 
@@ -281,6 +266,7 @@ export function EditorCanvas({
   }, [isPanMode, toolPointerDown, ink]);
 
   const handlePointerMove = useCallback((e: React.PointerEvent<SVGSVGElement>) => {
+    if (handleDrag.move(e)) return;
     if (panOrigin.current !== null) {
       e.preventDefault();
       const dx = e.clientX - panOrigin.current.x;
@@ -291,9 +277,10 @@ export function EditorCanvas({
     }
     if (ink.move(e)) return;
     toolPointerMove(e);
-  }, [toolPointerMove, ink]);
+  }, [toolPointerMove, ink, handleDrag]);
 
   const handlePointerUp = useCallback((e: React.PointerEvent<SVGSVGElement>) => {
+    if (handleDrag.up(e)) return;
     if (panOrigin.current !== null) {
       (e.target as Element).releasePointerCapture?.(e.pointerId);
       panOrigin.current = null;
@@ -301,7 +288,7 @@ export function EditorCanvas({
     }
     if (ink.up(e)) return;
     toolPointerUp(e);
-  }, [toolPointerUp, ink]);
+  }, [toolPointerUp, ink, handleDrag]);
 
   // ---- Keyboard: space for pan (gesture modifier, not a shortcut) ----
   // Zoom +/- is handled centrally by useShortcuts (E16).
@@ -349,7 +336,9 @@ export function EditorCanvas({
             background: 'var(--surface-page)',
           }}
           aria-label={svgLabel}
-          role="img"
+          // Un groupe, pas une image : les objets nommés (E6.3) et les
+          // poignées qu'il contient doivent rester lisibles au lecteur d'écran.
+          role="group"
           tabIndex={0}
           onWheel={handleWheel}
           onPointerDown={handlePointerDown}
@@ -369,6 +358,15 @@ export function EditorCanvas({
           </g>
           {/* Overlay layer (pixel-space) */}
           <g data-layer="overlay">
+            <SelectionOverlay
+              view={view}
+              viewport={viewport}
+              bounds={handleDrag.preview ?? selectionBounds}
+              resizable={onResize !== undefined}
+              guides={guide === undefined ? [] : [{ id: 'alignement', ...guide }]}
+              onGrab={handleDrag.grab}
+              onNudge={nudge}
+            />
             <SnapIndicator snapResult={snapResult} />
           </g>
         </svg>

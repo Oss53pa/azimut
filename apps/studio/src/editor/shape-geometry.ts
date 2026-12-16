@@ -30,7 +30,7 @@ export type Bounds = {
   readonly maxY_m: number;
 };
 
-function boundsOfPoints(points: readonly Point[]): Bounds | null {
+export function boundsOfPoints(points: readonly Point[]): Bounds | null {
   if (points.length === 0) return null;
   let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
   for (const p of points) {

@@ -37,7 +37,7 @@ test.describe('J1.2 (partie J) — le cercle et l’ovale dans l’éditeur d’
   });
 
   test('un ovale au stylet devient une ellipse ; un cercle approximatif, un cercle', async ({ page }) => {
-    const canvas = page.getByRole('img', { name: /Éditeur|Editor/ });
+    const canvas = page.getByRole('group', { name: /Éditeur|Editor/ });
     const before = await canvas.locator('ellipse').count();
     await penOval(canvas, 120, 60);
     await expect(canvas.locator('ellipse')).toHaveCount(before + 1);
@@ -51,7 +51,7 @@ test.describe('J1.2 (partie J) — le cercle et l’ovale dans l’éditeur d’
   });
 
   test('un ovale de biais n’est pas redressé d’office, et le dit', async ({ page }) => {
-    const canvas = page.getByRole('img', { name: /Éditeur|Editor/ });
+    const canvas = page.getByRole('group', { name: /Éditeur|Editor/ });
     const before = await canvas.locator('ellipse').count();
     await penOval(canvas, 120, 50, 45);
     await expect(page.getByText(/Ovale tracé de biais|Oval drawn at an angle/)).toBeAttached();
@@ -66,7 +66,7 @@ test.describe('J1.2 (partie J) — le rectangle au stylet dans l’éditeur d’
     await page.getByRole('toolbar', { name: /./ }).getByRole('button', { name: /^Rectangle/ }).click();
     await expect(page.getByRole('button', { name: /^Rectangle/, pressed: true })).toBeVisible();
 
-    const canvas = page.getByRole('img', { name: /Éditeur|Editor/ });
+    const canvas = page.getByRole('group', { name: /Éditeur|Editor/ });
     const before = await canvas.locator('rect').count();
     const box = await canvas.boundingBox();
     if (box === null) throw new Error('canevas introuvable');
