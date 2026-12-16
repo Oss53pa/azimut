@@ -18,6 +18,19 @@ const FOOTPRINTS = `/sites/${SITE}/levels/${LEVEL}/footprints`;
 const ZONE = /Zone de travail : tracez au stylet|Work area: draw with a stylus/;
 
 /**
+ * La zone a pris la largeur de son hôte. Avant, deux mesures successives de sa
+ * matrice peuvent être égales alors que le recadrage n'a pas encore eu lieu :
+ * c'est ce que la CI a montré, deux fois, sur deux essais de ce fichier.
+ */
+async function zoneSized(page: Page): Promise<void> {
+  const zone = page.getByRole('img', { name: ZONE });
+  await expect.poll(async () => zone.evaluate(svg => {
+    const host = svg.parentElement;
+    return host !== null && svg.getAttribute('width') === String(Math.round(host.getBoundingClientRect().width));
+  })).toBe(true);
+}
+
+/**
  * La zone une fois posée : sa matrice d'écran ne bouge plus d'une mesure à la
  * suivante. Tant que la zone se recadre sur son contenu, un trait capté à
  * cheval sur deux cadrages se déforme et n'est plus reconnu ; c'est une course
@@ -26,6 +39,7 @@ const ZONE = /Zone de travail : tracez au stylet|Work area: draw with a stylus/;
  */
 async function settledZone(page: Page): Promise<{ x: number; y: number; width: number; height: number }> {
   const zone = page.getByRole('img', { name: ZONE });
+  await zoneSized(page);
   const matrix = (): Promise<string> => zone.evaluate(el => {
     const svg = el instanceof SVGGraphicsElement ? el : el.querySelector('svg');
     const m = svg?.getScreenCTM();
@@ -242,11 +256,7 @@ test.describe('E3.3 (partie E) — zoom et déplacement dans la zone de travail'
    * mesures égales avant de partir.
    */
   async function settledDraftBox(page: Page): Promise<{ x: number; y: number; width: number; height: number }> {
-    const zone = page.getByRole('img', { name: ZONE });
-    await expect.poll(async () => zone.evaluate(svg => {
-      const host = svg.parentElement;
-      return host !== null && svg.getAttribute('width') === String(Math.round(host.getBoundingClientRect().width));
-    })).toBe(true);
+    await zoneSized(page);
     let previous = await draftBox(page);
     await expect.poll(async () => {
       const now = await draftBox(page);
