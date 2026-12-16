@@ -11,6 +11,7 @@ import { recallBackdrop, rememberBackdrop } from '../viewport/backdrop-settings.
 import type { BackdropSettings } from '../viewport/backdrop-settings.js';
 import { browserStore } from '../viewport/view-memory.js';
 import { PresenceOverlay } from '../viewport/PresenceOverlay.js';
+import { WorkView } from '../viewport/workspace/index.js';
 import { usePresenceReport } from '../viewport/use-presence-report.js';
 import { imageToWorld } from '../domain/plan-placement.js';
 import type { PlanPlacement } from '../domain/plan-placement.js';
@@ -142,14 +143,14 @@ export function InkWorkZone(props: InkWorkZoneProps): JSX.Element {
         onChange={changeBackdrop} />
       <ZoneViewControls onZoomIn={() => { zone.zoomBy(1); }} onZoomOut={() => { zone.zoomBy(-1); }} onRefit={zone.refit} />
       <div ref={host} style={{ width: '100%' }}>
-        <svg
-          ref={surface}
-          role="img"
-          aria-label={t('conception.ink.zone.label')}
-          width={width}
-          height={ZONE_HEIGHT_PX}
-          style={{ display: 'block', background: 'var(--surface-canvas)', touchAction: 'none', cursor: 'crosshair' }}
-          {...zone.intercept(handlers)}
+        <WorkView
+          surfaceRef={surface}
+          label={t('conception.ink.zone.label')}
+          view={view}
+          viewport={viewport}
+          pointer={zone.intercept(handlers)}
+          onPan={zone.panBy}
+          onZoom={zone.zoomBy}
         >
           {background !== null && (
             <image
@@ -188,7 +189,7 @@ export function InkWorkZone(props: InkWorkZoneProps): JSX.Element {
               stroke="var(--text-primary)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
           )}
           <PresenceOverlay project={p => toView(p, view, viewport)} />
-        </svg>
+        </WorkView>
       </div>
       {props.recognized !== null && (
         <div style={{ display: 'flex', gap: SPACE.md, alignItems: 'center', flexWrap: 'wrap', fontSize: TEXT.body }}>

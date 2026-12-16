@@ -11,17 +11,20 @@ export type TransformHandlesProps = F6StateProps & ViewFrame & {
   readonly label: string;
   /** L'appui sur une poignée : le geste lui-même appartient à l'outil (E3.4). */
   readonly onGrab?: ((handle: HandleId, event: PointerEvent<SVGRectElement>) => void) | undefined;
-  /** Un déplacement au clavier, en pixels de vue (E6.2) : l'outil le convertit par `toMetres`. */
-  readonly onNudge?: ((handle: HandleId, dx_px: number, dy_px: number) => void) | undefined;
+  /**
+   * Un déplacement au clavier (E6.2) : une direction dans le repère métier
+   * (`dy` positif vers le nord) et le grand pas, touche de modification
+   * enfoncée. Le pas lui-même — 0,01 m, ou plus — appartient à l'outil, pas à
+   * l'échelle de la vue.
+   */
+  readonly onNudge?: ((handle: HandleId, dx: -1 | 0 | 1, dy: -1 | 0 | 1, large: boolean) => void) | undefined;
 };
 
 /** La poignée mesure un pas de l'échelle d'espacement. */
 const HANDLE_PX = SPACE.sm;
-/** Un déplacement au clavier : une poignée, et dix avec la majuscule. */
-const NUDGE_PX = HANDLE_PX / 2;
-
-const ARROWS: Readonly<Record<string, readonly [number, number]>> = {
-  ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1],
+/** Les flèches, en directions du repère métier : le haut de l'écran est le nord. */
+const ARROWS: Readonly<Record<string, readonly [-1 | 0 | 1, -1 | 0 | 1]>> = {
+  ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1],
 };
 
 function position(id: HandleId, x: number, y: number, w: number, h: number): readonly [number, number] {
@@ -33,7 +36,7 @@ function position(id: HandleId, x: number, y: number, w: number, h: number): rea
 /**
  * F6, zone de travail — les poignées de transformation, autour du cadre de
  * sélection. Chacune se prend à la souris et au clavier (une flèche la
- * déplace) ; leur focus est le contour de F6.1, que la teinte de sélection ne
+ * déplace, du pas de E6.2 que fixe l'outil) ; leur focus est le contour de F6.1, que la teinte de sélection ne
  * remplace pas.
  */
 export function TransformHandles({
@@ -45,8 +48,7 @@ export function TransformHandles({
     const arrow = ARROWS[event.key];
     if (inert || arrow === undefined || onNudge === undefined) return;
     event.preventDefault();
-    const step = event.shiftKey ? NUDGE_PX * 10 : NUDGE_PX;
-    onNudge(id, arrow[0] * step, arrow[1] * step);
+    onNudge(id, arrow[0], arrow[1], event.shiftKey);
   };
   return (
     <g role="group" aria-label={label} opacity={disabled ? DISABLED_OPACITY : 1}>

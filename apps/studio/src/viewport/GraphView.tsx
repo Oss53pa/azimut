@@ -8,6 +8,7 @@ import { NODE_SHAPE, edgeStroke } from '../state/graph-encoding.js';
 import type { NodeShape } from '../state/graph-encoding.js';
 import { toMetres, toView } from './view-transform.js';
 import { useZoneView } from './use-zone-view.js';
+import { WorkView } from './workspace/index.js';
 import { ZoneViewControls } from '../screens/ZoneViewControls.js';
 import type { ViewPoint, Viewport } from './view-transform.js';
 import { SketchStrokes } from '../screens/SketchStrokes.js';
@@ -167,18 +168,16 @@ export function GraphView(props: GraphViewProps): JSX.Element {
     {props.ink !== undefined && (
       <ZoneViewControls onZoomIn={() => { zone.zoomBy(1); }} onZoomOut={() => { zone.zoomBy(-1); }} onRefit={zone.refit} />
     )}
-    <svg
-      ref={surface}
-      role="group"
-      aria-label={t('conception.graph.view.label')}
-      viewBox={`0 0 ${String(VIEWPORT.width_px)} ${String(VIEWPORT.height_px)}`}
-      style={{
-        width: '100%', flex: '1 1 0px', minHeight: VIEW_MIN_HEIGHT_PX,
-        background: 'var(--surface-canvas)',
-        border: '1px solid var(--border-strong)',
-        ...(props.ink === undefined ? {} : { touchAction: 'none' }),
-      }}
-      {...(props.ink === undefined ? {} : zone.intercept(handlers))}
+    <WorkView
+      surfaceRef={surface}
+      contains="objects"
+      label={t('conception.graph.view.label')}
+      view={view}
+      viewport={VIEWPORT}
+      fluidMinHeight_px={VIEW_MIN_HEIGHT_PX}
+      pointer={props.ink === undefined ? undefined : zone.intercept(handlers)}
+      onPan={zone.panBy}
+      onZoom={zone.zoomBy}
     >
       {props.sketch !== undefined && (
         <SketchStrokes strokes={props.sketch.strokes} selected={props.sketch.selected}
@@ -267,7 +266,7 @@ export function GraphView(props: GraphViewProps): JSX.Element {
           strokeLinecap="round" strokeLinejoin="round" pointerEvents="none" />
       )}
       <PresenceOverlay project={p => toView(p, view, VIEWPORT)} nodeAt={id => placed.get(id)} edgeEnds={edgeEnds} />
-    </svg>
+    </WorkView>
     </div>
   );
 }

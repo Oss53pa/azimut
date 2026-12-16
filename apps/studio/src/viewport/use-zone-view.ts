@@ -17,6 +17,8 @@ import { browserStore, forgetView, recallView, rememberView } from './view-memor
 export type ZoneView = {
   readonly view: ViewState;
   readonly zoomBy: (steps: number) => void;
+  /** Un déplacement de vue en pixels, pour le clavier (E6.2) : il épingle la vue comme un geste. */
+  readonly panBy: (dx_px: number, dy_px: number) => void;
   readonly refit: () => void;
   /**
    * Intercale le déplacement de vue devant les gestes de la zone : bouton du
@@ -117,6 +119,9 @@ export function useZoneView(options: {
     zoomBy: steps => {
       const centre: ViewPoint = { x_px: viewport.width_px / 2, y_px: viewport.height_px / 2 };
       move(current => zoomAround(current, viewport, centre, steps));
+    },
+    panBy: (dx_px, dy_px) => {
+      move(current => panBy(current, dx_px, dy_px));
     },
     refit: () => {
       setPinned(false);
