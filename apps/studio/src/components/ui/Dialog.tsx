@@ -72,12 +72,13 @@ export function Dialog({
       style={{
         position: 'fixed',
         inset: 0,
-        // Aucun voile : la partie F n'en donne pas de jeton, et écrire une
-        // couleur hors du fichier de jetons est interdit (A2.4). Elle
+        // Aucun voile, par décision d'Oss53pa du 16 décembre 2026 : F4.2
         // n'accorde aux éléments flottants qu'« une élévation minimale », que
-        // la bordure du panneau porte. Le conteneur reste transparent et
-        // intercepte les clics ; `aria-modal` fait le reste pour les
-        // technologies d'assistance.
+        // porte l'ombre `--shadow-dialog` du panneau. Le jeton `--overlay-scrim`
+        // existe (palette de commandes, aide des raccourcis) mais n'est pas
+        // employé ici. Le conteneur reste transparent et intercepte les
+        // clics ; `aria-modal` fait le reste pour les technologies
+        // d'assistance.
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -99,6 +100,8 @@ export function Dialog({
           border: `1px ${loading ? 'dashed' : 'solid'} ${error !== undefined ? 'var(--state-blocking)' : 'var(--border-strong)'}`,
           borderRadius: 6,
           background: 'var(--surface-panel)',
+          // F4.2 — l'élévation minimale d'un élément flottant.
+          boxShadow: 'var(--shadow-dialog)',
           display: 'flex',
           flexDirection: 'column',
           gap: SPACE.lg,
