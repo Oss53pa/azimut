@@ -45,7 +45,7 @@ function markForced(cell: HTMLDivElement | null): void {
 }
 
 export function Gallery(): JSX.Element {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const built = F6_CATALOGUE.filter(entry => GALLERY_ENTRIES[entry.key] !== undefined);
   return (
     <main style={{ padding: SPACE.xl, background: 'var(--surface-page)', minHeight: '100vh' }}>
@@ -90,7 +90,7 @@ export function Gallery(): JSX.Element {
                     ...(FLOATING_HEIGHT[entry.key] !== undefined ? { position: 'relative', height: FLOATING_HEIGHT[entry.key] } : {}),
                   }}
                 >
-                  {render({ state, t })}
+                  {render({ state, t, lang })}
                 </div>
               ))}
             </div>

@@ -7,6 +7,7 @@ import {
 } from '../../components/ui/index.js';
 import type { Column } from '../../components/ui/index.js';
 import { GALLERY_ENTRIES_2 } from './gallery-entries-2.js';
+import { GALLERY_ENTRIES_3 } from './gallery-entries-3.js';
 
 /**
  * T-0.13 — ce que la galerie pose dans chaque composant, pour chaque état.
@@ -15,7 +16,7 @@ import { GALLERY_ENTRIES_2 } from './gallery-entries-2.js';
  * (F6StateProps) ; survol, focus et actif sont forcés par la galerie autour
  * du composant, qui reçoit alors les mêmes propriétés qu'au repos.
  */
-export type GallerySample = { readonly state: F6State; readonly t: Translate };
+export type GallerySample = { readonly state: F6State; readonly t: Translate; readonly lang: string };
 type Renderer = (sample: GallerySample) => JSX.Element;
 
 function stateProps({ state, t }: GallerySample) {
@@ -107,4 +108,5 @@ export const GALLERY_ENTRIES: Partial<Record<F6Key, Renderer>> = {
     </Dialog>
   ),
   ...GALLERY_ENTRIES_2,
+  ...GALLERY_ENTRIES_3,
 };

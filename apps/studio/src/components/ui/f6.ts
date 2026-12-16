@@ -7,7 +7,8 @@
  * figure pas, et toute entrée qui désigne un composant absent.
  *
  * `component` nomme l'export qui réalise l'entrée, `null` tant qu'il reste à
- * construire (T-0.13). `interactive` dit si l'entrée se manipule : seules
+ * construire (T-0.13). La famille « zone de travail » s'exporte de
+ * `viewport/workspace` (F15), toutes les autres de `components/ui`. `interactive` dit si l'entrée se manipule : seules
  * celles-là changent d'aspect au survol, à l'appui et au focus ; les autres
  * exposent ces trois états à l'identique du repos, ce que la galerie montre.
  */
@@ -63,12 +64,12 @@ export const F6_CATALOGUE = [
   { key: 'side-sheet', family: 'overlay', component: 'SideSheet', interactive: false },
   { key: 'file-picker', family: 'overlay', component: 'FilePicker', interactive: true },
   // Zone de travail
-  { key: 'view', family: 'workspace', component: null, interactive: true },
-  { key: 'selection-frame', family: 'workspace', component: null, interactive: false },
-  { key: 'transform-handles', family: 'workspace', component: null, interactive: true },
-  { key: 'guides', family: 'workspace', component: null, interactive: false },
-  { key: 'rulers', family: 'workspace', component: null, interactive: false },
-  { key: 'minimap', family: 'workspace', component: null, interactive: true },
+  { key: 'view', family: 'workspace', component: 'WorkView', interactive: true },
+  { key: 'selection-frame', family: 'workspace', component: 'SelectionFrame', interactive: false },
+  { key: 'transform-handles', family: 'workspace', component: 'TransformHandles', interactive: true },
+  { key: 'guides', family: 'workspace', component: 'Guides', interactive: false },
+  { key: 'rulers', family: 'workspace', component: 'Rulers', interactive: false },
+  { key: 'minimap', family: 'workspace', component: 'Minimap', interactive: true },
 ] as const satisfies readonly F6Entry[];
 
 export type F6Key = (typeof F6_CATALOGUE)[number]['key'];

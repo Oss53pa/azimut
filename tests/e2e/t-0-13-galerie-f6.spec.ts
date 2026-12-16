@@ -49,6 +49,8 @@ async function capture(page: Page): Promise<Snapshot> {
       'background-color', 'color', 'opacity', 'cursor',
       'border-top-color', 'border-top-style', 'border-left-color', 'border-left-style',
       'outline-style', 'outline-color', 'outline-width',
+      // La zone de travail se dessine en SVG : ses états passent par le trait et le remplissage.
+      'stroke', 'fill', 'stroke-dasharray',
     ];
     const out: Record<string, { text: string; elements: Record<string, string>[] }> = {};
     for (const cell of document.querySelectorAll<HTMLElement>('[data-f6-cell]')) {
@@ -120,7 +122,7 @@ test('T-0.13 — le survol, l’appui et le focus forcés sont ceux du geste ré
     const forced = (state: string) => page.locator(`[data-f6-cell="${entry.key}:${state}"] [data-f6-target]`);
     const tones = (locator: typeof target) => locator.evaluate(el => {
       const s = getComputedStyle(el);
-      return [s.backgroundColor, s.borderTopColor].join(' | ');
+      return [s.backgroundColor, s.borderTopColor, s.fill, s.stroke].join(' | ');
     });
     // Le focus se définit par son contour (F6.1) : c'est lui qui se compare.
     const outline = (locator: typeof target) => locator.evaluate(el => {
@@ -129,7 +131,7 @@ test('T-0.13 — le survol, l’appui et le focus forcés sont ceux du geste ré
     });
     const read = (locator: typeof target) => locator.evaluate(el => {
       const s = getComputedStyle(el);
-      return [s.backgroundColor, s.borderTopColor, s.outlineStyle, s.outlineColor].join(' | ');
+      return [s.backgroundColor, s.borderTopColor, s.fill, s.stroke, s.outlineStyle, s.outlineColor].join(' | ');
     });
 
     await target.hover();
