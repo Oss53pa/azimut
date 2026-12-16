@@ -50,6 +50,8 @@ export type FloorPlanOptions = {
   readonly font_family: string;
   readonly show_destinations: boolean;
   readonly show_edges: boolean;
+  /** T-2.8 : le plan simplifié ne dessine pas les nœuds. Vrai par défaut. */
+  readonly show_nodes?: boolean;
   readonly padding_px: number;
 };
 
@@ -417,7 +419,7 @@ export function renderFloorPlan(
   const sortedNodes = [...data.nodes].sort(
     (a, b) => codePointCompare(a.id, b.id),
   );
-  for (const n of sortedNodes) {
+  for (const n of options.show_nodes === false ? [] : sortedNodes) {
     const p = tx(n.position, t);
     const r = nodeRadius(n.kind);
     const fill = SAFETY_KINDS.has(n.kind)

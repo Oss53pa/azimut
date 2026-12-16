@@ -1,4 +1,6 @@
 export { renderFloorPlan } from './render-floor-plan.js';
+export { renderSimplifiedPlan, measurePlanDensity } from './render-simplified-plan.js';
+export type { SimplifiedPlanOptions, PlanDensity } from './render-simplified-plan.js';
 export type {
   FloorPlanTheme,
   FloorPlanOptions,

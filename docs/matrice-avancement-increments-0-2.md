@@ -26,8 +26,8 @@ Les suites n'ont pas été rejouées pour cette matrice ; elles passent en CI (r
 | --- | --- | --- | --- | --- | --- | --- |
 | 0. Fondations | 16 | 7 | 9 | 0 | ≈ 65 % | chaîne et étanchéité en place |
 | 1. Audit de signalétique | 19 | 17 | 2 | 0 | ≈ 95 % | hors dépôt, non atteint |
-| 2. Production des supports | 20 | 11 | 7 | 2 | ≈ 63 % | hors dépôt, non atteint |
-| **0 à 2** | **55** | **35** | **18** | **2** | **≈ 75 %** | |
+| 2. Production des supports | 20 | 12 | 6 | 2 | ≈ 63 % | hors dépôt, non atteint |
+| **0 à 2** | **55** | **36** | **17** | **2** | **≈ 75 %** | |
 
 Pondération : chaque tâche reçoit la part de ses critères prouvés, puis la moyenne est
 pondérée par le nombre de tâches. Les chiffres retenus restent sous le barème simple
@@ -96,7 +96,7 @@ n'est pas complète dans le studio (import du carnet, rapprochement exportable).
 | T-2.5 Contrôles | partielle | lisibilité, contraste, lexique, destinations | adjacence chromatique (attend une règle de paquet, A2.2) ; garde générique sur `ruleRef` |
 | T-2.6 Registre de sécurité | partielle | `inv3-registre-securite-cloisonne` | un code distinct par nature de tentative : le catalogue n'en a pas (A2.2, catalogue) |
 | T-2.7 Isométrie | tenue | `painter-sort`, `hit-zones` ; `render-iso.test.ts` : un changement d'occupant laisse les zones cliquables identiques, et aucune table ne stocke de zone | — |
-| T-2.8 Plan simplifié | partielle, faible | `render-floor-plan` | disponibilité, contraste au calcul, densité mesurée |
+| T-2.8 Plan simplifié | tenue | `render-simplified-plan` : contraste par le paquet de règles avant dessin, densité mesurée sur tous les niveaux de référence (moins d'éléments que le plan technique, une étiquette par destination au plus) ; `t-2-8-plan-simplifie-disponible` : pas d'isométrie sans plan simplifié | `renderSimplifiedPlan` est dans `engine-layout`, non dans `engine-iso` (A7.3) |
 | T-2.9 Plans muraux | tenue | `build-wall-plans`, `render-oriented-plan` | — |
 | T-2.10 Évacuation | tenue | `render-evacuation-plan.test.ts` : sans paquet rattaché, le moteur refuse en `RULES.PACK_NOT_BOUND` et ne produit rien | — |
 | T-2.11 Tactile et braille | absente | — | standard de transcription non tranché (C4, A2.2) |
