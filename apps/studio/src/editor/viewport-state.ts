@@ -7,11 +7,8 @@
  */
 
 import type { ViewState, ViewportSize } from '@azimut/core-model';
-import {
-  clampScale,
-  applyZoomStep,
-  pixelToMeter,
-} from '@azimut/core-model';
+import { clampScale } from '@azimut/core-model';
+import { fitToContent, panBy, zoomAround } from '../viewport/view-transform.js';
 
 // ---------------------------------------------------------------------------
 // Actions — all view manipulations expressed as plain data
@@ -40,32 +37,14 @@ export function viewReducer(state: ViewState, action: ViewAction): ViewState {
       };
     }
 
-    case 'pan': {
-      return {
-        ...state,
-        centerX_m: state.centerX_m - action.dx_px / state.scale_px_per_m,
-        centerY_m: state.centerY_m + action.dy_px / state.scale_px_per_m,
-      };
-    }
+    case 'pan':
+      return panBy(state, action.dx_px, action.dy_px);
 
-    case 'zoom': {
-      // Zoom towards the pointer position (pivot).
-      // The meter-space point under the pointer should stay under it.
-      const viewport = action.viewport;
-      const mBefore = pixelToMeter(action.pivot, state, viewport);
-      const newScale = applyZoomStep(state.scale_px_per_m, action.steps);
-
-      if (newScale === state.scale_px_per_m) return state;
-
-      const afterState: ViewState = { ...state, scale_px_per_m: newScale };
-      const mAfter = pixelToMeter(action.pivot, afterState, viewport);
-
-      return {
-        ...afterState,
-        centerX_m: afterState.centerX_m + (mBefore.x_m - mAfter.x_m),
-        centerY_m: afterState.centerY_m + (mBefore.y_m - mAfter.y_m),
-      };
-    }
+    case 'zoom':
+      // Le point sous le pointeur reste sous le pointeur (E3.3).
+      return zoomAround(
+        state, action.viewport, { x_px: action.pivot.x, y_px: action.pivot.y }, action.steps,
+      );
 
     case 'zoom_to_scale': {
       return {
@@ -91,20 +70,13 @@ export function viewReducer(state: ViewState, action: ViewAction): ViewState {
 
     case 'fit': {
       const { bounds, viewport, padding_px } = action;
-      const spanX = bounds.maxX - bounds.minX;
-      const spanY = bounds.maxY - bounds.minY;
-      if (spanX <= 0 || spanY <= 0) return state;
-
-      const availW = Math.max(1, viewport.width_px - 2 * padding_px);
-      const availH = Math.max(1, viewport.height_px - 2 * padding_px);
-      const scale = clampScale(Math.min(availW / spanX, availH / spanY));
-
-      return {
-        centerX_m: (bounds.minX + bounds.maxX) / 2,
-        centerY_m: (bounds.minY + bounds.maxY) / 2,
-        scale_px_per_m: scale,
-        rotationDeg: state.rotationDeg,
-      };
+      if (bounds.maxX - bounds.minX <= 0 || bounds.maxY - bounds.minY <= 0) return state;
+      const fitted = fitToContent(
+        [{ x_m: bounds.minX, y_m: bounds.minY }, { x_m: bounds.maxX, y_m: bounds.maxY }],
+        viewport,
+        padding_px,
+      );
+      return { ...fitted, rotationDeg: state.rotationDeg };
     }
   }
 }

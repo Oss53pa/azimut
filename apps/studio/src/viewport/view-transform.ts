@@ -11,54 +11,71 @@
  * axe vertical vers le bas. L'inversion de l'axe vertical se fait ici, au
  * dernier moment, et nulle part ailleurs.
  */
-import type { Point } from '@azimut/core-model';
-import { ZOOM_STEP_FACTOR } from '@azimut/core-model';
+import type { Point, ViewState, ViewportSize } from '@azimut/core-model';
+import {
+  MAX_SCALE_PX_PER_M,
+  MIN_SCALE_PX_PER_M,
+  applyZoomStep,
+  clampScale,
+  lengthToMetres,
+  lengthToView,
+  pixelToMeter,
+  projectToView,
+} from '@azimut/core-model';
 
-/** E3.2 — l'état de vue. */
-export type ViewState = {
-  readonly centerX_m: number;
-  readonly centerY_m: number;
-  readonly scale_px_per_m: number;
-  /**
-   * E3.2 : « sert exclusivement à l'aperçu d'un plan orienté selon la section
-   * D6. Il ne modifie jamais les données. »
-   */
-  readonly rotationDeg: number;
-};
+/*
+ * Ce module n'a plus de calcul propre : il prête au studio la transformation
+ * unique de `core-model` (E3.1), sous les noms du repère de vue (`x_px`,
+ * `y_px`), et y ajoute les opérations de navigation, toutes exprimées par
+ * cette transformation. Les deux modules qui coexistaient divergeaient sur la
+ * rotation, l'arrondi et les échelles non finies ; il n'en reste qu'un.
+ */
+
+/** E3.2 — l'état de vue, celui du modèle. */
+export type { ViewState };
 
 /** Un point du repère de vue, en pixels. */
 export type ViewPoint = { readonly x_px: number; readonly y_px: number };
 
 /** La fenêtre d'affichage, en pixels. */
-export type Viewport = { readonly width_px: number; readonly height_px: number };
+export type Viewport = ViewportSize;
 
-/** E3.3 — l'échelle est bornée. Hors bornes, l'outil refuse au lieu de dégénérer. */
-export const SCALE_MIN_PX_PER_M = 0.05;
-export const SCALE_MAX_PX_PER_M = 500;
+/** E3.3 — les bornes d'échelle, celles du modèle. */
+export const SCALE_MIN_PX_PER_M = MIN_SCALE_PX_PER_M;
+export const SCALE_MAX_PX_PER_M = MAX_SCALE_PX_PER_M;
 
 /** La marge laissée autour du contenu quand la vue s'ajuste, en pixels. */
 export const FIT_MARGIN_PX = 24;
 
-export function clampScale(scale: number): number {
-  if (!Number.isFinite(scale) || scale <= 0) return SCALE_MIN_PX_PER_M;
-  return Math.min(SCALE_MAX_PX_PER_M, Math.max(SCALE_MIN_PX_PER_M, scale));
-}
+export { clampScale, lengthToMetres, lengthToView };
 
-/** Du repère métier vers le repère de vue. L'axe vertical s'inverse ici. */
+/** Du repère métier vers le repère de vue. L'axe vertical s'inverse là-bas. */
 export function toView(point: Point, view: ViewState, viewport: Viewport): ViewPoint {
-  const dx = (point.x_m - view.centerX_m) * view.scale_px_per_m;
-  const dy = (point.y_m - view.centerY_m) * view.scale_px_per_m;
-  return {
-    x_px: viewport.width_px / 2 + dx,
-    y_px: viewport.height_px / 2 - dy,
-  };
+  const p = projectToView(point, view, viewport);
+  return { x_px: p.x, y_px: p.y };
 }
 
 /** Du repère de vue vers le repère métier. */
 export function toMetres(point: ViewPoint, view: ViewState, viewport: Viewport): Point {
+  return pixelToMeter({ x: point.x_px, y: point.y_px }, view, viewport);
+}
+
+/** L'emprise métier de la fenêtre : la boîte qui contient ses quatre coins. */
+export function visibleBounds(
+  view: ViewState,
+  viewport: Viewport,
+): { readonly min: Point; readonly max: Point } {
+  const corners = [
+    toMetres({ x_px: 0, y_px: 0 }, view, viewport),
+    toMetres({ x_px: viewport.width_px, y_px: 0 }, view, viewport),
+    toMetres({ x_px: 0, y_px: viewport.height_px }, view, viewport),
+    toMetres({ x_px: viewport.width_px, y_px: viewport.height_px }, view, viewport),
+  ];
+  const xs = corners.map(c => c.x_m);
+  const ys = corners.map(c => c.y_m);
   return {
-    x_m: view.centerX_m + (point.x_px - viewport.width_px / 2) / view.scale_px_per_m,
-    y_m: view.centerY_m - (point.y_px - viewport.height_px / 2) / view.scale_px_per_m,
+    min: { x_m: Math.min(...xs), y_m: Math.min(...ys) },
+    max: { x_m: Math.max(...xs), y_m: Math.max(...ys) },
   };
 }
 
@@ -73,6 +90,7 @@ export function toMetres(point: ViewPoint, view: ViewState, viewport: Viewport):
 export function fitToContent(
   points: readonly Point[],
   viewport: Viewport,
+  margin_px: number = FIT_MARGIN_PX,
 ): ViewState {
   if (points.length === 0) {
     return { centerX_m: 0, centerY_m: 0, scale_px_per_m: 1, rotationDeg: 0 };
@@ -87,8 +105,8 @@ export function fitToContent(
 
   const width_m = maxX - minX;
   const height_m = maxY - minY;
-  const usableWidth = Math.max(1, viewport.width_px - 2 * FIT_MARGIN_PX);
-  const usableHeight = Math.max(1, viewport.height_px - 2 * FIT_MARGIN_PX);
+  const usableWidth = Math.max(1, viewport.width_px - 2 * margin_px);
+  const usableHeight = Math.max(1, viewport.height_px - 2 * margin_px);
 
   const scale = width_m <= 0 && height_m <= 0
     ? SCALE_MAX_PX_PER_M
@@ -112,7 +130,7 @@ export function fitToContent(
  * dépasserait laisse la vue telle quelle au lieu de la déformer.
  */
 export function zoomAround(view: ViewState, viewport: Viewport, pivot: ViewPoint, steps: number): ViewState {
-  const scale = clampScale(view.scale_px_per_m * ZOOM_STEP_FACTOR ** steps);
+  const scale = applyZoomStep(view.scale_px_per_m, steps);
   if (scale === view.scale_px_per_m) return view;
   const anchored = toMetres(pivot, view, viewport);
   const next = { ...view, scale_px_per_m: scale };
@@ -124,13 +142,18 @@ export function zoomAround(view: ViewState, viewport: Viewport, pivot: ViewPoint
   };
 }
 
-/** E3.3 — un déplacement de vue, en pixels. Il ne touche aucune donnée. */
+/**
+ * E3.3 — un déplacement de vue, en pixels. Il ne touche aucune donnée. Le
+ * contenu suit le geste : le nouveau centre est le point qui se trouvait à
+ * l'opposé du déplacement, lu par la transformation, rotation comprise.
+ */
 export function panBy(view: ViewState, dx_px: number, dy_px: number): ViewState {
-  return {
-    ...view,
-    centerX_m: view.centerX_m - dx_px / view.scale_px_per_m,
-    centerY_m: view.centerY_m + dy_px / view.scale_px_per_m,
-  };
+  const centre = toMetres(
+    { x_px: -dx_px, y_px: -dy_px },
+    view,
+    { width_px: 0, height_px: 0 },
+  );
+  return { ...view, centerX_m: centre.x_m, centerY_m: centre.y_m };
 }
 
 /**

@@ -27,7 +27,7 @@ import {
   useRef,
 } from 'react';
 import type { ViewState, ViewportSize } from '@azimut/core-model';
-import { viewTransformSvg } from '@azimut/core-model';
+import { lengthToMetres, viewTransformSvg } from '@azimut/core-model';
 import { viewReducer, DEFAULT_VIEW } from './viewport-state.js';
 import { createToolReducer, DEFAULT_TOOL_STATE } from './tool-state.js';
 import type { ToolAction, ToolId, ToolState } from './tool-state.js';
@@ -363,7 +363,7 @@ export function EditorCanvas({
             <ToolPreviewRenderer preview={toolState.preview} />
             {ink.live !== null && (
               <polyline data-testid="editor-ink-live" fill="none" stroke="var(--text-primary)"
-                strokeWidth={1.5 / view.scale_px_per_m} strokeLinecap="round" strokeLinejoin="round"
+                strokeWidth={lengthToMetres(1.5, view)} strokeLinecap="round" strokeLinejoin="round"
                 points={ink.live.map(p => `${String(p.x_m)},${String(p.y_m)}`).join(' ')} />
             )}
           </g>

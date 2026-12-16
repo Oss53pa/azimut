@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import type { Point } from '@azimut/core-model';
+import { lengthToView } from '@azimut/core-model';
 import { INITIAL_ARBITER, arbitrate } from './pointer-arbiter.js';
 import type { ArbiterState, PointerPhase } from './pointer-arbiter.js';
 import { canTraceFreely, isPenEraser, pointerKindOf } from './pointer-kind.js';
@@ -104,6 +105,11 @@ export function useStrokeCapture(options: StrokeCaptureOptions): StrokeCapture {
   }
 
   /** Le rapport entre l'écran et le repère de la vue. */
+  /** Les pixels d'écran par mètre : un mètre porté dans la vue (E3.1), puis à l'écran. */
+  function clientScale(event: PointerEventLike): number {
+    return lengthToView(1, options) * ratio(event);
+  }
+
   function ratio(event: PointerEventLike): number {
     const matrix = screenMatrix(event);
     if (matrix !== null && matrix.a > 0) return 1 / matrix.a;
@@ -157,7 +163,7 @@ export function useStrokeCapture(options: StrokeCaptureOptions): StrokeCapture {
         stroke.current = null;
         setLive(null);
         options.onStroke(
-          done.points, done.kind, options.scale_px_per_m * ratio(event), done.origin,
+          done.points, done.kind, clientScale(event), done.origin,
           { pressures: done.pressures, eraser: done.eraser },
         );
       },

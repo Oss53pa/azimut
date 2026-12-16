@@ -1,5 +1,6 @@
 import { type JSX } from 'react';
 import type { Point } from '@azimut/core-model';
+import { lengthToView } from '@azimut/core-model';
 import { strokeStyle } from '../state/sketch.js';
 import type { SketchStroke } from '../state/sketch.js';
 
@@ -34,12 +35,12 @@ export function SketchStrokes(props: {
             {chosen && at.length > 1 && (
               <polyline points={at.map(p => `${p.x_px.toFixed(2)},${p.y_px.toFixed(2)}`).join(' ')}
                 fill="none" stroke="var(--az-selection-handle)" strokeDasharray="4 3" strokeLinecap="round"
-                strokeWidth={stroke.width_base_m * props.scale_px_per_m + 6} strokeOpacity={0.5} />
+                strokeWidth={lengthToView(stroke.width_base_m, props) + 6} strokeOpacity={0.5} />
             )}
             <g opacity={marker ? strokeStyle('marker', 0).opacity : 1}>
             {stroke.points.length === 1 && first !== undefined && (
               <circle cx={first.x_px} cy={first.y_px} fill={color}
-                r={(stroke.width_base_m * props.scale_px_per_m) / 2} />
+                r={lengthToView(stroke.width_base_m, props) / 2} />
             )}
             {stroke.points.slice(1).map((point, i) => {
               const from = at[i];
@@ -50,7 +51,7 @@ export function SketchStrokes(props: {
               return (
                 <line key={`${stroke.id}:${String(i)}`} x1={from.x_px} y1={from.y_px} x2={to.x_px} y2={to.y_px}
                   stroke={color} strokeLinecap="round"
-                  strokeWidth={Math.max(stroke.width_base_m * style.widthFactor * props.scale_px_per_m, 0.5)}
+                  strokeWidth={Math.max(lengthToView(stroke.width_base_m * style.widthFactor, props), 0.5)}
                   strokeOpacity={marker ? 1 : style.opacity} />
               );
             })}

@@ -312,6 +312,9 @@ export type {
 export {
   meterToPixel,
   pixelToMeter,
+  projectToView,
+  lengthToView,
+  lengthToMetres,
   clampScale,
   applyZoomStep,
   quantizePosition,

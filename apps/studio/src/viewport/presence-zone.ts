@@ -6,6 +6,7 @@
  * une annonce, et la valeur publiée reste stable d'un rendu à l'autre.
  */
 import type { WorkZone } from '../state/presence.js';
+import { visibleBounds } from './view-transform.js';
 import type { ViewState, Viewport } from './view-transform.js';
 
 const round = (value: number): number => Math.round(value * 100) / 100;
@@ -13,13 +14,12 @@ const round = (value: number): number => Math.round(value * 100) / 100;
 export function zoneOfView(view: ViewState, viewport: Viewport): WorkZone | null {
   const scale = view.scale_px_per_m;
   if (!Number.isFinite(scale) || scale <= 0) return null;
-  const w = viewport.width_px / scale;
-  const h = viewport.height_px / scale;
+  const { min, max } = visibleBounds(view, viewport);
   const zone = {
-    x: round(view.centerX_m - w / 2),
-    y: round(view.centerY_m - h / 2),
-    w: round(w),
-    h: round(h),
+    x: round(min.x_m),
+    y: round(min.y_m),
+    w: round(max.x_m - min.x_m),
+    h: round(max.y_m - min.y_m),
   };
   // La base refuse une zone hors bornes (0087) : mieux vaut n'en rien dire.
   const inside = Math.abs(zone.x) <= 1_000_000 && Math.abs(zone.y) <= 1_000_000

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  toView, toMetres, fitToContent, clampScale,
+  toView, toMetres, fitToContent, clampScale, panBy, visibleBounds,
   SCALE_MIN_PX_PER_M, SCALE_MAX_PX_PER_M, FIT_MARGIN_PX,
 } from '../view-transform.js';
 import type { ViewState, Viewport } from '../view-transform.js';
@@ -85,5 +85,28 @@ describe('E3 — l’ajustement au contenu', () => {
   it('rend une vue utilisable sur un contenu vide', () => {
     const view = fitToContent([], VIEWPORT);
     expect(view.scale_px_per_m).toBeGreaterThan(0);
+  });
+});
+
+describe('E3.1 — la navigation passe par la transformation, rotation comprise', () => {
+  const ROTATED: ViewState = { centerX_m: 4, centerY_m: -2, scale_px_per_m: 25, rotationDeg: 60 };
+
+  it('un glissement déplace le contenu exactement du geste, même vue tournée', () => {
+    const p = { x_m: 9, y_m: 3 };
+    const before = toView(p, ROTATED, VIEWPORT);
+    const after = toView(p, panBy(ROTATED, 30, -12), VIEWPORT);
+    expect(after.x_px - before.x_px).toBeCloseTo(30, 9);
+    expect(after.y_px - before.y_px).toBeCloseTo(-12, 9);
+  });
+
+  it('l\'emprise visible contient les quatre coins de la fenêtre', () => {
+    const { min, max } = visibleBounds(ROTATED, VIEWPORT);
+    for (const corner of [[0, 0], [800, 0], [0, 600], [800, 600]] as const) {
+      const m = toMetres({ x_px: corner[0], y_px: corner[1] }, ROTATED, VIEWPORT);
+      expect(m.x_m).toBeGreaterThanOrEqual(min.x_m - 1e-9);
+      expect(m.x_m).toBeLessThanOrEqual(max.x_m + 1e-9);
+      expect(m.y_m).toBeGreaterThanOrEqual(min.y_m - 1e-9);
+      expect(m.y_m).toBeLessThanOrEqual(max.y_m + 1e-9);
+    }
   });
 });

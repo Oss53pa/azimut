@@ -1,5 +1,5 @@
 import type { Point } from '@azimut/core-model';
-import { toMetres, toView } from '../view-transform.js';
+import { toView, visibleBounds as viewBounds } from '../view-transform.js';
 import type { ViewState, Viewport } from '../view-transform.js';
 import type { F6StateProps } from '../../components/ui/states.js';
 
@@ -34,14 +34,9 @@ export function boundsToView(bounds: Bounds, { view, viewport }: ViewFrame): Vie
   };
 }
 
-/** L'étendue métier que la fenêtre montre. */
+/** L'étendue métier que la fenêtre montre, rotation comprise. */
 export function visibleBounds({ view, viewport }: ViewFrame): Bounds {
-  const topLeft = toMetres({ x_px: 0, y_px: 0 }, view, viewport);
-  const bottomRight = toMetres({ x_px: viewport.width_px, y_px: viewport.height_px }, view, viewport);
-  return {
-    min: { x_m: Math.min(topLeft.x_m, bottomRight.x_m), y_m: Math.min(topLeft.y_m, bottomRight.y_m) },
-    max: { x_m: Math.max(topLeft.x_m, bottomRight.x_m), y_m: Math.max(topLeft.y_m, bottomRight.y_m) },
-  };
+  return viewBounds(view, viewport);
 }
 
 /**

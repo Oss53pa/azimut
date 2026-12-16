@@ -71,48 +71,58 @@ export type ViewportSize = {
 // ---------------------------------------------------------------------------
 
 /**
- * Convert a point from meter-space to pixel-space.
- *
- * When rotationDeg is 0 (the common case):
- *   px_x = (m_x - centerX_m) * scale + viewport.width / 2
- *   px_y = (centerY_m - m_y) * scale + viewport.height / 2
- *
- * The Y-axis is flipped: north (positive Y in meters) is up on screen.
- *
- * When rotationDeg ≠ 0, meter-space is rotated around the viewport center
- * before scaling — used for oriented plan preview (E3.2).
+ * D6.2 — la rotation d'affichage est positive dans le sens horaire de
+ * l'écran. Le repère métier ayant son axe vertical vers le haut, un sens
+ * horaire à l'écran est un angle mathématique négatif : c'est la conversion
+ * locale que D1.3 demande, faite ici et nulle part ailleurs.
  */
-export function meterToPixel(
+function screenRotation(rotationDeg: number): { readonly cos: number; readonly sin: number } {
+  if (rotationDeg === 0) return { cos: 1, sin: 0 };
+  const rad = (-rotationDeg * Math.PI) / 180;
+  return { cos: Math.cos(rad), sin: Math.sin(rad) };
+}
+
+/**
+ * La conversion du repère métier vers le repère de vue, sans arrondi (D1.4 :
+ * aucun calcul intermédiaire n'est arrondi).
+ *
+ *   px_x = R(p − centre).x × échelle + largeur / 2
+ *   px_y = −R(p − centre).y × échelle + hauteur / 2
+ *
+ * L'axe vertical s'inverse ici. La rotation, quand elle existe (aperçu d'un
+ * plan orienté, E3.2), se fait autour du centre de la vue : le point
+ * `centerX_m, centerY_m` reste au milieu de la fenêtre quel que soit l'angle.
+ */
+export function projectToView(
   point: Point,
   view: ViewState,
   viewport: ViewportSize,
 ): { readonly x: number; readonly y: number } {
   const dx = point.x_m - view.centerX_m;
   const dy = point.y_m - view.centerY_m;
-
-  let rx: number;
-  let ry: number;
-
-  if (view.rotationDeg === 0) {
-    rx = dx;
-    ry = dy;
-  } else {
-    const rad = (view.rotationDeg * Math.PI) / 180;
-    const cos = Math.cos(rad);
-    const sin = Math.sin(rad);
-    rx = dx * cos - dy * sin;
-    ry = dx * sin + dy * cos;
-  }
-
+  const { cos, sin } = screenRotation(view.rotationDeg);
+  const rx = dx * cos - dy * sin;
+  const ry = dx * sin + dy * cos;
   return {
-    x: roundSvg(rx * view.scale_px_per_m + viewport.width_px / 2),
-    y: roundSvg(-ry * view.scale_px_per_m + viewport.height_px / 2),
+    x: rx * view.scale_px_per_m + viewport.width_px / 2,
+    y: -ry * view.scale_px_per_m + viewport.height_px / 2,
   };
 }
 
 /**
- * Convert a point from pixel-space to meter-space.
- * Inverse of `meterToPixel`.
+ * La même conversion, arrondie pour l'écriture dans un SVG (D1.4).
+ */
+export function meterToPixel(
+  point: Point,
+  view: ViewState,
+  viewport: ViewportSize,
+): { readonly x: number; readonly y: number } {
+  const p = projectToView(point, view, viewport);
+  return { x: roundSvg(p.x), y: roundSvg(p.y) };
+}
+
+/**
+ * Du repère de vue vers le repère métier. Inverse exacte de `projectToView`.
  */
 export function pixelToMeter(
   px: { readonly x: number; readonly y: number },
@@ -121,25 +131,22 @@ export function pixelToMeter(
 ): Point {
   const rx = (px.x - viewport.width_px / 2) / view.scale_px_per_m;
   const ry = -(px.y - viewport.height_px / 2) / view.scale_px_per_m;
-
-  let dx: number;
-  let dy: number;
-
-  if (view.rotationDeg === 0) {
-    dx = rx;
-    dy = ry;
-  } else {
-    const rad = (-view.rotationDeg * Math.PI) / 180;
-    const cos = Math.cos(rad);
-    const sin = Math.sin(rad);
-    dx = rx * cos - ry * sin;
-    dy = rx * sin + ry * cos;
-  }
-
+  const { cos, sin } = screenRotation(view.rotationDeg);
+  // L'inverse d'une rotation est sa transposée.
   return {
-    x_m: dx + view.centerX_m,
-    y_m: dy + view.centerY_m,
+    x_m: rx * cos + ry * sin + view.centerX_m,
+    y_m: -rx * sin + ry * cos + view.centerY_m,
   };
+}
+
+/** Une longueur du repère métier, exprimée en pixels de vue. */
+export function lengthToView(length_m: number, view: Pick<ViewState, 'scale_px_per_m'>): number {
+  return length_m * view.scale_px_per_m;
+}
+
+/** Une longueur de vue, exprimée en mètres. */
+export function lengthToMetres(length_px: number, view: Pick<ViewState, 'scale_px_per_m'>): number {
+  return length_px / view.scale_px_per_m;
 }
 
 // ---------------------------------------------------------------------------
@@ -151,6 +158,9 @@ export function pixelToMeter(
  * Returns the clamped value — never throws.
  */
 export function clampScale(scale: number): number {
+  // Une échelle non finie ou nulle n'a pas de sens : elle retombe sur la
+  // borne basse au lieu de propager NaN dans toute la vue.
+  if (!Number.isFinite(scale) || scale <= 0) return MIN_SCALE_PX_PER_M;
   if (scale < MIN_SCALE_PX_PER_M) return MIN_SCALE_PX_PER_M;
   if (scale > MAX_SCALE_PX_PER_M) return MAX_SCALE_PX_PER_M;
   return scale;
@@ -228,7 +238,12 @@ export function viewTransformSvg(
     `scale(${s},${-s})`,
   ];
   if (view.rotationDeg !== 0) {
-    parts.push(`rotate(${roundSvg(-view.rotationDeg)})`);
+    // Autour du centre de vue, comme `projectToView` : l'angle SVG est
+    // horaire à l'écran mais s'applique ici avant le retournement vertical,
+    // d'où le signe opposé à celui de D6.2.
+    const cx = roundSvg(view.centerX_m);
+    const cy = roundSvg(view.centerY_m);
+    parts.push(`rotate(${roundSvg(-view.rotationDeg)},${cx},${cy})`);
   }
   return parts.join(' ');
 }

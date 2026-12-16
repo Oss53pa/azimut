@@ -15,6 +15,7 @@
 import type { Point, ViewState, ViewportSize } from '@azimut/core-model';
 import { meterToPixel } from '@azimut/core-model';
 import type { SnapTarget, SnapResult } from './snap.js';
+import { visibleBounds } from '../viewport/view-transform.js';
 import {
   findSnapTarget,
   generateGridTargets,
@@ -153,14 +154,13 @@ export function runSnapPipeline(
 
   // 3. Grid targets
   if (config.snapToGrid && config.gridSpacing_m > 0) {
-    const halfW = viewport.width_px / (2 * view.scale_px_per_m);
-    const halfH = viewport.height_px / (2 * view.scale_px_per_m);
+    const visible = visibleBounds(view, viewport);
     const toScreen = (p: Point) => toScreenPx(p, view, viewport);
     targets.push(
       ...generateGridTargets(
         config.gridSpacing_m,
-        view.centerX_m - halfW, view.centerY_m - halfH,
-        view.centerX_m + halfW, view.centerY_m + halfH,
+        visible.min.x_m, visible.min.y_m,
+        visible.max.x_m, visible.max.y_m,
         toScreen,
       ),
     );

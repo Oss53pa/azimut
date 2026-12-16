@@ -8,6 +8,9 @@ import {
   quantizePoint,
   quantizeAngle,
   viewTransformSvg,
+  projectToView,
+  lengthToView,
+  lengthToMetres,
   MIN_SCALE_PX_PER_M,
   MAX_SCALE_PX_PER_M,
   ZOOM_STEP_FACTOR,
@@ -15,6 +18,7 @@ import {
   ANGLE_STEP_DEG,
 } from '../view-transform.js';
 import type { ViewState, ViewportSize } from '../view-transform.js';
+import { orientationDegForAzimuth } from '../angle.js';
 
 const viewport: ViewportSize = { width_px: 800, height_px: 600 };
 
@@ -92,11 +96,23 @@ describe('E3 — view-transform', () => {
       rotationDeg: 90,
     };
 
-    it('90° rotation swaps axes', () => {
+    it('une rotation positive tourne la vue dans le sens horaire (D6.2)', () => {
+      // L'est, à droite au repos, passe en bas après un quart de tour horaire.
       const px = meterToPixel({ x_m: 1, y_m: 0 }, rotated, viewport);
-      // 90° CW rotation: (1,0) → rx=0, ry=1 → pixel (400, 200)
-      expect(px.x).toBeCloseTo(400, 0);
-      expect(px.y).toBeCloseTo(200, 0);
+      expect(px.x).toBeCloseTo(400, 6);
+      expect(px.y).toBeCloseTo(400, 6);
+    });
+
+    it('un support tourné vers l\'est met l\'est en haut (D6.2, D6.4)', () => {
+      const facingEast: ViewState = { ...rotated, rotationDeg: orientationDegForAzimuth(90) };
+      const px = meterToPixel({ x_m: 1, y_m: 0 }, facingEast, viewport);
+      expect(px.x).toBeCloseTo(400, 6);
+      expect(px.y).toBeCloseTo(200, 6);
+    });
+
+    it('le centre de vue reste au milieu de la fenêtre quel que soit l\'angle', () => {
+      const off: ViewState = { centerX_m: 7, centerY_m: -3, scale_px_per_m: 40, rotationDeg: 33 };
+      expect(meterToPixel({ x_m: 7, y_m: -3 }, off, viewport)).toEqual({ x: 400, y: 300 });
     });
 
     it('round-trip with rotation', () => {
@@ -215,6 +231,55 @@ describe('E3 — view-transform', () => {
       const rotated: ViewState = { ...centered, rotationDeg: 45 };
       const svg = viewTransformSvg(rotated, viewport);
       expect(svg).toContain('rotate(');
+    });
+  });
+
+  describe('une seule transformation (E3.1)', () => {
+    /** Applique la chaîne `translate scale rotate(a,cx,cy)` produite pour le calque de scène. */
+    function applySvg(transform: string, p: { x_m: number; y_m: number }): { x: number; y: number } {
+      const nums = (name: string): number[] => {
+        const m = new RegExp(`${name}\\(([^)]*)\\)`).exec(transform);
+        return m === null ? [] : (m[1] ?? '').split(',').map(Number);
+      };
+      const [tx = 0, ty = 0] = nums('translate');
+      const [sx = 1, sy = 1] = nums('scale');
+      const [a = 0, cx = 0, cy = 0] = nums('rotate');
+      const rad = (a * Math.PI) / 180;
+      const dx = p.x_m - cx;
+      const dy = p.y_m - cy;
+      const rx = cx + dx * Math.cos(rad) - dy * Math.sin(rad);
+      const ry = cy + dx * Math.sin(rad) + dy * Math.cos(rad);
+      return { x: tx + sx * rx, y: ty + sy * ry };
+    }
+
+    it.each([0, 15, 90, 213.5, 270])('le calque SVG place les points comme la conversion, à %s°', deg => {
+      const v: ViewState = { centerX_m: 3.25, centerY_m: -1.5, scale_px_per_m: 42, rotationDeg: deg };
+      for (const p of [{ x_m: 0, y_m: 0 }, { x_m: 10, y_m: 4 }, { x_m: -6.5, y_m: 12 }]) {
+        const svg = applySvg(viewTransformSvg(v, viewport), p);
+        const direct = projectToView(p, v, viewport);
+        expect(svg.x).toBeCloseTo(direct.x, 2);
+        expect(svg.y).toBeCloseTo(direct.y, 2);
+      }
+    });
+
+    it('pixelToMeter est l\'inverse exacte de projectToView, rotation comprise', () => {
+      const v: ViewState = { centerX_m: -2, centerY_m: 5, scale_px_per_m: 0.5, rotationDeg: 121 };
+      const p = { x_m: 123.456, y_m: -78.9 };
+      const back = pixelToMeter(projectToView(p, v, viewport), v, viewport);
+      expect(back.x_m).toBeCloseTo(p.x_m, 9);
+      expect(back.y_m).toBeCloseTo(p.y_m, 9);
+    });
+
+    it('une échelle non finie ou nulle retombe sur la borne basse', () => {
+      expect(clampScale(Number.NaN)).toBe(MIN_SCALE_PX_PER_M);
+      expect(clampScale(Number.POSITIVE_INFINITY)).toBe(MIN_SCALE_PX_PER_M);
+      expect(clampScale(0)).toBe(MIN_SCALE_PX_PER_M);
+    });
+
+    it('les longueurs se convertissent par la même échelle', () => {
+      const v: ViewState = { ...centered, scale_px_per_m: 80 };
+      expect(lengthToView(2.5, v)).toBe(200);
+      expect(lengthToMetres(200, v)).toBe(2.5);
     });
   });
 
