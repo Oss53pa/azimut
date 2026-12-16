@@ -51,6 +51,7 @@ export function SiteGate(
 
   const loading = siteState.status === 'loading' || listState.status === 'loading';
   const sites = listState.status === 'ready' ? sitesByName(listState.value, lang) : [];
+  const empty = !loading && failure === null && sites.length === 0;
 
   const columns: readonly Column<SiteSummary>[] = [
     { id: 'name', header: t('conception.gate.col.name'), cell: s => s.name },
@@ -102,19 +103,6 @@ export function SiteGate(
           </span>
         </div>
 
-        {requestedLabel !== undefined && (
-          <StateBanner
-            severity="info"
-            message={t('conception.gate.requested', { screen: requestedLabel })}
-            hint={t(
-              !loading && failure === null && sites.length === 0
-                ? 'conception.gate.requested.hint.empty'
-                : 'conception.gate.requested.hint',
-              { screen: requestedLabel },
-            )}
-          />
-        )}
-
         {failure !== null && (
           <StateBanner
             severity={failure.failure === 'offline' ? 'warning' : 'blocking'}
@@ -130,11 +118,25 @@ export function SiteGate(
           <StateBanner severity="info" message={t('conception.gate.loading')} />
         )}
 
-        {!loading && failure === null && sites.length === 0 && (
+        {/* Un seul bandeau à la fois : l'écran demandé se fond dans l'état
+            du dépôt vide ; une panne ou un chargement passe devant lui. */}
+        {empty && (
           <StateBanner
             severity="warning"
-            message={t('conception.gate.empty.message')}
-            hint={t('conception.gate.empty.hint')}
+            message={requestedLabel === undefined
+              ? t('conception.gate.empty.message')
+              : t('conception.gate.requested.empty', { screen: requestedLabel })}
+            hint={requestedLabel === undefined
+              ? t('conception.gate.empty.hint')
+              : t('conception.gate.requested.empty.hint', { screen: requestedLabel })}
+          />
+        )}
+
+        {requestedLabel !== undefined && sites.length > 0 && failure === null && !loading && (
+          <StateBanner
+            severity="info"
+            message={t('conception.gate.requested', { screen: requestedLabel })}
+            hint={t('conception.gate.requested.hint', { screen: requestedLabel })}
           />
         )}
 

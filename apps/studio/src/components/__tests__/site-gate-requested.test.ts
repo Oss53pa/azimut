@@ -29,9 +29,15 @@ describe('SiteGate — écran demandé', () => {
     expect(render()).not.toContain('porte sur un site');
   });
 
-  it('nomme l’écran demandé, et ce qui suivra l’ouverture d’un site', () => {
+  it('fond l’écran demandé et le dépôt vide en un seul bandeau', () => {
     const html = render('shell.shell.nav.home');
-    expect(html).toContain('« Accueil » porte sur un site');
-    expect(html).toContain('Dès qu’un site est ouvert, « Accueil » s’affiche');
+    expect(html).toContain('« Accueil » porte sur un site, et le dépôt n’en contient aucun.');
+    expect(html).toContain('Dès qu’un site y est créé et ouvert, « Accueil » s’affiche.');
+    expect(html).not.toContain('Le dépôt ne contient aucun site.');
+    expect(html.match(/role="(status|alert)"/g)).toHaveLength(1);
+  });
+
+  it('garde le bandeau du dépôt vide quand rien n’a été demandé', () => {
+    expect(render()).toContain('Le dépôt ne contient aucun site.');
   });
 });

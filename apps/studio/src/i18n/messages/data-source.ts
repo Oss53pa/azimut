@@ -21,7 +21,8 @@ export const DATA_SOURCE_FR = {
   'conception.gate.note': "Tant qu'aucune URL de dépôt n'est configurée, l'application sert les sites de référence et le dit. Elle ne prétend jamais lire un dépôt qu'elle n'a pas.",
   'conception.gate.requested': '« {screen} » porte sur un site, et aucun n’est ouvert.',
   'conception.gate.requested.hint': 'Ouvrez un site : « {screen} » s’affichera ensuite.',
-  'conception.gate.requested.hint.empty': 'Dès qu’un site est ouvert, « {screen} » s’affiche.',
+  'conception.gate.requested.empty': '« {screen} » porte sur un site, et le dépôt n’en contient aucun.',
+  'conception.gate.requested.empty.hint': 'Ce n’est pas une erreur : le dépôt a répondu, et il est vide. Dès qu’un site y est créé et ouvert, « {screen} » s’affiche.',
 
   // Origine de la donnée, affichée dans l'écran Sites
   'conception.sites.source.title': 'Origine de la donnée',
@@ -101,7 +102,8 @@ export const DATA_SOURCE_EN: Readonly<Record<keyof typeof DATA_SOURCE_FR, string
   'conception.gate.note': 'With no store URL configured, the application serves the reference sites and says so. It never pretends to read a store it does not have.',
   'conception.gate.requested': '“{screen}” works on a site, and none is open.',
   'conception.gate.requested.hint': 'Open a site: “{screen}” will show next.',
-  'conception.gate.requested.hint.empty': 'As soon as a site is open, “{screen}” shows.',
+  'conception.gate.requested.empty': '“{screen}” works on a site, and the store contains none.',
+  'conception.gate.requested.empty.hint': 'This is not an error: the store answered, and it is empty. As soon as a site is created there and opened, “{screen}” shows.',
 
   'conception.sites.source.title': 'Data origin',
   'conception.sites.source.reference': 'Reference sites from the code repository',
