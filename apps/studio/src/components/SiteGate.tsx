@@ -152,7 +152,8 @@ export function SiteGate(
           </button>
         </div>
 
-        <Note>{t('conception.gate.note')}</Note>
+        {/* La note décrit la source réellement lue, comme le badge au-dessus. */}
+        <Note>{t(repository.kind === 'reference' ? 'conception.gate.note' : 'conception.gate.note.repository')}</Note>
       </div>
     </div>
   );

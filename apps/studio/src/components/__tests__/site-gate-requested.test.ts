@@ -40,4 +40,20 @@ describe('SiteGate — écran demandé', () => {
   it('garde le bandeau du dépôt vide quand rien n’a été demandé', () => {
     expect(render()).toContain('Le dépôt ne contient aucun site.');
   });
+
+  it('décrit le dépôt lu, pas les sites de référence', () => {
+    const html = renderToStaticMarkup(createElement(I18nProvider, null, createElement(SiteGate, {
+      repository: createRepository({ VITE_AZIMUT_API_URL: 'https://exemple.test/rest/v1', VITE_AZIMUT_API_KEY: 'clef' }),
+      siteState: { status: 'idle' },
+      listState: EMPTY,
+      onOpenSite: () => undefined,
+      onRetry: () => undefined,
+    })));
+    expect(html).toContain('Les sites viennent du dépôt indiqué ci-dessus.');
+    expect(html).not.toContain('sert les sites de référence');
+  });
+
+  it('garde la note des sites de référence sans dépôt configuré', () => {
+    expect(render()).toContain('sert les sites de référence');
+  });
 });
