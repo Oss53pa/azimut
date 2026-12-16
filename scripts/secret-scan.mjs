@@ -59,6 +59,9 @@ export const DECLARED = new Map([
   ['valeur-en-clair', 'Contre-exemple : le secret affecté que le contrôle doit reconnaître.'],
   ['clef', 'Fixture de `createRepository` : le mot « clef », qui éprouve qu’une clé présente bascule '
     + 'le dépôt du jeu de référence vers le dépôt réel. Elle n’ouvre rien.'],
+  ['nouvelle-phrase-du-poste-o3', 'Banc `auth-7-comptes-poste.db` : la phrase de passe qu’un compte de '
+    + 'test, créé à chaque exécution dans un service d’authentification local et jetable, choisit '
+    + 'en suivant son lien de réinitialisation. Elle n’ouvre aucun service réel.'],
 ]);
 
 /** Le rôle porté par un jeton, ou null s'il ne se lit pas. */
