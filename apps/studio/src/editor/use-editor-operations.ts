@@ -32,7 +32,7 @@ import { buildClipboardPayload, shapesFromClipboard } from './document-clipboard
 import { geometryFromCommandData, kindForGeometry, shapeBounds } from './shape-geometry.js';
 import type { EditorDocumentApi } from './use-editor-document.js';
 import type { HandleId } from '../viewport/workspace/index.js';
-import { habillageBounds, resizeBounds, resizeShapesCommand } from './resize.js';
+import { habillageBounds, nudgeShapesCommand, resizeBounds, resizeShapesCommand } from './resize.js';
 
 // ---------------------------------------------------------------------------
 // Options
@@ -68,6 +68,8 @@ export type EditorOperations = {
    * Rend `false` si l'opération est refusée.
    */
   readonly resize: (handle: HandleId, dx_m: number, dy_m: number, groupKey?: string) => boolean;
+  /** E6.2 — déplace l'habillage sélectionné, en mètres. */
+  readonly nudge: (dx_m: number, dy_m: number) => void;
 };
 
 // ---------------------------------------------------------------------------
@@ -228,8 +230,19 @@ export function useEditorOperations(
     return true;
   }, [document, execute, selectedIds, now, announce, t]);
 
+  const nudge = useCallback((dx_m: number, dy_m: number) => {
+    if (selectedIds.length === 0) return;
+    const command = nudgeShapesCommand(document, selectedIds, dx_m, dy_m, now());
+    const moved = command?.after.slots.length ?? 0;
+    if (command !== null) execute(command);
+    announce(moved < selectedIds.length
+      ? t('conception.editor.move.habillage_only')
+      : t('conception.editor.announce.moved', { count: moved }));
+  }, [document, execute, selectedIds, now, announce, t]);
+
   return {
     resize,
+    nudge,
     commitShape,
     deleteSelected,
     align,

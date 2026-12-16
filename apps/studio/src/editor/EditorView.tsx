@@ -48,7 +48,7 @@ import {
   shapesOfLevel,
 } from './editor-document.js';
 import { levelInitialView } from './level-view.js';
-import { habillageBounds, selectionBounds } from './resize.js';
+import { habillageBounds, nudgeStep, selectionBounds } from './resize.js';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -234,6 +234,7 @@ export function EditorView(): JSX.Element {
     onRedo: redo,
     onCopy: clipboardActions.copy,
     onCut: clipboardActions.cut,
+    onNudge: (dx, dy, large) => { operations.nudge(dx * nudgeStep(large), dy * nudgeStep(large)); },
     onPaste: handlePaste,
     onDelete: handleDelete,
     onSelectAll: handleSelectAll,

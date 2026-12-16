@@ -53,6 +53,16 @@ describe('E16 — shortcut matching', () => {
     });
   });
 
+  describe('E6.2 — déplacement aux flèches', () => {
+    it.each([
+      ['ArrowLeft', 'nudge_left'], ['ArrowRight', 'nudge_right'],
+      ['ArrowUp', 'nudge_up'], ['ArrowDown', 'nudge_down'],
+    ])('%s déplace d\'un pas', (key, action) => {
+      expect(matchShortcut(event(key), DEFAULT_SHORTCUTS)).toBe(action);
+      expect(matchShortcut(event(key, { shiftKey: true }), DEFAULT_SHORTCUTS)).toBe(`${action}_large`);
+    });
+  });
+
   describe('selection shortcuts', () => {
     it('Ctrl+A matches select_all', () => {
       expect(matchShortcut(event('a', { ctrlKey: true }), DEFAULT_SHORTCUTS)).toBe('select_all');

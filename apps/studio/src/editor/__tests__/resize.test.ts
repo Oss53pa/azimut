@@ -3,10 +3,10 @@ import type { DecorationGeometry, DecorationShape } from '../scene-objects.js';
 import { DEFAULT_DECORATION_STYLE } from '../scene-objects.js';
 import type { EditorDocument } from '../editor-document.js';
 import { applyPatch, findShape } from '../editor-document.js';
-import { defaultLayer } from '../document-commands.js';
+import { CMD_SHAPE_MOVE, defaultLayer } from '../document-commands.js';
 import {
   CMD_SHAPE_RESIZE, NUDGE_STEP_M, habillageBounds, nudgeStep, resizeBounds,
-  resizeGeometry, resizeShapesCommand, unionBounds,
+  resizeGeometry, resizeShapesCommand, unionBounds, nudgeGeometry, nudgeShapesCommand,
 } from '../resize.js';
 
 const TS = '2026-01-01T00:00:00Z';
@@ -89,5 +89,31 @@ describe('T-0.13 — redimensionnement par les poignées', () => {
       type: 'rectangle', origin: { x_m: 0, y_m: 0 }, width_m: 4, height_m: 3,
     });
     expect(applyPatch(after, cmd.before)).toEqual(doc);
+  });
+
+  describe('E6.2 — déplacement d\'un pas', () => {
+    it('dix pas de 0,01 m font exactement 0,1 m', () => {
+      let g: DecorationGeometry = { type: 'rectangle', origin: { x_m: 0.3, y_m: 0 }, width_m: 1, height_m: 1 };
+      for (let i = 0; i < 10; i++) g = nudgeGeometry(g, NUDGE_STEP_M, 0);
+      expect(g).toEqual({ type: 'rectangle', origin: { x_m: 0.4, y_m: 0 }, width_m: 1, height_m: 1 });
+    });
+
+    it('déplace aussi une forme tournée, sans la déformer', () => {
+      const doc = docWith([shape('r', { type: 'ellipse', center: { x_m: 1, y_m: 1 }, rx_m: 2, ry_m: 1 }, 30)]);
+      const cmd = nudgeShapesCommand(doc, ['r', 'empreinte'], 0, -0.1, TS);
+      if (cmd === null) throw new Error('commande attendue');
+      expect(cmd.type).toBe(CMD_SHAPE_MOVE);
+      expect(cmd.after.slots).toHaveLength(1);
+      const moved = findShape(applyPatch(doc, cmd.after), 'r');
+      expect(moved?.geometry).toEqual({ type: 'ellipse', center: { x_m: 1, y_m: 0.9 }, rx_m: 2, ry_m: 1 });
+      expect(moved?.rotation_deg).toBe(30);
+      expect(applyPatch(applyPatch(doc, cmd.after), cmd.before)).toEqual(doc);
+    });
+
+    it('ne produit rien sans déplacement ni habillage', () => {
+      const doc = docWith([shape('a', { type: 'polygon', points: [{ x_m: 0, y_m: 0 }] })]);
+      expect(nudgeShapesCommand(doc, ['a'], 0, 0, TS)).toBeNull();
+      expect(nudgeShapesCommand(doc, ['empreinte'], 0.01, 0, TS)).toBeNull();
+    });
   });
 });

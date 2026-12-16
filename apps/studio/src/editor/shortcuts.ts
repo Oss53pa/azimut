@@ -62,6 +62,16 @@ export const DEFAULT_SHORTCUTS: readonly ShortcutDef[] = [
   { action: 'cut',         labelKey: 'conception.editor.shortcut.cut',         key: 'x',      modifiers: CTRL,       category: 'edit',      destructive: true },
 
   // Selection
+  // E6.2 — déplacement de l'objet sélectionné, 0,01 m, pas augmenté avec Maj
+  { action: 'nudge_left',       labelKey: 'conception.editor.shortcut.nudge_left',       key: 'ArrowLeft', modifiers: NO_MOD, category: 'edit', destructive: false },
+  { action: 'nudge_left_large', labelKey: 'conception.editor.shortcut.nudge_left_large', key: 'ArrowLeft', modifiers: SHIFT,  category: 'edit', destructive: false },
+  { action: 'nudge_right',       labelKey: 'conception.editor.shortcut.nudge_right',       key: 'ArrowRight', modifiers: NO_MOD, category: 'edit', destructive: false },
+  { action: 'nudge_right_large', labelKey: 'conception.editor.shortcut.nudge_right_large', key: 'ArrowRight', modifiers: SHIFT,  category: 'edit', destructive: false },
+  { action: 'nudge_up',       labelKey: 'conception.editor.shortcut.nudge_up',       key: 'ArrowUp', modifiers: NO_MOD, category: 'edit', destructive: false },
+  { action: 'nudge_up_large', labelKey: 'conception.editor.shortcut.nudge_up_large', key: 'ArrowUp', modifiers: SHIFT,  category: 'edit', destructive: false },
+  { action: 'nudge_down',       labelKey: 'conception.editor.shortcut.nudge_down',       key: 'ArrowDown', modifiers: NO_MOD, category: 'edit', destructive: false },
+  { action: 'nudge_down_large', labelKey: 'conception.editor.shortcut.nudge_down_large', key: 'ArrowDown', modifiers: SHIFT,  category: 'edit', destructive: false },
+
   { action: 'select_all',  labelKey: 'conception.editor.shortcut.select_all',  key: 'a',      modifiers: CTRL,       category: 'selection', destructive: false },
   { action: 'deselect',    labelKey: 'conception.editor.shortcut.deselect',    key: 'Escape', modifiers: NO_MOD,     category: 'selection', destructive: false },
   { action: 'nav_next',    labelKey: 'conception.editor.shortcut.nav_next',    key: 'Tab',    modifiers: NO_MOD,     category: 'selection', destructive: false },

@@ -116,4 +116,34 @@ test.describe('T-0.13 — cadre de sélection, poignées et guides dans l’édi
     await page.mouse.move(box.x + box.width * 0.13, box.y + box.height * 0.77);
     await expect(guides).toHaveCount(0);
   });
+
+  test('E6.2 — les flèches déplacent la sélection de 0,01 m, de 0,1 m avec Maj ; sur une poignée, elles l’étirent seulement', async ({ page }) => {
+    const canvas = await openEditor(page);
+    const shape = await drawRectangle(page, canvas);
+    await tool(page, /^(Sélection|Selection)$/);
+    await shape.click();
+    const rect = shape.locator('rect').first();
+    const x = async (): Promise<number> => Number(await rect.getAttribute('x'));
+    const y = async (): Promise<number> => Number(await rect.getAttribute('y'));
+    const [x0, y0, w0] = [await x(), await y(), await width(shape)];
+
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(x).toBeCloseTo(x0 + 0.01, 6);
+    await page.keyboard.press('Shift+ArrowRight');
+    await expect.poll(x).toBeCloseTo(x0 + 0.11, 6);
+    await page.keyboard.press('ArrowUp');
+    await expect.poll(y).not.toBeCloseTo(y0, 6);
+    await expect(page.getByText(/1 objet\(s\) déplacé\(s\)|1 object\(s\) moved/)).toBeAttached();
+    expect(await width(shape)).toBe(w0);
+
+    const xMoved = await x();
+    await page.getByRole('button', { name: /^(Côté est|East side)/ }).focus();
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => width(shape)).toBeCloseTo(w0 + 0.01, 6);
+    expect(await x()).toBe(xMoved);
+
+    await page.keyboard.press('Control+z');
+    await page.keyboard.press('Control+z');
+    await expect.poll(x).toBeCloseTo(x0 + 0.11, 6);
+  });
 });

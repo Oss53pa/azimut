@@ -29,6 +29,11 @@ export type ShortcutHandlers = {
   readonly onCopy?: (() => void) | undefined;
   readonly onPaste?: (() => void) | undefined;
   readonly onCut?: (() => void) | undefined;
+  /**
+   * E6.2 — déplacement de la sélection : une direction du repère métier
+   * (`dy` positif vers le nord, le haut de l'écran) et le grand pas.
+   */
+  readonly onNudge?: ((dx: -1 | 0 | 1, dy: -1 | 0 | 1, large: boolean) => void) | undefined;
 
   // Selection
   readonly onSelectAll?: (() => void) | undefined;
@@ -58,6 +63,14 @@ export type ShortcutHandlers = {
  * wired as ToolIds — they will be added when the tool
  * state machine is extended for domain-specific tools.
  */
+/** E6.2 — les actions de déplacement et leur direction. */
+const NUDGE_ACTION_MAP: Readonly<Record<string, readonly [-1 | 0 | 1, -1 | 0 | 1, boolean]>> = {
+  nudge_left: [-1, 0, false], nudge_left_large: [-1, 0, true],
+  nudge_right: [1, 0, false], nudge_right_large: [1, 0, true],
+  nudge_up: [0, 1, false], nudge_up_large: [0, 1, true],
+  nudge_down: [0, -1, false], nudge_down_large: [0, -1, true],
+};
+
 const TOOL_ACTION_MAP: Readonly<Record<string, ToolId>> = {
   tool_select: 'select',
   tool_hand: 'hand',
@@ -108,6 +121,11 @@ export function useShortcuts(handlers: ShortcutHandlers): void {
       case 'show_help': handlers.onShowHelp?.();  return true;
 
       default: {
+        const nudge = NUDGE_ACTION_MAP[action];
+        if (nudge !== undefined) {
+          handlers.onNudge?.(nudge[0], nudge[1], nudge[2]);
+          return true;
+        }
         // Tool switch
         const toolId = TOOL_ACTION_MAP[action];
         if (toolId !== undefined) {
@@ -124,6 +142,9 @@ export function useShortcuts(handlers: ShortcutHandlers): void {
       // Skip text inputs
       const tag = (e.target as HTMLElement).tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      // Un élément qui a déjà traité la touche la garde : une poignée
+      // étirée aux flèches ne déplace pas en plus toute la sélection.
+      if (e.defaultPrevented) return;
 
       const action = matchShortcut(e, DEFAULT_SHORTCUTS);
       if (action === null) return;

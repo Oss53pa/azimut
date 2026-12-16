@@ -14,6 +14,7 @@ import { quantizePosition } from '@azimut/core-model';
 import type { HandleId } from '../viewport/workspace/index.js';
 import type { Command } from './command.js';
 import { createCommand } from './command.js';
+import { CMD_SHAPE_MOVE } from './document-commands.js';
 import type { DocumentPatch, EditorDocument, ShapeSlot } from './editor-document.js';
 import { capturePatch, documentOrder, findShape } from './editor-document.js';
 import type { DecorationGeometry } from './scene-objects.js';
@@ -88,8 +89,22 @@ function mapPoint(p: Point, ax: Axis, ay: Axis): Point {
  * sa taille (son échelle vient de la bibliothèque, E9.5) : seule sa position suit.
  */
 export function resizeGeometry(g: DecorationGeometry, from: Bounds, to: Bounds): DecorationGeometry {
-  const ax = axis(from.minX_m, from.maxX_m, to.minX_m, to.maxX_m);
-  const ay = axis(from.minY_m, from.maxY_m, to.minY_m, to.maxY_m);
+  return mapGeometry(
+    g,
+    axis(from.minX_m, from.maxX_m, to.minX_m, to.maxX_m),
+    axis(from.minY_m, from.maxY_m, to.minY_m, to.maxY_m),
+  );
+}
+
+/**
+ * E6.2 — une géométrie déplacée d'un pas, quantifiée au millimètre (E4.2) :
+ * dix appuis de 0,01 m font exactement 0,1 m, sans dérive de virgule flottante.
+ */
+export function nudgeGeometry(g: DecorationGeometry, dx_m: number, dy_m: number): DecorationGeometry {
+  return mapGeometry(g, { from0: 0, to0: dx_m, k: 1 }, { from0: 0, to0: dy_m, k: 1 });
+}
+
+function mapGeometry(g: DecorationGeometry, ax: Axis, ay: Axis): DecorationGeometry {
   switch (g.type) {
     case 'polygon':
     case 'polyline':
@@ -128,6 +143,27 @@ export function habillageBounds(doc: EditorDocument, ids: readonly string[]): Bo
   return unionBounds(all);
 }
 
+/** La commande qui porte chaque forme désignée par la même transformation. */
+function mapShapesCommand(
+  doc: EditorDocument,
+  ids: readonly string[],
+  type: string,
+  map: (g: DecorationGeometry) => DecorationGeometry,
+  timestamp: string,
+  groupKey?: string,
+): Command<DocumentPatch> | null {
+  const slots: ShapeSlot[] = [];
+  for (const id of ids) {
+    const shape = findShape(doc, id);
+    if (shape === null) continue;
+    slots.push({ id, shape: { ...shape, geometry: map(shape.geometry) } });
+  }
+  if (slots.length === 0) return null;
+  const before = capturePatch(doc, slots.map(s => s.id));
+  const after: DocumentPatch = { slots, order: documentOrder(doc), layers: doc.layers };
+  return createCommand<DocumentPatch>(type, doc.siteId, before, after, timestamp, groupKey);
+}
+
 /**
  * La commande qui redimensionne les formes désignées. Un geste continu
  * partage sa `groupKey` et ne fait qu'une entrée d'annulation (E5.2).
@@ -140,16 +176,23 @@ export function resizeShapesCommand(
   timestamp: string,
   groupKey?: string,
 ): Command<DocumentPatch> | null {
-  const slots: ShapeSlot[] = [];
-  for (const id of ids) {
-    const shape = findShape(doc, id);
-    if (shape === null) continue;
-    slots.push({ id, shape: { ...shape, geometry: resizeGeometry(shape.geometry, from, to) } });
-  }
-  if (slots.length === 0) return null;
-  const before = capturePatch(doc, slots.map(s => s.id));
-  const after: DocumentPatch = { slots, order: documentOrder(doc), layers: doc.layers };
-  return createCommand<DocumentPatch>(CMD_SHAPE_RESIZE, doc.siteId, before, after, timestamp, groupKey);
+  return mapShapesCommand(doc, ids, CMD_SHAPE_RESIZE, g => resizeGeometry(g, from, to), timestamp, groupKey);
+}
+
+/**
+ * E6.2 — la commande qui déplace l'habillage sélectionné d'un pas. Une forme
+ * tournée se déplace aussi : une translation ne la cisaille pas. Les
+ * identifiants qui ne sont pas de l'habillage sont ignorés.
+ */
+export function nudgeShapesCommand(
+  doc: EditorDocument,
+  ids: readonly string[],
+  dx_m: number,
+  dy_m: number,
+  timestamp: string,
+): Command<DocumentPatch> | null {
+  if (dx_m === 0 && dy_m === 0) return null;
+  return mapShapesCommand(doc, ids, CMD_SHAPE_MOVE, g => nudgeGeometry(g, dx_m, dy_m), timestamp);
 }
 
 /**

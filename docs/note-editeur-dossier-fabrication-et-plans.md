@@ -7,7 +7,7 @@ répertoires et des plans « Vous êtes ici ». Ces documents ne sont pas dans l
 dépôt et n'y entreront pas (données client réelles, CLAUDE.md) ; la note n'en
 reprend que la structure.
 
-Les décisions ci-dessous sont celles de l'utilisatrice, le 16/12/2026, toutes deux séries tranchées. Elles
+Les décisions ci-dessous sont celles de l'utilisatrice, le 16/12/2026 ; les deux séries sont tranchées. Elles
 n'ont pas valeur de cahier tant que l'éditeur ne les y a pas reportées. Aucun
 code n'en dépend encore.
 
