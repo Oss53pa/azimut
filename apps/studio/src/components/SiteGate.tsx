@@ -1,5 +1,6 @@
 import { type JSX } from 'react';
 import { useI18n } from '../i18n/useI18n.js';
+import type { UiMessageKey } from '../i18n/messages.js';
 import { sitesByName } from '../state/site-order.js';
 import { rulesPackLabel } from '../state/rules-pack-label.js';
 import type { AsyncState, RepositoryError, SiteRepository, SiteSummary } from '../data/index.js';
@@ -23,6 +24,11 @@ type SiteGateProps = {
   readonly listState: AsyncState<readonly SiteSummary[]>;
   readonly onOpenSite: (siteId: string) => void;
   readonly onRetry: () => void;
+  /**
+   * Le nom de l'écran demandé depuis la barre latérale ou la recherche, quand
+   * aucun site n'est ouvert : le choix du site le dit, au lieu d'ignorer le clic.
+   */
+  readonly requestedLabelKey?: UiMessageKey | undefined;
 };
 
 /**
@@ -33,9 +39,10 @@ type SiteGateProps = {
  * Aucun écran vide ne passe pour une réussite.
  */
 export function SiteGate(
-  { repository, siteState, listState, onOpenSite, onRetry }: SiteGateProps,
+  { repository, siteState, listState, onOpenSite, onRetry, requestedLabelKey }: SiteGateProps,
 ): JSX.Element {
   const { t, lang } = useI18n();
+  const requestedLabel = requestedLabelKey === undefined ? undefined : t(requestedLabelKey);
 
   const failure: RepositoryError | null =
     siteState.status === 'failed' ? siteState.error
@@ -94,6 +101,19 @@ export function SiteGate(
             {repository.origin}
           </span>
         </div>
+
+        {requestedLabel !== undefined && (
+          <StateBanner
+            severity="info"
+            message={t('conception.gate.requested', { screen: requestedLabel })}
+            hint={t(
+              !loading && failure === null && sites.length === 0
+                ? 'conception.gate.requested.hint.empty'
+                : 'conception.gate.requested.hint',
+              { screen: requestedLabel },
+            )}
+          />
+        )}
 
         {failure !== null && (
           <StateBanner

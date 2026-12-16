@@ -16,6 +16,7 @@ import { SiteGate } from './SiteGate.js';
 import { ViewRouter } from './ViewRouter.js';
 import { CommandPalette } from './CommandPalette.js';
 import { ScreenTrail } from './ScreenTrail.js';
+import { commandEntries } from './command-search.js';
 import { useSessionIdentity } from '../auth/identity.js';
 import { navigateTo } from '../app/useCurrentRoute.js';
 import { MEMBERS_ROUTE } from '../app/routes.js';
@@ -70,14 +71,26 @@ export function Shell({ routeView }: { readonly routeView?: 'members' | undefine
     else setCurrentView(view => (view === 'members' ? 'dashboard' : view));
   }, [routeView]);
 
-  function navigate(view: ViewId): void {
+  const list = useSiteList(repository);
+  const site = useSite(repository, siteId);
+  const siteReady = site.state.status === 'ready';
+  // L'écran demandé alors qu'aucun site n'est ouvert : le choix du site le
+  // nomme, et l'ouverture du site y mène.
+  const [requested, setRequested] = useState<ViewId | null>(null);
+  useEffect(() => {
+    if (siteReady) setRequested(null);
+  }, [siteReady]);
+
+  function go(view: ViewId): void {
     if (view === 'members') navigateTo(MEMBERS_ROUTE.pattern);
     else if (routeView === 'members') navigateTo('/');
     setCurrentView(view);
   }
 
-  const list = useSiteList(repository);
-  const site = useSite(repository, siteId);
+  function navigate(view: ViewId): void {
+    setRequested(!siteReady && view !== 'members' ? view : null);
+    go(view);
+  }
   const vocabulary = useSiteVocabularyLoad(repository, siteId);
   const wayfinding = useWayfindingRegistryLoad(repository, siteId);
   // S6.6c — l'émetteur des écrans de la coquille, et le suivi du journal du
@@ -116,7 +129,8 @@ export function Shell({ routeView }: { readonly routeView?: 'members' | undefine
 
   function openSite(id: string): void {
     setSiteId(id);
-    navigate('foundation');
+    go(requested ?? 'foundation');
+    setRequested(null);
   }
 
   function retry(): void {
@@ -183,6 +197,8 @@ export function Shell({ routeView }: { readonly routeView?: 'members' | undefine
     // choix du site, sans fil d'Ariane ni entrée active, puisque ce qui est à
     // l'écran n'est aucune entrée de la barre.
     const onMembers = currentView === 'members';
+    const requestedKey = requested === null ? undefined
+      : commandEntries().find(e => e.view === requested)?.labelKey;
     const main = onMembers
       ? <ViewRouter view="members" siteKey={siteId} onNavigate={navigate} onOpenSite={openSite} />
       : (
@@ -192,6 +208,7 @@ export function Shell({ routeView }: { readonly routeView?: 'members' | undefine
           listState={list.state}
           onOpenSite={openSite}
           onRetry={retry}
+          requestedLabelKey={requestedKey}
         />
       );
     return <I18nProvider>{frame(main, onMembers, onMembers ? 'members' : null)}</I18nProvider>;
