@@ -248,10 +248,12 @@ describe('0105 — un changement de police invalide par la version de charte', (
     const [font] = await declare(tx);
     const fontId = font?.id ?? '';
     await tx`update azimut.font_asset set metrics_path = 'polices/e.json', metrics_hash = ${HASH} where id = ${fontId}`;
-    for (const [charter, key] of [[A, 'titre'], [A, 'texte'], [B, 'texte']] as const) {
-      await tx`insert into azimut.charter_typeface(org_id, charter_id, key, family, weight, min_size_mm, font_asset_id)
-               values (${ORG}, ${charter}, ${key}, 'Essai Sans', 400, 10, ${fontId})`;
-    }
+    // Une seule instruction : relier les polices fait passer A et B à la
+    // version 2, une fois chacune (0106).
+    await tx`insert into azimut.charter_typeface(org_id, charter_id, key, family, weight, min_size_mm, font_asset_id)
+             values (${ORG}, ${A}, 'titre', 'Essai Sans', 400, 10, ${fontId}),
+                    (${ORG}, ${A}, 'texte', 'Essai Sans', 400, 10, ${fontId}),
+                    (${ORG}, ${B}, 'texte', 'Essai Sans', 400, 10, ${fontId})`;
     return fontId;
   }
 
@@ -261,10 +263,10 @@ describe('0105 — un changement de police invalide par la version de charte', (
     return rows.map(r => r.v);
   };
 
-  it('une charte naît en version 1', async () => {
+  it('une charte naît en version 1 ; relier ses polices la fait passer à la suivante', async () => {
     await rolledBack(owner, ADMIN, async tx => {
       await scene(tx);
-      expect(await versions(tx)).toEqual([1, 1, 1]);
+      expect(await versions(tx)).toEqual([2, 2, 1]);
     });
   });
 
@@ -272,7 +274,7 @@ describe('0105 — un changement de police invalide par la version de charte', (
     await rolledBack(owner, ADMIN, async tx => {
       const fontId = await scene(tx);
       await tx`update azimut.font_asset set metrics_hash = ${HASH2} where id = ${fontId}`;
-      expect(await versions(tx)).toEqual([2, 2, 1]);
+      expect(await versions(tx)).toEqual([3, 3, 1]);
       const labels = await tx<{ version: string }[]>`select version from azimut.charter where id = ${A}`;
       expect(labels[0]?.version).toBe('printemps');
     });
@@ -283,7 +285,7 @@ describe('0105 — un changement de police invalide par la version de charte', (
       const fontId = await scene(tx);
       await tx`update azimut.font_asset set licence_kind = 'purchased' where id = ${fontId}`;
       await tx`update azimut.font_asset set metrics_hash = ${HASH} where id = ${fontId}`;
-      expect(await versions(tx)).toEqual([1, 1, 1]);
+      expect(await versions(tx)).toEqual([2, 2, 1]);
     });
   });
 

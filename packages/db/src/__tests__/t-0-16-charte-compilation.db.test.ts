@@ -73,7 +73,8 @@ describe('T-0.16 — la charte lue pour la compilation', () => {
     await rolledBack(async tx => {
       const { site, font } = await scene(tx);
       const read: ProductionCharter | null = await loadSiteCharter(tx, site);
-      expect(read).toMatchObject({ label: 'printemps', version: 1 });
+      // Version 1 à la création, 2 quand ses polices sont reliées (0106).
+      expect(read).toMatchObject({ label: 'printemps', version: 2 });
       expect(read?.typefaces.map(t => [t.key, t.font_asset_id]).sort())
         .toEqual([['note', null], ['texte', font]]);
       expect(read?.font_assets).toEqual([{
@@ -90,7 +91,7 @@ describe('T-0.16 — la charte lue pour la compilation', () => {
       await tx.execute(sql`update azimut.font_asset set metrics_path = 'polices/e.json', metrics_hash = ${HASH('a')} where id = ${font}`);
       await tx.execute(sql`update azimut.font_asset set metrics_hash = ${HASH('b')} where id = ${font}`);
       await tx.execute(sql`set local role authenticated`);
-      expect((await loadSiteCharter(tx, site))?.version).toBe(3);
+      expect((await loadSiteCharter(tx, site))?.version).toBe(4);
     });
   });
 

@@ -149,6 +149,7 @@ non plus — elle n'en retire que les clés étrangères.
 0103_t0_16_font_asset
 0104_t0_16_typeface_font_asset
 0105_t0_16_charter_version
+0106_t0_16_charter_content_version
 ```
 
 **Fusion avec la chaîne de sécurité (décembre 2026).** 0075 à 0085 sont celles
@@ -299,9 +300,10 @@ GRANT azimut_audit TO <rôle qui migre> WITH INHERIT TRUE;
 **Les versions de charte (0105).** `charter_version` (O16) n'est écrite que
 par la base : une version 1 à la création d'une charte, la suivante quand
 l'empreinte des métriques d'une police qu'elle désigne change (G5.1, point
-4). Les fonctions appartiennent au rôle sans connexion
-`azimut_charter_version`, qui ne peut que lire les liens de police et ajouter
-une version. Même règle que pour les autres rôles propriétaires :
+4), et depuis 0106 la suivante à chaque instruction qui modifie ses couleurs,
+ses polices, ses règles ou son lexique. Les fonctions appartiennent au rôle
+sans connexion `azimut_charter_version`, qui ne peut que lire les identifiants
+de charte, les liens de police et ajouter une version. Même règle que pour les autres rôles propriétaires :
 
 ```sql
 CREATE ROLE azimut_charter_version NOLOGIN;

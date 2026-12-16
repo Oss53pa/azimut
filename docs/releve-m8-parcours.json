@@ -1,7 +1,7 @@
 {
   "mesure": "M8 (partie M) critère 4 — temps du parcours complet de la tranche",
   "protocole": "D13",
-  "releve_le": "2026-12-16T04:22:49.062Z",
+  "releve_le": "2026-12-16T04:36:52.188Z",
   "machine": {
     "plateforme": "linux 6.18.44-fc-v2641",
     "processeur": "Intel(R) Xeon(R) Processor @ 2.30GHz",
@@ -20,136 +20,136 @@
     {
       "rang": 1,
       "ecartee": true,
-      "total_ms": 1343,
+      "total_ms": 1321,
       "etapes": [
         {
           "step": "import et calage",
-          "ms": 441
+          "ms": 398
         },
         {
           "step": "tracé de trois cellules",
-          "ms": 410
+          "ms": 399
         },
         {
           "step": "saisie du graphe",
-          "ms": 377
+          "ms": 401
         },
         {
           "step": "validation",
-          "ms": 115
+          "ms": 123
         }
       ]
     },
     {
       "rang": 2,
       "ecartee": false,
-      "total_ms": 910,
+      "total_ms": 1118,
       "etapes": [
         {
           "step": "import et calage",
-          "ms": 180
+          "ms": 209
         },
         {
           "step": "tracé de trois cellules",
-          "ms": 276
+          "ms": 302
         },
         {
           "step": "saisie du graphe",
-          "ms": 319
+          "ms": 411
         },
         {
           "step": "validation",
-          "ms": 135
+          "ms": 196
         }
       ]
     },
     {
       "rang": 3,
       "ecartee": false,
-      "total_ms": 1047,
+      "total_ms": 1073,
       "etapes": [
         {
           "step": "import et calage",
-          "ms": 256
+          "ms": 262
         },
         {
           "step": "tracé de trois cellules",
-          "ms": 329
+          "ms": 347
         },
         {
           "step": "saisie du graphe",
-          "ms": 357
+          "ms": 340
         },
         {
           "step": "validation",
-          "ms": 105
+          "ms": 124
         }
       ]
     },
     {
       "rang": 4,
       "ecartee": false,
-      "total_ms": 980,
+      "total_ms": 1025,
       "etapes": [
         {
           "step": "import et calage",
-          "ms": 183
+          "ms": 182
         },
         {
           "step": "tracé de trois cellules",
-          "ms": 326
+          "ms": 356
         },
         {
           "step": "saisie du graphe",
-          "ms": 343
-        },
-        {
-          "step": "validation",
-          "ms": 128
-        }
-      ]
-    },
-    {
-      "rang": 5,
-      "ecartee": false,
-      "total_ms": 949,
-      "etapes": [
-        {
-          "step": "import et calage",
-          "ms": 179
-        },
-        {
-          "step": "tracé de trois cellules",
-          "ms": 322
-        },
-        {
-          "step": "saisie du graphe",
-          "ms": 326
+          "ms": 365
         },
         {
           "step": "validation",
           "ms": 122
         }
       ]
+    },
+    {
+      "rang": 5,
+      "ecartee": false,
+      "total_ms": 1123,
+      "etapes": [
+        {
+          "step": "import et calage",
+          "ms": 234
+        },
+        {
+          "step": "tracé de trois cellules",
+          "ms": 327
+        },
+        {
+          "step": "saisie du graphe",
+          "ms": 422
+        },
+        {
+          "step": "validation",
+          "ms": 140
+        }
+      ]
     }
   ],
-  "mediane_ms": 965,
+  "mediane_ms": 1096,
   "mediane_par_etape_ms": [
     {
       "step": "import et calage",
-      "ms": 182
+      "ms": 222
     },
     {
       "step": "tracé de trois cellules",
-      "ms": 324
+      "ms": 337
     },
     {
       "step": "saisie du graphe",
-      "ms": 335
+      "ms": 388
     },
     {
       "step": "validation",
-      "ms": 125
+      "ms": 132
     }
   ],
   "note": "Parcours automatisé, non chronométré sur un opérateur réel. K3.4 place cette seconde mesure dans les sessions d’essai sur usagers. Aucun seuil n’est révisé sur ce relevé : D13 réserve la révision au premier site réel modélisé, et la trace."
