@@ -1,5 +1,5 @@
 import { type JSX, type ReactNode } from 'react';
-import { SPACE, TEXT, BUTTON_STYLE, PRIMARY_BUTTON_STYLE, LABEL_STYLE } from './tokens.js';
+import { SPACE, TEXT, BUTTON_STYLE, PRIMARY_BUTTON_STYLE, LABEL_STYLE } from '../../components/ui/tokens.js';
 
 export type ScreenAction = {
   readonly id: string;

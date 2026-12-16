@@ -4,10 +4,8 @@ import type { UiMessageKey } from '../i18n/messages.js';
 import type { BookingState } from '../domain/ad-planning.js';
 import { useSiteData } from '../context/useSiteData.js';
 import { EMPTY_ADVERTISING_DATA, loadAdvertising, useRegistry } from '../data/index.js';
-import {
-  DataTable, RegisterLayout, Inspector, InspectorEmpty, Tag,
-  type Column, type RegisterFilter, type Severity,
-} from '../components/ui/index.js';
+import { DataTable, Tag, type Column, type Severity } from '../components/ui/index.js';
+import { RegisterLayout, Inspector, InspectorEmpty, type RegisterFilter } from '../app/templates/index.js';
 import { RegistryStatus } from './register/RegistryStatus.js';
 import { siteLabels } from './register/labels.js';
 import { FindingList } from './message-schedule/FindingList.js';

@@ -1,5 +1,5 @@
 import { type JSX } from 'react';
-import { SPACE, TEXT, LABEL_STYLE, NUMERIC_STYLE, severityColor, type Severity } from './tokens.js';
+import { SPACE, TEXT, LABEL_STYLE, NUMERIC_STYLE, severityColor, type Severity } from '../../components/ui/tokens.js';
 
 export type Metric = {
   readonly id: string;

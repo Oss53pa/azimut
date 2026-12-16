@@ -2,10 +2,15 @@ import { type JSX, useMemo, useState } from 'react';
 import type { SiteCharter } from '@azimut/core-model';
 import { useI18n } from '../i18n/useI18n.js';
 import { appRepository, useCharterRegistryLoad } from '../data/index.js';
+import { DataTable, Tag, StateBanner, SelectField, SPACE, type Column } from '../components/ui/index.js';
+import { Note } from '../app/templates/index.js';
 import {
-  DataTable, RegisterLayout, Inspector, InspectorEmpty, Tag, Note, StateBanner, SelectField, SPACE,
-  type Column, type RegisterFilter, type InspectorSection,
-} from '../components/ui/index.js';
+  RegisterLayout,
+  Inspector,
+  InspectorEmpty,
+  type RegisterFilter,
+  type InspectorSection,
+} from '../app/templates/index.js';
 import {
   charterElements, colorContrasts, CHARTER_ELEMENT_KINDS, type CharterElement,
 } from './signage/charter-rows.js';

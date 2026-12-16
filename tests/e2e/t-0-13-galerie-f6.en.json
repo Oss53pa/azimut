@@ -1,0 +1,2732 @@
+{
+ "text-field:rest": {
+  "text": "SIGN NAME\nAs shown on the plan",
+  "elements": [
+   {
+    "f6": "text-field",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "text-field:hover": {
+  "text": "SIGN NAME\nAs shown on the plan",
+  "elements": [
+   {
+    "f6": "text-field",
+    "background-color": "rgb(247, 245, 241)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(90, 96, 107)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "text-field:focus": {
+  "text": "SIGN NAME\nAs shown on the plan",
+  "elements": [
+   {
+    "f6": "text-field",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   }
+  ]
+ },
+ "text-field:active": {
+  "text": "SIGN NAME\nAs shown on the plan",
+  "elements": [
+   {
+    "f6": "text-field",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "text-field:disabled": {
+  "text": "SIGN NAME\nAs shown on the plan",
+  "elements": [
+   {
+    "f6": "text-field",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(101, 107, 117)",
+    "opacity": "1",
+    "cursor": "default",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(101, 107, 117)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "text-field:error": {
+  "text": "SIGN NAME\nAs shown on the plan\nValue refused by the database",
+  "elements": [
+   {
+    "f6": "text-field",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "text-field:loading": {
+  "text": "SIGN NAME\nAs shown on the plan",
+  "elements": [
+   {
+    "f6": "text-field",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "numeric-field:rest": {
+  "text": "WIDTH\nmm",
+  "elements": [
+   {
+    "f6": "numeric-field",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "numeric-field:hover": {
+  "text": "WIDTH\nmm",
+  "elements": [
+   {
+    "f6": "numeric-field",
+    "background-color": "rgb(247, 245, 241)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(90, 96, 107)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "numeric-field:focus": {
+  "text": "WIDTH\nmm",
+  "elements": [
+   {
+    "f6": "numeric-field",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   }
+  ]
+ },
+ "numeric-field:active": {
+  "text": "WIDTH\nmm",
+  "elements": [
+   {
+    "f6": "numeric-field",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "numeric-field:disabled": {
+  "text": "WIDTH\nmm",
+  "elements": [
+   {
+    "f6": "numeric-field",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(101, 107, 117)",
+    "opacity": "1",
+    "cursor": "default",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(101, 107, 117)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "numeric-field:error": {
+  "text": "WIDTH\nmm\nValue refused by the database",
+  "elements": [
+   {
+    "f6": "numeric-field",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "numeric-field:loading": {
+  "text": "WIDTH\nmm",
+  "elements": [
+   {
+    "f6": "numeric-field",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "angle-field:rest": {
+  "text": "HEADING\n°",
+  "elements": [
+   {
+    "f6": "angle-field",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "angle-field:hover": {
+  "text": "HEADING\n°",
+  "elements": [
+   {
+    "f6": "angle-field",
+    "background-color": "rgb(247, 245, 241)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(90, 96, 107)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "angle-field:focus": {
+  "text": "HEADING\n°",
+  "elements": [
+   {
+    "f6": "angle-field",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   }
+  ]
+ },
+ "angle-field:active": {
+  "text": "HEADING\n°",
+  "elements": [
+   {
+    "f6": "angle-field",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "angle-field:disabled": {
+  "text": "HEADING\n°",
+  "elements": [
+   {
+    "f6": "angle-field",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(101, 107, 117)",
+    "opacity": "1",
+    "cursor": "default",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(101, 107, 117)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "angle-field:error": {
+  "text": "HEADING\n°\nValue refused by the database",
+  "elements": [
+   {
+    "f6": "angle-field",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "angle-field:loading": {
+  "text": "HEADING\n°",
+  "elements": [
+   {
+    "f6": "angle-field",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "select:rest": {
+  "text": "LEVEL\nGround floor\nFirst floor",
+  "elements": [
+   {
+    "f6": "select",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "default",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "select:hover": {
+  "text": "LEVEL\nGround floor\nFirst floor",
+  "elements": [
+   {
+    "f6": "select",
+    "background-color": "rgb(247, 245, 241)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "default",
+    "border-top-color": "rgb(90, 96, 107)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "select:focus": {
+  "text": "LEVEL\nGround floor\nFirst floor",
+  "elements": [
+   {
+    "f6": "select",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "default",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   }
+  ]
+ },
+ "select:active": {
+  "text": "LEVEL\nGround floor\nFirst floor",
+  "elements": [
+   {
+    "f6": "select",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "default",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "select:disabled": {
+  "text": "LEVEL\nGround floor\nFirst floor",
+  "elements": [
+   {
+    "f6": "select",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(101, 107, 117)",
+    "opacity": "0.7",
+    "cursor": "default",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(101, 107, 117)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "select:error": {
+  "text": "LEVEL\nGround floor\nFirst floor\nValue refused by the database",
+  "elements": [
+   {
+    "f6": "select",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "default",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "select:loading": {
+  "text": "LEVEL\nGround floor\nFirst floor",
+  "elements": [
+   {
+    "f6": "select",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "0.7",
+    "cursor": "progress",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "switch:rest": {
+  "text": "Show dimensions",
+  "elements": [
+   {
+    "f6": "switch",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "switch:hover": {
+  "text": "Show dimensions",
+  "elements": [
+   {
+    "f6": "switch",
+    "background-color": "rgb(247, 245, 241)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(90, 96, 107)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "switch:focus": {
+  "text": "Show dimensions",
+  "elements": [
+   {
+    "f6": "switch",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   }
+  ]
+ },
+ "switch:active": {
+  "text": "Show dimensions",
+  "elements": [
+   {
+    "f6": "switch",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "switch:disabled": {
+  "text": "Show dimensions",
+  "elements": [
+   {
+    "f6": "switch",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(101, 107, 117)",
+    "opacity": "1",
+    "cursor": "default",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(101, 107, 117)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "switch:error": {
+  "text": "Show dimensions\nValue refused by the database",
+  "elements": [
+   {
+    "f6": "switch",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "switch:loading": {
+  "text": "Show dimensions",
+  "elements": [
+   {
+    "f6": "switch",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "checkbox:rest": {
+  "text": "ACTIVE LANGUAGES\nFrench\nEnglish",
+  "elements": [
+   {
+    "f6": "checkbox",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "checkbox",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "checkbox:hover": {
+  "text": "ACTIVE LANGUAGES\nFrench\nEnglish",
+  "elements": [
+   {
+    "f6": "checkbox",
+    "background-color": "rgb(247, 245, 241)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(90, 96, 107)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "checkbox",
+    "background-color": "rgb(247, 245, 241)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(90, 96, 107)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "checkbox:focus": {
+  "text": "ACTIVE LANGUAGES\nFrench\nEnglish",
+  "elements": [
+   {
+    "f6": "checkbox",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   },
+   {
+    "f6": "checkbox",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   }
+  ]
+ },
+ "checkbox:active": {
+  "text": "ACTIVE LANGUAGES\nFrench\nEnglish",
+  "elements": [
+   {
+    "f6": "checkbox",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "checkbox",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "checkbox:disabled": {
+  "text": "ACTIVE LANGUAGES\nFrench\nEnglish",
+  "elements": [
+   {
+    "f6": "checkbox",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(101, 107, 117)",
+    "opacity": "1",
+    "cursor": "default",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(101, 107, 117)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "checkbox",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(101, 107, 117)",
+    "opacity": "1",
+    "cursor": "default",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(101, 107, 117)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "checkbox:error": {
+  "text": "ACTIVE LANGUAGES\nFrench\nEnglish\nValue refused by the database",
+  "elements": [
+   {
+    "f6": "checkbox",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "checkbox",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "checkbox:loading": {
+  "text": "ACTIVE LANGUAGES\nFrench\nEnglish",
+  "elements": [
+   {
+    "f6": "checkbox",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "checkbox",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "panel:rest": {
+  "text": "PLACEMENT\n3 signs\nThree signs placed on this level.",
+  "elements": [
+   {
+    "f6": "panel",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(227, 223, 216)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "panel:hover": {
+  "text": "PLACEMENT\n3 signs\nThree signs placed on this level.",
+  "elements": [
+   {
+    "f6": "panel",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(227, 223, 216)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "panel:focus": {
+  "text": "PLACEMENT\n3 signs\nThree signs placed on this level.",
+  "elements": [
+   {
+    "f6": "panel",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(227, 223, 216)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "panel:active": {
+  "text": "PLACEMENT\n3 signs\nThree signs placed on this level.",
+  "elements": [
+   {
+    "f6": "panel",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(227, 223, 216)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "panel:disabled": {
+  "text": "PLACEMENT\n3 signs\nThree signs placed on this level.",
+  "elements": [
+   {
+    "f6": "panel",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "0.55",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(227, 223, 216)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "panel:error": {
+  "text": "PLACEMENT\n3 signs\n\nValue refused by the database\n\nThree signs placed on this level.",
+  "elements": [
+   {
+    "f6": "panel",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "panel:loading": {
+  "text": "PLACEMENT\n3 signs\nThree signs placed on this level.",
+  "elements": [
+   {
+    "f6": "panel",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "data-table:rest": {
+  "text": "SIGNS\nCODE\tHEIGHT\nS-01\t1600\nS-02\t2100",
+  "elements": [
+   {
+    "f6": "data-table",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "data-table",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "data-table",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "data-table:hover": {
+  "text": "SIGNS\nCODE\tHEIGHT\nS-01\t1600\nS-02\t2100",
+  "elements": [
+   {
+    "f6": "data-table",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "data-table",
+    "background-color": "rgb(247, 245, 241)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "data-table",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "data-table:focus": {
+  "text": "SIGNS\nCODE\tHEIGHT\nS-01\t1600\nS-02\t2100",
+  "elements": [
+   {
+    "f6": "data-table",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "data-table",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   },
+   {
+    "f6": "data-table",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   }
+  ]
+ },
+ "data-table:active": {
+  "text": "SIGNS\nCODE\tHEIGHT\nS-01\t1600\nS-02\t2100",
+  "elements": [
+   {
+    "f6": "data-table",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "data-table",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "data-table",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "data-table:disabled": {
+  "text": "SIGNS\nCODE\tHEIGHT\nS-01\t1600\nS-02\t2100",
+  "elements": [
+   {
+    "f6": "data-table",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "0.55",
+    "cursor": "auto",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "data-table:error": {
+  "text": "Value refused by the database",
+  "elements": [
+   {
+    "f6": "data-table",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(179, 47, 38)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(179, 47, 38)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "data-table:loading": {
+  "text": "SIGNS\nCODE\tHEIGHT\n\n\t\n\n\n\t\n\n\n\t",
+  "elements": [
+   {
+    "f6": "data-table",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "toolbar:rest": {
+  "text": "Select\nV\nWall\nW",
+  "elements": [
+   {
+    "f6": "toolbar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(207, 200, 188)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(207, 200, 188)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "toolbar:hover": {
+  "text": "Select\nV\nWall\nW",
+  "elements": [
+   {
+    "f6": "toolbar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(207, 200, 188)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(207, 200, 188)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgb(247, 245, 241)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(90, 96, 107)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "toolbar:focus": {
+  "text": "Select\nV\nWall\nW",
+  "elements": [
+   {
+    "f6": "toolbar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(207, 200, 188)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(207, 200, 188)",
+    "border-left-style": "solid",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   }
+  ]
+ },
+ "toolbar:active": {
+  "text": "Select\nV\nWall\nW",
+  "elements": [
+   {
+    "f6": "toolbar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(207, 200, 188)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(207, 200, 188)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "toolbar:disabled": {
+  "text": "Select\nV\nWall\nW",
+  "elements": [
+   {
+    "f6": "toolbar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(101, 107, 117)",
+    "opacity": "0.55",
+    "cursor": "default",
+    "border-top-color": "rgb(207, 200, 188)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(207, 200, 188)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(101, 107, 117)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(101, 107, 117)",
+    "opacity": "0.55",
+    "cursor": "default",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(101, 107, 117)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "toolbar:error": {
+  "text": "Select\nV\nWall\nW\nValue refused by the database",
+  "elements": [
+   {
+    "f6": "toolbar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(207, 200, 188)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(207, 200, 188)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "toolbar:loading": {
+  "text": "Select\nV\nWall\nW",
+  "elements": [
+   {
+    "f6": "toolbar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-bar:rest": {
+  "text": "Scale\n1:100\nProfile\nPedestrian",
+  "elements": [
+   {
+    "f6": "status-bar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-bar:hover": {
+  "text": "Scale\n1:100\nProfile\nPedestrian",
+  "elements": [
+   {
+    "f6": "status-bar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-bar:focus": {
+  "text": "Scale\n1:100\nProfile\nPedestrian",
+  "elements": [
+   {
+    "f6": "status-bar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-bar:active": {
+  "text": "Scale\n1:100\nProfile\nPedestrian",
+  "elements": [
+   {
+    "f6": "status-bar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-bar:disabled": {
+  "text": "Scale\n1:100\nProfile\nPedestrian",
+  "elements": [
+   {
+    "f6": "status-bar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(101, 107, 117)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(101, 107, 117)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(101, 107, 117)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-bar:error": {
+  "text": "Scale\n1:100\nProfile\nPedestrian\nValue refused by the database",
+  "elements": [
+   {
+    "f6": "status-bar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-bar:loading": {
+  "text": "Scale\n1:100\nProfile\nPedestrian",
+  "elements": [
+   {
+    "f6": "status-bar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-chip:rest": {
+  "text": "Validated",
+  "elements": [
+   {
+    "f6": "status-chip",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(42, 112, 71)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(42, 112, 71)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(42, 112, 71)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(42, 112, 71)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-chip:hover": {
+  "text": "Validated",
+  "elements": [
+   {
+    "f6": "status-chip",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(42, 112, 71)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(42, 112, 71)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(42, 112, 71)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(42, 112, 71)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-chip:focus": {
+  "text": "Validated",
+  "elements": [
+   {
+    "f6": "status-chip",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(42, 112, 71)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(42, 112, 71)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(42, 112, 71)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(42, 112, 71)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-chip:active": {
+  "text": "Validated",
+  "elements": [
+   {
+    "f6": "status-chip",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(42, 112, 71)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(42, 112, 71)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(42, 112, 71)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(42, 112, 71)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-chip:disabled": {
+  "text": "Validated",
+  "elements": [
+   {
+    "f6": "status-chip",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(101, 107, 117)",
+    "opacity": "0.55",
+    "cursor": "auto",
+    "border-top-color": "rgb(101, 107, 117)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(101, 107, 117)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(101, 107, 117)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-chip:error": {
+  "text": "Validated · Value refused by the database",
+  "elements": [
+   {
+    "f6": "status-chip",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(179, 47, 38)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(179, 47, 38)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-chip:loading": {
+  "text": "Validated",
+  "elements": [
+   {
+    "f6": "status-chip",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(42, 112, 71)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(42, 112, 71)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(42, 112, 71)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(42, 112, 71)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "banner:rest": {
+  "text": "FONT.NOT_EMBEDDABLE\nA charter font has no embedding licence.\nDeclare its licence in the font registry.",
+  "elements": [
+   {
+    "f6": "banner",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(150, 86, 10)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "banner:hover": {
+  "text": "FONT.NOT_EMBEDDABLE\nA charter font has no embedding licence.\nDeclare its licence in the font registry.",
+  "elements": [
+   {
+    "f6": "banner",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(150, 86, 10)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "banner:focus": {
+  "text": "FONT.NOT_EMBEDDABLE\nA charter font has no embedding licence.\nDeclare its licence in the font registry.",
+  "elements": [
+   {
+    "f6": "banner",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(150, 86, 10)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "banner:active": {
+  "text": "FONT.NOT_EMBEDDABLE\nA charter font has no embedding licence.\nDeclare its licence in the font registry.",
+  "elements": [
+   {
+    "f6": "banner",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(150, 86, 10)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "banner:disabled": {
+  "text": "FONT.NOT_EMBEDDABLE\nA charter font has no embedding licence.\nDeclare its licence in the font registry.",
+  "elements": [
+   {
+    "f6": "banner",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "0.55",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(150, 86, 10)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "banner:error": {
+  "text": "FONT.NOT_EMBEDDABLE\nA charter font has no embedding licence.\nDeclare its licence in the font registry.\nValue refused by the database",
+  "elements": [
+   {
+    "f6": "banner",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "banner:loading": {
+  "text": "FONT.NOT_EMBEDDABLE\nA charter font has no embedding licence.\nDeclare its licence in the font registry.",
+  "elements": [
+   {
+    "f6": "banner",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(150, 86, 10)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-primary:rest": {
+  "text": "Publish",
+  "elements": [
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(28, 31, 36)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(255, 255, 255)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-primary:hover": {
+  "text": "Publish",
+  "elements": [
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(90, 96, 107)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(90, 96, 107)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(255, 255, 255)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-primary:focus": {
+  "text": "Publish",
+  "elements": [
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(28, 31, 36)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   }
+  ]
+ },
+ "button-primary:active": {
+  "text": "Publish",
+  "elements": [
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(101, 107, 117)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(101, 107, 117)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(101, 107, 117)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(255, 255, 255)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-primary:disabled": {
+  "text": "Publish",
+  "elements": [
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(28, 31, 36)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "0.55",
+    "cursor": "default",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(255, 255, 255)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-primary:error": {
+  "text": "Publish\nValue refused by the database",
+  "elements": [
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(28, 31, 36)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(255, 255, 255)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-primary:loading": {
+  "text": "Publish",
+  "elements": [
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(28, 31, 36)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(255, 255, 255)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-secondary:rest": {
+  "text": "Publish",
+  "elements": [
+   {
+    "f6": "button-secondary",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-secondary:hover": {
+  "text": "Publish",
+  "elements": [
+   {
+    "f6": "button-secondary",
+    "background-color": "rgb(247, 245, 241)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(90, 96, 107)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-secondary:focus": {
+  "text": "Publish",
+  "elements": [
+   {
+    "f6": "button-secondary",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   }
+  ]
+ },
+ "button-secondary:active": {
+  "text": "Publish",
+  "elements": [
+   {
+    "f6": "button-secondary",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-secondary:disabled": {
+  "text": "Publish",
+  "elements": [
+   {
+    "f6": "button-secondary",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "0.55",
+    "cursor": "default",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-secondary:error": {
+  "text": "Publish\nValue refused by the database",
+  "elements": [
+   {
+    "f6": "button-secondary",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-secondary:loading": {
+  "text": "Publish",
+  "elements": [
+   {
+    "f6": "button-secondary",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-quiet:rest": {
+  "text": "Publish",
+  "elements": [
+   {
+    "f6": "button-quiet",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-quiet:hover": {
+  "text": "Publish",
+  "elements": [
+   {
+    "f6": "button-quiet",
+    "background-color": "rgb(247, 245, 241)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-quiet:focus": {
+  "text": "Publish",
+  "elements": [
+   {
+    "f6": "button-quiet",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   }
+  ]
+ },
+ "button-quiet:active": {
+  "text": "Publish",
+  "elements": [
+   {
+    "f6": "button-quiet",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-quiet:disabled": {
+  "text": "Publish",
+  "elements": [
+   {
+    "f6": "button-quiet",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "0.55",
+    "cursor": "default",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-quiet:error": {
+  "text": "Publish\nValue refused by the database",
+  "elements": [
+   {
+    "f6": "button-quiet",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-quiet:loading": {
+  "text": "Publish",
+  "elements": [
+   {
+    "f6": "button-quiet",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "dialog:rest": {
+  "text": "Issue the proof\nBoth faces will be composed and frozen.\nCancel\nIssue",
+  "elements": [
+   {
+    "f6": "dialog",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(207, 200, 188)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(207, 200, 188)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-quiet",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(28, 31, 36)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(255, 255, 255)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "dialog:hover": {
+  "text": "Issue the proof\nBoth faces will be composed and frozen.\nCancel\nIssue",
+  "elements": [
+   {
+    "f6": "dialog",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(207, 200, 188)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(207, 200, 188)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-quiet",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(28, 31, 36)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(255, 255, 255)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "dialog:focus": {
+  "text": "Issue the proof\nBoth faces will be composed and frozen.\nCancel\nIssue",
+  "elements": [
+   {
+    "f6": "dialog",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(207, 200, 188)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(207, 200, 188)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-quiet",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(28, 31, 36)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(255, 255, 255)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "dialog:active": {
+  "text": "Issue the proof\nBoth faces will be composed and frozen.\nCancel\nIssue",
+  "elements": [
+   {
+    "f6": "dialog",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(207, 200, 188)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(207, 200, 188)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-quiet",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(28, 31, 36)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(255, 255, 255)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "dialog:disabled": {
+  "text": "Issue the proof\nBoth faces will be composed and frozen.\nCancel\nIssue",
+  "elements": [
+   {
+    "f6": "dialog",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "0.55",
+    "cursor": "auto",
+    "border-top-color": "rgb(207, 200, 188)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(207, 200, 188)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-quiet",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(28, 31, 36)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(255, 255, 255)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "dialog:error": {
+  "text": "Issue the proof\n\nValue refused by the database\n\nBoth faces will be composed and frozen.\nCancel\nIssue",
+  "elements": [
+   {
+    "f6": "dialog",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-quiet",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(28, 31, 36)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(255, 255, 255)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "dialog:loading": {
+  "text": "Issue the proof\nBoth faces will be composed and frozen.\nCancel\nIssue",
+  "elements": [
+   {
+    "f6": "dialog",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(207, 200, 188)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(207, 200, 188)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-quiet",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(28, 31, 36)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(255, 255, 255)",
+    "outline-width": "3px"
+   }
+  ]
+ }
+}

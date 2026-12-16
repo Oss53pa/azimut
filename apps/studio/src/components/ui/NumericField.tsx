@@ -1,6 +1,7 @@
 import { type JSX } from 'react';
 import { FieldShell } from './Field.js';
 import { controlStyle } from './tokens.js';
+import { f6 } from './states.js';
 
 /**
  * F6, famille « Saisie » — champ numérique avec unité, et champ d'angle.
@@ -44,11 +45,14 @@ export type NumericFieldProps = {
   readonly disabled?: boolean | undefined;
   /** M7.3 (partie M) : la valeur est calculée, donc en lecture seule. */
   readonly computed?: boolean | undefined;
+  readonly loading?: boolean | undefined;
+  /** L'entrée de F6 que ce champ réalise : le champ d'angle est le même contrôle. */
+  readonly f6Key?: 'numeric-field' | 'angle-field' | undefined;
 };
 
 export function NumericField({
   label, unit, value, onChange, step, min, max, error, hint,
-  disabled = false, computed = false,
+  disabled = false, computed = false, loading = false, f6Key = 'numeric-field',
 }: NumericFieldProps): JSX.Element {
   return (
     <FieldShell
@@ -60,6 +64,7 @@ export function NumericField({
     >
       {({ inputId, describedBy }) => (
         <input
+          {...f6(f6Key, loading)}
           id={inputId}
           type="number"
           inputMode="decimal"
@@ -69,7 +74,7 @@ export function NumericField({
           max={max}
           // M7.3 (partie M) : une valeur calculée ne se saisit pas. Le champ
           // reste lisible et atteignable au clavier, mais refuse la frappe.
-          readOnly={computed}
+          readOnly={computed || loading}
           disabled={disabled}
           aria-invalid={error !== undefined}
           aria-readonly={computed}
@@ -78,7 +83,7 @@ export function NumericField({
             const raw = e.target.value;
             onChange(raw === '' ? null : Number(raw));
           }}
-          style={controlStyle(error !== undefined, disabled || computed)}
+          style={controlStyle(error !== undefined, disabled || computed, loading)}
         />
       )}
     </FieldShell>
@@ -89,8 +94,8 @@ export function NumericField({
  * F6 — champ d'angle. Un champ numérique dont l'unité est fixée et le domaine
  * celui de D1.3 : [0, 360[, convention compas.
  */
-export type AngleFieldProps = Omit<NumericFieldProps, 'unit' | 'min' | 'max' | 'step'>;
+export type AngleFieldProps = Omit<NumericFieldProps, 'unit' | 'min' | 'max' | 'step' | 'f6Key'>;
 
 export function AngleField(props: AngleFieldProps): JSX.Element {
-  return <NumericField {...props} unit="°" min={0} max={359.99} step={0.01} />;
+  return <NumericField {...props} unit="°" min={0} max={359.99} step={0.01} f6Key="angle-field" />;
 }

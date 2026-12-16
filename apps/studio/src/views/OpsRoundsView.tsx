@@ -4,10 +4,8 @@ import { EMPTY_INSPECTION_REGISTRY, type InspectionRound } from '@azimut/core-mo
 import { loadInspection, useRegistry } from '../data/index.js';
 import { RegistryStatus } from './register/RegistryStatus.js';
 import { findingCounts, syncFindings } from './operations/rounds.js';
-import {
-  DataTable, RegisterLayout, Inspector, InspectorEmpty, Tag,
-  type Column, type RegisterFilter,
-} from '../components/ui/index.js';
+import { DataTable, Tag, type Column } from '../components/ui/index.js';
+import { RegisterLayout, Inspector, InspectorEmpty, type RegisterFilter } from '../app/templates/index.js';
 import { FindingList } from './message-schedule/FindingList.js';
 import { natureKey } from './operations/labels.js';
 import { formatDay } from './register/format.js';

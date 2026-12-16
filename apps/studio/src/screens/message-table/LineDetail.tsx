@@ -1,5 +1,6 @@
 import { type JSX } from 'react';
-import { Panel, StateBanner, Note, SPACE, TEXT, NUMERIC_STYLE } from '../../components/ui/index.js';
+import { Panel, StateBanner, SPACE, TEXT, NUMERIC_STYLE } from '../../components/ui/index.js';
+import { Note } from '../../app/templates/index.js';
 import { useI18n } from '../../i18n/useI18n.js';
 import type { UiMessageKey } from '../../i18n/index.js';
 import { getErrorMessage } from '@azimut/core-model';

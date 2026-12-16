@@ -1,0 +1,2732 @@
+{
+ "text-field:rest": {
+  "text": "NOM DU SUPPORT\nTel qu’il figure au plan",
+  "elements": [
+   {
+    "f6": "text-field",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "text-field:hover": {
+  "text": "NOM DU SUPPORT\nTel qu’il figure au plan",
+  "elements": [
+   {
+    "f6": "text-field",
+    "background-color": "rgb(247, 245, 241)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(90, 96, 107)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "text-field:focus": {
+  "text": "NOM DU SUPPORT\nTel qu’il figure au plan",
+  "elements": [
+   {
+    "f6": "text-field",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   }
+  ]
+ },
+ "text-field:active": {
+  "text": "NOM DU SUPPORT\nTel qu’il figure au plan",
+  "elements": [
+   {
+    "f6": "text-field",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "text-field:disabled": {
+  "text": "NOM DU SUPPORT\nTel qu’il figure au plan",
+  "elements": [
+   {
+    "f6": "text-field",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(101, 107, 117)",
+    "opacity": "1",
+    "cursor": "default",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(101, 107, 117)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "text-field:error": {
+  "text": "NOM DU SUPPORT\nTel qu’il figure au plan\nValeur refusée par la base",
+  "elements": [
+   {
+    "f6": "text-field",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "text-field:loading": {
+  "text": "NOM DU SUPPORT\nTel qu’il figure au plan",
+  "elements": [
+   {
+    "f6": "text-field",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "numeric-field:rest": {
+  "text": "LARGEUR\nmm",
+  "elements": [
+   {
+    "f6": "numeric-field",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "numeric-field:hover": {
+  "text": "LARGEUR\nmm",
+  "elements": [
+   {
+    "f6": "numeric-field",
+    "background-color": "rgb(247, 245, 241)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(90, 96, 107)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "numeric-field:focus": {
+  "text": "LARGEUR\nmm",
+  "elements": [
+   {
+    "f6": "numeric-field",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   }
+  ]
+ },
+ "numeric-field:active": {
+  "text": "LARGEUR\nmm",
+  "elements": [
+   {
+    "f6": "numeric-field",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "numeric-field:disabled": {
+  "text": "LARGEUR\nmm",
+  "elements": [
+   {
+    "f6": "numeric-field",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(101, 107, 117)",
+    "opacity": "1",
+    "cursor": "default",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(101, 107, 117)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "numeric-field:error": {
+  "text": "LARGEUR\nmm\nValeur refusée par la base",
+  "elements": [
+   {
+    "f6": "numeric-field",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "numeric-field:loading": {
+  "text": "LARGEUR\nmm",
+  "elements": [
+   {
+    "f6": "numeric-field",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "angle-field:rest": {
+  "text": "ORIENTATION\n°",
+  "elements": [
+   {
+    "f6": "angle-field",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "angle-field:hover": {
+  "text": "ORIENTATION\n°",
+  "elements": [
+   {
+    "f6": "angle-field",
+    "background-color": "rgb(247, 245, 241)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(90, 96, 107)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "angle-field:focus": {
+  "text": "ORIENTATION\n°",
+  "elements": [
+   {
+    "f6": "angle-field",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   }
+  ]
+ },
+ "angle-field:active": {
+  "text": "ORIENTATION\n°",
+  "elements": [
+   {
+    "f6": "angle-field",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "angle-field:disabled": {
+  "text": "ORIENTATION\n°",
+  "elements": [
+   {
+    "f6": "angle-field",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(101, 107, 117)",
+    "opacity": "1",
+    "cursor": "default",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(101, 107, 117)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "angle-field:error": {
+  "text": "ORIENTATION\n°\nValeur refusée par la base",
+  "elements": [
+   {
+    "f6": "angle-field",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "text",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "angle-field:loading": {
+  "text": "ORIENTATION\n°",
+  "elements": [
+   {
+    "f6": "angle-field",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "select:rest": {
+  "text": "NIVEAU\nRez-de-chaussée\nPremier étage",
+  "elements": [
+   {
+    "f6": "select",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "default",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "select:hover": {
+  "text": "NIVEAU\nRez-de-chaussée\nPremier étage",
+  "elements": [
+   {
+    "f6": "select",
+    "background-color": "rgb(247, 245, 241)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "default",
+    "border-top-color": "rgb(90, 96, 107)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "select:focus": {
+  "text": "NIVEAU\nRez-de-chaussée\nPremier étage",
+  "elements": [
+   {
+    "f6": "select",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "default",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   }
+  ]
+ },
+ "select:active": {
+  "text": "NIVEAU\nRez-de-chaussée\nPremier étage",
+  "elements": [
+   {
+    "f6": "select",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "default",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "select:disabled": {
+  "text": "NIVEAU\nRez-de-chaussée\nPremier étage",
+  "elements": [
+   {
+    "f6": "select",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(101, 107, 117)",
+    "opacity": "0.7",
+    "cursor": "default",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(101, 107, 117)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "select:error": {
+  "text": "NIVEAU\nRez-de-chaussée\nPremier étage\nValeur refusée par la base",
+  "elements": [
+   {
+    "f6": "select",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "default",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "select:loading": {
+  "text": "NIVEAU\nRez-de-chaussée\nPremier étage",
+  "elements": [
+   {
+    "f6": "select",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "0.7",
+    "cursor": "progress",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "switch:rest": {
+  "text": "Afficher les cotes",
+  "elements": [
+   {
+    "f6": "switch",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "switch:hover": {
+  "text": "Afficher les cotes",
+  "elements": [
+   {
+    "f6": "switch",
+    "background-color": "rgb(247, 245, 241)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(90, 96, 107)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "switch:focus": {
+  "text": "Afficher les cotes",
+  "elements": [
+   {
+    "f6": "switch",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   }
+  ]
+ },
+ "switch:active": {
+  "text": "Afficher les cotes",
+  "elements": [
+   {
+    "f6": "switch",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "switch:disabled": {
+  "text": "Afficher les cotes",
+  "elements": [
+   {
+    "f6": "switch",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(101, 107, 117)",
+    "opacity": "1",
+    "cursor": "default",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(101, 107, 117)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "switch:error": {
+  "text": "Afficher les cotes\nValeur refusée par la base",
+  "elements": [
+   {
+    "f6": "switch",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "switch:loading": {
+  "text": "Afficher les cotes",
+  "elements": [
+   {
+    "f6": "switch",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "checkbox:rest": {
+  "text": "LANGUES ACTIVES\nFrançais\nAnglais",
+  "elements": [
+   {
+    "f6": "checkbox",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "checkbox",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "checkbox:hover": {
+  "text": "LANGUES ACTIVES\nFrançais\nAnglais",
+  "elements": [
+   {
+    "f6": "checkbox",
+    "background-color": "rgb(247, 245, 241)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(90, 96, 107)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "checkbox",
+    "background-color": "rgb(247, 245, 241)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(90, 96, 107)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "checkbox:focus": {
+  "text": "LANGUES ACTIVES\nFrançais\nAnglais",
+  "elements": [
+   {
+    "f6": "checkbox",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   },
+   {
+    "f6": "checkbox",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   }
+  ]
+ },
+ "checkbox:active": {
+  "text": "LANGUES ACTIVES\nFrançais\nAnglais",
+  "elements": [
+   {
+    "f6": "checkbox",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "checkbox",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "checkbox:disabled": {
+  "text": "LANGUES ACTIVES\nFrançais\nAnglais",
+  "elements": [
+   {
+    "f6": "checkbox",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(101, 107, 117)",
+    "opacity": "1",
+    "cursor": "default",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(101, 107, 117)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "checkbox",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(101, 107, 117)",
+    "opacity": "1",
+    "cursor": "default",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(101, 107, 117)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "checkbox:error": {
+  "text": "LANGUES ACTIVES\nFrançais\nAnglais\nValeur refusée par la base",
+  "elements": [
+   {
+    "f6": "checkbox",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "checkbox",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "checkbox:loading": {
+  "text": "LANGUES ACTIVES\nFrançais\nAnglais",
+  "elements": [
+   {
+    "f6": "checkbox",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "checkbox",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "panel:rest": {
+  "text": "IMPLANTATION\n3 supports\nTrois supports posés sur ce niveau.",
+  "elements": [
+   {
+    "f6": "panel",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(227, 223, 216)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "panel:hover": {
+  "text": "IMPLANTATION\n3 supports\nTrois supports posés sur ce niveau.",
+  "elements": [
+   {
+    "f6": "panel",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(227, 223, 216)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "panel:focus": {
+  "text": "IMPLANTATION\n3 supports\nTrois supports posés sur ce niveau.",
+  "elements": [
+   {
+    "f6": "panel",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(227, 223, 216)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "panel:active": {
+  "text": "IMPLANTATION\n3 supports\nTrois supports posés sur ce niveau.",
+  "elements": [
+   {
+    "f6": "panel",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(227, 223, 216)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "panel:disabled": {
+  "text": "IMPLANTATION\n3 supports\nTrois supports posés sur ce niveau.",
+  "elements": [
+   {
+    "f6": "panel",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "0.55",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(227, 223, 216)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "panel:error": {
+  "text": "IMPLANTATION\n3 supports\n\nValeur refusée par la base\n\nTrois supports posés sur ce niveau.",
+  "elements": [
+   {
+    "f6": "panel",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "panel:loading": {
+  "text": "IMPLANTATION\n3 supports\nTrois supports posés sur ce niveau.",
+  "elements": [
+   {
+    "f6": "panel",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "data-table:rest": {
+  "text": "SUPPORTS\nCODE\tHAUTEUR\nS-01\t1600\nS-02\t2100",
+  "elements": [
+   {
+    "f6": "data-table",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "data-table",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "data-table",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "data-table:hover": {
+  "text": "SUPPORTS\nCODE\tHAUTEUR\nS-01\t1600\nS-02\t2100",
+  "elements": [
+   {
+    "f6": "data-table",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "data-table",
+    "background-color": "rgb(247, 245, 241)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "data-table",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "data-table:focus": {
+  "text": "SUPPORTS\nCODE\tHAUTEUR\nS-01\t1600\nS-02\t2100",
+  "elements": [
+   {
+    "f6": "data-table",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "data-table",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   },
+   {
+    "f6": "data-table",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   }
+  ]
+ },
+ "data-table:active": {
+  "text": "SUPPORTS\nCODE\tHAUTEUR\nS-01\t1600\nS-02\t2100",
+  "elements": [
+   {
+    "f6": "data-table",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "data-table",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "data-table",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "data-table:disabled": {
+  "text": "SUPPORTS\nCODE\tHAUTEUR\nS-01\t1600\nS-02\t2100",
+  "elements": [
+   {
+    "f6": "data-table",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "0.55",
+    "cursor": "auto",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "data-table:error": {
+  "text": "Valeur refusée par la base",
+  "elements": [
+   {
+    "f6": "data-table",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(179, 47, 38)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(179, 47, 38)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "data-table:loading": {
+  "text": "SUPPORTS\nCODE\tHAUTEUR\n\n\t\n\n\n\t\n\n\n\t",
+  "elements": [
+   {
+    "f6": "data-table",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "toolbar:rest": {
+  "text": "Sélection\nV\nMur\nW",
+  "elements": [
+   {
+    "f6": "toolbar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(207, 200, 188)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(207, 200, 188)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "toolbar:hover": {
+  "text": "Sélection\nV\nMur\nW",
+  "elements": [
+   {
+    "f6": "toolbar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(207, 200, 188)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(207, 200, 188)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgb(247, 245, 241)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(90, 96, 107)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "toolbar:focus": {
+  "text": "Sélection\nV\nMur\nW",
+  "elements": [
+   {
+    "f6": "toolbar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(207, 200, 188)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(207, 200, 188)",
+    "border-left-style": "solid",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   }
+  ]
+ },
+ "toolbar:active": {
+  "text": "Sélection\nV\nMur\nW",
+  "elements": [
+   {
+    "f6": "toolbar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(207, 200, 188)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(207, 200, 188)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "toolbar:disabled": {
+  "text": "Sélection\nV\nMur\nW",
+  "elements": [
+   {
+    "f6": "toolbar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(101, 107, 117)",
+    "opacity": "0.55",
+    "cursor": "default",
+    "border-top-color": "rgb(207, 200, 188)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(207, 200, 188)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(101, 107, 117)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(101, 107, 117)",
+    "opacity": "0.55",
+    "cursor": "default",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(101, 107, 117)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "toolbar:error": {
+  "text": "Sélection\nV\nMur\nW\nValeur refusée par la base",
+  "elements": [
+   {
+    "f6": "toolbar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(207, 200, 188)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(207, 200, 188)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "toolbar:loading": {
+  "text": "Sélection\nV\nMur\nW",
+  "elements": [
+   {
+    "f6": "toolbar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "none",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "toolbar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-bar:rest": {
+  "text": "Échelle\n1:100\nProfil\nPiéton",
+  "elements": [
+   {
+    "f6": "status-bar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-bar:hover": {
+  "text": "Échelle\n1:100\nProfil\nPiéton",
+  "elements": [
+   {
+    "f6": "status-bar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-bar:focus": {
+  "text": "Échelle\n1:100\nProfil\nPiéton",
+  "elements": [
+   {
+    "f6": "status-bar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-bar:active": {
+  "text": "Échelle\n1:100\nProfil\nPiéton",
+  "elements": [
+   {
+    "f6": "status-bar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-bar:disabled": {
+  "text": "Échelle\n1:100\nProfil\nPiéton",
+  "elements": [
+   {
+    "f6": "status-bar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(101, 107, 117)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(101, 107, 117)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(101, 107, 117)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-bar:error": {
+  "text": "Échelle\n1:100\nProfil\nPiéton\nValeur refusée par la base",
+  "elements": [
+   {
+    "f6": "status-bar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-bar:loading": {
+  "text": "Échelle\n1:100\nProfil\nPiéton",
+  "elements": [
+   {
+    "f6": "status-bar",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "none",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-chip:rest": {
+  "text": "Validé",
+  "elements": [
+   {
+    "f6": "status-chip",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(42, 112, 71)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(42, 112, 71)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(42, 112, 71)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(42, 112, 71)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-chip:hover": {
+  "text": "Validé",
+  "elements": [
+   {
+    "f6": "status-chip",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(42, 112, 71)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(42, 112, 71)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(42, 112, 71)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(42, 112, 71)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-chip:focus": {
+  "text": "Validé",
+  "elements": [
+   {
+    "f6": "status-chip",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(42, 112, 71)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(42, 112, 71)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(42, 112, 71)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(42, 112, 71)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-chip:active": {
+  "text": "Validé",
+  "elements": [
+   {
+    "f6": "status-chip",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(42, 112, 71)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(42, 112, 71)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(42, 112, 71)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(42, 112, 71)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-chip:disabled": {
+  "text": "Validé",
+  "elements": [
+   {
+    "f6": "status-chip",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(101, 107, 117)",
+    "opacity": "0.55",
+    "cursor": "auto",
+    "border-top-color": "rgb(101, 107, 117)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(101, 107, 117)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(101, 107, 117)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-chip:error": {
+  "text": "Validé · Valeur refusée par la base",
+  "elements": [
+   {
+    "f6": "status-chip",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(179, 47, 38)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(179, 47, 38)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "status-chip:loading": {
+  "text": "Validé",
+  "elements": [
+   {
+    "f6": "status-chip",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(42, 112, 71)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(42, 112, 71)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(42, 112, 71)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(42, 112, 71)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "banner:rest": {
+  "text": "FONT.NOT_EMBEDDABLE\nUne police de la charte n’a pas de licence d’incorporation.\nDéclarer sa licence au registre des polices.",
+  "elements": [
+   {
+    "f6": "banner",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(150, 86, 10)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "banner:hover": {
+  "text": "FONT.NOT_EMBEDDABLE\nUne police de la charte n’a pas de licence d’incorporation.\nDéclarer sa licence au registre des polices.",
+  "elements": [
+   {
+    "f6": "banner",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(150, 86, 10)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "banner:focus": {
+  "text": "FONT.NOT_EMBEDDABLE\nUne police de la charte n’a pas de licence d’incorporation.\nDéclarer sa licence au registre des polices.",
+  "elements": [
+   {
+    "f6": "banner",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(150, 86, 10)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "banner:active": {
+  "text": "FONT.NOT_EMBEDDABLE\nUne police de la charte n’a pas de licence d’incorporation.\nDéclarer sa licence au registre des polices.",
+  "elements": [
+   {
+    "f6": "banner",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(150, 86, 10)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "banner:disabled": {
+  "text": "FONT.NOT_EMBEDDABLE\nUne police de la charte n’a pas de licence d’incorporation.\nDéclarer sa licence au registre des polices.",
+  "elements": [
+   {
+    "f6": "banner",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "0.55",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(150, 86, 10)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "banner:error": {
+  "text": "FONT.NOT_EMBEDDABLE\nUne police de la charte n’a pas de licence d’incorporation.\nDéclarer sa licence au registre des polices.\nValeur refusée par la base",
+  "elements": [
+   {
+    "f6": "banner",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "banner:loading": {
+  "text": "FONT.NOT_EMBEDDABLE\nUne police de la charte n’a pas de licence d’incorporation.\nDéclarer sa licence au registre des polices.",
+  "elements": [
+   {
+    "f6": "banner",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(227, 223, 216)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(150, 86, 10)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-primary:rest": {
+  "text": "Publier",
+  "elements": [
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(28, 31, 36)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(255, 255, 255)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-primary:hover": {
+  "text": "Publier",
+  "elements": [
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(90, 96, 107)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(90, 96, 107)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(255, 255, 255)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-primary:focus": {
+  "text": "Publier",
+  "elements": [
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(28, 31, 36)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   }
+  ]
+ },
+ "button-primary:active": {
+  "text": "Publier",
+  "elements": [
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(101, 107, 117)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(101, 107, 117)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(101, 107, 117)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(255, 255, 255)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-primary:disabled": {
+  "text": "Publier",
+  "elements": [
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(28, 31, 36)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "0.55",
+    "cursor": "default",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(255, 255, 255)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-primary:error": {
+  "text": "Publier\nValeur refusée par la base",
+  "elements": [
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(28, 31, 36)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(255, 255, 255)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-primary:loading": {
+  "text": "Publier",
+  "elements": [
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(28, 31, 36)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(255, 255, 255)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-secondary:rest": {
+  "text": "Publier",
+  "elements": [
+   {
+    "f6": "button-secondary",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-secondary:hover": {
+  "text": "Publier",
+  "elements": [
+   {
+    "f6": "button-secondary",
+    "background-color": "rgb(247, 245, 241)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(90, 96, 107)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(90, 96, 107)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-secondary:focus": {
+  "text": "Publier",
+  "elements": [
+   {
+    "f6": "button-secondary",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   }
+  ]
+ },
+ "button-secondary:active": {
+  "text": "Publier",
+  "elements": [
+   {
+    "f6": "button-secondary",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-secondary:disabled": {
+  "text": "Publier",
+  "elements": [
+   {
+    "f6": "button-secondary",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "0.55",
+    "cursor": "default",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-secondary:error": {
+  "text": "Publier\nValeur refusée par la base",
+  "elements": [
+   {
+    "f6": "button-secondary",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-secondary:loading": {
+  "text": "Publier",
+  "elements": [
+   {
+    "f6": "button-secondary",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-quiet:rest": {
+  "text": "Publier",
+  "elements": [
+   {
+    "f6": "button-quiet",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-quiet:hover": {
+  "text": "Publier",
+  "elements": [
+   {
+    "f6": "button-quiet",
+    "background-color": "rgb(247, 245, 241)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-quiet:focus": {
+  "text": "Publier",
+  "elements": [
+   {
+    "f6": "button-quiet",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "solid",
+    "outline-color": "rgb(142, 134, 124)",
+    "outline-width": "2px"
+   }
+  ]
+ },
+ "button-quiet:active": {
+  "text": "Publier",
+  "elements": [
+   {
+    "f6": "button-quiet",
+    "background-color": "rgb(242, 238, 232)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-quiet:disabled": {
+  "text": "Publier",
+  "elements": [
+   {
+    "f6": "button-quiet",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "0.55",
+    "cursor": "default",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-quiet:error": {
+  "text": "Publier\nValeur refusée par la base",
+  "elements": [
+   {
+    "f6": "button-quiet",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "button-quiet:loading": {
+  "text": "Publier",
+  "elements": [
+   {
+    "f6": "button-quiet",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(142, 134, 124)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(142, 134, 124)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "dialog:rest": {
+  "text": "Émettre l’épreuve\nLes deux faces seront composées et figées.\nAnnuler\nÉmettre",
+  "elements": [
+   {
+    "f6": "dialog",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(207, 200, 188)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(207, 200, 188)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-quiet",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(28, 31, 36)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(255, 255, 255)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "dialog:hover": {
+  "text": "Émettre l’épreuve\nLes deux faces seront composées et figées.\nAnnuler\nÉmettre",
+  "elements": [
+   {
+    "f6": "dialog",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(207, 200, 188)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(207, 200, 188)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-quiet",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(28, 31, 36)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(255, 255, 255)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "dialog:focus": {
+  "text": "Émettre l’épreuve\nLes deux faces seront composées et figées.\nAnnuler\nÉmettre",
+  "elements": [
+   {
+    "f6": "dialog",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(207, 200, 188)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(207, 200, 188)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-quiet",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(28, 31, 36)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(255, 255, 255)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "dialog:active": {
+  "text": "Émettre l’épreuve\nLes deux faces seront composées et figées.\nAnnuler\nÉmettre",
+  "elements": [
+   {
+    "f6": "dialog",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(207, 200, 188)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(207, 200, 188)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-quiet",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(28, 31, 36)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(255, 255, 255)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "dialog:disabled": {
+  "text": "Émettre l’épreuve\nLes deux faces seront composées et figées.\nAnnuler\nÉmettre",
+  "elements": [
+   {
+    "f6": "dialog",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "0.55",
+    "cursor": "auto",
+    "border-top-color": "rgb(207, 200, 188)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(207, 200, 188)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-quiet",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(28, 31, 36)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(255, 255, 255)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "dialog:error": {
+  "text": "Émettre l’épreuve\n\nValeur refusée par la base\n\nLes deux faces seront composées et figées.\nAnnuler\nÉmettre",
+  "elements": [
+   {
+    "f6": "dialog",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "auto",
+    "border-top-color": "rgb(179, 47, 38)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(179, 47, 38)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-quiet",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(28, 31, 36)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(255, 255, 255)",
+    "outline-width": "3px"
+   }
+  ]
+ },
+ "dialog:loading": {
+  "text": "Émettre l’épreuve\nLes deux faces seront composées et figées.\nAnnuler\nÉmettre",
+  "elements": [
+   {
+    "f6": "dialog",
+    "background-color": "rgb(255, 255, 255)",
+    "color": "rgb(28, 31, 36)",
+    "opacity": "1",
+    "cursor": "progress",
+    "border-top-color": "rgb(207, 200, 188)",
+    "border-top-style": "dashed",
+    "border-left-color": "rgb(207, 200, 188)",
+    "border-left-style": "dashed",
+    "outline-style": "none",
+    "outline-color": "rgb(28, 31, 36)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-quiet",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(90, 96, 107)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgba(0, 0, 0, 0)",
+    "border-top-style": "solid",
+    "border-left-color": "rgba(0, 0, 0, 0)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(90, 96, 107)",
+    "outline-width": "3px"
+   },
+   {
+    "f6": "button-primary",
+    "background-color": "rgb(28, 31, 36)",
+    "color": "rgb(255, 255, 255)",
+    "opacity": "1",
+    "cursor": "pointer",
+    "border-top-color": "rgb(28, 31, 36)",
+    "border-top-style": "solid",
+    "border-left-color": "rgb(28, 31, 36)",
+    "border-left-style": "solid",
+    "outline-style": "none",
+    "outline-color": "rgb(255, 255, 255)",
+    "outline-width": "3px"
+   }
+  ]
+ }
+}

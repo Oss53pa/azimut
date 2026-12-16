@@ -8,9 +8,17 @@ import type { FaceTemplate, SupportVersionState, SupportVersion } from '@azimut/
 import type { ViewId } from '../views.js';
 import { findPreviewNode } from './signage/face-preview.js';
 import {
-  ScreenHeader, MetricRow, Panel, PanelGrid, DataTable, Tag, Note, StateBanner, Button,
-  SPACE, TEXT, type Metric, type Column,
+  Panel,
+  DataTable,
+  Tag,
+  StateBanner,
+  Button,
+  SPACE,
+  TEXT,
+  type Column,
 } from '../components/ui/index.js';
+import { PanelGrid, Note } from '../app/templates/index.js';
+import { ScreenHeader, MetricRow, type Metric } from '../app/templates/index.js';
 import { FindingList } from './message-schedule/FindingList.js';
 import { useProofIssue, type ProofIssueNotice } from '../app/useProofIssue.js';
 import { NewVersionForm } from './proofs/NewVersionForm.js';

@@ -1,9 +1,19 @@
 import { type JSX } from 'react';
 import {
-  Panel, ScreenStates, NumericField, AngleField, Button, StatusBar,
-  StateBanner, Tag, SPACE, TEXT, DIMENSIONLESS,
+  Panel,
+  NumericField,
+  AngleField,
+  Button,
+  StatusBar,
+  StateBanner,
+  Tag,
+  SPACE,
+  TEXT,
+  DIMENSIONLESS,
 } from '../components/ui/index.js';
-import type { ScreenState, StatusItem } from '../components/ui/index.js';
+import { ScreenStates } from '../app/templates/index.js';
+import type { StatusItem } from '../components/ui/index.js';
+import type { ScreenState } from '../app/templates/index.js';
 import { useI18n } from '../i18n/useI18n.js';
 import { getErrorMessage } from '@azimut/core-model';
 import type { ErrorCode, Finding } from '@azimut/core-model';

@@ -2,10 +2,14 @@ import { type JSX, useState } from 'react';
 import { EMPTY_WORKSITE_REGISTRY, type InstallSlot } from '@azimut/core-model';
 import { useI18n } from '../i18n/useI18n.js';
 import { loadWorksite, useRegistry } from '../data/index.js';
+import { DataTable, Tag, type Column } from '../components/ui/index.js';
 import {
-  DataTable, RegisterLayout, Inspector, InspectorEmpty, Tag,
-  type Column, type RegisterFilter, type InspectorRow,
-} from '../components/ui/index.js';
+  RegisterLayout,
+  Inspector,
+  InspectorEmpty,
+  type RegisterFilter,
+  type InspectorRow,
+} from '../app/templates/index.js';
 import { RegistryStatus } from './register/RegistryStatus.js';
 import { useSiteData } from '../context/useSiteData.js';
 import { closuresOnDay } from './closures/closure-rows.js';

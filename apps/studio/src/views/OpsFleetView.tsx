@@ -3,10 +3,14 @@ import type { InstalledSupport } from '@azimut/core-model';
 import { useSiteData } from '../context/useSiteData.js';
 import { useI18n } from '../i18n/useI18n.js';
 import { appRepository, useMaintenanceRegistryLoad } from '../data/index.js';
+import { DataTable, Tag, StateBanner, SPACE, type Column } from '../components/ui/index.js';
 import {
-  DataTable, RegisterLayout, Inspector, InspectorEmpty, Tag, StateBanner, SPACE,
-  type Column, type RegisterFilter, type InspectorRow,
-} from '../components/ui/index.js';
+  RegisterLayout,
+  Inspector,
+  InspectorEmpty,
+  type RegisterFilter,
+  type InspectorRow,
+} from '../app/templates/index.js';
 import { fleetRows, isOpen, lastPose, type FleetRow } from './operations/fleet-rows.js';
 import { MaintenanceBanner } from './operations/MaintenanceBanner.js';
 import { siteLabels } from './register/labels.js';

@@ -1,9 +1,19 @@
 import { type JSX } from 'react';
 import {
-  Panel, ScreenStates, StatusBar, TextField, NumericField, Toggle, Button,
-  StateBanner, DIMENSIONLESS, SPACE, TEXT,
+  Panel,
+  StatusBar,
+  TextField,
+  NumericField,
+  Toggle,
+  Button,
+  StateBanner,
+  DIMENSIONLESS,
+  SPACE,
+  TEXT,
 } from '../components/ui/index.js';
-import type { ScreenState, StatusItem } from '../components/ui/index.js';
+import { ScreenStates } from '../app/templates/index.js';
+import type { StatusItem } from '../components/ui/index.js';
+import type { ScreenState } from '../app/templates/index.js';
 import { useI18n } from '../i18n/useI18n.js';
 import { RenameField } from './RenameField.js';
 import { getErrorMessage } from '@azimut/core-model';

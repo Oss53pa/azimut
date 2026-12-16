@@ -6,10 +6,9 @@ import { validateSupports, computeQuantities } from '@azimut/engine-graph';
 import type { Finding, SupportType } from '@azimut/core-model';
 import type { ViewId } from '../views.js';
 import { placedSupports } from '../domain/trial-placement.js';
-import {
-  ScreenHeader, MetricRow, Panel, PanelGrid, DataTable, Tag, Note,
-  SPACE, TEXT, type Metric, type Column,
-} from '../components/ui/index.js';
+import { Panel, DataTable, Tag, SPACE, TEXT, type Column } from '../components/ui/index.js';
+import { PanelGrid, Note } from '../app/templates/index.js';
+import { ScreenHeader, MetricRow, type Metric } from '../app/templates/index.js';
 import { FindingList } from './message-schedule/FindingList.js';
 import { UntypedSupportsBanner } from './signage/UntypedSupportsBanner.js';
 import { codePointCompare } from '@azimut/core-model';

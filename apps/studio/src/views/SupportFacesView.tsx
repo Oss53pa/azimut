@@ -1,10 +1,8 @@
 import { type JSX, useMemo, useState } from 'react';
 import { useSiteData } from '../context/useSiteData.js';
 import { useI18n } from '../i18n/useI18n.js';
-import {
-  DataTable, RegisterLayout, Inspector, InspectorEmpty, Tag, StateBanner, SPACE, TEXT,
-  type Column, type RegisterFilter,
-} from '../components/ui/index.js';
+import { DataTable, Tag, StateBanner, SPACE, TEXT, type Column } from '../components/ui/index.js';
+import { RegisterLayout, Inspector, InspectorEmpty, type RegisterFilter } from '../app/templates/index.js';
 import { useCommandWrite } from '../state/use-command-write.js';
 import { siteLabels } from './register/labels.js';
 import { faceSlots, slotKey, type FaceSlot } from './faces/face-slots.js';

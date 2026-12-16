@@ -2,10 +2,8 @@ import { type JSX, useMemo, useState } from 'react';
 import { WORK_ORDER_STATES, type WorkOrder, type WorkOrderState } from '@azimut/core-model';
 import { useI18n } from '../i18n/useI18n.js';
 import { appRepository, useMaintenanceRegistryLoad } from '../data/index.js';
-import {
-  DataTable, RegisterLayout, Inspector, InspectorEmpty, Tag,
-  type Column, type RegisterFilter, type Severity,
-} from '../components/ui/index.js';
+import { DataTable, Tag, type Column, type Severity } from '../components/ui/index.js';
+import { RegisterLayout, Inspector, InspectorEmpty, type RegisterFilter } from '../app/templates/index.js';
 import { jsonText } from './operations/fleet-rows.js';
 import { MaintenanceBanner } from './operations/MaintenanceBanner.js';
 import { formatDay } from './register/format.js';

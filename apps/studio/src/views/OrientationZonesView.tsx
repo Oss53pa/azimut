@@ -3,10 +3,9 @@ import type { NamingRule } from '@azimut/core-model';
 import { useSiteData } from '../context/useSiteData.js';
 import { useSiteWayfinding } from '../context/useSiteWayfinding.js';
 import { useI18n } from '../i18n/useI18n.js';
-import {
-  DataTable, RegisterLayout, Inspector, InspectorEmpty, Panel, Tag, Note, SPACE,
-  type Column, type RegisterFilter,
-} from '../components/ui/index.js';
+import { DataTable, Panel, Tag, SPACE, type Column } from '../components/ui/index.js';
+import { Note } from '../app/templates/index.js';
+import { RegisterLayout, Inspector, InspectorEmpty, type RegisterFilter } from '../app/templates/index.js';
 import { zoneRows, type ZoneRow } from './wayfinding/zone-rows.js';
 import { RegistryBanner } from './wayfinding/RegistryBanner.js';
 import { siteLabels } from './register/labels.js';

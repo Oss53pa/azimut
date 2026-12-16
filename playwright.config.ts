@@ -67,7 +67,9 @@ export default defineConfig({
      * L'hôte est fixé : sur une machine à IPv6, `localhost` se résout en
      * `::1`, et `url` ci-dessous, en `127.0.0.1`, n'était jamais joint.
      */
-    command: 'pnpm --filter @azimut/studio build'
+    // T-0.13 : `AZIMUT_GALERIE=1` ajoute la galerie de F6 au paquet servi ;
+    // le point d'entrée de l'application n'en change pas.
+    command: 'AZIMUT_GALERIE=1 pnpm --filter @azimut/studio build'
       + ' && pnpm --filter @azimut/studio preview --host 127.0.0.1 --port 4317 --strictPort',
     url: 'http://127.0.0.1:4317/sites',
     reuseExistingServer: false,

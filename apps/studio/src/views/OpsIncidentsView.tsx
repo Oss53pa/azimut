@@ -3,10 +3,8 @@ import { useI18n } from '../i18n/useI18n.js';
 import { EMPTY_INSPECTION_REGISTRY, type InspectionFinding, codePointCompare } from '@azimut/core-model';
 import { loadInspection, useRegistry } from '../data/index.js';
 import { RegistryStatus } from './register/RegistryStatus.js';
-import {
-  DataTable, RegisterLayout, Inspector, InspectorEmpty, Tag,
-  type Column, type RegisterFilter,
-} from '../components/ui/index.js';
+import { DataTable, Tag, type Column } from '../components/ui/index.js';
+import { RegisterLayout, Inspector, InspectorEmpty, type RegisterFilter } from '../app/templates/index.js';
 import { natureKey } from './operations/labels.js';
 import { formatDay } from './register/format.js';
 

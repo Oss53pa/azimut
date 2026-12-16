@@ -11,9 +11,16 @@ import {
   type PlanPoint,
 } from '../domain/plan-calibration.js';
 import {
-  ScreenHeader, Panel, PanelGrid, StateBanner, Note, MetricRow, DataTable,
-  SPACE, TEXT, LABEL_STYLE, BUTTON_STYLE, type Metric,
+  Panel,
+  StateBanner,
+  DataTable,
+  SPACE,
+  TEXT,
+  LABEL_STYLE,
+  BUTTON_STYLE,
 } from '../components/ui/index.js';
+import { PanelGrid, Note } from '../app/templates/index.js';
+import { ScreenHeader, MetricRow, type Metric } from '../app/templates/index.js';
 import { FindingList } from './message-schedule/FindingList.js';
 import { CalibrationSurface, SURFACE_HEIGHT, SURFACE_WIDTH } from './calibration/CalibrationSurface.js';
 import { Field } from './calibration/Field.js';

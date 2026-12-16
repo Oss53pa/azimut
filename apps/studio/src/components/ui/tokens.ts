@@ -5,6 +5,7 @@
  * The spacing scale has base 4 and the radii are 0 / 4 / 6 (partie F).
  */
 import type { CSSProperties } from 'react';
+import { controlBorder } from './states.js';
 
 export const SPACE = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24 } as const;
 
@@ -80,15 +81,34 @@ export function severityColor(severity: Severity): string {
 }
 
 /** Le style commun des contrôles de saisie, dans leurs états de F6.1. */
-export function controlStyle(invalid: boolean, disabled: boolean) {
+export function controlStyle(invalid: boolean, disabled: boolean, loading = false) {
   return {
     font: 'inherit',
     fontSize: TEXT.body,
     padding: '6px 8px',
     borderRadius: 4,
-    border: `1px solid ${invalid ? 'var(--state-blocking)' : 'var(--border-interactive)'}`,
-    background: disabled ? 'var(--surface-sunken)' : 'var(--surface-panel)',
+    border: controlBorder(invalid, loading),
+    background: disabled ? 'var(--surface-sunken)' : 'var(--f6-fill, var(--surface-panel))',
     color: disabled ? 'var(--text-muted)' : 'var(--text-primary)',
     minWidth: 0,
+  } as const;
+}
+
+/**
+ * Une case et son libellé, cible commune du pointeur : la case native ne
+ * prend pas de teinte, l'étiquette porte donc les états de F6.1.
+ */
+export function choiceStyle(invalid: boolean, disabled: boolean, loading: boolean) {
+  return {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: SPACE.xs,
+    padding: '2px 6px',
+    borderRadius: 4,
+    border: invalid || loading ? controlBorder(invalid, loading) : '1px solid var(--f6-line, transparent)',
+    background: 'var(--f6-fill, transparent)',
+    fontSize: TEXT.body,
+    color: disabled ? 'var(--text-muted)' : 'var(--text-primary)',
+    cursor: disabled ? 'default' : loading ? 'progress' : 'pointer',
   } as const;
 }

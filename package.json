@@ -12,7 +12,7 @@
     "check:secrets": "node scripts/secret-scan.mjs",
     "check:dist": "node scripts/secret-scan.mjs --dist apps/studio/dist apps/kiosk-runtime/dist",
     "test": "vitest run",
-    "test:visual": "vitest run tests/visual.test.ts",
+    "test:visual": "vitest run tests/visual.test.ts apps/studio/src/components/ui/__tests__/f6-galerie-balisage.test.ts",
     "test:db": "vitest run --config vitest.db.config.ts",
     "test:rls": "vitest run --config vitest.db.config.ts",
     "test:determinism": "vitest run tests/determinism.test.ts",

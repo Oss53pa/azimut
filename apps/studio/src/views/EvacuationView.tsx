@@ -7,10 +7,9 @@ import { isBound } from '@azimut/core-model';
 import { useSiteData } from '../context/useSiteData.js';
 import { useI18n } from '../i18n/useI18n.js';
 import type { ViewId } from '../views.js';
-import {
-  ScreenHeader, MetricRow, Panel, PanelGrid, DataTable, Tag, Note, StateBanner, SPACE, TEXT,
-  type Metric, type Column,
-} from '../components/ui/index.js';
+import { Panel, DataTable, Tag, StateBanner, SPACE, TEXT, type Column } from '../components/ui/index.js';
+import { PanelGrid, Note } from '../app/templates/index.js';
+import { ScreenHeader, MetricRow, type Metric } from '../app/templates/index.js';
 import { FindingList } from './message-schedule/FindingList.js';
 import { siteLabels } from './register/labels.js';
 import { formatNumber } from './register/format.js';

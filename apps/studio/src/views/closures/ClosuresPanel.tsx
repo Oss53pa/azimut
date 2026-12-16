@@ -2,7 +2,8 @@ import { type JSX, useMemo } from 'react';
 import type { TemporaryClosure } from '@azimut/core-model';
 import { useSiteData } from '../../context/useSiteData.js';
 import { useI18n } from '../../i18n/useI18n.js';
-import { DataTable, Panel, Note, Button, type Column } from '../../components/ui/index.js';
+import { DataTable, Panel, Button, type Column } from '../../components/ui/index.js';
+import { Note } from '../../app/templates/index.js';
 import { siteLabels } from '../register/labels.js';
 import { closureRows } from './closure-rows.js';
 

@@ -10,10 +10,9 @@ import {
   type ProductModule,
   type EngineState,
 } from '../product-map.js';
-import {
-  ScreenHeader, MetricRow, Note, Tag, SPACE, TEXT, LABEL_STYLE,
-  type Metric, type Severity,
-} from '../components/ui/index.js';
+import { Tag, SPACE, TEXT, LABEL_STYLE, type Severity } from '../components/ui/index.js';
+import { Note } from '../app/templates/index.js';
+import { ScreenHeader, MetricRow, type Metric } from '../app/templates/index.js';
 
 type ProductMapViewProps = {
   readonly onNavigate: (view: ViewId) => void;

@@ -5,9 +5,16 @@ import {
 import { useSiteData } from '../context/useSiteData.js';
 import { useI18n } from '../i18n/useI18n.js';
 import {
-  ScreenHeader, Panel, PanelGrid, TextField, MultiChoice, Button, StateBanner, SPACE,
+  Panel,
+  TextField,
+  MultiChoice,
+  Button,
+  StateBanner,
+  SPACE,
   type Option,
 } from '../components/ui/index.js';
+import { PanelGrid } from '../app/templates/index.js';
+import { ScreenHeader } from '../app/templates/index.js';
 import { useCommandWrite } from '../state/use-command-write.js';
 import { FindingList } from './message-schedule/FindingList.js';
 import { NoticeList } from './message-schedule/NoticeList.js';

@@ -7,7 +7,17 @@ import {
 import { useSiteData } from '../../context/useSiteData.js';
 import { useI18n } from '../../i18n/useI18n.js';
 import type { UiMessageKey } from '../../i18n/messages.js';
-import { SelectField, TextField, Button, Note, StateBanner, SPACE, TEXT, LABEL_STYLE, type Option } from '../../components/ui/index.js';
+import {
+  SelectField,
+  TextField,
+  Button,
+  StateBanner,
+  SPACE,
+  TEXT,
+  LABEL_STYLE,
+  type Option,
+} from '../../components/ui/index.js';
+import { Note } from '../../app/templates/index.js';
 import { blockChangedUnder } from './draft-base.js';
 import { useEditLock } from '../../state/use-edit-lock.js';
 import { FindingList } from '../message-schedule/FindingList.js';

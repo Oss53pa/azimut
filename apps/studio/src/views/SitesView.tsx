@@ -4,10 +4,9 @@ import { sitesByName } from '../state/site-order.js';
 import { isBound } from '@azimut/core-model';
 import { rulesPackLabel } from '../state/rules-pack-label.js';
 import { appRepository, useSiteList, type SiteSummary } from '../data/index.js';
-import {
-  ScreenHeader, MetricRow, Panel, DataTable, Tag, Note, StateBanner,
-  SPACE, TEXT, type Metric, type Column, type ScreenAction,
-} from '../components/ui/index.js';
+import { Panel, DataTable, Tag, StateBanner, SPACE, TEXT, type Column } from '../components/ui/index.js';
+import { Note } from '../app/templates/index.js';
+import { ScreenHeader, MetricRow, type Metric, type ScreenAction } from '../app/templates/index.js';
 
 type SitesViewProps = {
   readonly currentKey: string;

@@ -12,9 +12,17 @@ import { RegistryStatus } from './register/RegistryStatus.js';
 import { creativeRows, type CreativeRow } from './advertising/creative-rows.js';
 import { currentAdvertiser } from './advertising/inventory-rows.js';
 import {
-  ScreenHeader, MetricRow, Panel, PanelGrid, DataTable, Tag, Note, StateBanner,
-  SPACE, TEXT, type Metric, type Column, type Severity,
+  Panel,
+  DataTable,
+  Tag,
+  StateBanner,
+  SPACE,
+  TEXT,
+  type Column,
+  type Severity,
 } from '../components/ui/index.js';
+import { PanelGrid, Note } from '../app/templates/index.js';
+import { ScreenHeader, MetricRow, type Metric } from '../app/templates/index.js';
 import { FindingList } from './message-schedule/FindingList.js';
 import { monthsFrom, stateAt, occupancyRate } from './advertising/occupancy.js';
 

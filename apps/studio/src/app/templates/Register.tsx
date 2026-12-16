@@ -1,5 +1,5 @@
 import { type JSX, type ReactNode } from 'react';
-import { SPACE, TEXT, LABEL_STYLE, NUMERIC_STYLE, PANEL_STYLE } from './tokens.js';
+import { SPACE, TEXT, LABEL_STYLE, NUMERIC_STYLE, PANEL_STYLE } from '../../components/ui/tokens.js';
 
 /**
  * Le gabarit « registre » de la maquette : une liste d'objets à gauche, filtrée

@@ -4,10 +4,18 @@ import { sitesByName } from '../state/site-order.js';
 import { rulesPackLabel } from '../state/rules-pack-label.js';
 import type { AsyncState, RepositoryError, SiteRepository, SiteSummary } from '../data/index.js';
 import {
-  Panel, StateBanner, Note, DataTable, Tag,
-  SPACE, TEXT, BUTTON_STYLE, PRIMARY_BUTTON_STYLE, LABEL_STYLE,
+  Panel,
+  StateBanner,
+  DataTable,
+  Tag,
+  SPACE,
+  TEXT,
+  BUTTON_STYLE,
+  PRIMARY_BUTTON_STYLE,
+  LABEL_STYLE,
   type Column,
 } from './ui/index.js';
+import { Note } from '../app/templates/index.js';
 
 type SiteGateProps = {
   readonly repository: SiteRepository;

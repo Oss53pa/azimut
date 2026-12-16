@@ -5,10 +5,9 @@ import { validateGeometry, runChecks } from '@azimut/engine-graph';
 import { polygonArea, isCellFootprint, codePointCompare } from '@azimut/core-model';
 import type { Finding, Footprint } from '@azimut/core-model';
 import type { ViewId } from '../views.js';
-import {
-  ScreenHeader, MetricRow, Panel, PanelGrid, DataTable, Note, Tag,
-  SPACE, TEXT, LABEL_STYLE, type Metric, type Column,
-} from '../components/ui/index.js';
+import { Panel, DataTable, Tag, SPACE, TEXT, LABEL_STYLE, type Column } from '../components/ui/index.js';
+import { PanelGrid, Note } from '../app/templates/index.js';
+import { ScreenHeader, MetricRow, type Metric } from '../app/templates/index.js';
 import { FindingList } from './message-schedule/FindingList.js';
 
 type FootprintsViewProps = {

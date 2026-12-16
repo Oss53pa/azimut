@@ -7,10 +7,9 @@ import { runChecks, validateGraph, validateGeometry, validateDirectory, validate
 import type { Finding, SiteData, SiteVocabulary } from '@azimut/core-model';
 import { downloadText } from '../components/download.js';
 import { toChecksCsv } from './checks-export.js';
-import {
-  ScreenHeader, MetricRow, Panel, StateBanner, Note,
-  SPACE, TEXT, type Metric, type ScreenAction,
-} from '../components/ui/index.js';
+import { Panel, StateBanner, SPACE, TEXT } from '../components/ui/index.js';
+import { Note } from '../app/templates/index.js';
+import { ScreenHeader, MetricRow, type Metric, type ScreenAction } from '../app/templates/index.js';
 import { FindingList } from './message-schedule/FindingList.js';
 
 type ValidationRun = {

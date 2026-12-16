@@ -6,10 +6,9 @@ import { guardCharterOnSafety, checkFaceContentFit } from '@azimut/engine-graph'
 import type { CharterApplication, TextMeasure } from '@azimut/engine-graph';
 import { supportTypologyOf, type Finding, codePointCompare } from '@azimut/core-model';
 import type { ViewId } from '../views.js';
-import {
-  ScreenHeader, MetricRow, Panel, PanelGrid, Note, Tag,
-  SPACE, TEXT, LABEL_STYLE, type Metric, type ScreenAction,
-} from '../components/ui/index.js';
+import { Panel, Tag, SPACE, TEXT, LABEL_STYLE } from '../components/ui/index.js';
+import { PanelGrid, Note } from '../app/templates/index.js';
+import { ScreenHeader, MetricRow, type Metric, type ScreenAction } from '../app/templates/index.js';
 import { FindingList } from './message-schedule/FindingList.js';
 import { renderPreview, FACE_THEME, PREVIEW_FONT_FAMILY } from './signage/face-preview.js';
 import { UntypedSupportsBanner } from './signage/UntypedSupportsBanner.js';

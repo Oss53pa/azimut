@@ -1,8 +1,7 @@
 import { type JSX } from 'react';
-import {
-  Panel, ScreenStates, Button, StateBanner, Tag, SPACE, TEXT,
-} from '../components/ui/index.js';
-import type { ScreenState } from '../components/ui/index.js';
+import { Panel, Button, StateBanner, Tag, SPACE, TEXT } from '../components/ui/index.js';
+import { ScreenStates } from '../app/templates/index.js';
+import type { ScreenState } from '../app/templates/index.js';
 import { useI18n } from '../i18n/useI18n.js';
 import { getErrorMessage } from '@azimut/core-model';
 import type { ErrorCode, Finding } from '@azimut/core-model';

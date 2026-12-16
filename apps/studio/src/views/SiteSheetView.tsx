@@ -2,10 +2,8 @@ import { type JSX, useMemo, useState } from 'react';
 import { useSiteData } from '../context/useSiteData.js';
 import { useI18n } from '../i18n/useI18n.js';
 import type { UiMessageKey } from '../i18n/messages.js';
-import {
-  DataTable, RegisterLayout, Inspector, InspectorEmpty, Tag,
-  type Column, type RegisterFilter, type Severity,
-} from '../components/ui/index.js';
+import { DataTable, Tag, type Column, type Severity } from '../components/ui/index.js';
+import { RegisterLayout, Inspector, InspectorEmpty, type RegisterFilter } from '../app/templates/index.js';
 import { levelRows, type LevelRow, type PlanState } from './register/site-sheet-rows.js';
 import { formatDay, formatNumber } from './register/format.js';
 import { rulesPackLabel } from '../state/rules-pack-label.js';

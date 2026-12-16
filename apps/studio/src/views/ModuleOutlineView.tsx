@@ -3,9 +3,9 @@ import { useI18n } from '../i18n/useI18n.js';
 import type { UiMessageKey } from '../i18n/messages.js';
 import type { ViewId } from '../views.js';
 import { PRODUCT_MODULES, ENGINE_LABEL_KEYS, type EngineState } from '../product-map.js';
-import {
-  ScreenHeader, Panel, PanelGrid, Tag, Note, Button, SPACE, TEXT, type Severity,
-} from '../components/ui/index.js';
+import { Panel, Tag, Button, SPACE, TEXT, type Severity } from '../components/ui/index.js';
+import { PanelGrid, Note } from '../app/templates/index.js';
+import { ScreenHeader } from '../app/templates/index.js';
 
 export type OutlineLink = {
   readonly labelKey: UiMessageKey;

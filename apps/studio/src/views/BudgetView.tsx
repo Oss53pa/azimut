@@ -5,10 +5,9 @@ import {
 import { useSiteData } from '../context/useSiteData.js';
 import { useI18n } from '../i18n/useI18n.js';
 import { loadBudget, loadWorksite, useRegistry } from '../data/index.js';
-import {
-  ScreenHeader, MetricRow, Panel, PanelGrid, DataTable, Tag, Note, StateBanner,
-  SPACE, type Metric, type Column,
-} from '../components/ui/index.js';
+import { Panel, DataTable, Tag, StateBanner, SPACE, type Column } from '../components/ui/index.js';
+import { PanelGrid, Note } from '../app/templates/index.js';
+import { ScreenHeader, MetricRow, type Metric } from '../app/templates/index.js';
 import { FindingList } from './message-schedule/FindingList.js';
 import { RegistryStatus } from './register/RegistryStatus.js';
 import { formatMoney as formatMoneyIn, variance } from './budget/money.js';

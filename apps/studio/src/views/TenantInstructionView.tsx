@@ -4,9 +4,17 @@ import { EMPTY_TENANT_REGISTRY } from '@azimut/core-model';
 import { useSiteData } from '../context/useSiteData.js';
 import { loadTenant, useRegistry } from '../data/index.js';
 import {
-  ScreenHeader, MetricRow, Panel, PanelGrid, DataTable, Tag, Note, StateBanner, SelectField, SPACE, TEXT,
-  type Metric, type Column,
+  Panel,
+  DataTable,
+  Tag,
+  StateBanner,
+  SelectField,
+  SPACE,
+  TEXT,
+  type Column,
 } from '../components/ui/index.js';
+import { PanelGrid, Note } from '../app/templates/index.js';
+import { ScreenHeader, MetricRow, type Metric } from '../app/templates/index.js';
 import { RegistryStatus } from './register/RegistryStatus.js';
 import { instructDossier, requested, type ArticleCheck } from './tenant/articles.js';
 import { signDossiers } from './tenant/dossiers.js';

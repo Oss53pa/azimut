@@ -7,10 +7,9 @@ import {
   MIN_CALIBRATION_POINTS,
   type PairDraft,
 } from '../../domain/measured-calibration.js';
-import {
-  Panel, PanelGrid, DataTable, Note, MetricRow,
-  SPACE, BUTTON_STYLE, type Column, type Metric,
-} from '../../components/ui/index.js';
+import { Panel, DataTable, SPACE, BUTTON_STYLE, type Column } from '../../components/ui/index.js';
+import { PanelGrid, Note } from '../../app/templates/index.js';
+import { MetricRow, type Metric } from '../../app/templates/index.js';
 import { FindingList } from '../message-schedule/FindingList.js';
 import { Field } from './Field.js';
 import { MeasuredSurface } from './MeasuredSurface.js';

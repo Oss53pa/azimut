@@ -19,7 +19,7 @@ import type { ScheduleState } from '@azimut/engine-graph';
 import { MessageTableScreen } from '../screens/MessageTableScreen.js';
 import { useI18n } from '../i18n/useI18n.js';
 import { ResumeSessionDialog } from '../screens/ResumeSessionDialog.js';
-import type { ScreenState } from '../components/ui/index.js';
+import type { ScreenState } from './templates/index.js';
 import { permissionOfTrigger } from '../state/message-schedule-permissions.js';
 import { codePointCompare } from '@azimut/core-model';
 import type { Finding } from '@azimut/core-model';

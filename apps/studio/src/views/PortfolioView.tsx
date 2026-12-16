@@ -4,10 +4,9 @@ import type { SiteData, Finding } from '@azimut/core-model';
 import { useI18n } from '../i18n/useI18n.js';
 import { rulesPackLabel } from '../state/rules-pack-label.js';
 import { appRepository, useAllSites } from '../data/index.js';
-import {
-  ScreenHeader, MetricRow, Panel, DataTable, Tag, Note, StateBanner,
-  SPACE, type Metric, type Column,
-} from '../components/ui/index.js';
+import { Panel, DataTable, Tag, StateBanner, SPACE, type Column } from '../components/ui/index.js';
+import { Note } from '../app/templates/index.js';
+import { ScreenHeader, MetricRow, type Metric } from '../app/templates/index.js';
 import { codePointCompare } from '@azimut/core-model';
 
 type PortfolioViewProps = {

@@ -1,7 +1,7 @@
 import { type JSX, type ReactNode } from 'react';
-import { StateBanner } from './StateBanner.js';
-import { Button } from './Button.js';
-import { SPACE, TEXT } from './tokens.js';
+import { StateBanner } from '../../components/ui/StateBanner.js';
+import { Button } from '../../components/ui/Button.js';
+import { SPACE, TEXT } from '../../components/ui/tokens.js';
 
 /**
  * F7 — les six états obligatoires d'un écran.

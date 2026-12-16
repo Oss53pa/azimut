@@ -5,11 +5,9 @@ import { useI18n } from '../i18n/useI18n.js';
 import { messageScheduleToCsv, messageScheduleToMarkdown } from '@azimut/engine-graph';
 import type { TypologyInformationLevels } from '@azimut/engine-graph';
 import { downloadText } from '../components/download.js';
-import {
-  ScreenHeader, MetricRow, Panel, PanelGrid, StateBanner, Note, Tag,
-  SPACE, TEXT, LABEL_STYLE,
-  type Metric, type ScreenAction,
-} from '../components/ui/index.js';
+import { Panel, StateBanner, Tag, SPACE, TEXT, LABEL_STYLE } from '../components/ui/index.js';
+import { PanelGrid, Note } from '../app/templates/index.js';
+import { ScreenHeader, MetricRow, type Metric, type ScreenAction } from '../app/templates/index.js';
 import { ScheduleTable } from './message-schedule/ScheduleTable.js';
 import { FindingList } from './message-schedule/FindingList.js';
 import { buildScheduleModel, declaredInformationLevels } from './message-schedule/schedule-model.js';

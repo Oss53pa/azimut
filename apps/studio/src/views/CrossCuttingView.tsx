@@ -5,10 +5,9 @@ import { ERROR_CATALOG } from '@azimut/core-model';
 import { isModuleNavigable, isModuleExportReadable } from '../domain/module-entitlement.js';
 import type { ModuleEntitlement } from '../domain/module-entitlement.js';
 import { PRODUCT_MODULES, type ProductModule } from '../product-map.js';
-import {
-  ScreenHeader, MetricRow, Panel, PanelGrid, DataTable, Tag, Note, StateBanner,
-  SPACE, TEXT, type Metric, type Column,
-} from '../components/ui/index.js';
+import { Panel, DataTable, Tag, StateBanner, SPACE, TEXT, type Column } from '../components/ui/index.js';
+import { PanelGrid, Note } from '../app/templates/index.js';
+import { ScreenHeader, MetricRow, type Metric } from '../app/templates/index.js';
 
 /**
  * Abonnements de démonstration : les douze modules actifs, sauf le portefeuille

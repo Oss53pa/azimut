@@ -7,9 +7,21 @@ import { sanitizeConfigFrom } from '../domain/asset-sanitizer.js';
 import { useSecuritySettings } from '../data/use-security-settings.js';
 import { EMPTY_ADVERTISING_DATA, loadAdvertising, useRegistry } from '../data/index.js';
 import {
-  DataTable, RegisterLayout, Inspector, InspectorEmpty, Tag, StateBanner, SPACE, TEXT,
-  type Column, type RegisterFilter, type Severity, type InspectorSection,
+  DataTable,
+  Tag,
+  StateBanner,
+  SPACE,
+  TEXT,
+  type Column,
+  type Severity,
 } from '../components/ui/index.js';
+import {
+  RegisterLayout,
+  Inspector,
+  InspectorEmpty,
+  type RegisterFilter,
+  type InspectorSection,
+} from '../app/templates/index.js';
 import { FindingList } from './message-schedule/FindingList.js';
 import { RegistryStatus } from './register/RegistryStatus.js';
 import { creativeRows, type CreativeRow } from './advertising/creative-rows.js';

@@ -41,8 +41,7 @@
       "regle": "color-contrast",
       "aide": "Elements must meet minimum color contrast ratio thresholds",
       "elements": [
-        "div:nth-child(4) > div[role=\"status\"] > div > div",
-        "div[role=\"dialog\"] > div:nth-child(2) > div[role=\"status\"] > div > div",
+        "div:nth-child(4) > div[data-f6=\"banner\"][role=\"status\"] > div > div",
         "p:nth-child(2)",
         "p:nth-child(3)"
       ]
@@ -54,8 +53,8 @@
       "regle": "color-contrast",
       "aide": "Elements must meet minimum color contrast ratio thresholds",
       "elements": [
-        "div:nth-child(4) > div[role=\"status\"] > div > div",
-        "div[role=\"dialog\"] > div:nth-child(2) > div[role=\"status\"] > div > div",
+        "div:nth-child(4) > div[data-f6=\"banner\"][role=\"status\"] > div > div",
+        "div:nth-child(1) > div[data-f6=\"banner\"][role=\"status\"] > div > div",
         "p:nth-child(2)",
         "p:nth-child(3)"
       ]

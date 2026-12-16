@@ -11,10 +11,9 @@ import { EMPTY_ADVERTISING_DATA, loadAdvertising, loadInspection, loadWorksite, 
 import { syncFindings } from './operations/rounds.js';
 import { openReserveFindings } from './worksite/rows.js';
 import { PRODUCT_MODULES } from '../product-map.js';
-import {
-  Button, MetricRow, Panel, PanelGrid, Note, Tag,
-  SPACE, TEXT, severityColor, type Metric,
-} from '../components/ui/index.js';
+import { Button, Panel, Tag, SPACE, TEXT, severityColor } from '../components/ui/index.js';
+import { PanelGrid, Note } from '../app/templates/index.js';
+import { MetricRow, type Metric } from '../app/templates/index.js';
 import { FindingList } from './message-schedule/FindingList.js';
 
 type DashboardViewProps = {

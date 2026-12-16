@@ -1,7 +1,8 @@
 import { type JSX } from 'react';
 import { FieldShell } from './Field.js';
-import { controlStyle } from './tokens.js';
-import { SPACE, TEXT } from './tokens.js';
+import { choiceStyle, controlStyle } from './tokens.js';
+import { f6 } from './states.js';
+import { SPACE } from './tokens.js';
 
 /**
  * F6, famille « Saisie » — champ texte, sélecteur, choix multiple.
@@ -32,18 +33,22 @@ export type TextFieldProps = {
   readonly onBlur?: (() => void) | undefined;
   /** Touche pressée dans le champ, par son nom (`Enter`, `Escape`…). */
   readonly onKey?: ((key: string) => void) | undefined;
+  /** En chargement : la valeur n'est pas encore là, le champ ne se saisit pas. */
+  readonly loading?: boolean | undefined;
 };
 
 export function TextField({
   label, value, onChange, error, hint, maxLength, disabled = false, autoFocus = false,
-  inputType = 'text', autoComplete, onBlur, onKey,
+  inputType = 'text', autoComplete, onBlur, onKey, loading = false,
 }: TextFieldProps): JSX.Element {
   return (
     <FieldShell label={label} error={error} hint={hint}>
       {({ inputId, describedBy }) => (
         <input
+          {...f6('text-field', loading)}
           id={inputId}
           type={inputType}
+          readOnly={loading}
           value={value}
           disabled={disabled}
           maxLength={maxLength}
@@ -54,7 +59,7 @@ export function TextField({
           aria-invalid={error !== undefined}
           aria-describedby={describedBy}
           onChange={e => { onChange(e.target.value); }}
-          style={controlStyle(error !== undefined, disabled)}
+          style={controlStyle(error !== undefined, disabled, loading)}
         />
       )}
     </FieldShell>
@@ -76,22 +81,24 @@ export type SelectFieldProps = {
   readonly error?: string | undefined;
   readonly hint?: string | undefined;
   readonly disabled?: boolean | undefined;
+  readonly loading?: boolean | undefined;
 };
 
 export function SelectField({
-  label, value, options, onChange, placeholder, error, hint, disabled = false,
+  label, value, options, onChange, placeholder, error, hint, disabled = false, loading = false,
 }: SelectFieldProps): JSX.Element {
   return (
     <FieldShell label={label} error={error} hint={hint}>
       {({ inputId, describedBy }) => (
         <select
+          {...f6('select', loading)}
           id={inputId}
           value={value}
-          disabled={disabled}
+          disabled={disabled || loading}
           aria-invalid={error !== undefined}
           aria-describedby={describedBy}
           onChange={e => { onChange(e.target.value); }}
-          style={controlStyle(error !== undefined, disabled)}
+          style={controlStyle(error !== undefined, disabled, loading)}
         >
           {placeholder !== undefined && <option value="">{placeholder}</option>}
           {options.map(o => (
@@ -111,15 +118,16 @@ export type MultiChoiceProps = {
   readonly error?: string | undefined;
   readonly hint?: string | undefined;
   readonly disabled?: boolean | undefined;
+  readonly loading?: boolean | undefined;
 };
 
 /**
- * F6 « choix multiple ». Un groupe de cases à cocher, et non une liste à
+ * F6 « case à cocher ». Un groupe de cases à cocher, et non une liste à
  * sélection multiple : celle-ci se manipule mal au clavier et cache ce qui
  * n'est pas choisi.
  */
 export function MultiChoice({
-  label, options, selected, onChange, error, hint, disabled = false,
+  label, options, selected, onChange, error, hint, disabled = false, loading = false,
 }: MultiChoiceProps): JSX.Element {
   return (
     <FieldShell label={label} error={error} hint={hint}>
@@ -127,6 +135,8 @@ export function MultiChoice({
         <div
           role="group"
           aria-label={label}
+          aria-invalid={error !== undefined ? true : undefined}
+          aria-busy={loading ? true : undefined}
           aria-describedby={describedBy}
           style={{ display: 'flex', flexWrap: 'wrap', gap: SPACE.md }}
         >
@@ -135,18 +145,14 @@ export function MultiChoice({
             return (
               <label
                 key={o.value}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: SPACE.xs,
-                  fontSize: TEXT.body,
-                  color: disabled ? 'var(--text-muted)' : 'var(--text-primary)',
-                }}
+                {...f6('checkbox', loading)}
+                aria-disabled={disabled ? true : undefined}
+                style={choiceStyle(error !== undefined, disabled, loading)}
               >
                 <input
                   type="checkbox"
                   checked={checked}
-                  disabled={disabled}
+                  disabled={disabled || loading}
                   onChange={() => {
                     onChange(checked
                       ? selected.filter(v => v !== o.value)
@@ -162,3 +168,4 @@ export function MultiChoice({
     </FieldShell>
   );
 }
+

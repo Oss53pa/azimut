@@ -7,11 +7,18 @@ import type { ViewId } from '../views.js';
 import { orientationNames } from '../domain/wayfinding-checks.js';
 import type { OccupancyStatus } from '@azimut/core-model';
 import type { UiMessageKey } from '../i18n/messages.js';
+import { Panel, DataTable, Tag, SPACE, type Column } from '../components/ui/index.js';
+import { PanelGrid, Note } from '../app/templates/index.js';
 import {
-  ScreenHeader, MetricRow, Panel, PanelGrid, DataTable, Tag, Note,
-  RegisterLayout, Inspector, InspectorEmpty,
-  SPACE, type Metric, type Column, type RegisterFilter, type InspectorRow,
-} from '../components/ui/index.js';
+  ScreenHeader,
+  MetricRow,
+  RegisterLayout,
+  Inspector,
+  InspectorEmpty,
+  type Metric,
+  type RegisterFilter,
+  type InspectorRow,
+} from '../app/templates/index.js';
 import { FindingList } from './message-schedule/FindingList.js';
 import { formatDay } from './register/format.js';
 import { codePointCompare } from '@azimut/core-model';

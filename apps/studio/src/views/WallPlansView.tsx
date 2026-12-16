@@ -4,10 +4,8 @@ import { type Support, codePointCompare } from '@azimut/core-model';
 import { renderOrientedPlan, orientationDegForAzimuth } from '@azimut/engine-layout';
 import { useSiteData } from '../context/useSiteData.js';
 import { useI18n } from '../i18n/useI18n.js';
-import {
-  DataTable, RegisterLayout, Inspector, InspectorEmpty, Tag, SPACE, TEXT,
-  type Column, type RegisterFilter,
-} from '../components/ui/index.js';
+import { DataTable, Tag, SPACE, TEXT, type Column } from '../components/ui/index.js';
+import { RegisterLayout, Inspector, InspectorEmpty, type RegisterFilter } from '../app/templates/index.js';
 import { FindingList } from './message-schedule/FindingList.js';
 import { siteLabels } from './register/labels.js';
 import { formatNumber } from './register/format.js';

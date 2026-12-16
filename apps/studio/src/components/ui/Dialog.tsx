@@ -1,5 +1,6 @@
 import { type JSX, type ReactNode, useEffect, useRef } from 'react';
 import { SPACE, TEXT } from './tokens.js';
+import { f6, type F6StateProps } from './states.js';
 
 /**
  * F6, famille « Superposition » — boîte de dialogue.
@@ -12,19 +13,28 @@ import { SPACE, TEXT } from './tokens.js';
  * Trois obligations, donc : le focus entre à l'ouverture, il ne sort pas tant
  * que la boîte est là, et il revient d'où il venait à la fermeture.
  */
-export type DialogProps = {
+export type DialogProps = F6StateProps & {
   readonly title: string;
   readonly onClose: () => void;
   readonly children: ReactNode;
   /** Les actions, rendues en pied. */
   readonly actions: ReactNode;
+  /**
+   * Prendre le focus à l'ouverture et le rendre à la fermeture. Vrai pour
+   * toute boîte ouverte par un geste ; la galerie de F6, qui en pose sept
+   * côte à côte sans geste, le refuse.
+   */
+  readonly takeFocus?: boolean | undefined;
 };
 
-export function Dialog({ title, onClose, children, actions }: DialogProps): JSX.Element {
+export function Dialog({
+  title, onClose, children, actions, disabled = false, error, loading = false, takeFocus = true,
+}: DialogProps): JSX.Element {
   const panel = useRef<HTMLDivElement>(null);
   const opener = useRef<Element | null>(null);
 
   useEffect(() => {
+    if (!takeFocus) return undefined;
     opener.current = document.activeElement;
     const first = panel.current?.querySelector<HTMLElement>(FOCUSABLE);
     first?.focus();
@@ -33,7 +43,7 @@ export function Dialog({ title, onClose, children, actions }: DialogProps): JSX.
       // du document et la navigation au clavier repart de zéro.
       if (opener.current instanceof HTMLElement) opener.current.focus();
     };
-  }, []);
+  }, [takeFocus]);
 
   function onKeyDown(event: React.KeyboardEvent<HTMLDivElement>): void {
     if (event.key === 'Escape') {
@@ -77,6 +87,7 @@ export function Dialog({ title, onClose, children, actions }: DialogProps): JSX.
     >
       <div
         ref={panel}
+        {...f6('dialog', loading)}
         role="dialog"
         aria-modal="true"
         aria-label={title}
@@ -85,20 +96,33 @@ export function Dialog({ title, onClose, children, actions }: DialogProps): JSX.
           width: 'min(520px, 100%)',
           maxHeight: '100%',
           overflowY: 'auto',
-          border: '1px solid var(--border-strong)',
+          border: `1px ${loading ? 'dashed' : 'solid'} ${error !== undefined ? 'var(--state-blocking)' : 'var(--border-strong)'}`,
           borderRadius: 6,
           background: 'var(--surface-panel)',
           display: 'flex',
           flexDirection: 'column',
           gap: SPACE.lg,
           padding: SPACE.lg,
+          opacity: disabled ? 0.55 : 1,
         }}
       >
         <h2 style={{ margin: 0, fontSize: TEXT.section, fontWeight: 500 }}>{title}</h2>
-        {children}
-        <div style={{ display: 'flex', gap: SPACE.sm, justifyContent: 'flex-end' }}>
-          {actions}
-        </div>
+        {error !== undefined && (
+          <p role="alert" style={{ margin: 0, fontSize: TEXT.small, color: 'var(--state-blocking)' }}>{error}</p>
+        )}
+        {/* Désactivée ou en chargement, la boîte se lit et ses contrôles ne répondent pas. */}
+        <fieldset
+          disabled={disabled || loading}
+          style={{
+            border: 0, padding: 0, margin: 0, minWidth: 0, display: 'flex', flexDirection: 'column', gap: SPACE.lg,
+            opacity: loading ? 0.55 : 1,
+          }}
+        >
+          {children}
+          <div style={{ display: 'flex', gap: SPACE.sm, justifyContent: 'flex-end' }}>
+            {actions}
+          </div>
+        </fieldset>
       </div>
     </div>
   );

@@ -2,7 +2,8 @@ import { type JSX } from 'react';
 import { INFORMATION_LEVELS } from '@azimut/engine-graph';
 import type { InformationLevel, TypologyInformationLevels } from '@azimut/engine-graph';
 import { useI18n } from '../../i18n/useI18n.js';
-import { Panel, Note, SPACE, TEXT, LABEL_STYLE } from '../../components/ui/index.js';
+import { Panel, SPACE, TEXT, LABEL_STYLE } from '../../components/ui/index.js';
+import { Note } from '../../app/templates/index.js';
 
 type DeclarationProps = {
   readonly declarations: readonly TypologyInformationLevels[];

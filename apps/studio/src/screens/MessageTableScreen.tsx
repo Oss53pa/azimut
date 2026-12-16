@@ -1,8 +1,8 @@
 import { type JSX, type KeyboardEvent, useId } from 'react';
-import {
-  ScreenStates, ScreenHeader, StateBanner, Note, SPACE, TEXT,
-} from '../components/ui/index.js';
-import type { ScreenState } from '../components/ui/index.js';
+import { StateBanner, SPACE, TEXT } from '../components/ui/index.js';
+import { Note } from '../app/templates/index.js';
+import { ScreenStates, ScreenHeader } from '../app/templates/index.js';
+import type { ScreenState } from '../app/templates/index.js';
 import { useI18n } from '../i18n/useI18n.js';
 import type { MessageSchedule, ScheduleTrigger } from '@azimut/engine-graph';
 import { getErrorMessage } from '@azimut/core-model';

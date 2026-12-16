@@ -1,5 +1,6 @@
 import { type JSX, type ReactNode } from 'react';
 import { SPACE, TEXT } from './tokens.js';
+import { f6, type F6StateProps } from './states.js';
 
 /**
  * F6, famille « Structure » — barre d'outils et barre d'état.
@@ -16,17 +17,20 @@ export type ToolbarItem = {
   readonly key: string;
 };
 
-export type ToolbarProps = {
+export type ToolbarProps = F6StateProps & {
   readonly label: string;
   readonly items: readonly ToolbarItem[];
   readonly active: string;
   readonly onSelect: (id: string) => void;
-  readonly disabled?: boolean | undefined;
 };
 
-export function Toolbar({ label, items, active, onSelect, disabled = false }: ToolbarProps): JSX.Element {
+export function Toolbar({
+  label, items, active, onSelect, disabled = false, error, loading = false,
+}: ToolbarProps): JSX.Element {
+  const inert = disabled || loading;
   return (
     <div
+      {...f6('toolbar', loading, true)}
       role="toolbar"
       aria-label={label}
       aria-orientation="vertical"
@@ -41,11 +45,13 @@ export function Toolbar({ label, items, active, onSelect, disabled = false }: To
         return (
           <button
             key={item.id}
+            {...f6('toolbar')}
             type="button"
             aria-pressed={selected}
             aria-keyshortcuts={item.key}
             disabled={disabled}
-            onClick={() => { onSelect(item.id); }}
+            aria-disabled={loading ? true : undefined}
+            onClick={inert ? undefined : () => { onSelect(item.id); }}
             style={{
               font: 'inherit',
               fontSize: TEXT.small,
@@ -55,12 +61,16 @@ export function Toolbar({ label, items, active, onSelect, disabled = false }: To
               gap: SPACE.sm,
               padding: '4px 8px',
               borderRadius: 4,
-              cursor: disabled ? 'default' : 'pointer',
+              cursor: disabled ? 'default' : loading ? 'progress' : 'pointer',
               // L'outil actif porte une bordure pleine, les autres une bordure
               // transparente : la distinction tient au trait, pas à la teinte.
-              border: `1px solid ${selected ? 'var(--border-strong)' : 'transparent'}`,
-              background: selected ? 'var(--surface-sunken)' : 'transparent',
+              // En chargement, chaque outil porte le pointillé.
+              border: loading
+                ? '1px dashed var(--border-interactive)'
+                : `1px solid ${selected ? 'var(--border-strong)' : 'var(--f6-line, transparent)'}`,
+              background: selected ? 'var(--surface-sunken)' : 'var(--f6-fill, transparent)',
               color: disabled ? 'var(--text-muted)' : 'var(--text-primary)',
+              opacity: disabled ? 0.55 : 1,
             }}
           >
             <span>{item.label}</span>
@@ -70,6 +80,9 @@ export function Toolbar({ label, items, active, onSelect, disabled = false }: To
           </button>
         );
       })}
+      {error !== undefined && (
+        <span role="alert" style={{ fontSize: TEXT.micro, color: 'var(--state-blocking)', padding: '0 8px' }}>{error}</span>
+      )}
     </div>
   );
 }
@@ -84,18 +97,22 @@ export type StatusItem = {
   readonly value: string;
 };
 
-export function StatusBar({ items, children }: {
+export function StatusBar({
+  items, disabled = false, error, loading = false, children,
+}: F6StateProps & {
   readonly items: readonly StatusItem[];
   readonly children?: ReactNode;
 }): JSX.Element {
   return (
     <div
+      {...f6('status-bar', loading)}
+      aria-disabled={disabled ? true : undefined}
       style={{
         display: 'flex', alignItems: 'center', gap: SPACE.lg,
         padding: `${String(SPACE.xs)}px ${String(SPACE.md)}px`,
-        borderTop: '1px solid var(--border-hairline)',
+        borderTop: `1px ${loading ? 'dashed' : 'solid'} var(--border-hairline)`,
         fontSize: TEXT.micro,
-        color: 'var(--text-secondary)',
+        color: disabled ? 'var(--text-muted)' : 'var(--text-secondary)',
         flexWrap: 'wrap',
       }}
     >
@@ -105,6 +122,7 @@ export function StatusBar({ items, children }: {
           <span style={{ fontVariantNumeric: 'tabular-nums' }}>{item.value}</span>
         </span>
       ))}
+      {error !== undefined && <span style={{ color: 'var(--state-blocking)' }}>{error}</span>}
       {children}
     </div>
   );

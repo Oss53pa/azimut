@@ -2,10 +2,8 @@ import { type JSX, useMemo, useState } from 'react';
 import { useSiteData } from '../context/useSiteData.js';
 import { useSiteWayfinding } from '../context/useSiteWayfinding.js';
 import { useI18n } from '../i18n/useI18n.js';
-import {
-  DataTable, RegisterLayout, Inspector, InspectorEmpty, Tag, StateBanner,
-  type Column, type RegisterFilter, type Severity,
-} from '../components/ui/index.js';
+import { DataTable, Tag, StateBanner, type Column, type Severity } from '../components/ui/index.js';
+import { RegisterLayout, Inspector, InspectorEmpty, type RegisterFilter } from '../app/templates/index.js';
 import { staggeringPlan, type StaggeringSequence } from '../domain/staggering.js';
 import { buildScheduleModel, declaredInformationLevels, NO_WAYFINDING_RULES } from './message-schedule/schedule-model.js';
 import { siteLabels } from './register/labels.js';

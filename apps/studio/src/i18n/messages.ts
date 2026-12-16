@@ -63,6 +63,7 @@ import { VOLUME_FR, VOLUME_EN } from './messages/volume.js';
 import { CELL_OPERATIONS_FR, CELL_OPERATIONS_EN } from './messages/cell-operations.js';
 import { LEVEL_REPORT_FR, LEVEL_REPORT_EN } from './messages/level-report.js';
 import { DIMENSIONS_FR, DIMENSIONS_EN } from './messages/dimensions.js';
+import { F6_GALLERY_FR, F6_GALLERY_EN } from './messages/f6-gallery.js';
 
 export const MESSAGES_FR = {
   ...CHROME_FR,
@@ -117,6 +118,7 @@ export const MESSAGES_FR = {
   ...DIMENSIONS_FR,
   ...SERVICE_VALIDATION_FR,
   ...PROOF_ISSUE_FR,
+  ...F6_GALLERY_FR,
 } as const;
 
 export type UiMessageKey = keyof typeof MESSAGES_FR;
@@ -174,6 +176,7 @@ export const MESSAGES_EN: Readonly<Record<UiMessageKey, string>> = {
   ...DIMENSIONS_EN,
   ...SERVICE_VALIDATION_EN,
   ...PROOF_ISSUE_EN,
+  ...F6_GALLERY_EN,
 };
 
 export const UI_MESSAGES: Readonly<Record<string, Readonly<Record<UiMessageKey, string>>>> = {

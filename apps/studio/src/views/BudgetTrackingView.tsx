@@ -2,10 +2,8 @@ import { type JSX, useMemo, useState } from 'react';
 import { EMPTY_BUDGET_REGISTRY, EMPTY_WORKSITE_REGISTRY, type BudgetLine } from '@azimut/core-model';
 import { useI18n } from '../i18n/useI18n.js';
 import { loadBudget, loadWorksite, useRegistry } from '../data/index.js';
-import {
-  DataTable, RegisterLayout, Inspector, InspectorEmpty, Tag,
-  type Column, type RegisterFilter, type Severity,
-} from '../components/ui/index.js';
+import { DataTable, Tag, type Column, type Severity } from '../components/ui/index.js';
+import { RegisterLayout, Inspector, InspectorEmpty, type RegisterFilter } from '../app/templates/index.js';
 import { RegistryStatus } from './register/RegistryStatus.js';
 import { formatMoney, share, variance } from './budget/money.js';
 import { phaseKey } from './budget/labels.js';

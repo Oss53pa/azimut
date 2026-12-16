@@ -3,10 +3,9 @@ import { INFORMATION_LEVELS, type InformationLevelRank } from '@azimut/core-mode
 import { useSiteData } from '../context/useSiteData.js';
 import { useSiteWayfinding } from '../context/useSiteWayfinding.js';
 import { useI18n } from '../i18n/useI18n.js';
-import {
-  ScreenHeader, MetricRow, Panel, DataTable, Tag, Note, SPACE,
-  type Metric, type Column,
-} from '../components/ui/index.js';
+import { Panel, DataTable, Tag, SPACE, type Column } from '../components/ui/index.js';
+import { Note } from '../app/templates/index.js';
+import { ScreenHeader, MetricRow, type Metric } from '../app/templates/index.js';
 import { declaredInformationLevels } from './message-schedule/schedule-model.js';
 import { RegistryBanner } from './wayfinding/RegistryBanner.js';
 

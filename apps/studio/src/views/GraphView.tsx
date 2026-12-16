@@ -4,10 +4,9 @@ import { useI18n } from '../i18n/useI18n.js';
 import { validateGraph, deriveDecisionPoints } from '@azimut/engine-graph';
 import type { Finding, Edge } from '@azimut/core-model';
 import type { ViewId } from '../views.js';
-import {
-  ScreenHeader, MetricRow, Panel, PanelGrid, DataTable, Tag, Note,
-  SPACE, TEXT, type Metric, type Column,
-} from '../components/ui/index.js';
+import { Panel, DataTable, Tag, SPACE, TEXT, type Column } from '../components/ui/index.js';
+import { PanelGrid, Note } from '../app/templates/index.js';
+import { ScreenHeader, MetricRow, type Metric } from '../app/templates/index.js';
 import { FindingList } from './message-schedule/FindingList.js';
 import { codePointCompare } from '@azimut/core-model';
 
