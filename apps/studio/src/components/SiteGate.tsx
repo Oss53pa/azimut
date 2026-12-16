@@ -69,13 +69,9 @@ export function SiteGate(
   ];
 
   return (
-    <div style={{
-      minHeight: '100vh',
-      background: 'var(--surface-page)',
-      display: 'flex',
-      justifyContent: 'center',
-      padding: '48px 24px',
-    }}>
+    // Posé dans la zone principale de la coque (AUTH.7), qui porte la marge,
+    // le fond et le défilement : il n'en reste qu'une colonne centrée.
+    <div style={{ display: 'flex', justifyContent: 'center' }}>
       <div style={{ width: '100%', maxWidth: 720, display: 'grid', gap: SPACE.lg, alignContent: 'start' }}>
         <div>
           <div style={{ ...LABEL_STYLE, marginBottom: SPACE.xs }}>{t('conception.gate.eyebrow')}</div>

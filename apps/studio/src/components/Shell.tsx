@@ -128,7 +128,7 @@ export function Shell({ routeView }: { readonly routeView?: 'members' | undefine
   const sites = list.state.status === 'ready' ? list.state.value : [];
 
   /** Le cadre : en-tête, barre latérale, zone principale, recherche. */
-  function frame(main: ReactNode): JSX.Element {
+  function frame(main: ReactNode, trail = true): JSX.Element {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
         <HeaderBar
@@ -156,7 +156,7 @@ export function Shell({ routeView }: { readonly routeView?: 'members' | undefine
             overflow: 'auto',
             minWidth: 0,
           }}>
-            {!isAtelierView(currentView) && (
+            {trail && !isAtelierView(currentView) && (
               <ScreenTrail view={currentView} onNavigate={navigate} />
             )}
             {main}
@@ -173,13 +173,13 @@ export function Shell({ routeView }: { readonly routeView?: 'members' | undefine
   }
 
   if (site.state.status !== 'ready') {
-    // L'écran des membres ne porte sur aucun site : une organisation qui n'en
-    // a pas encore y accède dans le cadre, comme les autres.
-    if (currentView === 'members') {
-      return <I18nProvider>{frame(<ViewRouter view="members" siteKey={siteId} onNavigate={navigate} onOpenSite={openSite} />)}</I18nProvider>;
-    }
-    return (
-      <I18nProvider>
+    // Aucun site chargé : le cadre reste, pour que la barre latérale soit le
+    // seul chemin vers chaque écran, celui des membres compris (AUTH.7). Ce
+    // dernier ne porte sur aucun site ; tout autre écran cède la place au
+    // choix du site, sans fil d'Ariane, puisqu'il n'est pas encore ouvert.
+    const main = currentView === 'members'
+      ? <ViewRouter view="members" siteKey={siteId} onNavigate={navigate} onOpenSite={openSite} />
+      : (
         <SiteGate
           repository={repository}
           siteState={site.state}
@@ -187,8 +187,8 @@ export function Shell({ routeView }: { readonly routeView?: 'members' | undefine
           onOpenSite={openSite}
           onRetry={retry}
         />
-      </I18nProvider>
-    );
+      );
+    return <I18nProvider>{frame(main, currentView === 'members')}</I18nProvider>;
   }
 
   return (

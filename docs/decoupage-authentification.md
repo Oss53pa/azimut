@@ -289,10 +289,10 @@ mesure, registre et inspecteur, dialogue) :
 - `/organisation/membres`, pour l'`admin` de l'organisation courante : un
   écran de la coque, sous une section « Plateforme » propre en pied de la
   barre latérale (partie Q1.1 : la plateforme, 00, n'est pas un module et ne
-  se range pas parmi eux). L'adresse suit l'écran dans les deux sens. Une
-  organisation sans site y accède dans le cadre (en-tête sans projet ni
-  publication, barre latérale) ; le bouton « Membres » de la barre de session
-  reste le chemin depuis l'écran « Ouvrir un site ». Quatre mesures (actifs,
+  se range pas parmi eux). L'adresse suit l'écran dans les deux sens. La barre
+  latérale en est le seul chemin : l'écran « Ouvrir un site » est lui aussi
+  posé dans le cadre (en-tête sans projet ni publication, barre latérale),
+  si bien qu'une organisation sans site atteint ses membres comme les autres. Quatre mesures (actifs,
   désactivés, invitations en attente, expirées) ; le registre des membres,
   filtrable, en pleine largeur comme les autres écrans, dont la ligne choisie
   ouvre l'inspecteur où se font les actes : désactiver, réinitialiser la
