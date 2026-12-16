@@ -33,6 +33,7 @@ export const INPUT_COLUMNS_01: Readonly<Record<string, TableColumns>> = {
   edge: { id: 'uuid', org_id: 'uuid', from_node_id: 'uuid', to_node_id: 'uuid', width_m: 'num', slope_pct: 'num', accessible: 'bool', direction: '=both|forward|backward', availability: '?json', evacuation_route: 'bool', length_m: 'num', created_at: 'ts', updated_at: 'ts' },
   fabrication_lot: { id: 'uuid', org_id: 'uuid', site_id: 'uuid', code: 'text', manufacturer_name: 'text', state: '=ordered|in_production|delivered|installed', created_at: 'ts', updated_at: 'ts', vendor_id: '?uuid' },
   face_template: { id: 'uuid', org_id: 'uuid', key: 'text', definition: 'json', created_at: 'ts', updated_at: 'ts' },
+  font_asset: { id: 'uuid', org_id: 'uuid', family: 'text', style: 'text', weight: 'int', storage_path: '?text', metrics_path: '?text', metrics_hash: '?text', embeddable: 'bool', licence_kind: '=open|purchased|client_supplied|unknown', licence_ref: '?text', declared_by: '?uuid', declared_at: '?ts', latin_coverage_ok: 'bool' },
   footprint: { id: 'uuid', org_id: 'uuid', level_id: 'uuid', geometry: 'json', kind: '=cell|circulation|technical|vertical_core|outdoor|parking_space|partition', created_at: 'ts', updated_at: 'ts', unit_code: '?text' },
   graph_revision: { site_id: 'uuid', org_id: 'uuid', revision: 'int', changed_at: 'ts', validated_revision: '?int', validation_id: '?uuid' },
   graph_validation: { id: 'uuid', org_id: 'uuid', site_id: 'uuid', graph_hash: 'text', ran_at: 'ts', passed: 'bool', blocking_count: 'int', warning_count: 'int', findings: 'json' },
@@ -53,5 +54,4 @@ export const INPUT_COLUMNS_01: Readonly<Record<string, TableColumns>> = {
   lexicon_term: { id: 'uuid', org_id: 'uuid', charter_id: 'uuid', lang: '=fr|en', term: 'text', severity: '=forbidden|discouraged' },
   lot_support: { id: 'uuid', org_id: 'uuid', lot_id: 'uuid', support_id: 'uuid' },
   membership: { id: 'uuid', org_id: 'uuid', user_id: 'uuid', role: '=admin|designer|owner_rep|vendor|operator|auditor|marketing', created_at: 'ts', display_name: '?text' },
-  message_line: { id: 'uuid', org_id: 'uuid', schedule_id: 'uuid', support_id: 'uuid', face_index: 'int', block_index: 'int', content: 'json', pictogram_id: '?uuid', direction: '?=left|right|ahead|up|down|back', information_level: 'int', decision_point_id: 'uuid', stale: 'bool', excluded: 'bool', exclusion_reason: '?json' },
 };

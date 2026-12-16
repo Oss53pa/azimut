@@ -1,0 +1,197 @@
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import postgres from 'postgres';
+import type { Sql } from 'postgres';
+import { randomUUID } from 'node:crypto';
+import { deleteOrgFixture } from '../fixture-cleanup.js';
+import { provisionStatements } from '../provision-organization.js';
+
+/**
+ * 0103 — le registre des polices (T-0.16, G5.2).
+ *
+ * Ce qui s'éprouve : une déclaration s'écrit, son auteur et sa date sont posés
+ * par la base depuis la session et ne se réécrivent pas ; les bornes et la
+ * paire table-empreinte sont tenues ; fichier, métriques et couverture ne
+ * s'écrivent que de la session du service — éprouvé depuis la connexion de
+ * l'API, comme 0085, puisque c'est le rôle de connexion que la garde regarde ;
+ * un auditeur n'écrit pas, une autre organisation ne voit rien.
+ *
+ * Le décor est provisionné, jamais posé en levant le cloisonnement, et toutes
+ * les écritures sont annulées.
+ */
+const dsn = process.env['AZIMUT_TEST_DATABASE_URL'] ?? '';
+const apiDsn = process.env['AZIMUT_TEST_POSTGREST_DB_URI'] ?? '';
+const required = (process.env['AZIMUT_REQUIRE_POSTGREST'] ?? '') !== '';
+
+const ORG = randomUUID();
+const OTHER_ORG = randomUUID();
+const ADMIN = randomUUID();
+const DESIGNER = randomUUID();
+const AUDITOR = randomUUID();
+const OUTSIDER = randomUUID();
+const HASH = `sha256:${'b'.repeat(64)}`;
+
+let owner: Sql;
+let api: Sql | null = null;
+
+type Tx = postgres.TransactionSql;
+
+async function outcome(tx: Tx, attempt: () => Promise<unknown>): Promise<string> {
+  try {
+    await tx.savepoint(async () => { await attempt(); });
+    return 'accepté';
+  } catch (e: unknown) {
+    const code = (e as { code?: unknown }).code;
+    return typeof code === 'string' ? code : e instanceof Error ? e.message : String(e);
+  }
+}
+
+async function actAs(tx: Tx, user: string): Promise<void> {
+  await tx`select set_config('azimut.current_user_id', ${user}, true)`;
+  await tx`select set_config('request.jwt.claims', ${JSON.stringify({ sub: user, role: 'authenticated', aal: 'aal2' })}, true)`;
+}
+
+async function rolledBack(client: Sql, user: string | null, check: (tx: Tx) => Promise<void>): Promise<void> {
+  const done = new Error('annulation voulue');
+  await client.begin(async tx => {
+    await tx`set local role authenticated`;
+    if (user !== null) await actAs(tx, user);
+    await check(tx);
+    throw done;
+  }).catch((e: unknown) => { if (e !== done) throw e; });
+}
+
+const declare = (tx: Tx, family = 'Essai Sans', extra: { weight?: number; licence_kind?: string } = {}) => tx`
+  insert into azimut.font_asset(org_id, family, style, weight, embeddable, licence_kind, licence_ref)
+  values (${ORG}, ${family}, 'normal', ${extra.weight ?? 400}, true,
+          ${extra.licence_kind ?? 'open'}, 'SIL OFL 1.1') returning id, declared_by, declared_at`;
+
+beforeAll(async () => {
+  if (dsn === '') throw new Error('AZIMUT_TEST_DATABASE_URL absente. Voir packages/db/migrations/ORDRE.md.');
+  owner = postgres(dsn, { onnotice: () => undefined });
+  await owner.begin(async tx => {
+    for (const [org, admin, slug] of [[ORG, ADMIN, 'polices'], [OTHER_ORG, OUTSIDER, 'polices-bis']] as const) {
+      for (const text of provisionStatements({ id: org, name: '0103', slug: `${slug}-${org.slice(0, 8)}`, adminId: admin })) {
+        await tx.unsafe(text);
+      }
+    }
+    await tx`set local role authenticated`;
+    await tx`select set_config('azimut.current_user_id', ${ADMIN}, true)`;
+    await tx`select azimut.set_member(${ORG}, ${DESIGNER}, 'designer')`;
+    await tx`select azimut.set_member(${ORG}, ${AUDITOR}, 'auditor')`;
+  });
+  if (apiDsn !== '') api = postgres(apiDsn, { onnotice: () => undefined });
+});
+
+afterAll(async () => {
+  await api?.end();
+  await deleteOrgFixture(text => owner.unsafe(text), text => owner.unsafe(text), [ORG, OTHER_ORG]);
+  await owner.end();
+});
+
+describe('0103 — la déclaration et son auteur', () => {
+  it('une déclaration s’écrit ; l’auteur et la date viennent de la session', async () => {
+    await rolledBack(owner, DESIGNER, async tx => {
+      const [row] = await declare(tx);
+      expect(row?.declared_by).toBe(DESIGNER);
+      expect(row?.declared_at).toBeInstanceOf(Date);
+    });
+  });
+
+  it('un auteur fourni par le poste est remplacé par celui de la session', async () => {
+    await rolledBack(owner, DESIGNER, async tx => {
+      const [row] = await tx<{ declared_by: string }[]>`
+        insert into azimut.font_asset(org_id, family, style, weight, declared_by)
+        values (${ORG}, 'Essai', 'normal', 400, ${AUDITOR}) returning declared_by`;
+      expect(row?.declared_by).toBe(DESIGNER);
+    });
+  });
+
+  it('changer la licence change l’auteur ; réécrire l’auteur seul est refusé', async () => {
+    await rolledBack(owner, DESIGNER, async tx => {
+      const [row] = await declare(tx);
+      await actAs(tx, ADMIN);
+      const [after] = await tx<{ declared_by: string }[]>`
+        update azimut.font_asset set licence_kind = 'purchased' where id = ${row?.id ?? ''} returning declared_by`;
+      expect(after?.declared_by).toBe(ADMIN);
+      expect(await outcome(tx, () => tx`
+        update azimut.font_asset set declared_by = ${AUDITOR} where id = ${row?.id ?? ''}`)).toBe('42501');
+    });
+  });
+
+  it('sans utilisateur, une déclaration est refusée', async () => {
+    await rolledBack(owner, null, async tx => {
+      expect(await outcome(tx, () => declare(tx))).toBe('42501');
+    });
+  });
+});
+
+describe('0103 — les bornes', () => {
+  it('refuse graisse, licence, empreinte hors forme, et une table sans son empreinte', async () => {
+    await rolledBack(owner, DESIGNER, async tx => {
+      expect(await outcome(tx, () => declare(tx, 'A', { weight: 0 }))).toBe('23514');
+      expect(await outcome(tx, () => declare(tx, 'B', { licence_kind: 'free' }))).toBe('23514');
+      expect(await outcome(tx, () => declare(tx, ' '))).toBe('23514');
+      expect(await outcome(tx, () => tx`
+        insert into azimut.font_asset(org_id, family, style, weight, metrics_path, metrics_hash)
+        values (${ORG}, 'C', 'normal', 400, 'polices/c.json', 'md5:abc')`)).toBe('23514');
+      expect(await outcome(tx, () => tx`
+        insert into azimut.font_asset(org_id, family, style, weight, metrics_path)
+        values (${ORG}, 'D', 'normal', 400, 'polices/d.json')`)).toBe('23514');
+    });
+  });
+
+  it('une seule ligne par famille, style et graisse', async () => {
+    await rolledBack(owner, DESIGNER, async tx => {
+      await declare(tx);
+      expect(await outcome(tx, () => declare(tx))).toBe('23505');
+      expect(await outcome(tx, () => declare(tx, 'Essai Sans', { weight: 700 }))).toBe('accepté');
+    });
+  });
+
+  it('la session du service pose fichier, métriques et couverture', async () => {
+    await rolledBack(owner, DESIGNER, async tx => {
+      const [row] = await declare(tx);
+      expect(await outcome(tx, () => tx`
+        update azimut.font_asset
+           set storage_path = 'polices/essai.woff2', metrics_path = 'polices/essai.json',
+               metrics_hash = ${HASH}, latin_coverage_ok = true
+         where id = ${row?.id ?? ''}`)).toBe('accepté');
+    });
+  });
+});
+
+describe.runIf(apiDsn !== '' || required)('0103 — depuis l’API', () => {
+  it('la connexion de l’API est configurée', () => {
+    expect(apiDsn).not.toBe('');
+  });
+
+  it('un membre déclare, mais ne pose ni fichier, ni métriques, ni couverture', async () => {
+    await rolledBack(api ?? owner, DESIGNER, async tx => {
+      const [row] = await declare(tx);
+      const id = row?.id ?? '';
+      expect(await outcome(tx, () => tx`
+        insert into azimut.font_asset(org_id, family, style, weight, metrics_path, metrics_hash)
+        values (${ORG}, 'Forgée', 'normal', 400, 'polices/f.json', ${HASH})`)).toBe('42501');
+      for (const assignment of [
+        tx`update azimut.font_asset set latin_coverage_ok = true where id = ${id}`,
+        tx`update azimut.font_asset set storage_path = 'polices/x.woff2' where id = ${id}`,
+        tx`update azimut.font_asset set metrics_path = 'polices/x.json', metrics_hash = ${HASH} where id = ${id}`,
+      ]) {
+        expect(await outcome(tx, () => assignment)).toBe('42501');
+      }
+    });
+  });
+
+  it('un auditeur lit sans écrire ; une autre organisation ne voit rien', async () => {
+    await rolledBack(api ?? owner, DESIGNER, async tx => {
+      await declare(tx);
+      await actAs(tx, AUDITOR);
+      const seen = await tx<{ n: number }[]>`select count(*)::int as n from azimut.font_asset`;
+      const auditor = await outcome(tx, () => declare(tx, 'Autre'));
+      await actAs(tx, OUTSIDER);
+      const unseen = await tx<{ n: number }[]>`select count(*)::int as n from azimut.font_asset`;
+      const outsider = await outcome(tx, () => declare(tx, 'Intruse'));
+      expect([seen[0]?.n, auditor, unseen[0]?.n, outsider]).toEqual([1, '42501', 0, '42501']);
+    });
+  });
+});

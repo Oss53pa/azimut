@@ -15,7 +15,7 @@ export {
 } from './directory.js';
 export {
   supportTypology, supportTypologyFace, support, supportFace, supportContentBlock, supportVersion,
-  proof, approval, installedSupport, divergence, workOrder,
+  proof, approval, installedSupport, divergence, workOrder, fontAsset,
 } from './signage.js';
 export {
   charter, charterColor, charterTypeface, charterRule,

@@ -1,4 +1,4 @@
-import { uuid, text, timestamp, integer, numeric, bigint, jsonb, index, unique } from 'drizzle-orm/pg-core';
+import { uuid, text, timestamp, integer, numeric, bigint, jsonb, boolean, index, unique } from 'drizzle-orm/pg-core';
 import { azimut } from './azimut.js';
 import { organization } from './org.js';
 import { site } from './site.js';
@@ -215,4 +215,29 @@ export const workOrder = azimut.table('work_order', {
   closed_at: timestamp('closed_at', { withTimezone: true }),
 }, (t) => [
   index('idx_work_order_org').on(t.org_id),
+]);
+
+/**
+ * T-0.16 et 0103 — le registre des polices (G5.2). Fichier, métriques et
+ * couverture sont posés par le service ; l'auteur de la déclaration, par la
+ * base depuis la session.
+ */
+export const fontAsset = azimut.table('font_asset', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  org_id: uuid('org_id').notNull().references(() => organization.id, { onDelete: 'restrict' }),
+  family: text('family').notNull(),
+  style: text('style').notNull(),
+  weight: integer('weight').notNull(),
+  storage_path: text('storage_path'),
+  metrics_path: text('metrics_path'),
+  metrics_hash: text('metrics_hash'),
+  embeddable: boolean('embeddable').notNull().default(false),
+  licence_kind: text('licence_kind').notNull().default('unknown'),
+  licence_ref: text('licence_ref'),
+  declared_by: uuid('declared_by'),
+  declared_at: timestamp('declared_at', { withTimezone: true }),
+  latin_coverage_ok: boolean('latin_coverage_ok').notNull().default(false),
+}, (t) => [
+  index('idx_font_asset_org').on(t.org_id),
+  unique().on(t.org_id, t.family, t.style, t.weight),
 ]);

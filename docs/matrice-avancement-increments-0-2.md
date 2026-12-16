@@ -56,7 +56,7 @@ T-2.7, T-2.10 et T-2.13, puis après T-1.3, T-0.10, T-2.1, T-1.2c, T-1.10, T-1.9
 | T-0.13 Composants et états | partielle, faible | focus visible seulement | liste fermée de F6, sept états, non-régression visuelle : à faire |
 | T-0.14 Icônes | tenue | `no-emoji-icons`, `icon-set` : tracé seul sans remplissage ni couleur propre, grille de 16 au demi-pixel, taille unique, texte de remplacement à chaque appel, jeu incorporé | — |
 | T-0.15 Bilinguisme | tenue | `i18n-errors`, `no-hardcoded-strings`, `a11y-axe` (fr, en), `messages` (trois segments, domaine = famille ou `shell`) | — |
-| T-0.16 Métriques de police | partielle | `font-embedding`, `font-registry` | extraction, mesure de référence, invalidation, registre en base, branchement du contrôle d'incorporation |
+| T-0.16 Métriques de police | partielle | `font-metrics` : lecteur OpenType/WOFF2 (head, hhea, OS/2, cmap, hmtx, kern, paires GPOS), table empreinte, mesure depuis la table seule ; `g5-1-mesure-reference` (e2e) : concordance au dixième de pixel sur 200 px avec le rendu du navigateur, dérive détectée ; `t-0-16-registre-polices.db` (0103) : registre, auteur de la déclaration posé par la base, fichier et métriques réservés au service ; `font-embedding`, `font-registry` | invalidation des rendus et branchement de `FONT.NOT_EMBEDDABLE` dans un livrable : le lien entre `charter_typeface` et `font_asset` n'est pas écrit au cahier (A2.2) ; extraction à l'import par le service ; polices variables refusées |
 
 ## Incrément 1. Audit de signalétique
 

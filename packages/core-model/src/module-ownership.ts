@@ -130,6 +130,8 @@ export const OWNED_TABLES: Readonly<Record<ModuleKey, readonly string[]>> = {
   '04-signaletique': [
     'support_typology', 'support_typology_face', 'support_face', 'support_content_block',
     'support_version', 'proof', 'approval', 'pictogram', 'face_template',
+    // G5.2, migration 0103 ; la partie Q en donne la propriété au module 04.
+    'font_asset',
   ],
   '05-regie': ['ad_placement', 'ad_booking', 'ad_option', 'ad_creative'],
   '06-enseignes': ['tenant_sign_regulation', 'tenant_sign_dossier', 'tenant_sign_part'],
