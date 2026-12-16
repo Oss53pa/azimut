@@ -150,6 +150,8 @@ non plus — elle n'en retire que les clés étrangères.
 0104_t0_16_typeface_font_asset
 0105_t0_16_charter_version
 0106_t0_16_charter_content_version
+0107_o3_cycle_de_vie_des_comptes
+0108_o3_actes_des_comptes
 ```
 
 **Fusion avec la chaîne de sécurité (décembre 2026).** 0075 à 0085 sont celles
@@ -488,3 +490,40 @@ AZIMUT_TEST_AUTH_BINARY=/chemin/vers/auth
 
 Sans elles, la suite se saute ; la chaîne pose `AZIMUT_REQUIRE_AUTH=1`, et un
 service manquant la fait alors échouer.
+
+## Cycle de vie des comptes (AUTH.7, 0107 et 0108)
+
+O3 se tient en base, avec deux réglages hors base qu'une installation doit
+reprendre.
+
+**Le hook de jeton du service d'authentification.** Un compte dont tous les
+rattachements sont désactivés ne reçoit plus de jeton, ni à la connexion ni
+au rafraîchissement. C'est `azimut.access_token_hook` qui le décide ; le
+service doit l'appeler :
+
+```
+GOTRUE_HOOK_CUSTOM_ACCESS_TOKEN_ENABLED=true
+GOTRUE_HOOK_CUSTOM_ACCESS_TOKEN_URI=pg-functions://postgres/azimut/access_token_hook
+```
+
+Sur une installation Supabase hébergée, c'est le réglage « Custom Access Token
+hook » de l'authentification, pointé sur cette fonction. 0108 accorde
+l'exécution à `supabase_auth_admin` s'il existe au moment de la migration ;
+sinon, l'accorder à la main. Sans le hook, un compte désactivé partout se
+connecte encore, mais ne voit rien : la désactivation tient déjà par
+`user_org_ids()`.
+
+**La fonction serveur `comptes`** (`supabase/functions/comptes`), qui porte la
+clé de service : création du compte à l'acceptation d'une invitation, et
+réinitialisation du mot de passe ou du second facteur. Ses réglages sont
+énumérés en tête de `index.ts` ; tous sont requis, et un manquant lui fait
+tout refuser. L'inscription libre doit être fermée sur le service
+(`GOTRUE_DISABLE_SIGNUP=true`) : un compte n'entre que par invitation. La
+durée de validité d'un lien est le seuil `account.invitation_ttl` de
+`security_setting`.
+
+La chaîne exécute la fonction sous Deno 2.1.4, version figée et empreinte
+vérifiée, contre le vrai service et le vrai PostgREST
+(`o3-fonction-comptes.db.test.ts`). Elle demande, en plus des variables
+d'AUTH.2, `AZIMUT_TEST_DENO`, le chemin du binaire ; la chaîne pose
+`AZIMUT_REQUIRE_DENO=1`.

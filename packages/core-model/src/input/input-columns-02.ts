@@ -4,7 +4,7 @@
 import type { TableColumns } from './column-spec.js';
 
 export const INPUT_COLUMNS_02: Readonly<Record<string, TableColumns>> = {
-  membership: { id: 'uuid', org_id: 'uuid', user_id: 'uuid', role: '=admin|designer|owner_rep|vendor|operator|auditor|marketing', created_at: 'ts', display_name: '?text' },
+  membership: { id: 'uuid', org_id: 'uuid', user_id: 'uuid', role: '=admin|designer|owner_rep|vendor|operator|auditor|marketing', created_at: 'ts', display_name: '?text', deactivated_at: '?ts' },
   message_line: { id: 'uuid', org_id: 'uuid', schedule_id: 'uuid', support_id: 'uuid', face_index: 'int', block_index: 'int', content: 'json', pictogram_id: '?uuid', direction: '?=left|right|ahead|up|down|back', information_level: 'int', decision_point_id: 'uuid', stale: 'bool', excluded: 'bool', exclusion_reason: '?json' },
   message_schedule: { id: 'uuid', org_id: 'uuid', site_id: 'uuid', version: 'int', state: '=draft|in_review|approved|superseded', generated_at: 'ts', inputs_hash: 'text', created_at: 'ts', updated_at: 'ts' },
   message_schedule_approval: { id: 'uuid', org_id: 'uuid', schedule_id: 'uuid', user_id: 'uuid', decision: '=approved|rejected', comment: '?text', decided_at: 'ts', inputs_hash: 'text' },
@@ -47,11 +47,11 @@ export const INPUT_COLUMNS_02: Readonly<Record<string, TableColumns>> = {
   tenant_sign_part: { id: 'uuid', org_id: 'uuid', dossier_id: 'uuid', key: 'text', provided: 'bool', storage_path: '?text' },
   tenant_sign_regulation: { id: 'uuid', org_id: 'uuid', site_id: 'uuid', max_height_mm: '?int', max_overhang_mm: '?int', allowed_materials: 'json', allowed_lighting: 'json', forbidden_features: 'json', effective_from: 'date', created_at: 'ts' },
   travel_profile: { id: 'uuid', org_id: 'uuid', site_id: 'uuid', key: 'text', name: 'text', excluded_edge_kinds: 'json', weights: '?json', require_accessible: 'bool', honor_hours: 'bool', created_at: 'ts', updated_at: 'ts' },
+  user_invitation: { id: 'uuid', org_id: 'uuid', email: 'text', role: '=admin|designer|owner_rep|vendor|operator|auditor|marketing', token_hash: 'text', expires_at: 'ts', accepted_at: '?ts' },
   vendor: { id: 'uuid', org_id: 'uuid', name: 'text', created_at: 'ts', updated_at: 'ts' },
   vendor_member: { id: 'uuid', org_id: 'uuid', vendor_id: 'uuid', user_id: 'uuid', created_at: 'ts' },
   vertical_link: { id: 'uuid', org_id: 'uuid', edge_id: 'uuid', kind: '=elevator|stair|escalator|ramp', capacity: 'int', accessible: 'bool' },
   volume: { id: 'uuid', org_id: 'uuid', footprint_id: 'uuid', base_elevation_m: 'num', height_m: 'num', material_key: 'text', render_order: '?int' },
   volume_material: { key: 'text', name_fr: 'text', name_en: 'text', ordinal: 'int', source_ref: 'text' },
   wayfinding_sequence: { id: 'uuid', org_id: 'uuid', site_id: 'uuid', profile_id: 'uuid', ordinal: 'int', node_id: 'uuid', expected_level: 'int' },
-  work_order: { id: 'uuid', org_id: 'uuid', site_id: 'uuid', scope: '?json', currency: 'text', state: '=draft|issued|in_progress|done|cancelled', created_at: 'ts', closed_at: '?ts', estimated_cost_minor: '?int' },
 };

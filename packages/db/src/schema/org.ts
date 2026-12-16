@@ -18,10 +18,29 @@ export const membership = azimut.table('membership', {
   // membre. Vide, seul le rôle s'affiche.
   display_name: text('display_name'),
   created_at: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  // AUTH.7, 0107 (décision d'Oss53pa du 16 décembre 2026) : la désactivation
+  // par organisation. Jamais de suppression (M00.PL4).
+  deactivated_at: timestamp('deactivated_at', { withTimezone: true }),
 }, (t) => [
   uniqueIndex('membership_org_user').on(t.org_id, t.user_id),
   index('idx_membership_org').on(t.org_id),
   index('idx_membership_user').on(t.user_id),
+]);
+
+/**
+ * O16 — l'invitation d'un compte (O3, AUTH.7, 0107). Seule l'empreinte du
+ * jeton est gardée ; le jeton n'est rendu qu'une fois, à la création.
+ */
+export const user_invitation = azimut.table('user_invitation', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  org_id: uuid('org_id').notNull().references(() => organization.id, { onDelete: 'restrict' }),
+  email: text('email').notNull(),
+  role: text('role').notNull(),
+  token_hash: text('token_hash').notNull().unique(),
+  expires_at: timestamp('expires_at', { withTimezone: true }).notNull(),
+  accepted_at: timestamp('accepted_at', { withTimezone: true }),
+}, (t) => [
+  index('idx_user_invitation_org').on(t.org_id),
 ]);
 
 /**

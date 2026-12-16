@@ -1,5 +1,5 @@
 export { azimut } from './azimut.js';
-export { organization, membership, country } from './org.js';
+export { organization, membership, user_invitation, country } from './org.js';
 export {
   site, building, level, footprint, volume, volumeMaterial, zone,
   planSource, planCalibration, planCalibrationPoint, opening, legalEntity,

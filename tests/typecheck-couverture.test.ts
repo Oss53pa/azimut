@@ -65,9 +65,26 @@ function projectFiles(tsconfig: string): string[] {
   return Array.isArray(files) ? files.map(file => resolve(dirname(tsconfig), String(file))) : [];
 }
 
+/**
+ * AUTH.7 — une fonction serveur s'exécute sous Deno, que `tsc` ne connaît pas.
+ * Ses fichiers sont vérifiés par `deno check` sur son point d'entrée, étape de
+ * la chaîne : une fonction compte comme vérifiée si la chaîne la vérifie.
+ */
+function denoChecked(): Set<string> {
+  const ci = readFileSync(join(ROOT, '.github', 'workflows', 'ci.yml'), 'utf8');
+  const dir = join(ROOT, 'supabase', 'functions');
+  if (!existsSync(dir)) return new Set();
+  return new Set(readdirSync(dir)
+    .filter(name => ci.includes(`deno" check supabase/functions/${name}/index.ts`))
+    .flatMap(name => typescriptSources(join(dir, name))));
+}
+
 describe('Versions 27 et 28 — tout fichier TypeScript du dépôt est vérifié', () => {
   it('chaque fichier TypeScript relève d’un projet que `pnpm typecheck` vérifie', () => {
-    const checked = new Set(packageDirs().flatMap(typecheckProjects).flatMap(projectFiles));
+    const checked = new Set([
+      ...packageDirs().flatMap(typecheckProjects).flatMap(projectFiles),
+      ...denoChecked(),
+    ]);
     const missing = typescriptSources(ROOT)
       .filter(file => !checked.has(file))
       .map(file => relative(ROOT, file))

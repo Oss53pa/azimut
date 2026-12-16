@@ -220,6 +220,29 @@ jobs:
           tar -xzf "$RUNNER_TEMP/auth/$archive" -C "$RUNNER_TEMP/auth"
           "$RUNNER_TEMP/auth/auth" version
 
+      # AUTH.7, décision d'Oss53pa du 16 décembre 2026 : la fonction serveur
+      # des comptes (QA3) s'éprouve exécutée par Deno, version figée et
+      # empreinte vérifiée, comme PostgREST et le service d'authentification.
+      - name: Installer Deno
+        run: |
+          set -euo pipefail
+          version=v2.1.4
+          empreinte=54a81939cccb2af114c4d0a68a554cf4a04b1f08728e70f663f83781de19d785
+          archive=deno-x86_64-unknown-linux-gnu.zip
+          mkdir -p "$RUNNER_TEMP/deno"
+          curl -sSfL -o "$RUNNER_TEMP/deno/$archive" \
+            "https://github.com/denoland/deno/releases/download/$version/$archive"
+          echo "$empreinte  $RUNNER_TEMP/deno/$archive" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/deno/$archive" -d "$RUNNER_TEMP/deno"
+          "$RUNNER_TEMP/deno/deno" --version
+
+      - name: Vérifier la fonction serveur
+        env:
+          DENO_NO_UPDATE_CHECK: '1'
+        run: |
+          "$RUNNER_TEMP/deno/deno" check supabase/functions/comptes/index.ts
+          "$RUNNER_TEMP/deno/deno" lint supabase/functions/
+
       # Une base distincte : le schéma `auth` du service ne cohabite pas avec
       # celui, réduit, de `bootstrap-standalone.sql`.
       - name: Monter la base avec le service d'authentification
@@ -246,6 +269,9 @@ jobs:
           AZIMUT_TEST_AUTH_POSTGREST_DB_URI: postgres://authenticator@127.0.0.1:54332/azimut_auth
           AZIMUT_TEST_AUTH_BINARY: ${{ runner.temp }}/auth/auth
           AZIMUT_REQUIRE_AUTH: '1'
+          # AUTH.7 : la fonction serveur, exécutée par Deno.
+          AZIMUT_TEST_DENO: ${{ runner.temp }}/deno/deno
+          AZIMUT_REQUIRE_DENO: '1'
         run: pnpm test:rls
 
       - name: Determinism tests

@@ -53,7 +53,7 @@ réinitialisation et le départ. [Probable] Avec O3, l'ensemble est XL et doit
 | AUTH.4 | Identité, organisation et rôle lus de la session, à la place de `session-identity.ts` | M | AUTH.3 | Fait |
 | AUTH.5 | Double authentification exigée **en base** pour `admin` et `owner_rep` | M | AUTH.2 | Fait ; depuis la fusion, migration 0080 de la chaîne de sécurité |
 | AUTH.6 | Enrôlement et vérification de la double authentification au poste | M | AUTH.3, AUTH.5 | Fait |
-| AUTH.7 | Invitation, activation, réinitialisation, désactivation (O3) | L | AUTH.4 | Après AUTH.4, QA3 tranchée |
+| AUTH.7 | Invitation, activation, réinitialisation, désactivation (O3) | L | AUTH.4 | Base et fonction serveur faites (0107, 0108) ; écrans à faire |
 
 Les lots AUTH.0 à AUTH.6 suffisent à débloquer S6.4, S6.6b et S6.7. AUTH.7
 peut suivre, comme le cahier le place à l'incrément 4 avec L4.1.
@@ -255,3 +255,29 @@ cette branche. Les migrations `0079_a6_2_marketing_role`,
 événements d'A12.3, changements de rôle compris, est tenu par 0083. Les
 sections ci-dessus restent comme historique des décisions ; les numéros
 qu'elles citent sont ceux d'avant la fusion. Voir `packages/db/migrations/ORDRE.md`.
+
+## AUTH.7, base et fonction serveur, 16 décembre 2026
+
+Décisions d'Oss53pa du jour (A2.2) : désactivation **par organisation**
+(`membership.deactivated_at`, écart à A5.1 noté pour l'éditeur) ; lien
+d'invitation **rendu à l'administrateur**, aucun courriel ; validité de
+**72 heures**, seuil `account.invitation_ttl` ; **Deno en CI**, version figée.
+
+Migrations `0107_o3_cycle_de_vie_des_comptes` (la table `user_invitation`
+d'O16, la désactivation, le journal) et `0108_o3_actes_des_comptes` : `create_invitation`, `revoke_invitation`, `invitation_preview`,
+`accept_invitation`, `deactivate_member`, `record_account_reset` ;
+`access_token_hook`, que le service d'authentification appelle à chaque jeton
+délivré. Fonction serveur `supabase/functions/comptes` : accepter (crée le
+compte avec la clé de service, puis accepte sous l'identité du compte) et
+réinitialiser (après le journal en base, sous le jeton de l'appelant).
+
+Ce qui s'éprouve : `o3-cycle-de-vie-des-comptes.db` (base),
+`o3-connexion-desactivee.db` (vrai service, contre-épreuve faite sans le
+hook), `o3-fonction-comptes.db` (Deno, vrai service, vrai PostgREST).
+
+**Non fait.** Les écrans (membres, invitation, page d'acceptation, saisie
+d'un nouveau mot de passe après un lien de réinitialisation). « Ses tâches
+sont réaffectées avant désactivation, ou signalées » : A5 ne porte aucune
+entité de tâche assignée à un membre ; rien n'est réaffecté. `remove_member`
+supprime encore un rattachement (0075) : le transformer en désactivation
+ferait écrire au journal les décors d'essai qui le committent (QA5).

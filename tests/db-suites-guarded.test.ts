@@ -8,9 +8,10 @@ import { fileURLToPath } from 'node:url';
  *
  * Une suite sur base se saute quand une variable de son banc manque : c'est ce
  * qui la rend lançable sur un poste nu. En CI, une suite sautée serait un vert
- * menteur. Deux gardes l'empêchent : celle d'A10.4 (`AZIMUT_REQUIRE_POSTGREST`),
- * qui échoue si la base, PostgREST ou le secret du banc manquent, et celle
- * d'AUTH.2 (`AZIMUT_REQUIRE_AUTH`), pour le service d'authentification.
+ * menteur. Trois gardes l'empêchent : celle d'A10.4 (`AZIMUT_REQUIRE_POSTGREST`),
+ * qui échoue si la base, PostgREST ou le secret du banc manquent, celle
+ * d'AUTH.2 (`AZIMUT_REQUIRE_AUTH`), pour le service d'authentification, et
+ * celle d'AUTH.7 (`AZIMUT_REQUIRE_DENO`), pour la fonction serveur.
  *
  * Elles ne couvrent que les variables qu'elles vérifient. Cet essai prouve
  * qu'aucune suite sur base ne dépend d'une autre : une suite qui en lirait une
@@ -18,11 +19,12 @@ import { fileURLToPath } from 'node:url';
  */
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-/** Ce que les deux gardes vérifient, et les deux variables qui les arment. */
+/** Ce que les trois gardes vérifient, et les trois variables qui les arment. */
 const GUARDED = new Set([
   'AZIMUT_TEST_DATABASE_URL', 'AZIMUT_TEST_POSTGREST', 'AZIMUT_TEST_POSTGREST_DB_URI', 'AZIMUT_TEST_JWT_SECRET',
   'AZIMUT_TEST_AUTH_BINARY', 'AZIMUT_TEST_AUTH_DATABASE_URL', 'AZIMUT_TEST_AUTH_DB_URI', 'AZIMUT_TEST_AUTH_POSTGREST_DB_URI',
-  'AZIMUT_REQUIRE_POSTGREST', 'AZIMUT_REQUIRE_AUTH',
+  'AZIMUT_TEST_DENO',
+  'AZIMUT_REQUIRE_POSTGREST', 'AZIMUT_REQUIRE_AUTH', 'AZIMUT_REQUIRE_DENO',
 ]);
 
 /**
@@ -58,11 +60,12 @@ describe('T-0.2 — aucune suite sur base ne peut se sauter en silence en CI', (
     expect(unguarded, 'Variable lue par une suite sur base sans garde en CI :\n' + unguarded.join('\n')).toEqual([]);
   });
 
-  it('les deux gardes existent, et la chaîne les arme', () => {
+  it('les trois gardes existent, et la chaîne les arme', () => {
     const ci = readFileSync(join(ROOT, '.github/workflows/ci.yml'), 'utf-8');
     for (const [variable, file] of [
       ['AZIMUT_REQUIRE_POSTGREST', 'packages/db/src/__tests__/a10-4-etancheite-postgrest.db.test.ts'],
       ['AZIMUT_REQUIRE_AUTH', 'packages/db/src/__tests__/auth-2-connexion-reelle.db.test.ts'],
+      ['AZIMUT_REQUIRE_DENO', 'packages/db/src/__tests__/o3-fonction-comptes.db.test.ts'],
     ] as const) {
       expect(ci).toMatch(new RegExp(`${variable}: '1'`));
       expect(readFileSync(join(ROOT, file), 'utf-8')).toMatch(/describe\.runIf\(required\)/);

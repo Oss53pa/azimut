@@ -358,6 +358,7 @@ export const TABLES_WITHOUT_DECLARED_OWNER: Readonly<Record<string, string>> = {
   volume_material: 'T-1.3, décision d’Oss53pa du 28 novembre 2026 : liste fermée des matières d’un volume, globale, sans org_id. Posée par migration (0094), aucune saisie ne l’écrit.',
   organization: 'A5.1, accès et cloisonnement. N’appartient à aucun module : c’est la frontière dans laquelle les modules vivent.',
   membership: 'A5.1, même motif que `organization`.',
+  user_invitation: 'O16 et Q2 : cycle de vie des comptes (O3, AUTH.7, 0107). Q2 la range à la plateforme numérotée 00, comme `membership`, qui n’a pas de fiche de module.',
   rules_pack: 'A5.9 et D3. Paquet de règles, donnée versionnée globale, sans org_id ; aucune fiche de L3 ne le range.',
   rules_pack_rule: 'A5.9 et D3, même motif que `rules_pack`.',
   charter: 'A5.7, charte de site. L3 ne donne les chartes qu’au module 10, et seulement « de groupe ».',

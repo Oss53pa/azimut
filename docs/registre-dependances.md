@@ -16,6 +16,20 @@ identifiants non métier. Elles n'ont pas besoin d'entrée ici.
 
 ## Autorisées au cas par cas
 
+### Deno (environnement d'exécution des fonctions serveur)
+
+| | |
+| --- | --- |
+| **Version** | 2.1.4, binaire figé, empreinte SHA-256 vérifiée par la chaîne |
+| **Portée** | Chaîne d'intégration seulement (`.github/workflows/ci.yml`), aucune déclaration de paquet |
+| **Licence** | MIT |
+| **Distribuée** | Non. La plateforme Supabase fournit son propre environnement d'exécution des fonctions ; le dépôt ne livre que le code de `supabase/functions/` |
+| **Autorisée le** | 16 décembre 2026, par Oss53pa (AUTH.7, réponse « Oui, version figée ») |
+| **Emploi** | `deno check` et `deno lint` de la fonction `comptes`, puis son exécution contre le service d'authentification et PostgREST (`o3-fonction-comptes.db.test.ts`) |
+
+La fonction n'importe aucun module tiers : elle n'emploie que `fetch`,
+`Request`, `Response` et `Deno.serve`.
+
 ### axe-core
 
 | | |

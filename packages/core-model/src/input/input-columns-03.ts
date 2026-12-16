@@ -4,5 +4,6 @@
 import type { TableColumns } from './column-spec.js';
 
 export const INPUT_COLUMNS_03: Readonly<Record<string, TableColumns>> = {
+  work_order: { id: 'uuid', org_id: 'uuid', site_id: 'uuid', scope: '?json', currency: 'text', state: '=draft|issued|in_progress|done|cancelled', created_at: 'ts', closed_at: '?ts', estimated_cost_minor: '?int' },
   zone: { id: 'uuid', org_id: 'uuid', level_id: 'uuid', name: 'text', kind: '=commercial|food|service|technical|parking|outdoor', created_at: 'ts', updated_at: 'ts', footprint_ids: 'json' },
 };

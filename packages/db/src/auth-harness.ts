@@ -45,6 +45,11 @@ export async function startAuthService(options: {
       GOTRUE_EXTERNAL_EMAIL_ENABLED: 'true',
       GOTRUE_DISABLE_SIGNUP: 'false',
       GOTRUE_LOG_LEVEL: 'error',
+      // AUTH.7 (0108) : la base décide, à chaque jeton délivré, qu'un compte
+      // dont tous les rattachements sont désactivés n'en reçoit plus. C'est la
+      // configuration qu'une installation doit reprendre (ORDRE.md).
+      GOTRUE_HOOK_CUSTOM_ACCESS_TOKEN_ENABLED: 'true',
+      GOTRUE_HOOK_CUSTOM_ACCESS_TOKEN_URI: 'pg-functions://postgres/azimut/access_token_hook',
       // Les en-têtes que `@supabase/auth-js` envoie depuis un navigateur. Sans
       // passerelle devant lui, le service autonome les refuse par défaut à la
       // requête préalable CORS, et la connexion échoue avant d'avoir lieu.
