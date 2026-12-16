@@ -53,6 +53,7 @@ import { PlacementView } from '../views/PlacementView.js';
 import { CoverageAuditView } from '../views/CoverageAuditView.js';
 import { KioskAppView } from '../views/KioskAppView.js';
 import { DeliverablesView } from '../views/DeliverablesView.js';
+import { MembersScreen } from '../screens/members/MembersScreen.js';
 
 type ViewRouterProps = {
   readonly view: ViewId;
@@ -123,5 +124,6 @@ export function ViewRouter(
     case 'editor': return <EditorView />;
     case 'kiosk-app': return <KioskAppView onNavigate={onNavigate} />;
     case 'deliverables': return <DeliverablesView onNavigate={onNavigate} />;
+    case 'members': return <MembersScreen />;
   }
 }

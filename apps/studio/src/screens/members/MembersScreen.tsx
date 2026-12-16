@@ -23,7 +23,6 @@ import { appAccountsConfig } from '../../auth/accounts-config.js';
 import { createInvitation, deactivateMember, resetMember, revokeInvitation } from '../../auth/accounts-api.js';
 import type { AccountFailure, Member, PendingInvitation } from '../../auth/accounts-api.js';
 import { invitationLink } from '../../auth/public-entry.js';
-import { navigateTo } from '../../app/useCurrentRoute.js';
 import { useMembers } from './use-members.js';
 import type { MembersLoad, Notice, NoticeAct } from './use-members.js';
 import { MembersRegister } from './MembersRegister.js';
@@ -37,20 +36,18 @@ type OneTimeLink = { readonly title: string; readonly body: string; readonly lin
 type Pending = { readonly act: MemberAct; readonly member: Member };
 
 const failureKey = (failure: AccountFailure): UiMessageKey => `shell.members.failure.${failure}`;
-const PAGE = { padding: '24px 32px', maxWidth: 1280, width: '100%', boxSizing: 'border-box' } as const;
 
 export function MembersScreen(): JSX.Element {
   const { t } = useI18n();
   const identity = useSessionIdentity();
   if (identity.userId === null || identity.actor !== 'admin') {
     return (
-      <main style={PAGE}>
+      <section>
         <ScreenHeader
           eyebrow={t('shell.members.eyebrow')} title={t('shell.members.nav')} subtitle={t('shell.members.subtitle')}
-          actions={[{ id: 'back', label: t('shell.members.back'), onSelect: () => { navigateTo('/'); } }]}
         />
         <StateBanner severity="warning" message={t('shell.members.not_admin')} />
-      </main>
+      </section>
     );
   }
   return <MembersAdmin orgId={identity.orgId} selfId={identity.userId} />;
@@ -138,7 +135,6 @@ function MembersAdmin({ orgId, selfId }: { readonly orgId: string; readonly self
   }
 
   const actions: readonly ScreenAction[] = [
-    { id: 'back', label: t('shell.members.back'), onSelect: () => { navigateTo('/'); } },
     { id: 'reload', label: t('shell.members.reload'), onSelect: reload },
     {
       id: 'invite', label: t('shell.members.invite.open'), primary: true,
@@ -147,7 +143,9 @@ function MembersAdmin({ orgId, selfId }: { readonly orgId: string; readonly self
   ];
 
   return (
-    <main style={PAGE}>
+    // Rendu dans la zone principale de la coque, qui porte déjà la marge et
+    // le défilement : l'écran prend toute la largeur, comme les autres.
+    <section>
       <ScreenHeader
         eyebrow={t('shell.members.eyebrow')} title={t('shell.members.nav')} subtitle={t('shell.members.subtitle')}
         actions={actions}
@@ -188,6 +186,6 @@ function MembersAdmin({ orgId, selfId }: { readonly orgId: string; readonly self
         </Dialog>
       )}
       {link !== null && <LinkDialog {...link} onClose={() => { setLink(null); }} />}
-    </main>
+    </section>
   );
 }

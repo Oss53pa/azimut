@@ -286,17 +286,22 @@ ferait écrire au journal les décors d'essai qui le committent (QA5).
 Trois écrans, bâtis sur les gabarits du studio (en-tête d'écran, cartes de
 mesure, registre et inspecteur, dialogue) :
 
-- `/organisation/membres`, pour l'`admin` de l'organisation courante, atteint
-  par le bouton « Membres » de la barre de session, présent même quand
-  l'organisation n'a encore aucun site. Quatre mesures (actifs, désactivés,
-  invitations en attente, expirées) ; le registre des membres, filtrable, dont
-  la ligne choisie ouvre l'inspecteur où se font les actes : désactiver,
-  réinitialiser la phrase de passe ou le second facteur, chacun confirmé, le
-  lien de réinitialisation montré une fois. Le rattachement de
-  l'administrateur lui-même ne porte aucun acte, un membre désactivé non
-  plus : seule une nouvelle invitation le réactive. Les invitations en
-  attente, révocables, sous le registre ; inviter (adresse et rôle) se fait
-  dans un dialogue, le lien n'étant montré qu'une fois.
+- `/organisation/membres`, pour l'`admin` de l'organisation courante : un
+  écran de la coque, sous une section « Plateforme » propre en pied de la
+  barre latérale (partie Q1.1 : la plateforme, 00, n'est pas un module et ne
+  se range pas parmi eux). L'adresse suit l'écran dans les deux sens. Une
+  organisation sans site y accède dans le cadre (en-tête sans projet ni
+  publication, barre latérale) ; le bouton « Membres » de la barre de session
+  reste le chemin depuis l'écran « Ouvrir un site ». Quatre mesures (actifs,
+  désactivés, invitations en attente, expirées) ; le registre des membres,
+  filtrable, en pleine largeur comme les autres écrans, dont la ligne choisie
+  ouvre l'inspecteur où se font les actes : désactiver, réinitialiser la
+  phrase de passe ou le second facteur, chacun confirmé, le lien de
+  réinitialisation montré une fois. Le rattachement de l'administrateur
+  lui-même ne porte aucun acte, un membre désactivé non plus : seule une
+  nouvelle invitation le réactive. Les invitations en attente, révocables,
+  sous le registre ; inviter (adresse et rôle) se fait dans un dialogue, le
+  lien n'étant montré qu'une fois.
 - `/invitation#<jeton>`, carte centrée comme la connexion : ce que vaut le lien, puis la phrase de passe du
   compte à créer ; si un compte existe pour l'adresse, la connexion puis
   l'acceptation sous ce compte.

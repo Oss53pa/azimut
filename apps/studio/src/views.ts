@@ -72,4 +72,6 @@ export type ViewId =
   // 13 — Bornes et appli
   | 'kiosk-app'
   // 14 — Restitutions
-  | 'deliverables';
+  | 'deliverables'
+  // 00 — Plateforme (partie Q1) : le compte client, hors des modules.
+  | 'members';

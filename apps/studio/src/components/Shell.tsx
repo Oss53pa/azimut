@@ -1,4 +1,4 @@
-import { type JSX, useEffect, useMemo, useState } from 'react';
+import { type JSX, type ReactNode, useEffect, useMemo, useState } from 'react';
 import type { ViewId } from '../views.js';
 import { SiteDataProvider } from '../context/SiteDataContext.js';
 import { SiteSinkContext } from '../context/site-writer.js';
@@ -16,6 +16,9 @@ import { SiteGate } from './SiteGate.js';
 import { ViewRouter } from './ViewRouter.js';
 import { CommandPalette } from './CommandPalette.js';
 import { ScreenTrail } from './ScreenTrail.js';
+import { useSessionIdentity } from '../auth/identity.js';
+import { navigateTo } from '../app/useCurrentRoute.js';
+import { MEMBERS_ROUTE } from '../app/routes.js';
 
 const COLLAPSED_KEY = 'azimut.studio.sidebar.collapsed';
 
@@ -41,15 +44,37 @@ function isAtelierView(view: ViewId): boolean {
   return view === 'editor' || view === 'floor-plans';
 }
 
-export function Shell(): JSX.Element {
+/**
+ * `routeView` : l'écran que l'adresse impose. Seul celui des membres en a une
+ * (`/organisation/membres`) ; les autres vues naviguent par état.
+ */
+export function Shell({ routeView }: { readonly routeView?: 'members' | undefined } = {}): JSX.Element {
   // Le dépôt est construit une fois : il porte l'origine de la donnée, et
   // changer d'identité en cours de session relancerait tous les chargements.
   const repository = useMemo(() => appRepository(), []);
 
-  const [currentView, setCurrentView] = useState<ViewId>('dashboard');
+  const [currentView, setCurrentView] = useState<ViewId>(routeView ?? 'dashboard');
+  const identity = useSessionIdentity();
+  // AUTH.7 — l'entrée n'est montrée qu'à qui peut s'en servir : un
+  // administrateur connecté. Le mode local n'a pas de comptes.
+  const showMembers = identity.userId !== null && identity.actor === 'admin';
   const [siteId, setSiteId] = useState('');
   const [collapsed, setCollapsed] = useState(readCollapsed);
   const [searching, setSearching] = useState(false);
+
+  // L'adresse suit l'écran des membres, dans les deux sens : y entrer par la
+  // barre latérale l'écrit, en sortir la rend, et le retour du navigateur
+  // ramène l'écran que l'adresse désigne.
+  useEffect(() => {
+    if (routeView === 'members') setCurrentView('members');
+    else setCurrentView(view => (view === 'members' ? 'dashboard' : view));
+  }, [routeView]);
+
+  function navigate(view: ViewId): void {
+    if (view === 'members') navigateTo(MEMBERS_ROUTE.pattern);
+    else if (routeView === 'members') navigateTo('/');
+    setCurrentView(view);
+  }
 
   const list = useSiteList(repository);
   const site = useSite(repository, siteId);
@@ -91,7 +116,7 @@ export function Shell(): JSX.Element {
 
   function openSite(id: string): void {
     setSiteId(id);
-    setCurrentView('foundation');
+    navigate('foundation');
   }
 
   function retry(): void {
@@ -100,7 +125,59 @@ export function Shell(): JSX.Element {
     vocabulary.reload();
   }
 
+  const sites = list.state.status === 'ready' ? list.state.value : [];
+
+  /** Le cadre : en-tête, barre latérale, zone principale, recherche. */
+  function frame(main: ReactNode): JSX.Element {
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
+        <HeaderBar
+          onNavigate={navigate}
+          onOpenSearch={() => { setSearching(true); }}
+          sites={sites}
+          currentSiteId={siteId}
+          onOpenSite={openSite}
+        />
+        <PropagationBanner findings={propagation} />
+        <div style={{ display: 'flex', flex: 1, minHeight: 0 }}>
+          <Sidebar
+            currentView={currentView}
+            onNavigate={navigate}
+            collapsed={collapsed}
+            onToggleCollapsed={toggleCollapsed}
+            showMembers={showMembers}
+          />
+          <main style={{
+            flex: 1,
+            padding: isAtelierView(currentView) ? 0 : '24px 32px',
+            background: isAtelierView(currentView)
+              ? 'var(--surface-canvas)'
+              : 'var(--surface-page)',
+            overflow: 'auto',
+            minWidth: 0,
+          }}>
+            {!isAtelierView(currentView) && (
+              <ScreenTrail view={currentView} onNavigate={navigate} />
+            )}
+            {main}
+          </main>
+        </div>
+        {searching && (
+          <CommandPalette
+            onNavigate={navigate}
+            onClose={() => { setSearching(false); }}
+          />
+        )}
+      </div>
+    );
+  }
+
   if (site.state.status !== 'ready') {
+    // L'écran des membres ne porte sur aucun site : une organisation qui n'en
+    // a pas encore y accède dans le cadre, comme les autres.
+    if (currentView === 'members') {
+      return <I18nProvider>{frame(<ViewRouter view="members" siteKey={siteId} onNavigate={navigate} onOpenSite={openSite} />)}</I18nProvider>;
+    }
     return (
       <I18nProvider>
         <SiteGate
@@ -124,49 +201,14 @@ export function Shell(): JSX.Element {
       <SiteSinkContext.Provider value={sink}>
       <ObjectLockContext.Provider value={lockConfig}>
       <I18nProvider>
-        <div style={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
-          <HeaderBar
-            onNavigate={setCurrentView}
-            onOpenSearch={() => { setSearching(true); }}
-            sites={list.state.status === 'ready' ? list.state.value : []}
-            currentSiteId={siteId}
+        {frame(
+          <ViewRouter
+            view={currentView}
+            siteKey={siteId}
+            onNavigate={navigate}
             onOpenSite={openSite}
-          />
-          <PropagationBanner findings={propagation} />
-          <div style={{ display: 'flex', flex: 1, minHeight: 0 }}>
-            <Sidebar
-              currentView={currentView}
-              onNavigate={setCurrentView}
-              collapsed={collapsed}
-              onToggleCollapsed={toggleCollapsed}
-            />
-            <main style={{
-              flex: 1,
-              padding: isAtelierView(currentView) ? 0 : '24px 32px',
-              background: isAtelierView(currentView)
-                ? 'var(--surface-canvas)'
-                : 'var(--surface-page)',
-              overflow: 'auto',
-              minWidth: 0,
-            }}>
-              {!isAtelierView(currentView) && (
-                <ScreenTrail view={currentView} onNavigate={setCurrentView} />
-              )}
-              <ViewRouter
-                view={currentView}
-                siteKey={siteId}
-                onNavigate={setCurrentView}
-                onOpenSite={openSite}
-              />
-            </main>
-          </div>
-          {searching && (
-            <CommandPalette
-              onNavigate={setCurrentView}
-              onClose={() => { setSearching(false); }}
-            />
-          )}
-        </div>
+          />,
+        )}
       </I18nProvider>
       </ObjectLockContext.Provider>
       </SiteSinkContext.Provider>

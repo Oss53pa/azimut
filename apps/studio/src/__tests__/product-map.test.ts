@@ -18,6 +18,8 @@ function declaredViewIds(): readonly string[] {
 
 /** Écrans hors module : le chrome de l'application. */
 const CHROME_VIEWS = new Set(['dashboard', 'product-map']);
+/** Partie Q1.1 : la plateforme (00) n'est pas un module, ses écrans non plus. */
+const PLATFORM_VIEWS = new Set(['members']);
 
 describe('Partie H — la carte du produit', () => {
   it('déclare les quatorze modules, numérotés sans trou', () => {
@@ -49,8 +51,15 @@ describe('Partie H — la carte du produit', () => {
 
   it('rattache chaque écran à un module, hors chrome', () => {
     for (const view of declaredViewIds()) {
-      if (CHROME_VIEWS.has(view)) continue;
+      if (CHROME_VIEWS.has(view) || PLATFORM_VIEWS.has(view)) continue;
       expect(moduleOfView(view as never), `écran sans module : ${view}`).toBeDefined();
+    }
+  });
+
+  it('ne range aucun écran de la plateforme dans un module (Q1.1)', () => {
+    for (const view of PLATFORM_VIEWS) {
+      expect(declaredViewIds()).toContain(view);
+      expect(moduleOfView(view as never), `écran de plateforme dans un module : ${view}`).toBeUndefined();
     }
   });
 

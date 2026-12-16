@@ -17,6 +17,8 @@ type SidebarProps = {
   readonly onNavigate: (view: ViewId) => void;
   readonly collapsed: boolean;
   readonly onToggleCollapsed: () => void;
+  /** AUTH.7 — l'entrée des membres, réservée à l'administrateur. */
+  readonly showMembers?: boolean;
 };
 
 const WIDTH_OPEN = 240;
@@ -77,7 +79,7 @@ const CHEVRON_STYLE: React.CSSProperties = {
  * les icônes, et chaque icône garde son nom en info-bulle.
  */
 export function Sidebar(
-  { currentView, onNavigate, collapsed, onToggleCollapsed }: SidebarProps,
+  { currentView, onNavigate, collapsed, onToggleCollapsed, showMembers = false }: SidebarProps,
 ): JSX.Element {
   const { t } = useI18n();
   const [opened, setOpened] = useState<ReadonlySet<string>>(new Set());
@@ -170,6 +172,18 @@ export function Sidebar(
             </ul>
           </section>
         ))}
+        {showMembers && (
+          // Partie Q1.1 : la plateforme (00) n'est pas un module. Elle a sa
+          // section, après les familles, et ne se mêle pas à la carte du produit.
+          <section aria-label={t('shell.shell.nav.platform')}>
+            {collapsed
+              ? <div style={{ height: 1, margin: '12px 16px', background: 'var(--border-hairline)' }} />
+              : <div style={{ ...LABEL_STYLE, padding: '16px 20px 6px' }}>{t('shell.shell.nav.platform')}</div>}
+            <div style={{ display: 'flex', margin: '2px 8px' }}>
+              {row('members', 'shell.members.nav', 'members', currentView === 'members')}
+            </div>
+          </section>
+        )}
       </div>
       <div style={{ borderTop: '1px solid var(--border-hairline)', padding: SPACE.sm }}>
         <button

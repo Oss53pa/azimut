@@ -1,4 +1,5 @@
-import { type JSX, useMemo } from 'react';
+import { type JSX, useContext, useMemo } from 'react';
+import { SiteDataContext } from '../context/site-data.js';
 import { useSiteData } from '../context/useSiteData.js';
 import { useSiteVocabulary } from '../context/useSiteVocabulary.js';
 import { useI18n } from '../i18n/useI18n.js';
@@ -40,27 +41,11 @@ const HEADER_STYLE: React.CSSProperties = {
  * aucune donnée ne les porte encore.
  */
 export function HeaderBar({ onNavigate, onOpenSearch, sites, currentSiteId, onOpenSite }: HeaderBarProps): JSX.Element {
-  const site = useSiteData();
-  const vocabulary = useSiteVocabulary();
   const { t, lang, setLang } = useI18n();
-
-  const gate = useMemo(
-    () => evaluatePublishGate(site, vocabulary),
-    [site, vocabulary],
-  );
-
-  const blocking = gate.blocking;
-  const publishable = gate.publishable;
-
-  const publishTitle = gate.vocabularyRefusal === 'failed'
-    ? t('shell.header.publish.unreadable')
-    : gate.vocabularyRefusal === 'loading'
-      ? t('shell.header.publish.loading')
-      : blocking.length > 0
-        ? t('shell.header.publish.blocked', { count: blocking.length })
-        : gate.unchecked.length > 0
-          ? `${t('shell.header.publish.ready')} ${t('shell.header.publish.unchecked', { count: gate.unchecked.length })}`
-          : t('shell.header.publish.ready');
+  // Sans site ouvert (AUTH.7 : l'écran des membres d'une organisation qui
+  // n'en a pas encore), il n'y a ni projet à nommer, ni rien à auditer ou à
+  // publier.
+  const hasSite = useContext(SiteDataContext) !== null;
 
   return (
     <header style={HEADER_STYLE}>
@@ -76,7 +61,7 @@ export function HeaderBar({ onNavigate, onOpenSearch, sites, currentSiteId, onOp
       >
         {t('shell.header.product')}
       </button>
-      <ProjectSwitcher sites={sites} currentId={currentSiteId} onOpenSite={onOpenSite} onNavigate={onNavigate} />
+      {hasSite && <ProjectSwitcher sites={sites} currentId={currentSiteId} onOpenSite={onOpenSite} onNavigate={onNavigate} />}
       <div style={{ flex: 1 }} />
       <button
         type="button"
@@ -122,28 +107,59 @@ export function HeaderBar({ onNavigate, onOpenSearch, sites, currentSiteId, onOp
             </button>
           ))}
         </div>
-        <button
-          type="button"
-          onClick={() => { onNavigate('checks'); }}
-          style={BUTTON_STYLE}
-        >
-          {t('shell.header.action.openaudit')}
-        </button>
-        <button
-          type="button"
-          disabled={!publishable}
-          onClick={() => { onNavigate('proofs'); }}
-          title={publishTitle}
-          style={{
-            ...PRIMARY_BUTTON_STYLE,
-            opacity: publishable ? 1 : 0.45,
-            cursor: publishable ? 'pointer' : 'not-allowed',
-            borderColor: publishable ? 'var(--text-primary)' : severityColor('blocking'),
-          }}
-        >
-          {t('shell.header.action.publish')}
-        </button>
+        {hasSite && <SiteActions onNavigate={onNavigate} />}
       </div>
     </header>
+  );
+}
+
+/** Ouvrir l'audit et publier : deux actes qui portent sur le site ouvert. */
+function SiteActions({ onNavigate }: { readonly onNavigate: (view: ViewId) => void }): JSX.Element {
+  const { t } = useI18n();
+  const site = useSiteData();
+  const vocabulary = useSiteVocabulary();
+
+  const gate = useMemo(
+    () => evaluatePublishGate(site, vocabulary),
+    [site, vocabulary],
+  );
+
+  const blocking = gate.blocking;
+  const publishable = gate.publishable;
+
+  const publishTitle = gate.vocabularyRefusal === 'failed'
+    ? t('shell.header.publish.unreadable')
+    : gate.vocabularyRefusal === 'loading'
+      ? t('shell.header.publish.loading')
+      : blocking.length > 0
+        ? t('shell.header.publish.blocked', { count: blocking.length })
+        : gate.unchecked.length > 0
+          ? `${t('shell.header.publish.ready')} ${t('shell.header.publish.unchecked', { count: gate.unchecked.length })}`
+          : t('shell.header.publish.ready');
+
+  return (
+    <>
+    <button
+      type="button"
+      onClick={() => { onNavigate('checks'); }}
+      style={BUTTON_STYLE}
+    >
+      {t('shell.header.action.openaudit')}
+    </button>
+    <button
+      type="button"
+      disabled={!publishable}
+      onClick={() => { onNavigate('proofs'); }}
+      title={publishTitle}
+      style={{
+        ...PRIMARY_BUTTON_STYLE,
+        opacity: publishable ? 1 : 0.45,
+        cursor: publishable ? 'pointer' : 'not-allowed',
+        borderColor: publishable ? 'var(--text-primary)' : severityColor('blocking'),
+      }}
+    >
+      {t('shell.header.action.publish')}
+    </button>
+    </>
   );
 }

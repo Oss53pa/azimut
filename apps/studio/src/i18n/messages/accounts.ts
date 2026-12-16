@@ -9,7 +9,7 @@
  * dernier administrateur actif.
  */
 export const ACCOUNTS_FR = {
-  'shell.members.eyebrow': 'Organisation · Comptes',
+  'shell.members.eyebrow': 'Plateforme · Comptes',
   'shell.members.subtitle': 'Membres et invitations',
   'shell.members.reload': 'Recharger',
   'shell.members.invite.open': 'Inviter un membre',
@@ -40,7 +40,6 @@ export const ACCOUNTS_FR = {
   'shell.invitation.row.email': 'Adresse invitée',
   'shell.invitation.row.expires': 'Valable jusqu’au',
   'shell.members.nav': 'Membres',
-  'shell.members.back': 'Retour à l’atelier',
   'shell.members.not_admin': 'Seul un administrateur de l’organisation gère ses membres.',
   'shell.members.loading': 'Lecture des membres…',
   'shell.members.load_failed': 'Les membres n’ont pas pu être lus.',
@@ -129,7 +128,7 @@ export const ACCOUNTS_FR = {
 };
 
 export const ACCOUNTS_EN: Readonly<Record<keyof typeof ACCOUNTS_FR, string>> = {
-  'shell.members.eyebrow': 'Organisation · Accounts',
+  'shell.members.eyebrow': 'Platform · Accounts',
   'shell.members.subtitle': 'Members and invitations',
   'shell.members.reload': 'Reload',
   'shell.members.invite.open': 'Invite a member',
@@ -160,7 +159,6 @@ export const ACCOUNTS_EN: Readonly<Record<keyof typeof ACCOUNTS_FR, string>> = {
   'shell.invitation.row.email': 'Invited address',
   'shell.invitation.row.expires': 'Valid until',
   'shell.members.nav': 'Members',
-  'shell.members.back': 'Back to the workshop',
   'shell.members.not_admin': 'Only an administrator of the organisation manages its members.',
   'shell.members.loading': 'Reading members…',
   'shell.members.load_failed': 'The members could not be read.',

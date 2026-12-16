@@ -13,6 +13,7 @@ export const SHELL_FR = {
   'shell.shell.nav.overview': "Vue d'ensemble",
   'shell.shell.nav.screens': 'Écrans du module {module}',
   'shell.shell.nav.collapse': 'Réduire le menu',
+  'shell.shell.nav.platform': 'Plateforme',
   'shell.shell.nav.expand': 'Déplier le menu',
 
   'shell.shell.project.meta': '{building} · {organization}',
@@ -69,6 +70,7 @@ export const SHELL_EN: Readonly<Record<keyof typeof SHELL_FR, string>> = {
   'shell.shell.nav.overview': 'Overview',
   'shell.shell.nav.screens': 'Screens of module {module}',
   'shell.shell.nav.collapse': 'Collapse menu',
+  'shell.shell.nav.platform': 'Platform',
   'shell.shell.nav.expand': 'Expand menu',
 
   'shell.shell.project.meta': '{building} · {organization}',
