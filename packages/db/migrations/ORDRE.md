@@ -148,6 +148,7 @@ non plus — elle n'en retire que les clés étrangères.
 0102_t2_19_layout_composition
 0103_t0_16_font_asset
 0104_t0_16_typeface_font_asset
+0105_t0_16_charter_version
 ```
 
 **Fusion avec la chaîne de sécurité (décembre 2026).** 0075 à 0085 sont celles
@@ -295,6 +296,18 @@ CREATE ROLE azimut_audit NOLOGIN;
 GRANT azimut_audit TO <rôle qui migre> WITH INHERIT TRUE;
 ```
 
+**Les versions de charte (0105).** `charter_version` (O16) n'est écrite que
+par la base : une version 1 à la création d'une charte, la suivante quand
+l'empreinte des métriques d'une police qu'elle désigne change (G5.1, point
+4). Les fonctions appartiennent au rôle sans connexion
+`azimut_charter_version`, qui ne peut que lire les liens de police et ajouter
+une version. Même règle que pour les autres rôles propriétaires :
+
+```sql
+CREATE ROLE azimut_charter_version NOLOGIN;
+GRANT azimut_charter_version TO <rôle qui migre> WITH INHERIT TRUE;
+```
+
 **Le propriétaire des tables (D-10).** Le rôle qui possède le schéma et ses
 tables est distinct des rôles de l'application, et aucun d'eux ne peut
 l'endosser : ni `authenticator`, ni `anon`, ni `authenticated`, ni les rôles du
@@ -347,6 +360,8 @@ CREATE ROLE azimut_audit NOLOGIN;
 GRANT azimut_audit TO azimut;
 CREATE ROLE azimut_rate NOLOGIN;
 GRANT azimut_rate TO azimut;
+CREATE ROLE azimut_charter_version NOLOGIN;
+GRANT azimut_charter_version TO azimut;
 CREATE DATABASE azimut OWNER azimut;
 SQL
 

@@ -364,6 +364,7 @@ export const TABLES_WITHOUT_DECLARED_OWNER: Readonly<Record<string, string>> = {
   charter_color: 'A5.7, même motif que `charter`.',
   charter_typeface: 'A5.7, même motif que `charter`.',
   charter_rule: 'A5.7, même motif que `charter`.',
+  charter_version: 'O16, même motif que `charter`. Écrite par la base seule (0105) : aucune commande ne l’écrit.',
   lexicon_term: 'A5.8, lexique de site. Aucune fiche de L3 ne le range.',
   kiosk: 'D10 et A5. Bornes : la partie H les traite, L3 n’en fait le bien d’aucun module.',
   kiosk_package: 'D10, même motif que `kiosk`.',

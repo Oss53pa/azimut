@@ -4,6 +4,7 @@
 import type { TableColumns } from './column-spec.js';
 
 export const INPUT_COLUMNS_02: Readonly<Record<string, TableColumns>> = {
+  membership: { id: 'uuid', org_id: 'uuid', user_id: 'uuid', role: '=admin|designer|owner_rep|vendor|operator|auditor|marketing', created_at: 'ts', display_name: '?text' },
   message_line: { id: 'uuid', org_id: 'uuid', schedule_id: 'uuid', support_id: 'uuid', face_index: 'int', block_index: 'int', content: 'json', pictogram_id: '?uuid', direction: '?=left|right|ahead|up|down|back', information_level: 'int', decision_point_id: 'uuid', stale: 'bool', excluded: 'bool', exclusion_reason: '?json' },
   message_schedule: { id: 'uuid', org_id: 'uuid', site_id: 'uuid', version: 'int', state: '=draft|in_review|approved|superseded', generated_at: 'ts', inputs_hash: 'text', created_at: 'ts', updated_at: 'ts' },
   message_schedule_approval: { id: 'uuid', org_id: 'uuid', schedule_id: 'uuid', user_id: 'uuid', decision: '=approved|rejected', comment: '?text', decided_at: 'ts', inputs_hash: 'text' },
@@ -53,5 +54,4 @@ export const INPUT_COLUMNS_02: Readonly<Record<string, TableColumns>> = {
   volume_material: { key: 'text', name_fr: 'text', name_en: 'text', ordinal: 'int', source_ref: 'text' },
   wayfinding_sequence: { id: 'uuid', org_id: 'uuid', site_id: 'uuid', profile_id: 'uuid', ordinal: 'int', node_id: 'uuid', expected_level: 'int' },
   work_order: { id: 'uuid', org_id: 'uuid', site_id: 'uuid', scope: '?json', currency: 'text', state: '=draft|issued|in_progress|done|cancelled', created_at: 'ts', closed_at: '?ts', estimated_cost_minor: '?int' },
-  zone: { id: 'uuid', org_id: 'uuid', level_id: 'uuid', name: 'text', kind: '=commercial|food|service|technical|parking|outdoor', created_at: 'ts', updated_at: 'ts', footprint_ids: 'json' },
 };

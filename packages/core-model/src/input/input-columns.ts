@@ -1,6 +1,7 @@
 import type { TableColumns } from './column-spec.js';
 import { INPUT_COLUMNS_01 } from './input-columns-01.js';
 import { INPUT_COLUMNS_02 } from './input-columns-02.js';
+import { INPUT_COLUMNS_03 } from './input-columns-03.js';
 
 /**
  * Lot 4 de l'audit (A6.3) : la forme de chaque colonne de chaque table, telle
@@ -10,6 +11,7 @@ import { INPUT_COLUMNS_02 } from './input-columns-02.js';
 export const INPUT_COLUMNS: Readonly<Record<string, TableColumns>> = {
   ...INPUT_COLUMNS_01,
   ...INPUT_COLUMNS_02,
+  ...INPUT_COLUMNS_03,
 };
 
 /** Les colonnes d'une table, ou `undefined` pour une table que le catalogue ne connaît pas. */

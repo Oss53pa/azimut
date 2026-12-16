@@ -18,7 +18,7 @@ export {
   proof, approval, installedSupport, divergence, workOrder, fontAsset,
 } from './signage.js';
 export {
-  charter, charterColor, charterTypeface, charterRule,
+  charter, charterColor, charterTypeface, charterRule, charterVersion,
   lexiconTerm, rulesPack, rulesPackRule, siteRulesBinding,
 } from './charters.js';
 export {

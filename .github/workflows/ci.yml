@@ -130,6 +130,9 @@ jobs:
           -- Le rôle des compteurs de débit (migration 0084), même règle.
           CREATE ROLE azimut_rate NOLOGIN;
           GRANT azimut_rate TO azimut;
+          -- Le rôle des versions de charte (migration 0105), même règle.
+          CREATE ROLE azimut_charter_version NOLOGIN;
+          GRANT azimut_charter_version TO azimut;
           -- Les deux rôles de PostgREST. `authenticator` n'a aucun droit
           -- propre : il se connecte, puis bascule vers `anon` ou
           -- `authenticated` selon le jeton. `NOINHERIT` est ce qui l'empêche

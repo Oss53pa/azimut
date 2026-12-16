@@ -233,3 +233,68 @@ describe('0104 — la charte désigne le fichier de sa police', () => {
     });
   });
 });
+
+describe('0105 — un changement de police invalide par la version de charte', () => {
+  const SITE = randomUUID();
+  const [A, B, C] = [randomUUID(), randomUUID(), randomUUID()];
+  const HASH2 = `sha256:${'c'.repeat(64)}`;
+
+  async function scene(tx: Tx): Promise<string> {
+    await tx`insert into azimut.site(id,org_id,name,country_code,timezone)
+             values (${SITE},${ORG},'Site 0105','FR','Europe/Paris')`;
+    for (const id of [A, B, C]) {
+      await tx`insert into azimut.charter(id,org_id,site_id,name,version) values (${id},${ORG},${SITE},'Charte','printemps')`;
+    }
+    const [font] = await declare(tx);
+    const fontId = font?.id ?? '';
+    await tx`update azimut.font_asset set metrics_path = 'polices/e.json', metrics_hash = ${HASH} where id = ${fontId}`;
+    for (const [charter, key] of [[A, 'titre'], [A, 'texte'], [B, 'texte']] as const) {
+      await tx`insert into azimut.charter_typeface(org_id, charter_id, key, family, weight, min_size_mm, font_asset_id)
+               values (${ORG}, ${charter}, ${key}, 'Essai Sans', 400, 10, ${fontId})`;
+    }
+    return fontId;
+  }
+
+  const versions = async (tx: Tx): Promise<readonly (number | null)[]> => {
+    const rows = await tx<{ v: number | null }[]>`
+      select azimut.charter_current_version(id) as v from unnest(${[A, B, C]}::uuid[]) with ordinality as u(id, n) order by n`;
+    return rows.map(r => r.v);
+  };
+
+  it('une charte naît en version 1', async () => {
+    await rolledBack(owner, ADMIN, async tx => {
+      await scene(tx);
+      expect(await versions(tx)).toEqual([1, 1, 1]);
+    });
+  });
+
+  it('des métriques nouvelles font passer chaque charte concernée à la suivante, une seule fois', async () => {
+    await rolledBack(owner, ADMIN, async tx => {
+      const fontId = await scene(tx);
+      await tx`update azimut.font_asset set metrics_hash = ${HASH2} where id = ${fontId}`;
+      expect(await versions(tx)).toEqual([2, 2, 1]);
+      const labels = await tx<{ version: string }[]>`select version from azimut.charter where id = ${A}`;
+      expect(labels[0]?.version).toBe('printemps');
+    });
+  });
+
+  it('une licence changée, ou la même empreinte réécrite, ne change aucune version', async () => {
+    await rolledBack(owner, ADMIN, async tx => {
+      const fontId = await scene(tx);
+      await tx`update azimut.font_asset set licence_kind = 'purchased' where id = ${fontId}`;
+      await tx`update azimut.font_asset set metrics_hash = ${HASH} where id = ${fontId}`;
+      expect(await versions(tx)).toEqual([1, 1, 1]);
+    });
+  });
+
+  it('un poste lit les versions, ne les écrit pas', async () => {
+    await rolledBack(owner, ADMIN, async tx => {
+      await scene(tx);
+      expect(await outcome(tx, () => tx`
+        insert into azimut.charter_version(org_id, charter_id, version) values (${ORG}, ${A}, 9)`)).toBe('42501');
+      expect(await outcome(tx, () => tx`update azimut.charter_version set version = 9`)).toBe('42501');
+      expect(await outcome(tx, () => tx`delete from azimut.charter_version`)).toBe('42501');
+      expect(await outcome(tx, () => tx`select azimut.bump_charter_versions(${ORG}::uuid, ${[A]}::uuid[])`)).toBe('42501');
+    });
+  });
+});

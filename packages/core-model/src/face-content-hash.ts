@@ -36,7 +36,14 @@ export type FaceContentHashInput = {
   readonly blocks: readonly unknown[];
   /** Template key and version (§3.1.2) — both, or neither is representable. */
   readonly template: { readonly key: string; readonly version: string };
-  /** Charter id and version (§3.1.3); the whole pair omitted from the hash when absent. */
+  /**
+   * Charter id and version (§3.1.3); the whole pair omitted from the hash when absent.
+   * The version is the charter's current `charter_version` (O16, migration 0105),
+   * held by the database, written as a decimal string — never the free-text
+   * `charter.version` label. Décision d'Oss53pa du 16 décembre 2026 : a font
+   * whose metrics change moves every charter naming it to its next version, which
+   * is how a font change invalidates the faces that use it (G5.1, point 4).
+   */
   readonly charter?: { readonly id: string; readonly version: string };
   /**
    * §3.1.4 and D7.1 — the packs bound to the site, base and overlay, each with

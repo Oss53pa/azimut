@@ -4,13 +4,13 @@
  *
  * Toute table du schéma `azimut` portant `org_id`, sauf `membership` qui a les
  * siennes, doit porter les politiques restrictives `role_read` et
- * `role_insert`, et, hors des tables en insertion seule d'A12.3, `role_update`
- * et `role_delete`. Une table qui en manque est rendue, une ligne par politique
+ * `role_insert`, et, hors des tables en insertion seule d'A12.3 et de l'historique
+ * des versions de charte (0105), `role_update` et `role_delete`. Une table qui en manque est rendue, une ligne par politique
  * absente, dans un ordre stable (A9).
  */
 import type { SqlReader } from './fixture-cleanup.js';
 
-const INSERT_ONLY = ['audit_log', 'approval', 'graph_validation', 'message_schedule_approval'];
+const INSERT_ONLY = ['audit_log', 'approval', 'graph_validation', 'message_schedule_approval', 'charter_version'];
 const ALWAYS = ['role_insert', 'role_read'];
 const MUTABLE = ['role_delete', 'role_update'];
 
