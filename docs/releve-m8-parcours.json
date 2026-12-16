@@ -1,7 +1,7 @@
 {
   "mesure": "M8 (partie M) critère 4 — temps du parcours complet de la tranche",
   "protocole": "D13",
-  "releve_le": "2026-12-16T03:36:13.197Z",
+  "releve_le": "2026-12-16T04:07:39.531Z",
   "machine": {
     "plateforme": "linux 6.18.44-fc-v2641",
     "processeur": "Intel(R) Xeon(R) Processor @ 2.30GHz",
@@ -20,136 +20,136 @@
     {
       "rang": 1,
       "ecartee": true,
-      "total_ms": 993,
+      "total_ms": 1040,
       "etapes": [
         {
           "step": "import et calage",
-          "ms": 288
+          "ms": 286
         },
         {
           "step": "tracé de trois cellules",
-          "ms": 309
+          "ms": 297
         },
         {
           "step": "saisie du graphe",
-          "ms": 288
+          "ms": 343
         },
         {
           "step": "validation",
-          "ms": 108
+          "ms": 114
         }
       ]
     },
     {
       "rang": 2,
       "ecartee": false,
-      "total_ms": 872,
+      "total_ms": 1033,
       "etapes": [
         {
           "step": "import et calage",
-          "ms": 176
+          "ms": 168
         },
         {
           "step": "tracé de trois cellules",
-          "ms": 245
+          "ms": 313
         },
         {
           "step": "saisie du graphe",
-          "ms": 318
+          "ms": 382
         },
         {
           "step": "validation",
-          "ms": 133
+          "ms": 170
         }
       ]
     },
     {
       "rang": 3,
       "ecartee": false,
-      "total_ms": 939,
+      "total_ms": 1041,
       "etapes": [
         {
           "step": "import et calage",
-          "ms": 198
+          "ms": 232
         },
         {
           "step": "tracé de trois cellules",
-          "ms": 268
+          "ms": 329
         },
         {
           "step": "saisie du graphe",
-          "ms": 333
+          "ms": 364
         },
         {
           "step": "validation",
-          "ms": 140
+          "ms": 116
         }
       ]
     },
     {
       "rang": 4,
       "ecartee": false,
-      "total_ms": 962,
+      "total_ms": 945,
       "etapes": [
         {
           "step": "import et calage",
-          "ms": 185
+          "ms": 194
         },
         {
           "step": "tracé de trois cellules",
-          "ms": 287
+          "ms": 300
         },
         {
           "step": "saisie du graphe",
-          "ms": 373
+          "ms": 347
         },
         {
           "step": "validation",
-          "ms": 117
+          "ms": 104
         }
       ]
     },
     {
       "rang": 5,
       "ecartee": false,
-      "total_ms": 1222,
+      "total_ms": 1003,
       "etapes": [
         {
           "step": "import et calage",
-          "ms": 236
+          "ms": 187
         },
         {
           "step": "tracé de trois cellules",
-          "ms": 344
+          "ms": 266
         },
         {
           "step": "saisie du graphe",
-          "ms": 478
+          "ms": 369
         },
         {
           "step": "validation",
-          "ms": 164
+          "ms": 181
         }
       ]
     }
   ],
-  "mediane_ms": 951,
+  "mediane_ms": 1018,
   "mediane_par_etape_ms": [
     {
       "step": "import et calage",
-      "ms": 192
+      "ms": 191
     },
     {
       "step": "tracé de trois cellules",
-      "ms": 278
+      "ms": 307
     },
     {
       "step": "saisie du graphe",
-      "ms": 353
+      "ms": 367
     },
     {
       "step": "validation",
-      "ms": 137
+      "ms": 143
     }
   ],
   "note": "Parcours automatisé, non chronométré sur un opérateur réel. K3.4 place cette seconde mesure dans les sessions d’essai sur usagers. Aucun seuil n’est révisé sur ce relevé : D13 réserve la révision au premier site réel modélisé, et la trace."
