@@ -375,6 +375,13 @@ export {
   deriveLegend, compassRoseAngleDeg, mapRotationForAzimuthDeg,
 } from './plan-legend.js';
 export type { LegendEntry } from './plan-legend.js';
+export {
+  LAYOUT_TARGETS, PAGE_FORMATS, LAYOUT_ANCHORS, isFormatCompatible,
+  layoutElementsProblem, readLayoutElements, composePage,
+} from './layout-composition.js';
+export type {
+  LayoutTarget, PageFormat, LayoutAnchor, PlacedElement, LayoutElements, PageSize, ComposedPage,
+} from './layout-composition.js';
 export { escapeXmlText, escapeXmlAttr } from './xml-escape.js';
 export { escapeCsvCell } from './csv-escape.js';
 export { validateSvg } from './svg/svg-validate.js';

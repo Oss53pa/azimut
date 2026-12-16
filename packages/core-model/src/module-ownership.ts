@@ -100,6 +100,9 @@ export const OWNED_TABLES: Readonly<Record<ModuleKey, readonly string[]>> = {
     // E9.3, L3 et Q6 (S6.1b, migration 0092) : l'habillage appartient au
     // module 01, qui en tient les couches et les formes.
     'decoration_layer', 'decoration_shape',
+    // E9.3 et T-2.19 (migration 0102) : la composition de page, au même
+    // module que l'habillage (partie H, module 01).
+    'layout_composition',
     // Q2, version 18 : « parking_space | 01 Socle | Extension d'une empreinte
     // de place, section A5.3 ». La table était rangée parmi celles sans
     // propriétaire, quand elle portait une place autonome hors du cahier des

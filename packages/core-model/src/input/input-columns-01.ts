@@ -46,6 +46,7 @@ export const INPUT_COLUMNS_01: Readonly<Record<string, TableColumns>> = {
   kiosk: { id: 'uuid', org_id: 'uuid', site_id: 'uuid', node_id: 'uuid', azimuth_deg: 'num', default_lang: 'text', building_id: 'uuid', hardware_profile: '?json', label: 'text' },
   kiosk_package: { id: 'uuid', org_id: 'uuid', site_id: 'uuid', version: 'int', storage_path: 'text', checksum: 'text', built_at: 'ts', content_hash: 'text' },
   kiosk_telemetry: { id: 'uuid', org_id: 'uuid', kiosk_id: 'uuid', occurred_at: 'ts', event_kind: '=search|no_result|route_shown|idle_reset', payload: 'json' },
+  layout_composition: { id: 'uuid', org_id: 'uuid', site_id: 'uuid', level_id: 'uuid', target: '=print|kiosk|web', page_format: '=A0_portrait|A0_landscape|A1_portrait|A1_landscape|A2_portrait|A2_landscape|A3_portrait|A3_landscape|A4_portrait|A4_landscape|kiosk_screen', elements: 'json', updated_at: 'ts' },
   legal_entity: { id: 'uuid', org_id: 'uuid', legal_name: 'text', registration_ref: '?text', tax_ref: '?text', address: '?json', country_code: 'text', currency_code: 'text', created_at: 'ts', updated_at: 'ts' },
   level: { id: 'uuid', org_id: 'uuid', building_id: 'uuid', name: 'text', ordinal: 'int', elevation_m: 'num', created_at: 'ts', updated_at: 'ts' },
   level_presence: { org_id: 'uuid', level_id: 'uuid', user_id: 'uuid', selection: 'json', zone: '?json', seen_at: 'ts' },
@@ -53,5 +54,4 @@ export const INPUT_COLUMNS_01: Readonly<Record<string, TableColumns>> = {
   lot_support: { id: 'uuid', org_id: 'uuid', lot_id: 'uuid', support_id: 'uuid' },
   membership: { id: 'uuid', org_id: 'uuid', user_id: 'uuid', role: '=admin|designer|owner_rep|vendor|operator|auditor|marketing', created_at: 'ts', display_name: '?text' },
   message_line: { id: 'uuid', org_id: 'uuid', schedule_id: 'uuid', support_id: 'uuid', face_index: 'int', block_index: 'int', content: 'json', pictogram_id: '?uuid', direction: '?=left|right|ahead|up|down|back', information_level: 'int', decision_point_id: 'uuid', stale: 'bool', excluded: 'bool', exclusion_reason: '?json' },
-  message_schedule: { id: 'uuid', org_id: 'uuid', site_id: 'uuid', version: 'int', state: '=draft|in_review|approved|superseded', generated_at: 'ts', inputs_hash: 'text', created_at: 'ts', updated_at: 'ts' },
 };

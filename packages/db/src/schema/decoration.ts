@@ -42,3 +42,22 @@ export const decorationShape = azimut.table('decoration_shape', {
 }, (t) => [
   index('decoration_shape_layer_idx').on(t.layer_id),
 ]);
+
+/**
+ * E9.3 et T-2.19 — la composition de page (migration 0102) : des positions et
+ * des marges, jamais de contenu (E9.4). La forme de `elements`, le format
+ * admis par cible et le rattachement au site sont tenus par la base.
+ */
+export const layoutComposition = azimut.table('layout_composition', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  org_id: uuid('org_id').notNull().references(() => organization.id, { onDelete: 'restrict' }),
+  site_id: uuid('site_id').notNull().references(() => site.id, { onDelete: 'restrict' }),
+  level_id: uuid('level_id').notNull().references(() => level.id, { onDelete: 'cascade' }),
+  target: text('target').notNull(),
+  page_format: text('page_format').notNull(),
+  elements: jsonb('elements').notNull(),
+  updated_at: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  index('idx_layout_composition_org').on(t.org_id),
+  index('idx_layout_composition_site').on(t.site_id),
+]);

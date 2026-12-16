@@ -26,8 +26,8 @@ Les suites n'ont pas été rejouées pour cette matrice ; elles passent en CI (r
 | --- | --- | --- | --- | --- | --- | --- |
 | 0. Fondations | 16 | 7 | 9 | 0 | ≈ 65 % | chaîne et étanchéité en place |
 | 1. Audit de signalétique | 19 | 17 | 2 | 0 | ≈ 95 % | hors dépôt, non atteint |
-| 2. Production des supports | 20 | 12 | 6 | 2 | ≈ 63 % | hors dépôt, non atteint |
-| **0 à 2** | **55** | **36** | **17** | **2** | **≈ 75 %** | |
+| 2. Production des supports | 20 | 13 | 5 | 2 | ≈ 66 % | hors dépôt, non atteint |
+| **0 à 2** | **55** | **37** | **16** | **2** | **≈ 76 %** | |
 
 Pondération : chaque tâche reçoit la part de ses critères prouvés, puis la moyenne est
 pondérée par le nombre de tâches. Les chiffres retenus restent sous le barème simple
@@ -107,7 +107,7 @@ n'est pas complète dans le studio (import du carnet, rapprochement exportable).
 | T-2.16 Compilation en lot | partielle | `batch.test.ts` (gestionnaire factice) | mesure sur 300 compilations réelles |
 | T-2.17 Habillage | tenue | `s7-habillage-hors-calcul`, `e9-3-habillage.db`, `s6-1b-habillage.db` | — (étendre le garde aux applications interdirait de dessiner l'habillage sur les plans produits : M01.S7 l'exclut des calculs, non du rendu) |
 | T-2.18 Annotations et symboles | absente | — | table `annotation` (E9.3) ; bibliothèque de symboles sans modèle (A2.2) |
-| T-2.19 Composition de page | partielle | `plan-legend`, `legend` | `layout_composition` et la composition |
+| T-2.19 Composition de page | tenue | `plan-legend` : légende des seules catégories présentes, rose depuis la rotation ; `layout-composition` : `composePage` ne prend de la composition que des positions et des marges ; `t-2-19-composition.db` (0102) : forme fermée de `elements` refusant tout contenu, format selon la cible, rattachement au site, cloisonnement | aucun rendu ne dessine encore la page composée ; la correspondance format → millimètres n'est écrite nulle part au cahier, la taille de page est une entrée |
 | T-2.20 Import d'actifs | partielle | `asset-sanitizer` | `imported_asset`, outil serveur isolé, garde au rendu |
 
 Critère de sortie, « un carnet complet accepté par un fabricant réel et posé » : hors

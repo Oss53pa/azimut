@@ -145,6 +145,7 @@ non plus — elle n'en retire que les clés étrangères.
 0099_t2_2_face_template
 0100_t2_14_version_numbering
 0101_t2_14_approval_signature
+0102_t2_19_layout_composition
 ```
 
 **Fusion avec la chaîne de sécurité (décembre 2026).** 0075 à 0085 sont celles

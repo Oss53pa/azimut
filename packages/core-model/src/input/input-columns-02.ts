@@ -4,6 +4,7 @@
 import type { TableColumns } from './column-spec.js';
 
 export const INPUT_COLUMNS_02: Readonly<Record<string, TableColumns>> = {
+  message_schedule: { id: 'uuid', org_id: 'uuid', site_id: 'uuid', version: 'int', state: '=draft|in_review|approved|superseded', generated_at: 'ts', inputs_hash: 'text', created_at: 'ts', updated_at: 'ts' },
   message_schedule_approval: { id: 'uuid', org_id: 'uuid', schedule_id: 'uuid', user_id: 'uuid', decision: '=approved|rejected', comment: '?text', decided_at: 'ts', inputs_hash: 'text' },
   naming_rule: { id: 'uuid', org_id: 'uuid', site_id: 'uuid', target: '=level|zone|door|core|parking', pattern: 'text', max_length: 'int', uniqueness_scope: '=site|building|level', created_at: 'ts', updated_at: 'ts' },
   node: { id: 'uuid', org_id: 'uuid', level_id: 'uuid', kind: '=entrance|junction|landing|elevator|stair|escalator|emergency_exit|restroom|security_post|information_point|destination_access', position: 'json', label: 'text', created_at: 'ts', updated_at: 'ts' },
