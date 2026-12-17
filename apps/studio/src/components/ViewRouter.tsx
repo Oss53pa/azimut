@@ -84,7 +84,7 @@ export function ViewRouter(
     case 'floor-plans': return <FloorPlansView />;
     case 'checks': return <ChecksView />;
     case 'site-sheet': return <SiteSheetView />;
-    case 'message-schedule': return <MessageScheduleView />;
+    case 'message-schedule': return <MessageScheduleView onNavigate={onNavigate} />;
     case 'orientation-zones': return <OrientationZonesView />;
     case 'information-levels': return <InformationLevelsView />;
     case 'staggering': return <StaggeringView />;

@@ -168,6 +168,9 @@ export {
   validateClosureDraft, declareClosureCommand, withdrawClosureCommand,
 } from './temporary-closure-commands.js';
 export type { ClosureDraft, ClosureEnvironment } from './temporary-closure-commands.js';
+export { validateProfileDraft, declareProfileCommand } from './travel-profile-commands.js';
+export type { ProfileDraft, ProfileEnvironment } from './travel-profile-commands.js';
+export { NODE_KINDS, isNodeKind } from './node-kinds.js';
 export {
   FORM_NOTICE_KEYS, notice, refusedBy, asFormOutcome, asList,
 } from './form-notice.js';

@@ -13,6 +13,8 @@ import { FindingList } from './message-schedule/FindingList.js';
 import { buildScheduleModel, declaredInformationLevels } from './message-schedule/schedule-model.js';
 import { InformationLevelDeclaration } from './message-schedule/InformationLevelDeclaration.js';
 import { UntypedSupportsBanner } from './signage/UntypedSupportsBanner.js';
+import { NoProfileBanner } from './profiles/NoProfileBanner.js';
+import type { ViewId } from '../views.js';
 
 const LEVEL_FILTERS = [0, 1, 2, 3, 4] as const;
 
@@ -22,7 +24,11 @@ const LEVEL_FILTERS = [0, 1, 2, 3, 4] as const;
  * moteur de composition consomme. L'écran ne saisit aucun contenu de face, il
  * affiche ce que le moteur résout.
  */
-export function MessageScheduleView(): JSX.Element {
+type MessageScheduleViewProps = {
+  readonly onNavigate?: ((view: ViewId) => void) | undefined;
+};
+
+export function MessageScheduleView({ onNavigate }: MessageScheduleViewProps): JSX.Element {
   const site = useSiteData();
   const { t, lang } = useI18n();
 
@@ -59,10 +65,7 @@ export function MessageScheduleView(): JSX.Element {
     return (
       <div>
         <ScreenHeader eyebrow={t('conception.schedule.eyebrow')} title={t('conception.schedule.title')} subtitle={t('conception.schedule.subtitle')} />
-        <StateBanner
-          severity="warning"
-          message={t('conception.schedule.noprofile')}
-        />
+        <NoProfileBanner message="conception.schedule.noprofile" onNavigate={onNavigate} />
       </div>
     );
   }

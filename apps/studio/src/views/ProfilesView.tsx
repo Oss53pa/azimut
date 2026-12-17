@@ -1,11 +1,12 @@
 import { type JSX, useMemo, useState } from 'react';
-import { isLocalInstant, type NodeKind, type TravelProfile } from '@azimut/core-model';
+import { isLocalInstant, isNodeKind, type TravelProfile } from '@azimut/core-model';
 import { useSiteData } from '../context/useSiteData.js';
 import { useI18n } from '../i18n/useI18n.js';
 import type { UiMessageKey } from '../i18n/messages.js';
 import { DataTable, Tag, TextField, StateBanner, SPACE, type Column } from '../components/ui/index.js';
 import { RegisterLayout, Inspector, InspectorEmpty, type RegisterFilter } from '../app/templates/index.js';
 import { ClosuresPanel } from './closures/ClosuresPanel.js';
+import { ProfileForm } from './profiles/ProfileForm.js';
 import { edgesClosedAt } from './closures/closure-rows.js';
 import { profileRoutes, type ProfileRoutes } from '../domain/profile-routes.js';
 import { formatNumber } from './register/format.js';
@@ -15,11 +16,6 @@ const ACCESSIBLE = 'accessible';
 const EMPTY = '—';
 
 type ProfileRow = { readonly profile: TravelProfile; readonly routes: ProfileRoutes | undefined };
-
-const NODE_KINDS: ReadonlySet<string> = new Set<NodeKind>([
-  'entrance', 'junction', 'landing', 'elevator', 'stair', 'escalator', 'emergency_exit',
-  'restroom', 'security_post', 'information_point', 'destination_access',
-]);
 
 /**
  * Module 03 — les profils de déplacement, au gabarit « registre ». Un profil
@@ -47,7 +43,7 @@ export function ProfilesView(): JSX.Element {
   const selected = rows.find(r => r.profile.id === selectedId) ?? visible[0] ?? null;
   const reference = site.travel_profiles[0];
 
-  const kindLabel = (kind: string): string => (NODE_KINDS.has(kind)
+  const kindLabel = (kind: string): string => (isNodeKind(kind)
     ? t(`conception.graph.node.kind.${kind}` as UiMessageKey)
     : kind);
   const constraints = (p: TravelProfile): string => {
@@ -159,6 +155,9 @@ export function ProfilesView(): JSX.Element {
           selectedKey={selected?.profile.id}
         />
       </RegisterLayout>
+      <div style={{ marginTop: SPACE.lg, maxWidth: 640 }}>
+        <ProfileForm />
+      </div>
       <div style={{ marginTop: SPACE.lg }}>
         <ClosuresPanel />
       </div>

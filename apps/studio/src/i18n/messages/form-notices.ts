@@ -36,6 +36,11 @@ export const FORM_NOTICES_FR: Readonly<Record<FormNoticeKey, string>> = {
   'shell.form.report.nothing': 'Ce niveau ne porte ni circulation ni noyau vertical à reporter.',
   'shell.form.dimensions.required': 'Une dérogation de format demande une largeur et une hauteur, en millimètres entiers, au-dessus de zéro.',
   'shell.form.dimensions.unchanged': 'Ces dimensions sont déjà celles du support : rien à enregistrer.',
+  'shell.form.profile.key.required': 'Indiquer le code du profil.',
+  'shell.form.profile.key.taken': 'Le code « {key} » est déjà celui d’un profil de ce site.',
+  'shell.form.profile.name.required': 'Indiquer le nom du profil.',
+  'shell.form.profile.single_line': 'Le code et le nom tiennent sur une ligne, sans tabulation.',
+  'shell.form.profile.kind.unknown': 'Type de passage inconnu : {kind}.',
   'shell.form.cell.absorbed_referenced': 'L’empreinte {code} est citée par {count} autre(s) élément(s) (destination…) : déplacez-les ou retirez-les avant de la fusionner, ou conservez plutôt ses attributs.',
 };
 
@@ -69,5 +74,10 @@ export const FORM_NOTICES_EN: Readonly<Record<FormNoticeKey, string>> = {
   'shell.form.report.nothing': 'This level has no circulation or vertical core to copy.',
   'shell.form.dimensions.required': 'A format override needs a width and a height, in whole millimetres, above zero.',
   'shell.form.dimensions.unchanged': 'These are already the support’s dimensions: nothing to save.',
+  'shell.form.profile.key.required': 'Give the profile code.',
+  'shell.form.profile.key.taken': 'Code “{key}” is already used by a profile on this site.',
+  'shell.form.profile.name.required': 'Give the profile name.',
+  'shell.form.profile.single_line': 'Code and name fit on one line, without tabs.',
+  'shell.form.profile.kind.unknown': 'Unknown passage type: {kind}.',
   'shell.form.cell.absorbed_referenced': 'Footprint {code} is referenced by {count} other item(s) (destination…): move or remove them before merging it, or keep its attributes instead.',
 };

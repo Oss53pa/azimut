@@ -1,4 +1,5 @@
 import { type JSX, useMemo } from 'react';
+import { NoProfileBanner } from './profiles/NoProfileBanner.js';
 import { useSiteData } from '../context/useSiteData.js';
 import { useI18n } from '../i18n/useI18n.js';
 import { composeFace } from '@azimut/engine-graph';
@@ -222,10 +223,7 @@ export function ProofsView({ onNavigate }: ProofsViewProps): JSX.Element {
 
       {profile === undefined && (
         <div style={{ marginTop: SPACE.md }}>
-          <StateBanner
-            severity="warning"
-            message={t('conception.proofs.noprofile.message')}
-          />
+          <NoProfileBanner message="conception.proofs.noprofile.message" onNavigate={onNavigate} />
         </div>
       )}
 

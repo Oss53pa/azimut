@@ -152,6 +152,7 @@ non plus — elle n'en retire que les clés étrangères.
 0106_t0_16_charter_content_version
 0107_o3_cycle_de_vie_des_comptes
 0108_o3_actes_des_comptes
+0109_t1_9_travel_profile_input
 ```
 
 **Fusion avec la chaîne de sécurité (décembre 2026).** 0075 à 0085 sont celles
@@ -529,3 +530,12 @@ vérifiée, contre le vrai service et le vrai PostgREST
 (`o3-fonction-comptes.db.test.ts`). Elle demande, en plus des variables
 d'AUTH.2, `AZIMUT_TEST_DENO`, le chemin du binaire ; la chaîne pose
 `AZIMUT_REQUIRE_DENO=1`.
+
+## Saisie d'un profil de parcours (T-1.9, 0109)
+
+L'écran Profils écrit des `travel_profile` par commande. 0109 tient en base
+ce que le modèle permet d'affirmer : `key` et `name` non vides, d'une ligne,
+sans espace de bord ; `excluded_edge_kinds` limité aux natures de `node.kind`,
+sans doublon (`azimut.node_kinds_valid`). Aucune longueur n'est posée, le
+cahier n'en fixe pas. Contraintes NOT VALID : les lignes existantes ne sont pas
+rejugées.

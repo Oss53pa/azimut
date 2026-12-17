@@ -14,12 +14,8 @@
 import type { EdgeEnd, Finding, NodeKind, Outcome, Point } from '@azimut/core-model';
 import { EDGE_MIN_LENGTH_M, edgeLengthBetween, quantizePoint } from '@azimut/core-model';
 
-/** A5.3 : les onze types de nœud, liste fermée. */
-export const NODE_KINDS: readonly NodeKind[] = [
-  'entrance', 'junction', 'landing', 'elevator', 'stair', 'escalator',
-  'emergency_exit', 'restroom', 'security_post', 'information_point',
-  'destination_access',
-];
+/** A5.3 : les onze types de nœud, liste fermée. Une seule définition, au modèle. */
+export { NODE_KINDS } from '@azimut/core-model';
 
 /** A5.3 : les quatre natures de liaison verticale. */
 export const VERTICAL_LINK_KINDS = ['elevator', 'stair', 'escalator', 'ramp'] as const;

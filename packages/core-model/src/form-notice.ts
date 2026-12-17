@@ -51,6 +51,12 @@ export const FORM_NOTICE_KEYS = [
   // T-2.4 — dérogation de format d'un support.
   'shell.form.dimensions.required',
   'shell.form.dimensions.unchanged',
+  // T-1.9 — profil de parcours.
+  'shell.form.profile.key.required',
+  'shell.form.profile.key.taken',
+  'shell.form.profile.name.required',
+  'shell.form.profile.single_line',
+  'shell.form.profile.kind.unknown',
 ] as const;
 export type FormNoticeKey = (typeof FORM_NOTICE_KEYS)[number];
 

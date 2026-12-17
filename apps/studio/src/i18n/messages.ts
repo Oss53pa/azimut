@@ -34,6 +34,7 @@ import { SHELL_FR, SHELL_EN } from './messages/shell.js';
 import { REGISTER_FR, REGISTER_EN } from './messages/register.js';
 import { WAYFINDING_REGISTER_FR, WAYFINDING_REGISTER_EN } from './messages/wayfinding-register.js';
 import { FLOWS_REGISTER_FR, FLOWS_REGISTER_EN } from './messages/flows-register.js';
+import { PROFILE_FORM_FR, PROFILE_FORM_EN } from './messages/profile-form.js';
 import { SIGNAGE_REGISTER_FR, SIGNAGE_REGISTER_EN } from './messages/signage-register.js';
 import { COMMERCE_REGISTER_FR, COMMERCE_REGISTER_EN } from './messages/commerce-register.js';
 import { TENANT_REGISTER_FR, TENANT_REGISTER_EN } from './messages/tenant-register.js';
@@ -90,6 +91,7 @@ export const MESSAGES_FR = {
   ...REGISTER_FR,
   ...WAYFINDING_REGISTER_FR,
   ...FLOWS_REGISTER_FR,
+  ...PROFILE_FORM_FR,
   ...SIGNAGE_REGISTER_FR,
   ...COMMERCE_REGISTER_FR,
   ...TENANT_REGISTER_FR,
@@ -149,6 +151,7 @@ export const MESSAGES_EN: Readonly<Record<UiMessageKey, string>> = {
   ...REGISTER_EN,
   ...WAYFINDING_REGISTER_EN,
   ...FLOWS_REGISTER_EN,
+  ...PROFILE_FORM_EN,
   ...SIGNAGE_REGISTER_EN,
   ...COMMERCE_REGISTER_EN,
   ...TENANT_REGISTER_EN,

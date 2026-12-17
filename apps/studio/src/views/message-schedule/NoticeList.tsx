@@ -22,7 +22,7 @@ export function NoticeList({ notices }: NoticeListProps): JSX.Element | null {
           role={n.severity === 'blocking' ? 'alert' : 'status'}
           style={{ borderLeft: `2px solid ${severityColor(n.severity)}`, paddingLeft: SPACE.sm, fontSize: TEXT.small }}
         >
-          {t(n.key)}
+          {t(n.key, n.params)}
         </li>
       ))}
     </ul>
