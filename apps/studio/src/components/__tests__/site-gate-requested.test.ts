@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { I18nProvider } from '../../i18n/index.js';
 import { createRepository } from '../../data/index.js';
 import type { AsyncState, SiteSummary } from '../../data/index.js';
+import { RepositoryError } from '../../data/index.js';
 import type { UiMessageKey } from '../../i18n/messages.js';
 import { SiteGate } from '../SiteGate.js';
 
@@ -81,5 +82,18 @@ describe('SiteGate — écran demandé', () => {
     })));
     expect(html).toContain('Chargement depuis le dépôt');
     expect(html).not.toContain('s’affichera dès que');
+  });
+
+  it('nomme l’écran demandé dans le bandeau d’échec, après la consigne', () => {
+    const html = renderToStaticMarkup(createElement(I18nProvider, null, createElement(SiteGate, {
+      repository: createRepository({}),
+      siteState: { status: 'failed', error: new RepositoryError('offline', 'site') },
+      listState: EMPTY,
+      onOpenSite: () => undefined,
+      onRetry: () => undefined,
+      requestedLabelKey: 'shell.shell.nav.home',
+    })));
+    expect(html).toContain('« Accueil » s’affichera dès qu’un site sera ouvert.');
+    expect(html.match(/role="(status|alert)"/g)).toHaveLength(1);
   });
 });

@@ -107,7 +107,11 @@ export function SiteGate(
           <StateBanner
             severity={failure.failure === 'offline' ? 'warning' : 'blocking'}
             message={t(`conception.repo.failure.${failure.failure}`)}
-            hint={t(`conception.repo.failure.${failure.failure}.hint`)}
+            // Un clic retenu malgré l'échec : le bandeau le dit, à la suite
+            // de ce qu'il faut faire pour s'en sortir.
+            hint={requestedLabel === undefined
+              ? t(`conception.repo.failure.${failure.failure}.hint`)
+              : `${t(`conception.repo.failure.${failure.failure}.hint`)} ${t('conception.gate.requested.failure', { screen: requestedLabel })}`}
             // La ligne illisible, par sa table et son identifiant : ce qu'un
             // administrateur doit reprendre. Jamais son contenu.
             code={failure.failure === 'unreadable' ? failure.detail : undefined}
