@@ -37,3 +37,6 @@ ALTER TABLE azimut.wayfinding_sequence
   DROP CONSTRAINT wayfinding_sequence_profile_id_fkey,
   ADD CONSTRAINT wayfinding_sequence_profile_id_fkey FOREIGN KEY (org_id, profile_id)
     REFERENCES azimut.travel_profile(org_id, id) ON DELETE RESTRICT;
+-- La marque de 0076 : son retour ne défait que les clés qui la portent.
+COMMENT ON CONSTRAINT wayfinding_sequence_profile_id_fkey ON azimut.wayfinding_sequence IS
+  'A6.1 (0076) : clé composite par organisation';
