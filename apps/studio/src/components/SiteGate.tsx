@@ -115,7 +115,14 @@ export function SiteGate(
         )}
 
         {loading && failure === null && (
-          <StateBanner severity="info" message={t('conception.gate.loading')} />
+          <StateBanner
+            severity="info"
+            message={t('conception.gate.loading')}
+            // Un clic pendant le chargement est retenu : le bandeau le dit.
+            hint={requestedLabel === undefined
+              ? undefined
+              : t('conception.gate.requested.loading', { screen: requestedLabel })}
+          />
         )}
 
         {/* Un seul bandeau à la fois : l'écran demandé se fond dans l'état

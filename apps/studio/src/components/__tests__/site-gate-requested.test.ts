@@ -56,4 +56,30 @@ describe('SiteGate — écran demandé', () => {
   it('garde la note des sites de référence sans dépôt configuré', () => {
     expect(render()).toContain('sert les sites de référence');
   });
+
+  it('nomme l’écran demandé dans le bandeau de chargement, sans second bandeau', () => {
+    const html = renderToStaticMarkup(createElement(I18nProvider, null, createElement(SiteGate, {
+      repository: createRepository({}),
+      siteState: { status: 'loading' },
+      listState: { status: 'loading' },
+      onOpenSite: () => undefined,
+      onRetry: () => undefined,
+      requestedLabelKey: 'shell.shell.nav.home',
+    })));
+    expect(html).toContain('Chargement depuis le dépôt');
+    expect(html).toContain('« Accueil » s’affichera dès que le site sera chargé.');
+    expect(html.match(/role="(status|alert)"/g)).toHaveLength(1);
+  });
+
+  it('garde le bandeau de chargement nu quand rien n’a été demandé', () => {
+    const html = renderToStaticMarkup(createElement(I18nProvider, null, createElement(SiteGate, {
+      repository: createRepository({}),
+      siteState: { status: 'loading' },
+      listState: { status: 'loading' },
+      onOpenSite: () => undefined,
+      onRetry: () => undefined,
+    })));
+    expect(html).toContain('Chargement depuis le dépôt');
+    expect(html).not.toContain('s’affichera dès que');
+  });
 });
