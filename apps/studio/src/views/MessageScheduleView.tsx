@@ -60,8 +60,7 @@ export function MessageScheduleView(): JSX.Element {
       <div>
         <ScreenHeader eyebrow={t('conception.schedule.eyebrow')} title={t('conception.schedule.title')} subtitle={t('conception.schedule.subtitle')} />
         <StateBanner
-          severity="blocking"
-          code="GRAPH.PROFILE_NOT_ACCESSIBLE"
+          severity="warning"
           message={t('conception.schedule.noprofile')}
         />
       </div>

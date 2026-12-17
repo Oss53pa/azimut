@@ -223,8 +223,7 @@ export function ProofsView({ onNavigate }: ProofsViewProps): JSX.Element {
       {profile === undefined && (
         <div style={{ marginTop: SPACE.md }}>
           <StateBanner
-            severity="blocking"
-            code="GRAPH.PROFILE_NOT_ACCESSIBLE"
+            severity="warning"
             message={t('conception.proofs.noprofile.message')}
           />
         </div>
