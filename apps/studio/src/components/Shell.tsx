@@ -17,6 +17,7 @@ import { ViewRouter } from './ViewRouter.js';
 import { CommandPalette } from './CommandPalette.js';
 import { ScreenTrail } from './ScreenTrail.js';
 import { commandEntries } from './command-search.js';
+import { requestedAfterNavigate, viewAfterOpen } from '../state/requested-view.js';
 import { useSessionIdentity } from '../auth/identity.js';
 import { navigateTo } from '../app/useCurrentRoute.js';
 import { MEMBERS_ROUTE } from '../app/routes.js';
@@ -88,7 +89,7 @@ export function Shell({ routeView }: { readonly routeView?: 'members' | undefine
   }
 
   function navigate(view: ViewId): void {
-    setRequested(!siteReady && view !== 'members' ? view : null);
+    setRequested(requestedAfterNavigate(siteReady, view));
     go(view);
   }
   const vocabulary = useSiteVocabularyLoad(repository, siteId);
@@ -129,7 +130,7 @@ export function Shell({ routeView }: { readonly routeView?: 'members' | undefine
 
   function openSite(id: string): void {
     setSiteId(id);
-    go(requested ?? 'foundation');
+    go(viewAfterOpen(requested));
     setRequested(null);
   }
 
