@@ -153,6 +153,7 @@ non plus — elle n'en retire que les clés étrangères.
 0107_o3_cycle_de_vie_des_comptes
 0108_o3_actes_des_comptes
 0109_t1_9_travel_profile_input
+0110_t1_9_travel_profile_edit
 ```
 
 **Fusion avec la chaîne de sécurité (décembre 2026).** 0075 à 0085 sont celles
@@ -539,3 +540,11 @@ sans espace de bord ; `excluded_edge_kinds` limité aux natures de `node.kind`,
 sans doublon (`azimut.node_kinds_valid`). Aucune longueur n'est posée, le
 cahier n'en fixe pas. Contraintes NOT VALID : les lignes existantes ne sont pas
 rejugées.
+
+## Modification et retrait d'un profil (T-1.9, 0110)
+
+Le code d'un profil ne change plus après sa création
+(`travel_profile_key_fixed`) : les demandes d'épreuve et les archives de
+livraison le citent. Un profil qui porte un jalonnement ne se retire pas : la
+clé étrangère de `wayfinding_sequence` passe de CASCADE à RESTRICT. Les caches
+`route_cache` et `decision_point` restent en cascade (A5.5).

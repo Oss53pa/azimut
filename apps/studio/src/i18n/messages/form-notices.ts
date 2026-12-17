@@ -41,6 +41,7 @@ export const FORM_NOTICES_FR: Readonly<Record<FormNoticeKey, string>> = {
   'shell.form.profile.name.required': 'Indiquer le nom du profil.',
   'shell.form.profile.single_line': 'Le code et le nom tiennent sur une ligne, sans tabulation.',
   'shell.form.profile.kind.unknown': 'Type de passage inconnu : {kind}.',
+  'shell.form.profile.unchanged': 'Rien n’a changé : aucune modification à enregistrer.',
   'shell.form.cell.absorbed_referenced': 'L’empreinte {code} est citée par {count} autre(s) élément(s) (destination…) : déplacez-les ou retirez-les avant de la fusionner, ou conservez plutôt ses attributs.',
 };
 
@@ -79,5 +80,6 @@ export const FORM_NOTICES_EN: Readonly<Record<FormNoticeKey, string>> = {
   'shell.form.profile.name.required': 'Give the profile name.',
   'shell.form.profile.single_line': 'Code and name fit on one line, without tabs.',
   'shell.form.profile.kind.unknown': 'Unknown passage type: {kind}.',
+  'shell.form.profile.unchanged': 'Nothing changed: no modification to save.',
   'shell.form.cell.absorbed_referenced': 'Footprint {code} is referenced by {count} other item(s) (destination…): move or remove them before merging it, or keep its attributes instead.',
 };

@@ -57,6 +57,7 @@ export const FORM_NOTICE_KEYS = [
   'shell.form.profile.name.required',
   'shell.form.profile.single_line',
   'shell.form.profile.kind.unknown',
+  'shell.form.profile.unchanged',
 ] as const;
 export type FormNoticeKey = (typeof FORM_NOTICE_KEYS)[number];
 

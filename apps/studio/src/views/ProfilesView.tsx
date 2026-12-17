@@ -29,6 +29,8 @@ export function ProfilesView(): JSX.Element {
   const { t, lang } = useI18n();
   const [filter, setFilter] = useState(ALL);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  // T-1.9 — le profil en cours de modification ; `null`, le formulaire en déclare un.
+  const [editingId, setEditingId] = useState<string | null>(null);
   // A5.3 — instant simulé, heure locale du site : lu ici, jamais dans le moteur.
   const [instant, setInstant] = useState('');
   const at = isLocalInstant(instant) ? instant : undefined;
@@ -42,6 +44,7 @@ export function ProfilesView(): JSX.Element {
   const visible = filter === ALL ? rows : rows.filter(r => r.profile.require_accessible);
   const selected = rows.find(r => r.profile.id === selectedId) ?? visible[0] ?? null;
   const reference = site.travel_profiles[0];
+  const editing = site.travel_profiles.find(p => p.id === editingId) ?? null;
 
   const kindLabel = (kind: string): string => (isNodeKind(kind)
     ? t(`conception.graph.node.kind.${kind}` as UiMessageKey)
@@ -156,7 +159,13 @@ export function ProfilesView(): JSX.Element {
         />
       </RegisterLayout>
       <div style={{ marginTop: SPACE.lg, maxWidth: 640 }}>
-        <ProfileForm />
+        <ProfileForm
+          key={editing?.id ?? 'new'}
+          profile={editing}
+          selected={selected?.profile ?? null}
+          onEdit={p => { setSelectedId(p.id); setEditingId(p.id); }}
+          onNew={() => { setEditingId(null); }}
+        />
       </div>
       <div style={{ marginTop: SPACE.lg }}>
         <ClosuresPanel />
